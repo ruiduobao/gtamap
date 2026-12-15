@@ -105,9 +105,15 @@ Country time-series files are GeoParquet. Coordinate reference system: EPSG:4326
 
 There is no confirmed GTAmap DOI yet. Use the release v1.1 citation with the project URL. https://zenodo.org/ is only the repository homepage, not a GTAmap dataset record. This static catalog is not a query API. No account is required for public downloads. Bulk files support HTTP Range.
 `);
-const context = { window: {}, document: undefined }; vm.createContext(context);
-vm.runInContext(read('assets/js/i18n.js'), context); vm.runInContext(read('assets/js/i18n-extra.js'), context); vm.runInContext(read('assets/js/docs-locales.js'), context);
-const api = context.window.GTAMAP_I18N, localized = context.window.GTAMAP_DOCS_LOCALIZED;
+const context = { window: {}, document: undefined };
+vm.createContext(context);
+// Mirror homepage script order so the shared home-atlas dictionary (SITE_COPY) is visible.
+vm.runInContext(read('assets/js/i18n.js'), context);
+vm.runInContext(read('assets/js/home-atlas.js'), context);
+vm.runInContext(read('assets/js/i18n-extra.js'), context);
+vm.runInContext(read('assets/js/docs-locales.js'), context);
+const api = context.window.GTAMAP_I18N;
+const localized = context.window.GTAMAP_DOCS_LOCALIZED;
 const docsHtml = read('docs.html');
 const docsList = vm.runInContext('(' + docsHtml.match(/var DOCS = (\[[\s\S]*?\]);/)[1] + ')', context);
 context.DOCS = docsList; context.slugCount = {}; context.idSeq = 0;
@@ -136,7 +142,14 @@ const pages = ['index', 'download', 'map', 'docs', 'about', 'feedback', '404'];
 for (const page of pages) {
   const dom = new JSDOM(read(page + '.html'), { url: site + (page === 'index' ? '/' : '/' + page), runScripts: 'outside-only' });
   const window = dom.window, document = window.document;
-  window.localStorage.setItem('gtamap_lang', 'en'); window.eval(read('assets/js/i18n.js')); window.eval(read('assets/js/i18n-extra.js')); window.GTAMAP_I18N.setLang('en');
+  window.localStorage.setItem('gtamap_lang', 'en');
+  window.eval(read('assets/js/i18n.js'));
+  if (page === 'index') {
+    // The homepage loads home-atlas.js between i18n.js and i18n-extra.js.
+    window.eval(read('assets/js/home-atlas.js'));
+  }
+  window.eval(read('assets/js/i18n-extra.js'));
+  window.GTAMAP_I18N.setLang('en');
   document.querySelectorAll('script[src*="i18n-extra.js"]').forEach(s => { s.src = 'assets/js/i18n-extra.js?v=20260930-discovery4'; });
   document.querySelectorAll('link[href*="polish.css"]').forEach(l => { l.href = 'assets/css/polish.css?v=20260930-discovery4'; });
   document.querySelectorAll('script[src^="assets/js/main.js"]').forEach(s => { s.src = 'assets/js/main.js?v=20260930-release4'; });
