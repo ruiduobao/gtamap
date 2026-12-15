@@ -1,0 +1,92 @@
+// Read-only local preview: public website files plus the configured v1.1 data root.
+import http from 'node:http';
+import { createReadStream, statSync, existsSync } from 'node:fs';
+import { resolve, extname, sep, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const data = resolve(process.env.GTAMAP_DATA_ROOT || process.argv[2] || resolve(root, 'data'));
+const port = Number(process.env.PORT || 8099);
+const types = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
+  '.geojson': 'application/geo+json; charset=utf-8', '.wasm': 'application/wasm',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon',
+  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
+  '.gif': 'image/gif', '.woff': 'font/woff', '.woff2': 'font/woff2',
+  '.ttf': 'font/ttf', '.otf': 'font/otf', '.bib': 'text/plain; charset=utf-8',
+  '.ris': 'application/x-research-info-systems; charset=utf-8',
+  '.cff': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8', '.txt': 'text/plain; charset=utf-8',
+  '.csv': 'text/csv; charset=utf-8', '.zip': 'application/zip',
+  '.pmtiles': 'application/octet-stream', '.parquet': 'application/octet-stream',
+};
+const ROOT_FILES = new Set([
+  'catalog.json', 'dataset.json', 'citation.bib', 'citation.ris', 'llms.txt',
+  'robots.txt', 'sitemap.xml', 'favicon.ico', 'favicon.svg', 'CITATION.cff', 'LICENSE',
+]);
+const ROOT_MD = new Set(['README.md', 'DATA_RIGHTS.md', 'THIRD_PARTY_NOTICES.md']);
+const OPEN_DATA_EXTS = new Set(['.csv', '.json', '.md', '.parquet']);
+const ASSET_EXTS = new Set([
+  '.js', '.css', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.ico',
+  '.woff', '.woff2', '.ttf', '.otf', '.wasm', '.json', '.geojson', '.txt', '.map',
+]);
+const DATA_FILES = new Set([
+  'stats.json', 'index.json', 'manifest.csv', 'country_manifest.csv',
+  'country_zip_contents.json', 'all_events.csv', 'events_summary.csv',
+]);
+const DATA_DIRS = new Set(['web', 'pmtiles', 'countries', 'packages', 'global']);
+const DATA_EXTS = new Set([
+  '.json', '.csv', '.geojson', '.pmtiles', '.zip', '.parquet', '.geoparquet',
+  '.txt', '.md', '.png', '.jpg', '.jpeg', '.webp', '.svg',
+]);
+
+function publicFile(urlPath, inData) {
+  let path;
+  try { path = decodeURIComponent(urlPath); } catch { return null; }
+  if (path.includes('\0') || path.includes('\\')) return null;
+  const segments = path.split('/');
+  if (segments.some(s => s === '..' || s === '.' || (s.startsWith('.') && s !== ''))) return null;
+  const parts = segments.filter(Boolean);
+  if (inData) {
+    if (!parts.length || parts[0] !== 'data') return null;
+    const data_parts = parts.slice(1);
+    if (!data_parts.length) return null;
+    if (data_parts.length === 1 ? !DATA_FILES.has(data_parts[0]) : !DATA_DIRS.has(data_parts[0])) return null;
+    if (!DATA_EXTS.has(extname(data_parts[data_parts.length - 1]).toLowerCase())) return null;
+    return resolve(data, ...data_parts);
+  }
+  if (!parts.length) return resolve(root, 'index.html');
+  const first = parts[0];
+  if (parts.length === 1) {
+    if (first.endsWith('.html') || ROOT_FILES.has(first) || ROOT_MD.has(first)) return resolve(root, first);
+    if (!first.includes('.')) return resolve(root, first + '.html');
+    return null;
+  }
+  if (first === 'assets') {
+    if (!ASSET_EXTS.has(extname(parts[parts.length - 1]).toLowerCase())) return null;
+    return resolve(root, ...parts);
+  }
+  if (first === 'docs') {
+    if (!['.html', '.md'].includes(extname(parts[parts.length - 1]).toLowerCase())) return null;
+    return resolve(root, ...parts);
+  }
+  if (first === 'open-data') {
+    if (!OPEN_DATA_EXTS.has(extname(parts[parts.length - 1]).toLowerCase())) return null;
+    return resolve(root, ...parts);
+  }
+  return null;
+}
+
+http.createServer((req, res) => {
+  try {
+    const url = new URL(req.url, 'http://localhost');
+    const inData = url.pathname.startsWith('/data/');
+    const base = inData ? data : root;
+    let file = publicFile(url.pathname, inData);
+    if (!file || (file !== base && !file.startsWith(base + sep))) { res.writeHead(404); res.end('Not found'); return; }
+    if (!existsSync(file) && !extname(file)) file += '.html';
+    const stat = statSync(file); if (!stat.isFile()) throw new Error('Not a file');
+    res.writeHead(200, { 'Content-Type': types[extname(file).toLowerCase()] || 'application/octet-stream', 'Content-Length': stat.size });
+    if (req.method === 'HEAD') res.end(); else createReadStream(file).pipe(res);
+  } catch { res.writeHead(404); res.end('Not found'); }
+}).listen(port, '127.0.0.1', () => console.log(`Preview http://127.0.0.1:${port} — site HTML, data root: ${data}, no Range (GeoJSON fallback)`));

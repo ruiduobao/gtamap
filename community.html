@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title data-community-i18n="community.meta.title">Community map editor · GTAmap</title>
+<meta name="description" content="Inspect and edit GTAmap administrative units: attributes, boundaries, sources and version history on a coordinate map." data-community-i18n-attr="content:community.meta.desc">
+<meta name="theme-color" content="#0b6b6b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e141b" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/polish.css?v=20260930-discovery4">
+<link rel="stylesheet" href="assets/css/community.css?v=20261215-1">
+</head>
+<body class="community-page">
+<a class="skip-link" href="#cm-map-wrap" data-community-i18n="community.skip">Skip to map</a>
+
+<header class="cm-topbar" role="banner">
+  <div class="cm-topbar-start">
+    <a class="site-brand cm-brand" href="index.html" aria-label="GTAmap">
+      <span class="brand-mark" aria-hidden="true">GT</span>
+      <span class="cm-brand-text">GTAmap</span>
+    </a>
+    <span class="cm-topbar-sep" aria-hidden="true"></span>
+    <h1 class="cm-app-title" data-community-i18n="community.app.title">Community map editor</h1>
+  </div>
+  <div class="cm-topbar-end">
+    <a class="cm-top-link" href="map.html" data-community-i18n="community.nav.map">Map explorer</a>
+    <span class="cm-conn" id="cm-conn" data-state="loading">
+      <span class="cm-dot" aria-hidden="true"></span><span id="cm-conn-text">Connecting…</span>
+    </span>
+    <select class="lang-select cm-lang" data-lang-select aria-label="Choose interface language"></select>
+    <button class="theme-toggle cm-theme-btn" type="button" data-theme-toggle aria-label="Theme">◐</button>
+    <div class="cm-auth" id="cm-auth"></div>
+    <button class="btn btn-sm cm-panel-toggle" type="button" id="cm-panel-toggle" aria-expanded="true" aria-controls="cm-panel">Hide editor</button>
+  </div>
+</header>
+
+<div class="cm-banner" id="cm-banner" role="status" aria-live="polite" hidden></div>
+
+<main class="cm-shell" id="cm-main">
+  <section class="cm-map-wrap" id="cm-map-wrap" aria-label="Map" data-community-i18n-attr="aria-label:community.map.region">
+    <div class="cm-map-toolbar" role="toolbar" aria-label="Map layers and search" data-community-i18n-attr="aria-label:community.map.toolbar">
+      <div class="cm-ctrl-group">
+        <span class="cm-ctrl-label" id="cm-level-label" data-community-i18n="community.level.label">Level</span>
+        <div class="seg cm-seg" id="cm-level-seg" role="group" aria-labelledby="cm-level-label"></div>
+      </div>
+      <div class="cm-ctrl-group">
+        <span class="cm-ctrl-label" id="cm-year-label" data-community-i18n="community.year.label">Year</span>
+        <div class="seg cm-seg" id="cm-year-seg" role="group" aria-labelledby="cm-year-label"></div>
+      </div>
+      <div class="cm-search" role="search">
+        <label class="visually-hidden" for="cm-search-input" data-community-i18n="community.search.label">Search units</label>
+        <input class="input cm-search-input" id="cm-search-input" type="search" autocomplete="off"
+               placeholder="Name, unit_id or ISO3…" data-community-i18n-attr="placeholder:community.search.placeholder"
+               aria-controls="cm-search-results" aria-autocomplete="list">
+        <div class="cm-search-results" id="cm-search-results" role="listbox" hidden></div>
+      </div>
+      <button class="btn btn-sm cm-new-btn" type="button" id="cm-new-btn" data-act="new-polygon">
+        <span aria-hidden="true">+</span> <span data-community-i18n="community.panel.new">New polygon</span>
+      </button>
+    </div>
+
+    <div class="cm-map-canvas" id="cm-map-canvas">
+      <svg class="cm-map" id="cm-map" role="application" tabindex="0"
+           aria-label="Administrative boundaries coordinate map"
+           data-community-i18n-attr="aria-label:community.map.aria">
+        <rect class="cm-ocean" id="cm-ocean" x="0" y="0" width="100%" height="100%"></rect>
+        <g id="cm-world">
+          <g id="cm-graticule" class="cm-graticule" aria-hidden="true"></g>
+          <g id="cm-context" class="cm-context"></g>
+          <path id="cm-selected-ref" class="cm-ref" d="" aria-hidden="true"></path>
+          <path id="cm-draft-path" class="cm-draft" d="" aria-hidden="true"></path>
+        </g>
+        <g id="cm-overlay" aria-hidden="true">
+          <g id="cm-handles" class="cm-handles"></g>
+          <g id="cm-draw" class="cm-draw"></g>
+          <g id="cm-labels" class="cm-labels"></g>
+        </g>
+      </svg>
+
+      <div class="cm-map-status" id="cm-map-status" role="status" aria-live="polite" hidden></div>
+      <div class="cm-hover" id="cm-hover" hidden></div>
+
+      <div class="cm-map-controls" role="group" aria-label="Map controls" data-community-i18n-attr="aria-label:community.map.controls">
+        <button type="button" class="cm-map-btn" id="cm-zoom-in" data-act="zoom-in" aria-label="Zoom in" title="Zoom in" data-community-i18n-attr="aria-label:community.map.zoomIn,title:community.map.zoomIn">+</button>
+        <button type="button" class="cm-map-btn" id="cm-zoom-out" data-act="zoom-out" aria-label="Zoom out" title="Zoom out" data-community-i18n-attr="aria-label:community.map.zoomOut,title:community.map.zoomOut">−</button>
+        <button type="button" class="cm-map-btn cm-map-btn-wide" id="cm-fit" data-act="fit-view" aria-label="Fit view" title="Fit view" data-community-i18n-attr="aria-label:community.map.fit,title:community.map.fit">Fit</button>
+      </div>
+
+      <div class="cm-legend" id="cm-legend" aria-hidden="true">
+        <span class="cm-legend-item"><i class="cm-swatch cm-swatch-selected"></i><span data-community-i18n="community.legend.selected">Selected</span></span>
+        <span class="cm-legend-item"><i class="cm-swatch cm-swatch-draft"></i><span data-community-i18n="community.legend.draft">Unsaved draft</span></span>
+        <span class="cm-legend-item"><i class="cm-swatch cm-swatch-readonly"></i><span data-community-i18n="community.legend.readonly">Read-only (CHN/TWN)</span></span>
+      </div>
+
+      <div class="cm-scale" id="cm-scale" aria-hidden="true"><span class="cm-scale-bar" id="cm-scale-bar"></span><span id="cm-scale-text"></span></div>
+      <div class="cm-coords" id="cm-coords" aria-hidden="true"></div>
+
+      <div class="cm-draw-bar" id="cm-draw-bar" role="toolbar" hidden>
+        <span class="cm-draw-hint" id="cm-draw-hint" data-community-i18n="community.draw.hint">Click the map to add vertices</span>
+        <button type="button" class="btn btn-sm" data-act="draw-undo" data-community-i18n="community.draw.undo">Undo</button>
+        <button type="button" class="btn btn-sm btn-primary" data-act="draw-finish" data-community-i18n="community.draw.finish">Finish</button>
+        <button type="button" class="btn btn-sm" data-act="draw-cancel" data-community-i18n="community.draw.cancel">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="cm-panel" id="cm-panel" aria-label="Editor" data-community-i18n-attr="aria-label:community.panel.title">
+    <div class="cm-panel-head">
+      <strong id="cm-panel-title" data-community-i18n="community.panel.title">Editor</strong>
+      <button type="button" class="cm-icon-btn" id="cm-panel-close" aria-label="Hide editor" title="Hide editor" data-community-i18n-attr="aria-label:community.panel.hide,title:community.panel.hide">×</button>
+    </div>
+    <div class="cm-panel-body" id="cm-panel-body"></div>
+  </aside>
+</main>
+
+<div class="cm-toast" id="cm-toast" role="status" aria-live="polite" hidden></div>
+
+<dialog class="cm-dialog" id="cm-auth-dialog" aria-labelledby="cm-auth-title">
+  <form class="cm-auth-form" id="cm-auth-form" novalidate>
+    <div class="cm-dialog-head">
+      <strong id="cm-auth-title">Sign in</strong>
+      <button type="button" class="cm-icon-btn" id="cm-auth-close" data-act="auth-close" aria-label="Close" data-community-i18n-attr="aria-label:community.auth.close">×</button>
+    </div>
+    <p class="cm-auth-notice" id="cm-auth-notice" hidden></p>
+    <p class="cm-auth-hint" data-community-i18n="community.auth.hint">Username: 3–32 letters, digits, _ . - · Password: 8–128 characters.</p>
+    <label class="cm-field-label" for="cm-auth-username" data-community-i18n="community.auth.username">Username</label>
+    <input class="input" id="cm-auth-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="32" required>
+    <label class="cm-field-label" for="cm-auth-password" data-community-i18n="community.auth.password">Password</label>
+    <input class="input" id="cm-auth-password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required>
+    <p class="cm-form-error" id="cm-auth-error" role="alert" hidden></p>
+    <button type="submit" class="btn btn-primary cm-auth-submit" id="cm-auth-submit">Sign in</button>
+    <button type="button" class="cm-link-btn" id="cm-auth-switch" data-act="auth-switch">New here? Create an account</button>
+  </form>
+</dialog>
+
+<script src="assets/js/i18n.js?v=20260927-i18n6"></script>
+<script src="assets/js/i18n-extra.js?v=20260930-discovery4"></script>
+<script src="assets/js/community-i18n.js"></script>
+<script src="assets/js/main.js?v=20260930-release4"></script>
+<script src="assets/js/community.js?v=20261215-1"></script>
+</body>
+</html>
