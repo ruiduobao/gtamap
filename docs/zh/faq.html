@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>常见问题 FAQ · GTAmap</title><meta name="description" content="&gt; 没找到答案？请到[反馈页](feedback.html)提问，我们会把高频问题补充到本页。
+
+## 1. 数据多久更新？
+
+不定期，以&quot;版本&quot;发布。当前正式版本 **v1.1（2026-09-29）**。v1.1 收录 244 个逐国/区域包目录，实际年份与层级因国家而异；后续工作见 [changelog](changelog.html)。被纠错的数据会"><link rel="canonical" href="https://gtamapdata.org/docs/zh/faq"><link rel="alternate" hreflang="en" href="https://gtamapdata.org/docs/en/faq">
+<link rel="alternate" hreflang="zh-CN" href="https://gtamapdata.org/docs/zh/faq">
+<link rel="alternate" hreflang="ja" href="https://gtamapdata.org/docs/ja/faq">
+<link rel="alternate" hreflang="fr" href="https://gtamapdata.org/docs/fr/faq">
+<link rel="alternate" hreflang="ko" href="https://gtamapdata.org/docs/ko/faq">
+<link rel="alternate" hreflang="pt" href="https://gtamapdata.org/docs/pt/faq">
+<link rel="alternate" hreflang="de" href="https://gtamapdata.org/docs/de/faq">
+<link rel="alternate" hreflang="hi" href="https://gtamapdata.org/docs/hi/faq">
+<link rel="alternate" hreflang="es" href="https://gtamapdata.org/docs/es/faq"><link rel="alternate" hreflang="x-default" href="https://gtamapdata.org/docs/en/faq"><link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="../../assets/css/style.css"><link rel="stylesheet" href="../../assets/css/polish.css?v=20260930-discovery4"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"常见问题 FAQ","inLanguage":"zh-CN","url":"https://gtamapdata.org/docs/zh/faq","dateModified":"2026-09-30","about":{"@id":"https://gtamapdata.org/#dataset"},"publisher":{"@type":"Organization","name":"GTAmap Project","url":"https://gtamapdata.org/"}}</script></head><body><header class="site-header"><div class="container"><a class="site-brand" href="../../index.html">GTAmap</a><nav><a href="../../download.html">数据下载</a> · <a href="../../map.html">地图浏览</a> · <a href="../../docs.html">文档中心</a></nav></div></header><main class="container section"><nav aria-label="Language"><a href="../../docs/en/faq.html" lang="en">English</a> · <a href="../../docs/zh/faq.html" lang="zh-CN">简体中文</a> · <a href="../../docs/ja/faq.html" lang="ja">日本語</a> · <a href="../../docs/fr/faq.html" lang="fr">Français</a> · <a href="../../docs/ko/faq.html" lang="ko">한국어</a> · <a href="../../docs/pt/faq.html" lang="pt">Português</a> · <a href="../../docs/de/faq.html" lang="de">Deutsch</a> · <a href="../../docs/hi/faq.html" lang="hi">हिन्दी</a> · <a href="../../docs/es/faq.html" lang="es">Español</a></nav><nav class="doc-static-links"><ul><li><a href="../../docs/zh/getting-started.html">5 分钟上手</a></li><li><a href="../../docs/zh/data-format.html">数据格式与字段字典</a></li><li><a href="../../docs/zh/methods.html">方法学摘要</a></li><li><a href="../../docs/zh/attribution.html">引用与许可</a></li><li><a href="../../docs/zh/faq.html" aria-current="page">常见问题 FAQ</a></li><li><a href="../../docs/zh/changelog.html">版本演进 Changelog</a></li><li><a href="../../docs/zh/glossary.html">术语表 Glossary</a></li><li><a href="../../docs/zh/cartographic-policy.html">制图标准与边界政策</a></li></ul></nav><article class="prose"><h1 id="常见问题-faq">常见问题 / FAQ</h1>
+<blockquote><p>没找到答案？请到<a href="../../feedback.html">反馈页</a>提问，我们会把高频问题补充到本页。</p></blockquote>
+<h2 id="1-数据多久更新">1. 数据多久更新？</h2>
+<p>不定期，以&quot;版本&quot;发布。当前正式版本 <strong>v1.1（2026-09-29）</strong>。v1.1 收录 244 个逐国/区域包目录，实际年份与层级因国家而异；后续工作见 <a href="../../docs/zh/changelog.html">changelog</a>。被纠错的数据会在下一个小版本更正，每条更正都记入 changelog。</p>
+<h2 id="2-为什么某国只有-1-个年份">2. 为什么某国只有 1 个年份？</h2>
+<p>两种原因，看 <code>geom_origin</code> 即可区分：</p>
+<ul><li><strong>官方源只拿到一个年份的底图</strong>：多数国家没有公开的&quot;逐年版&quot;区划，只能拿到当前官方底图。这类国家不是错误，而是全球现状。请在下载页按国家查看 <code>country_manifest.csv</code> 中的实际年份和层级覆盖。</li><li><strong>GADM 回退包</strong>（<code>geom_origin=official_via_gadm_anchor</code>）：只有 ≈2018 / ≈2022 两个版本锚点（<code>date_precision=version_year</code>），本来就不是逐年序列。</li></ul>
+<h2 id="3-面积为何与官方公布的数字不同">3. 面积为何与官方公布的数字不同？</h2>
+<p><code>area_km2</code> 是 GTAmap 按 <strong>EPSG:6933 等积投影</strong>统一计算的，与官方口径可能有三类差异：</p>
+<ol><li><strong>投影口径</strong>：官方常用阿尔伯斯/兰伯特等投影或椭球面计算，数值会差千分之几；</li><li><strong>水域与潟湖</strong>：是否含内水、潟湖、河口，各国口径不一（如含潟湖的国家面积会明显偏大）；</li><li><strong>海岸线概化程度</strong>：简化参数不同。</li></ol>
+<p>每处的具体口径差异都写在要素的 <code>conf_note</code> 里。需要与官方对表时，请以 <code>src_url</code> 指向的原始官方数据为准。</p>
+<h2 id="4-能商用吗">4. 能商用吗？</h2>
+<p><strong>按来源分层判断，不存在覆盖全库的 CC BY 许可。</strong> 项目原创软件采用 Apache-2.0；原创文档、目录编排与覆盖统计采用 CC BY 4.0；第三方数据与边界几何保留来源条款：</p>
+<ul><li><code>geom_origin = official_via_gadm_anchor</code> 的 GADM 派生要素受 GADM 原始许可约束：仅学术/非商业用途，未经事先许可不得再分发或商用；需先取得许可或剔除相关内容。</li><li><code>src_type = osm</code> 的来源按 ODbL 1.0，需署名 “© OpenStreetMap contributors”，衍生数据库须以相同方式共享。</li><li>各国官方与聚合来源条款不一，多数要求署名、部分限制再分发或商用；逐要素 <code>src_license</code> 与上游当前条款为权威依据。</li></ul>
+<p>公开可下载不等于开放许可。详见 <a href="../../docs/zh/attribution.html">attribution</a> §2–§4。</p>
+<h2 id="5-有-api-吗">5. 有 API 吗？</h2>
+<p>没有在线 API——GTAmap 是<strong>纯静态文件分发</strong>（GeoParquet / GPKG / CSV），这保证了零门槛、可离线、永远可复现。等价用法：</p>
+<ul><li>Python：<code>gpd.read_parquet(...)</code> 读单国包通常只需数秒；</li><li>严格的服务需求：把包放到对象存储后用 DuckDB / GeoParquet 的 HTTP Range 直接查询，无需下载全量。</li></ul>
+<h2 id="6-如何反馈数据错误">6. 如何反馈数据错误？</h2>
+<p>入口：</p>
+<ul><li><a href="../../feedback.html">反馈页</a>：填表后内容保存在本浏览器本地，可复制 Markdown 或导出 JSON；若站点配置了真实公开反馈仓库，则可打开预填的 GitHub Issue，否则请通过项目公布的反馈渠道发送。</li><li>直接在项目公开仓库提 Issue（若已配置），建议附上：国家、层级、<code>unit_id</code> 或 <code>code</code>、年份、正确边界/名称的官方来源 URL。</li></ul>
+<p><strong>带官方来源 URL 的纠错会被优先处理</strong>，更正记入 changelog 并随下个版本发布。</p>
+<h2 id="7-adm2-是什么">7. ADM2 是什么？</h2>
+<p>GTAmap 沿用国际通用的 ADM（administrative level）记法：</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">层级</th><th scope="col">含义</th><th scope="col">例子</th></tr></thead><tbody><tr><td>ADM0</td><td>国家/地区</td><td>中国、法国</td></tr><tr><td>ADM1</td><td>一级（省级）</td><td>省、州、大区</td></tr><tr><td>ADM2</td><td>二级（地级）</td><td>地级市、县、郡、市镇</td></tr><tr><td>ADM3</td><td>三级（县级，仅中国包提供）</td><td>县、县级市、区</td></tr></tbody></table></div>
+<p>注意 ADM 层级是&quot;国家级—第 n 级&quot;的<strong>相对记法</strong>，与各国具体建制名称不必一一对应。</p>
+<h2 id="8-为什么中国的层级是省地县adm1adm2adm3">8. 为什么中国的层级是省/地/县（ADM1/ADM2/ADM3）？</h2>
+<p>中国包来自 <strong>CTAmap v2.1</strong>，提供 2000–2026 共 <strong>27 个年份</strong>的省—地—县三级逐年边界，是全国少有的逐年县级序列。为了不把&quot;县级&quot;错误压缩进国际通用的 ADM2 槽位，中国包使用 ADM3 表示县级（<code>CHN_adm3_timeseries.parquet</code>），省级仍为 ADM1、地级为 ADM2。全国其他国家的层级统一停在 ADM2。</p>
+<h2 id="9-unitid-会变吗">9. <code>unit_id</code> 会变吗？</h2>
+<p>设计上<strong>不会</strong>。<code>unit_id</code> 是按单元身份生成的稳定 ID（如 <code>u_b648f09a0282</code>），同一行政单元跨年份共用同一 ID，即使边界微调、更名、代码变更也不变。可以放心用它做跨年面板数据的主键。只有&quot;行政区划建制本身撤并/新设&quot;时才会出现新 ID 或 ID 消失——这类变化同时会记录一条事件（见事件库）。</p>
+<h2 id="10-gadm-回退包为什么只有两个年份">10. GADM 回退包为什么只有两个年份？</h2>
+<p>GADM 项目本身约两年发布一个版本。对官方源不可达的 63 个实体，GTAmap 用 GADM 相邻两个版本（≈2018 / ≈2022）作为锚点，并诚实标注 <code>date_precision=version_year</code>。<strong>请勿把它们当作逐年序列使用</strong>；v1.1 起将逐国替换为官方源。</p>
+<h2 id="11-geomorigin-currentcarriedback-是什么意思">11. <code>geom_origin = current_carried_back</code> 是什么意思？</h2>
+<p>表示&quot;该国/该层暂时拿不到真实历史几何，用 <strong>2026 基准几何回填</strong>了历史年份&quot;。当前共影响 9 个实体的部分层级（ARM、CYP、MCO、MKD、NIU、PLW、SGP、STP、TUV）。回填行<strong>不能</strong>用于研究该时期真实边界，仅保证空间覆盖连续；补齐官方源后会在新版本中替换并记入 changelog。</p>
+<h2 id="12-事件日期可信吗">12. 事件日期可信吗？</h2>
+<p>分三档，看事件表的 <code>confidence</code> 与 <code>date_basis</code>：</p>
+<ul><li><strong>high</strong>：官方序列直接对比得出，或有法律文号（如中国 408 条事件带民政部批准文号）；</li><li><strong>medium</strong>：单一来源或第三方（多数官方序列 diff 属此档）；</li><li><strong>low</strong>：推断。</li></ul>
+<p>特别注意：OSM 来源的日期是 <strong>&quot;OSM 映射时间&quot;而非法律生效日</strong>，不宜作为法定变更日期引用。v1.1 事件库共 20,006 条记录；法国市镇合并、巴西沿革、日本平成大合并等事件可回溯到 <code>source / legal_reference</code> 字段。</p>
+<h2 id="13-和-gadm-geoboundaries-有什么区别">13. 和 GADM / geoBoundaries 有什么区别？</h2>
+<p>一句话：它们是<strong>单一时点</strong>（或双版本）的全球边界，GTAmap 是<strong>带时间维度</strong>的边界序列，且每个要素带溯源。详细对比见 <a href="../../docs/zh/methods.html">methods</a> §5。</p>
+<h2 id="14-数据是官方数据吗可以用于法律用途吗">14. 数据是官方数据吗？可以用于法律用途吗？</h2>
+<p>不是官方发布，<strong>不可以</strong>。GTAmap 是科研整理成果，边界与名称不构成主权立场，不做任何准确性担保；法定、测绘、勘界用途请直接使用各国官方发布。</p></article></main></body></html>

@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>版本演进 Changelog · GTAmap</title><meta name="description" content="&gt; GTAmap 从单国试点到全球发布用了四个内部版本。本页记录每个版本做了什么、下一步计划什么。
+&gt; 所有变更遵循同一条规则：**更正与新增都必须留下记录，不悄悄改数据。**
+
+&gt; 当前正式版本：**v1.1（2026-09-29）**。旧版统计仅作为各版本历史记录；当前文件数、体积与校验值以 v1.1 `manifest.csv` 及 `QA_GATE."><link rel="canonical" href="https://gtamapdata.org/docs/zh/changelog"><link rel="alternate" hreflang="en" href="https://gtamapdata.org/docs/en/changelog">
+<link rel="alternate" hreflang="zh-CN" href="https://gtamapdata.org/docs/zh/changelog">
+<link rel="alternate" hreflang="ja" href="https://gtamapdata.org/docs/ja/changelog">
+<link rel="alternate" hreflang="fr" href="https://gtamapdata.org/docs/fr/changelog">
+<link rel="alternate" hreflang="ko" href="https://gtamapdata.org/docs/ko/changelog">
+<link rel="alternate" hreflang="pt" href="https://gtamapdata.org/docs/pt/changelog">
+<link rel="alternate" hreflang="de" href="https://gtamapdata.org/docs/de/changelog">
+<link rel="alternate" hreflang="hi" href="https://gtamapdata.org/docs/hi/changelog">
+<link rel="alternate" hreflang="es" href="https://gtamapdata.org/docs/es/changelog"><link rel="alternate" hreflang="x-default" href="https://gtamapdata.org/docs/en/changelog"><link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="../../assets/css/style.css"><link rel="stylesheet" href="../../assets/css/polish.css?v=20260930-discovery4"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"版本演进 Changelog","inLanguage":"zh-CN","url":"https://gtamapdata.org/docs/zh/changelog","dateModified":"2026-09-30","about":{"@id":"https://gtamapdata.org/#dataset"},"publisher":{"@type":"Organization","name":"GTAmap Project","url":"https://gtamapdata.org/"}}</script></head><body><header class="site-header"><div class="container"><a class="site-brand" href="../../index.html">GTAmap</a><nav><a href="../../download.html">数据下载</a> · <a href="../../map.html">地图浏览</a> · <a href="../../docs.html">文档中心</a></nav></div></header><main class="container section"><nav aria-label="Language"><a href="../../docs/en/changelog.html" lang="en">English</a> · <a href="../../docs/zh/changelog.html" lang="zh-CN">简体中文</a> · <a href="../../docs/ja/changelog.html" lang="ja">日本語</a> · <a href="../../docs/fr/changelog.html" lang="fr">Français</a> · <a href="../../docs/ko/changelog.html" lang="ko">한국어</a> · <a href="../../docs/pt/changelog.html" lang="pt">Português</a> · <a href="../../docs/de/changelog.html" lang="de">Deutsch</a> · <a href="../../docs/hi/changelog.html" lang="hi">हिन्दी</a> · <a href="../../docs/es/changelog.html" lang="es">Español</a></nav><nav class="doc-static-links"><ul><li><a href="../../docs/zh/getting-started.html">5 分钟上手</a></li><li><a href="../../docs/zh/data-format.html">数据格式与字段字典</a></li><li><a href="../../docs/zh/methods.html">方法学摘要</a></li><li><a href="../../docs/zh/attribution.html">引用与许可</a></li><li><a href="../../docs/zh/faq.html">常见问题 FAQ</a></li><li><a href="../../docs/zh/changelog.html" aria-current="page">版本演进 Changelog</a></li><li><a href="../../docs/zh/glossary.html">术语表 Glossary</a></li><li><a href="../../docs/zh/cartographic-policy.html">制图标准与边界政策</a></li></ul></nav><article class="prose"><h1 id="版本演进-changelog">版本演进 / Changelog</h1>
+<blockquote><p>GTAmap 从单国试点到全球发布用了四个内部版本。本页记录每个版本做了什么、下一步计划什么。<br>所有变更遵循同一条规则：<strong>更正与新增都必须留下记录，不悄悄改数据。</strong></p></blockquote>
+<blockquote><p>当前正式版本：<strong>v1.1（2026-09-29）</strong>。旧版统计仅作为各版本历史记录；当前文件数、体积与校验值以 v1.1 <code>manifest.csv</code> 及 <code>QA_GATE.csv</code> 为准。</p></blockquote>
+<h2 id="v10-全球首个发布2026-09-26">v1.0 — 全球首个发布（2026-09-26）</h2>
+<p>首个公开版本，覆盖全球的三级行政区划时间序列。</p>
+<p><strong>规模</strong></p>
+<ul><li><strong>233 个</strong>国家/区域时间序列包（232 个实体 + EU NUTS）；</li><li>时间序列 <strong>518,916 行</strong>（658 个 GeoParquet 文件）；</li><li>事件库 <strong>19,952 条 / 176 个数据集</strong>；</li><li>全球锚点年快照 <strong>2000 / 2010 / 2020 / 2025</strong> × ADM0/1/2；</li><li>发布包 <strong>706 文件 / 48.1 GB</strong>，附 <code>manifest.csv</code> 全文件 SHA-256。</li></ul>
+<p><strong>覆盖</strong></p>
+<ul><li>2025 快照：ADM0 232（真实几何 100%）、ADM1 3,440（99.6%）、ADM2 55,137（<strong>98.3%</strong>）；</li><li>长序列国家：中国 27 年（2000–2026，CTAmap v2.1）、挪威 34 年（1986–2019）、爱沙尼亚 30 年、巴西 18 年、日本 22 年、德国 19 年、美国 16 年等；≥10 年的国家 18 个。</li></ul>
+<p><strong>机制</strong></p>
+<ul><li>标准 20 列 schema：逐要素 <code>snapshot_year / unit_id</code> + 6 个来源字段 + <code>conf_grade / conf_note</code>；</li><li><code>geom_origin</code> 四值透明标注（真实官方 / 并集派生 / GADM 锚点 / 回填）；</li><li>官网（下载索引、文档站、地图浏览）同步上线。</li></ul>
+<p><strong>已知问题（将在补丁中解决）</strong></p>
+<ul><li>发布包暂缺 <code>events/</code> 目录与合并事件主表 parquet（逐国事件 CSV 齐全），重打包时补入；</li><li>事件主表与逐国 CSV 存在 54 条口径差（<code>BR_mun_2023_2024</code> 补充数据集），需统一；</li><li><code>README.md</code> 个别数字（&quot;222 vs 216 实体&quot;、回填实体数）与实测不符，以 <code>country_timeseries_inventory.csv</code> / <code>coverage_2000_2025.csv</code> 为准，重打包时修订。</li></ul>
+<h2 id="v11-数据修订版正式发布2026-09-29">v1.1 — 数据修订版正式发布（2026-09-29）</h2>
+<ul><li>全球层交付 2000 / 2010 / 2020 / 2025 四期 × ADM0/1/2，共 12 个 GeoParquet；2025 期分别为 ADM0 243 行、ADM1 3,492 行、ADM2 55,075 行。</li><li>逐国包目录共 244 个、含 683 个 GeoParquet；相较 v1.0 增加 12 个实体包，并交付 12 个巴西沿革 crosswalk 文件及中国 ADM3 附加数据。</li><li>重建 411 个结构损坏包，并修复缺层、几何有效性、海岸水域与层级引用等问题；终版验收门禁为 <strong>GREEN</strong>。</li><li>完整差异、限制与验收证据见随版本发布的 <code>RELEASE_NOTES.md</code>、<code>QA_GATE.csv</code> 与 <code>docs/RELEASE_ACCEPTANCE_v1.1.md</code>。</li></ul>
+<h2 id="v03-全球推进与回退体系内部版本">v0.3 — 全球推进与回退体系（内部版本）</h2>
+<p>从&quot;多国&quot;走向&quot;全网&quot;的关键阶段。</p>
+<ul><li>建立<strong>分层采集架构</strong>：官方直采 → 聚合器（OCHA COD-AB、geoBoundaries）→ OSM/GADM 回退的三层来源结构成型；</li><li>建立 <strong>2026 基准年</strong>：为官方源不可达的实体统一制作基准几何，作为回填与锚点的公共底座；</li><li>引入 <strong>GADM 双锚点回退</strong>（≈2018 / ≈2022）与 <code>current_carried_back</code> 回填机制，确立&quot;拿不到就明说&quot;的诚实性原则；</li><li><strong>来源 8 字段规范</strong>（<code>src_id … conf_note</code>）定稿并全量落地，来源登记表机器可读；</li><li>覆盖从数十国扩展到 200+ 实体，事件库从单一国家 diff 扩展到多通道（官方序列 diff / 权威清单 / OSM 历史管线）。</li></ul>
+<h2 id="v02-多国扩展与溯源规范内部版本">v0.2 — 多国扩展与溯源规范（内部版本）</h2>
+<ul><li>国家覆盖从试点国扩展到各大洲主要国家；</li><li>事件模型定型：<code>from_snapshot → to_snapshot</code> 锚定 + <code>confidence</code> 三档 + <code>legal_reference</code> 文号字段；</li><li>制定<strong>来源与置信度规范</strong>（Provenance Spec）：A–D 四级判据、&quot;每个面都必须能回答从哪来、有多可信&quot;的原则；</li><li>引入等积面积字段 <code>area_km2</code>（EPSG:6933）与 <code>conf_note</code> 口径说明；</li><li>欧盟 NUTS 1/2/3 六个版本纳入（2003–2021，1,460 条事件）。</li></ul>
+<h2 id="v01-巴西试点与事件引擎内部版本">v0.1 — 巴西试点与事件引擎（内部版本）</h2>
+<ul><li>以巴西（IBGE 逐年 malha）为试点，验证&quot;相邻年份官方底图逐单元 diff&quot;的事件抽取管线；</li><li>产出第一版事件库（<code>gtamap_events_v0.1.parquet</code> 快照，5,336 条）；</li><li>设计 <code>unit_id</code> 稳定 ID 方案：同一单元跨快照共用 ID，支撑面板数据；</li><li>确立 GeoParquet 为主要分发格式、WGS84 为坐标系、SHA-256 manifest 校验。</li></ul>
+<h2 id="v12-计划待启动">v1.2 计划（待启动）</h2>
+<ul><li>持续补齐可获得官方历史源的国家；对第三方来源受限数据先核清许可与发布范围；</li><li>将 <code>events/</code> 与合并事件主表纳入独立发布验收，统一逐国 CSV 与主表计数口径；</li><li>扩充 OSM 历史管线覆盖的国家；</li><li>出具系统性拓扑 QC（同级缝隙/重叠、ADM1↔ADM0 面积守恒抽样）；</li><li>持续完善多语言文档与站点摘要页；</li><li>每个小版本同步更新本页与 <code>manifest.csv</code>。</li></ul>
+<blockquote><p>反馈的纠错会在下一个版本更正并在此记录。发现错误请到<a href="../../feedback.html">反馈页</a>提交。</p></blockquote></article></main></body></html>

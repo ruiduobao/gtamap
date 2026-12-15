@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://gtamapdata.org/feedback">
+<!-- ---- 图标 / Icons（SVG 优先，ICO 兜底老浏览器） ---- -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/img/og-cover.png">
+<!-- ---- 主题色 / Theme colour（与 CSS 品牌色一致） ---- -->
+<meta name="theme-color" content="#0b6b6b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e141b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<!-- ---- 分享卡片 / Open Graph + Twitter Card ---- -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GTAmap">
+<meta property="og:title" data-i18n-attr="content:meta.feedback.title" content="Feedback / data corrections · GTAmap">
+<meta property="og:description" content="GTAmap 反馈入口：提交数据纠错、缺少国家或年份、边界不准确、属性或代码错误、功能建议。零后端静态表单，内容可留存本地并导出。">
+<meta property="og:url" content="https://gtamapdata.org/feedback">
+<meta property="og:image" content="https://gtamapdata.org/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GTAmap — 全球多年度行政区划数据集 / Global Multi-year Administrative Divisions Dataset">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" data-i18n-attr="content:meta.feedback.title" content="Feedback / data corrections · GTAmap">
+<meta name="twitter:description" content="GTAmap 反馈入口：提交数据纠错、缺少国家或年份、边界不准确、属性或代码错误、功能建议。零后端静态表单，内容可留存本地并导出。">
+<meta name="twitter:image" content="https://gtamapdata.org/assets/img/og-cover.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.feedback.title">Feedback / data corrections · GTAmap</title>
+<meta name="description" data-i18n-attr="content:meta.feedback.desc" content="GTAmap feedback: report data errors, missing countries or years, inaccurate boundaries, attribute or code mistakes, or suggest features. Zero-backend static form; content can be kept locally and exported.">
+
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/feedback.css">
+<link rel="stylesheet" href="assets/css/polish.css?v=20260930-discovery4">
+<link rel="alternate" type="application/ld+json" href="dataset.json" data-discovery-meta=""><script type="application/ld+json" data-discovery-meta="">{"@context":"https://schema.org","@type":"WebPage","url":"https://gtamapdata.org/feedback","name":"Feedback / data corrections · GTAmap","isPartOf":{"@type":"WebSite","name":"GTAmap","url":"https://gtamapdata.org/"},"about":{"@id":"https://gtamapdata.org/#dataset"}}</script></head>
+<body class="fb-page-body">
+
+<a class="fb-skip" href="#feedback-form" data-i18n="fb.skip">Skip to the feedback form</a>
+
+<header class="fb-header">
+  <div class="fb-wrap fb-header__inner">
+    <a class="fb-brand" href="index.html">
+      <span class="fb-brand__mark" aria-hidden="true">GTA</span>
+      <span class="fb-brand__text">GTAmap<small data-i18n="fb.brand.sub">Global administrative data</small></span>
+    </a>
+    <nav class="fb-nav" data-i18n-attr="aria-label:fb.nav.aria" aria-label="Site navigation">
+      <a href="index.html" data-i18n="fb.nav.home">Home</a>
+      <a href="map.html" data-i18n="fb.nav.map">Map</a>
+      <a href="download.html" data-i18n="fb.nav.download">Download</a>
+      <a href="about.html" data-i18n="fb.nav.about">About</a>
+      <a href="docs.html" data-i18n="footer.l.docs">Documentation</a>
+
+      <a class="is-current" href="feedback.html" aria-current="page" data-i18n="fb.nav.feedback">Feedback</a>
+    </nav>
+  </div>
+    <select class="lang-select" data-lang-select="" data-i18n-attr="aria-label:common.lang.aria" aria-label="Choose interface language"></select>
+</header>
+
+<main class="fb-main fb-wrap" id="fb-main">
+
+  <div class="fb-intro">
+    <h1 data-i18n="fb.intro.title">Submit feedback / data corrections</h1>
+    <p class="fb-intro__lead" data-i18n-html="fb.intro.lead">Found a boundary drawn wrongly, a year that does not line up, an attribute code problem, or want a new feature? Describe it here and we will work through every report. <strong>Data corrections are the most welcome kind of feedback on this site.</strong></p>
+    <ul class="fb-tips">
+      <li data-i18n-html="fb.tips.1"><b>Name the entity</b>: country (ISO3 or name) + administrative level (ADM0/1/2) + year — this makes triage 10× faster.</li>
+      <li data-i18n-html="fb.tips.2"><b>Provide evidence</b>: a link to a national statistics office, government gazette or authoritative dataset speeds things up enormously.</li>
+      <li data-i18n-html="fb.tips.3"><b>State the expectation in one sentence</b>: what is wrong now, what it should be, and on what basis.</li>
+    </ul>
+  </div>
+
+  <!-- ============ 成功/失败结果面板（默认隐藏，JS 控制） ============ -->
+  <section id="fb-result" class="fb-result" hidden="" aria-labelledby="fb-result-title">
+    <h2 class="fb-result__title" id="fb-result-title" data-i18n="fb.result.title">Submission result</h2>
+    <p class="fb-result__text" id="fb-result-text"></p>
+    <div class="fb-result__actions" id="fb-result-actions">
+      <a class="fb-btn fb-btn--primary" id="fb-issue-link" href="#" target="_blank" rel="noopener noreferrer" hidden="" data-i18n="fb.result.openIssue">Open the pre-filled GitHub page in a new tab</a>
+      <button type="button" class="fb-btn" id="fb-copy-md" hidden="" data-i18n="fb.result.copyMd">Copy the full content (Markdown)</button>
+      <button type="button" class="fb-btn" id="fb-download-one" hidden="" data-i18n="fb.result.downloadOne">Download this record as JSON</button>
+      <button type="button" class="fb-btn" id="fb-confirm-sent" hidden="" data-i18n="fb.result.confirmSent">I have clicked submit on GitHub</button>
+      <button type="button" class="fb-btn" id="fb-retry" hidden="" data-i18n="fb.result.retry">Retry submission</button>
+    </div>
+    <details class="fb-result__details" id="fb-result-details" hidden="">
+      <summary data-i18n="fb.result.details">View / manually copy the full content of this submission</summary>
+      <p class="fb-hint" data-i18n="fb.result.detailsHint">If the buttons do nothing or the network is unavailable, select all the text below, copy it, and paste it anywhere you can send it (GitHub issue, email, messaging app).</p>
+      <label class="fb-visually-hidden" for="fb-result-markdown" data-i18n="fb.result.markdownLabel">Full Markdown content of this submission</label>
+      <textarea class="fb-clipboard" id="fb-result-markdown" rows="12" readonly="" spellcheck="false"></textarea>
+    </details>
+  </section>
+
+  <!-- 屏幕阅读器专用播报区（必须常驻可见性，不能放在 hidden 容器里） -->
+  <p class="fb-visually-hidden" id="fb-live" role="status" aria-live="polite"></p>
+
+  <!-- ============ 表单 ============ -->
+  <form id="feedback-form" class="fb-form" novalidate="" autocomplete="on">
+
+    <div class="fb-error-summary" id="fb-error-summary" role="alert" tabindex="-1" hidden="" data-i18n="fb.errorSummary.title" data-i18n-auto="1">A few items still need attention</div>
+
+    <p class="fb-draft-note" id="fb-draft-note" hidden=""></p>
+
+    <!-- 反馈类型 -->
+    <fieldset class="fb-fieldset" id="fb-type-fieldset">
+      <legend class="fb-legend">
+        <span data-i18n="fb.legend.type">Feedback type</span> <span class="fb-req" aria-hidden="true">*</span>
+        <span class="fb-visually-hidden" data-i18n="fb.legend.required">(required)</span>
+      </legend>
+      <p class="fb-hint" id="fb-type-hint" data-i18n="fb.legend.type.hint">Pick the closest one; if unsure, choose “Other”.</p>
+      <div class="fb-choices">
+        <div class="fb-choice">
+          <input type="radio" id="fb-type-data-error" name="fb-type" value="数据纠错">
+          <label for="fb-type-data-error"><b data-i18n="fb.type.dataError">Data correction</b><span data-i18n="fb.type.dataError.desc">Boundary, attributes or code that do not match reality</span></label>
+        </div>
+        <div class="fb-choice">
+          <input type="radio" id="fb-type-missing" name="fb-type" value="缺少国家或年份">
+          <label for="fb-type-missing"><b data-i18n="fb.type.missing">Missing country or year</b><span data-i18n="fb.type.missing.desc">An entity or year has no data</span></label>
+        </div>
+        <div class="fb-choice">
+          <input type="radio" id="fb-type-boundary" name="fb-type" value="边界不准确">
+          <label for="fb-type-boundary"><b data-i18n="fb.type.boundary">Inaccurate boundary</b><span data-i18n="fb.type.boundary.desc">Wrong shape, offset or missing geometry</span></label>
+        </div>
+        <div class="fb-choice">
+          <input type="radio" id="fb-type-attribute" name="fb-type" value="属性或代码错误">
+          <label for="fb-type-attribute"><b data-i18n="fb.type.attribute">Attribute or code error</b><span data-i18n="fb.type.attribute.desc">Names, ISO3/HASC codes, source fields</span></label>
+        </div>
+        <div class="fb-choice">
+          <input type="radio" id="fb-type-feature" name="fb-type" value="功能建议">
+          <label for="fb-type-feature"><b data-i18n="fb.type.feature">Feature request</b><span data-i18n="fb.type.feature.desc">New needs for the website, downloads or map</span></label>
+        </div>
+        <div class="fb-choice">
+          <input type="radio" id="fb-type-other" name="fb-type" value="其他">
+          <label for="fb-type-other"><b data-i18n="fb.type.other">Other</b><span data-i18n="fb.type.other.desc">None of the above</span></label>
+        </div>
+      </div>
+      <p class="fb-error" id="fb-error-type" hidden=""></p>
+    </fieldset>
+
+    <!-- 涉及实体 -->
+    <fieldset class="fb-fieldset">
+      <legend class="fb-legend"><span data-i18n="fb.legend.entity">Entity involved</span><span class="fb-optional" data-i18n="fb.legend.optional">optional, but strongly recommended for data reports</span></legend>
+
+      <div class="fb-grid">
+        <div class="fb-field" id="fb-country-field">
+          <label class="fb-label" for="fb-country" data-i18n="fb.label.country">Country / territory (ISO3 or name, searchable)</label>
+          <p class="fb-hint" id="fb-country-hint" data-i18n-html="fb.hint.country">Start typing and choose from the suggestions, e.g. <code>BRA</code>, <code>Brazil</code>. If it is not listed you can type it manually.</p>
+          <div class="fb-combobox">
+            <input class="fb-input" type="text" id="fb-country" name="country" placeholder="e.g. BRA / Brazil" data-i18n-attr="placeholder:fb.placeholder.country" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="fb-country-menu" aria-describedby="fb-country-hint fb-country-match" autocomplete="off" spellcheck="false">
+            <ul class="fb-combobox__menu" id="fb-country-menu" role="listbox" aria-label="Country/territory suggestions (↑↓ to choose, Enter to confirm)" data-i18n-attr="aria-label:fb.combobox.aria" hidden=""></ul>
+          </div>
+          <p class="fb-match" id="fb-country-match" aria-live="polite"></p>
+          <p class="fb-error" id="fb-error-country" hidden=""></p>
+        </div>
+
+        <div class="fb-grid__row">
+          <div class="fb-field">
+            <label class="fb-label" for="fb-level" data-i18n="fb.label.level">Administrative level</label>
+            <p class="fb-hint" id="fb-level-hint" data-i18n="fb.hint.level">ADM0 = country boundary, ADM1 = first-level, ADM2 = second-level (municipality/district).</p>
+            <select class="fb-input" id="fb-level" name="level" aria-describedby="fb-level-hint">
+              <option value="" data-i18n="fb.level.unspecified">Not specified</option>
+              <option value="ADM0" data-i18n="fb.level.adm0">ADM0 (country/territory)</option>
+              <option value="ADM1" data-i18n="fb.level.adm1">ADM1 (province/state/region)</option>
+              <option value="ADM2" data-i18n="fb.level.adm2">ADM2 (municipality/district)</option>
+            </select>
+          </div>
+
+          <div class="fb-field">
+            <label class="fb-label" for="fb-year" data-i18n="fb.label.year">Data year</label>
+            <p class="fb-hint" id="fb-year-hint" data-i18n="fb.hint.year">The year the geometry or attributes represent, e.g. 2022.</p>
+            <input class="fb-input" type="number" id="fb-year" name="year" min="1900" max="2100" step="1" inputmode="numeric" placeholder="e.g. 2022" data-i18n-attr="placeholder:fb.placeholder.year" aria-describedby="fb-year-hint">
+            <p class="fb-error" id="fb-error-year" hidden=""></p>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 问题描述 -->
+    <div class="fb-field">
+      <label class="fb-label" for="fb-desc">
+        <span data-i18n="fb.label.desc">Description of the problem</span> <span class="fb-req" aria-hidden="true">*</span>
+        <span class="fb-visually-hidden" data-i18n="fb.legend.required">(required)</span>
+      </label>
+      <p class="fb-hint" id="fb-desc-hint" data-i18n-html="fb.hint.desc">Please cover three things: <b>current state</b> (what is wrong), <b>what it should be</b>, and <b>evidence</b>. Example: in ADM1, the western boundary of “Mato Grosso do Sul” sits about 15 km east of the official IBGE 2022 boundary; evidence is the municipios layer on the IBGE website (link below).</p>
+      <textarea class="fb-input fb-textarea" id="fb-desc" name="description" rows="8" aria-describedby="fb-desc-hint fb-desc-count" required="" placeholder="Current state: …
+What it should be: …
+Evidence: …" data-i18n-attr="placeholder:fb.placeholder.desc"></textarea>
+      <p class="fb-counter" id="fb-desc-count" aria-live="polite">
+        <span id="fb-desc-count-unit" data-i18n="fb.counter.unit">{n} characters</span>
+        <span class="fb-counter__req" id="fb-desc-count-min" data-i18n="fb.counter.min"> (at least {min} characters)</span>
+      </p>
+      <p class="fb-error" id="fb-error-desc" hidden=""></p>
+    </div>
+
+    <!-- 证据链接 -->
+    <div class="fb-grid">
+      <div class="fb-field" data-i18n-html="fb.hint.evidence" data-i18n-auto="1"><b>A link to an official source speeds things up enormously.</b> A page or direct link from a government statistics office, official gazette or authoritative dataset (IBGE, DANE, geoBoundaries …).</div>
+
+      <div class="fb-field" data-i18n-html="fb.hint.screenshot" data-i18n-auto="1">This site is purely static and <b>cannot receive file uploads</b>. Upload your screenshot to an image host first (GitHub images, Imgur, SM.MS …), then paste the direct image URL here. You can also drag and drop images straight into the GitHub issue editor.</div>
+    </div>
+
+    <!-- 联系方式 -->
+    <div class="fb-field" data-i18n-html="fb.hint.contact" data-i18n-auto="1">Leaving an email helps us follow up. If you submit through a public issue tracker, this email becomes <b>publicly visible</b>; leave it blank if you prefer. We use it only to discuss this feedback.</div>
+
+    <!-- 反垃圾 -->
+    <fieldset class="fb-fieldset fb-fieldset--anti">
+      <legend class="fb-legend"><span data-i18n="fb.legend.captcha">Anti-spam check</span><span class="fb-req" aria-hidden="true">*</span></legend>
+      <p class="fb-hint" data-i18n="fb.hint.captcha">No backend here, so an arithmetic question and hidden fields keep bots out.</p>
+
+      <div class="fb-captcha">
+        <label class="fb-label" for="fb-captcha">
+          <span id="fb-captcha-q">3 + 4</span> = ?
+        </label>
+        <input class="fb-input fb-input--short" type="number" id="fb-captcha" name="captcha" inputmode="numeric" autocomplete="off" required="" aria-describedby="fb-captcha-hint">
+        <button type="button" class="fb-btn fb-btn--link" id="fb-captcha-refresh" data-i18n="fb.captcha.refresh">New question</button>
+        <p class="fb-hint" id="fb-captcha-hint" data-i18n="fb.hint.captchaAnswer">Enter the result as digits.</p>
+      </div>
+      <p class="fb-error" id="fb-error-captcha" hidden=""></p>
+
+      <!-- honeypot：对真人不可见、不可聚焦；机器人会填 -->
+      <div class="fb-honeypot" aria-hidden="true">
+        <label for="fb-website" data-i18n="fb.honeypot.website">Website (do not fill in)</label>
+        <input type="text" id="fb-website" name="website" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="" data-form-type="other">
+        <input type="text" id="fb-company" name="company" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="" data-form-type="other">
+      </div>
+    </fieldset>
+
+    <!-- 隐私与同意 -->
+    <div class="fb-field fb-consent">
+      <div class="fb-check">
+        <input type="checkbox" id="fb-consent" name="consent" required="">
+        <label for="fb-consent" data-i18n-html="fb.consent.text" data-i18n-auto="1">I understand that what I enter (description, links, and the email if I choose to provide one) is saved in this browser and, if I submit it to a public feedback channel, may be <b>publicly displayed and indexed by search engines</b>.</label>
+      </div>
+      <p class="fb-error" id="fb-error-consent" hidden=""></p>
+    </div>
+
+    <!-- 提交按钮 -->
+    <div class="fb-actions">
+      <button type="submit" class="fb-btn fb-btn--primary fb-btn--lg" id="fb-submit" data-i18n="fb.submit">Submit feedback</button>
+      <button type="button" class="fb-btn" id="fb-reset" data-i18n="fb.reset">Clear the form</button>
+      <span class="fb-actions__mode" id="fb-mode-note"></span>
+    </div>
+    <p class="fb-hint fb-hint--submit" data-i18n="fb.hint.submit">As you type, your content is saved automatically in your browser’s localStorage, so nothing is lost even if the network fails; you can export JSON from “My previous feedback” at the bottom of the page.</p>
+  </form>
+
+  <!-- ============ 本地历史（localStorage） ============ -->
+  <details class="fb-history" id="fb-history-panel">
+    <summary data-i18n="fb.history.summary" data-i18n-auto="1">View my previous feedback</summary>
+    <div class="fb-history__body">
+      <p class="fb-hint" data-i18n-html="fb.history.hint">The records below are stored <b>in your browser</b> (localStorage); our servers cannot see them and they disappear if you switch browsers or clear the cache. Export JSON if a submission fails or you want an archive.</p>
+      <div class="fb-history__toolbar">
+        <span id="fb-history-count" class="small muted" aria-live="polite">0</span>
+        <button type="button" class="fb-btn fb-btn--sm" id="fb-history-export" data-i18n="fb.history.export">Export JSON</button>
+        <button type="button" class="fb-btn fb-btn--sm" id="fb-history-copy" data-i18n="fb.history.copy">Copy everything</button>
+        <button type="button" class="fb-btn fb-btn--sm fb-btn--danger" id="fb-history-clear" data-i18n="fb.history.clear">Clear history</button>
+      </div>
+      <ol class="fb-history__list" id="fb-history-list"></ol>
+      <p class="fb-empty" id="fb-history-empty" data-i18n="fb.history.empty">No records yet.</p>
+    </div>
+  </details>
+
+  <noscript>
+    <div class="fb-alert fb-alert--warn">
+      <p data-i18n-html="fb.noscript.title"><b>This page needs JavaScript to submit.</b> You can enable it temporarily in your browser settings, or use one of these routes instead:</p>
+      <ul>
+        <li data-i18n-html="fb.noscript.li1">Enable JavaScript and use the <a href="feedback.html#feedback-form">feedback form</a>; your entry stays in this browser and can be copied or downloaded as JSON.</li>
+        <li data-i18n-html="fb.noscript.li2">Or copy your report details and send them through the project’s published contact channel, if one is available.</li>
+      </ul>
+    </div>
+  </noscript>
+</main>
+
+<footer class="fb-footer">
+  <div class="fb-wrap fb-footer__inner">
+    <p data-i18n="fb.footer.tagline">GTAmap · Global administrative boundaries · Feedback &amp; corrections</p>
+    <p class="fb-footer__meta">
+      <a href="index.html" data-i18n="footer.l.home">Home</a> ·
+      <a href="download.html" data-i18n="footer.l.download">Download data</a> ·
+      <a href="about.html" data-i18n="footer.l.about">About the project</a> ·
+      <a href="feedback.html" data-i18n="footer.l.feedback">Feedback &amp; corrections</a>
+    </p>
+  </div>
+</footer>
+
+<script src="assets/js/feedback.js" defer=""></script>
+  <script src="assets/js/i18n.js?v=20260927-i18n6"></script>
+<script src="assets/js/i18n-extra.js?v=20260930-discovery4"></script>
+
+
+</body></html>

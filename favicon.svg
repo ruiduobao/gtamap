@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  GTAmap favicon — 几何标记：经纬网格 + 高亮的行政单元
+  Geometric mark: lat/long graticule + a highlighted administrative unit.
+  可缩放矢量（SVG），16px 下仍可辨认；深色模式自动切换。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"
+     role="img" aria-label="GTAmap">
+  <style>
+    .bg   { fill: #0b6b6b; }
+    .grid { stroke: #ffffff; stroke-width: 2.4; fill: none; opacity: .92; }
+    .lone { stroke: #ffffff; stroke-width: 2.2; fill: none; opacity: .62; }
+    .unit { fill: #f2a541; stroke: #0b6b6b; stroke-width: 1.4; }
+    @media (prefers-color-scheme: dark) {
+      .bg   { fill: #10242c; }
+      .grid { stroke: #3fb6ad; }
+      .lone { stroke: #3fb6ad; opacity: .55; }
+      .unit { fill: #e8a33d; stroke: #10242c; }
+    }
+  </style>
+
+  <!-- 底色：圆角方块（无圆角裁切的浏览器里也安全） -->
+  <rect class="bg" x="0" y="0" width="64" height="64" rx="14"/>
+
+  <!-- 经纬网：外圈 + 两条纬线 + 一条经线 -->
+  <circle class="grid" cx="32" cy="32" r="20"/>
+  <path class="lone" d="M13.5 24.5h37"/>
+  <path class="lone" d="M13.5 39.5h37"/>
+  <ellipse class="lone" cx="32" cy="32" rx="9.5" ry="20"/>
+
+  <!-- 高亮的行政单元（不规则多边形 = 行政区划） -->
+  <path class="unit" d="M32 32 L43 27.5 L48 34.5 L45 44 L35.5 46.5 L28.5 40.5 Z"/>
+</svg>

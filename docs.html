@@ -1,0 +1,529 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://gtamapdata.org/docs">
+<!-- ---- 图标 / Icons（SVG 优先，ICO 兜底老浏览器） ---- -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/img/og-cover.png">
+<!-- ---- 主题色 / Theme colour（与 CSS 品牌色一致） ---- -->
+<meta name="theme-color" content="#0b6b6b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e141b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<!-- ---- 分享卡片 / Open Graph + Twitter Card ---- -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GTAmap">
+<meta property="og:title" data-i18n-attr="content:meta.docs.title" content="Documentation · GTAmap Global Administrative Divisions Dataset">
+<meta property="og:description" content="GTAmap 文档站：5 分钟上手、数据格式与字段字典、方法学摘要、引用与许可、常见问题、版本演进与术语表。">
+<meta property="og:url" content="https://gtamapdata.org/docs">
+<meta property="og:image" content="https://gtamapdata.org/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GTAmap — 全球多年度行政区划数据集 / Global Multi-year Administrative Divisions Dataset">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" data-i18n-attr="content:meta.docs.title" content="Documentation · GTAmap Global Administrative Divisions Dataset">
+<meta name="twitter:description" content="GTAmap 文档站：5 分钟上手、数据格式与字段字典、方法学摘要、引用与许可、常见问题、版本演进与术语表。">
+<meta name="twitter:image" content="https://gtamapdata.org/assets/img/og-cover.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.docs.title">Documentation · GTAmap Global Administrative Divisions Dataset</title>
+<meta name="description" data-i18n-attr="content:meta.docs.desc" content="GTAmap documentation: quick start, data format and field dictionary, methods summary, citation and licence, FAQ, changelog and glossary.">
+<meta name="keywords" content="行政区划,文档,字段字典,GTAmap,GeoParquet,方法学">
+<meta name="author" content="GTAmap Project">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/polish.css?v=20260930-discovery4">
+<style>
+/* ==========================================================================
+   docs.html 专用样式（复用 style.css 的设计令牌，无外部依赖）
+   ========================================================================== */
+.doc-hero { padding: 2.25rem 0 1.75rem; border-bottom: 1px solid var(--border); background: var(--bg-alt); }
+.doc-hero h1 { margin-bottom: 0.35rem; }
+.doc-layout {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: start;
+  padding: 2.25rem 0 1rem;
+}
+.doc-sidebar { position: sticky; top: 78px; }
+.doc-sidebar h2 {
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--text-faint); margin: 0 0 0.7rem; font-weight: 700;
+}
+.doc-nav { list-style: none; margin: 0; padding: 0; }
+.doc-nav li { margin-bottom: 0.2rem; }
+.doc-nav a {
+  display: flex; align-items: baseline; gap: 0.5rem;
+  padding: 0.5rem 0.7rem; border-radius: var(--radius-sm);
+  color: var(--text-muted); font-size: 0.92rem; line-height: 1.45;
+  border: 1px solid transparent;
+}
+.doc-nav a:hover { background: var(--bg-alt); color: var(--text); text-decoration: none; }
+.doc-nav a.is-active {
+  background: var(--brand-soft); color: var(--brand);
+  font-weight: 700; border-color: color-mix(in srgb, var(--brand) 35%, transparent);
+}
+.doc-nav a .doc-icon { flex: none; font-size: 0.95rem; }
+.doc-nav a .doc-file { display: block; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-faint); font-weight: 400; }
+.doc-sidebar .doc-note { margin-top: 1rem; font-size: 0.8rem; color: var(--text-faint); }
+
+.doc-article {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 2rem 2.25rem 2.5rem;
+  min-height: 60vh;
+}
+.doc-article h1 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.1rem); margin-bottom: 1rem; }
+.doc-article h2 { margin-top: 2.3rem; padding-top: 1.3rem; border-top: 1px solid var(--border); }
+.doc-article h3 { margin-top: 1.7rem; }
+.doc-article h2:first-child, .doc-article h1 + h2 { border-top: 0; padding-top: 0; margin-top: 1.8rem; }
+.doc-article ul, .doc-article ol { padding-left: 1.5rem; margin: 0 0 1em; }
+.doc-article li { margin-bottom: 0.35rem; }
+.doc-article li > ul, .doc-article li > ol { margin-top: 0.35rem; }
+.doc-article .table-wrap { margin: 0 0 1.25rem; }
+.doc-article table.data-table { min-width: 0; font-size: 0.88rem; }
+.doc-article table.data-table th, .doc-article table.data-table td { padding: 0.55rem 0.75rem; }
+.doc-article blockquote {
+  margin: 0 0 1.1em; padding: 0.75rem 1rem;
+  border: 1px solid var(--border); border-left: 3px solid var(--brand);
+  border-radius: var(--radius-sm); background: var(--surface-2);
+  color: var(--text-muted); font-size: 0.94rem;
+}
+.doc-article blockquote p:last-child { margin-bottom: 0; }
+.doc-article .doc-meta { font-size: 0.85rem; color: var(--text-faint); margin-bottom: 1.5rem; }
+.doc-pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+
+.doc-fallback ol { padding-left: 1.4rem; }
+.doc-fallback li { margin-bottom: 0.5rem; }
+
+@media (max-width: 900px) {
+  .doc-layout { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-top: 1.5rem; }
+  .doc-sidebar { position: static; }
+  .doc-nav { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .doc-nav li { margin-bottom: 0; }
+  .doc-nav a { border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.3rem 0.8rem; font-size: 0.85rem; }
+  .doc-nav a .doc-file { display: none; }
+  .doc-article { padding: 1.4rem 1.15rem 1.8rem; }
+}
+</style>
+<link rel="alternate" type="application/ld+json" href="dataset.json" data-discovery-meta=""><script type="application/ld+json" data-discovery-meta="">{"@context":"https://schema.org","@type":"WebPage","url":"https://gtamapdata.org/docs","name":"Documentation · GTAmap Global Administrative Divisions Dataset","isPartOf":{"@type":"WebSite","name":"GTAmap","url":"https://gtamapdata.org/"},"about":{"@id":"https://gtamapdata.org/#dataset"}}</script></head>
+<body>
+<a class="skip-link" href="#main" data-i18n="common.skip" data-i18n-auto="1">Skip to main content</a>
+
+<!-- ============================ 顶部导航 ============================ -->
+<header class="site-header">
+  <div class="container">
+    <a class="site-brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">GT</span>
+      <span>GTAmap</span>
+      <span class="brand-sub" data-i18n="common.brand.sub" data-i18n-auto="1">Global multi-year administrative divisions</span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle="" aria-expanded="false" aria-controls="site-nav" data-i18n="common.menu">☰ Menu</button>
+    <button class="theme-toggle" type="button" data-theme-toggle="">◐ 主题</button>
+    <select class="lang-select" data-lang-select="" data-i18n-attr="aria-label:common.lang.aria" aria-label="Choose interface language"></select>
+    <nav class="site-nav" id="site-nav" data-i18n-attr="aria-label:common.nav.aria" aria-label="Main navigation">
+      <a class="nav-link" href="index.html" data-i18n="footer.l.home">Home</a>
+      <a class="nav-link" href="download.html" data-i18n="footer.l.download">Download data</a>
+      <a class="nav-link" href="map.html" data-i18n="footer.l.map">Map explorer</a>
+      <a class="nav-link" href="about.html" data-i18n="footer.l.about">About the project</a>
+      <a class="nav-link" href="feedback.html" data-i18n="footer.l.feedback">Feedback &amp; corrections</a>
+      <a class="nav-link" href="docs.html" aria-current="page" data-i18n="footer.l.docs">Documentation</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main"><nav class="container doc-static-links" data-static-docs=""><p data-i18n="docs.static">Read without JavaScript</p><ul><li><a data-static-doc="getting-started" href="docs/en/getting-started.html">5-minute quick start</a></li><li><a data-static-doc="data-format" href="docs/en/data-format.html">Data format &amp; field dictionary</a></li><li><a data-static-doc="methods" href="docs/en/methods.html">Methods summary</a></li><li><a data-static-doc="attribution" href="docs/en/attribution.html">Citation &amp; licence</a></li><li><a data-static-doc="faq" href="docs/en/faq.html">FAQ</a></li><li><a data-static-doc="changelog" href="docs/en/changelog.html">Changelog</a></li><li><a data-static-doc="glossary" href="docs/en/glossary.html">Glossary</a></li><li><a data-static-doc="cartographic-policy" href="docs/en/cartographic-policy.html">Map standards &amp; boundary policy</a></li></ul></nav>
+
+  <!-- ============================ 文档头 ============================ -->
+  <section class="doc-hero">
+    <div class="container">
+      <span class="eyebrow" data-i18n="docs.eyebrow">Documentation · data version v1.1 (2026-09-29)</span>
+      <h1 data-i18n="docs.hero.title">Documentation centre</h1>
+      <p class="lead" data-i18n-html="docs.hero.lead">From quick start and the field dictionary to methods and licensing — everything you need to use GTAmap. These documents share their source with the <code>docs/</code> folder in the release package.</p>
+    </div>
+  </section>
+
+  <!-- ====================== 左侧目录 + 右侧内容 ====================== -->
+  <div class="container">
+    <div class="doc-layout">
+
+      <aside class="doc-sidebar" data-i18n-attr="aria-label:docs.side.aria" aria-label="Documentation contents">
+        <h2 data-i18n="docs.sidebarTitle">Contents</h2>
+        <ul class="doc-nav" id="doc-nav"></ul>
+        <p class="doc-note" data-i18n-html="docs.sidebarNote">The list contains the site’s published guides. Localized summaries are shown where available; the complete Chinese source is kept below each guide.</p>
+      </aside>
+
+      <article class="doc-article" id="doc-article" aria-live="polite">
+        <p class="muted" id="doc-loading" data-i18n="docs.loading">Loading the document…</p>
+      </article>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- ============================== 页脚 ============================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>GTAmap</h3>
+        <p data-i18n="footer.tagline">Global multi-year administrative divisions (2000–2026). Three levels, per-feature provenance, event-driven.</p>
+        <div class="footer-cite">GTAmap Project (2026). GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026) [Data set].</div>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.pages">Pages</h3>
+        <ul>
+          <li><a href="index.html" data-i18n="footer.l.home">Home</a></li>
+          <li><a href="download.html" data-i18n="footer.l.download">Download data</a></li>
+          <li><a href="map.html" data-i18n="footer.l.map">Map explorer</a></li>
+          <li><a href="about.html" data-i18n="footer.l.about">About the project</a></li>
+          <li><a href="docs.html" data-i18n="footer.l.docs">Documentation</a></li>
+          <li><a href="feedback.html" data-i18n="footer.l.feedback">Feedback &amp; corrections</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.docs">Popular docs</h3>
+        <ul>
+          <li><a href="docs.html?doc=getting-started" data-i18n="footer.l.gettingStarted">5-minute quick start</a></li>
+          <li><a href="docs.html?doc=data-format" data-i18n="footer.l.dataFormat">Data format &amp; fields</a></li>
+          <li><a href="docs.html?doc=attribution" data-i18n="footer.l.attribution">Citation &amp; licence</a></li>
+          <li><a href="docs.html?doc=faq" data-i18n="footer.l.faq">FAQ</a></li>
+          <li><a href="docs.html?doc=methods" data-i18n="footer.l.methods">Methods summary</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.contact">Contact</h3>
+        <ul>
+          <li><a href="feedback.html" data-i18n="footer.l.contact">Report an issue / data correction</a></li>
+          <li><a href="mailto:contact@example.org">contact@example.org</a> <span data-i18n="footer.emailPlaceholder">Feedback: see &lt;a href="feedback.html"&gt;feedback.html&lt;/a&gt;</span></li>
+          <li data-i18n="footer.sitePlaceholder">Feedback: see &lt;a href="feedback.html"&gt;feedback.html&lt;/a&gt;</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year="">2026</span> GTAmap Project · </span><span data-i18n-html="footer.license.ccbyHtml">Code Apache-2.0 · original docs, catalog and coverage statistics CC BY 4.0 · data and geometry layered by source (no blanket CC BY; GADM/ODbL apply) — see <a href="docs.html?doc=attribution">attribution &amp; licence</a></span>
+      <span data-i18n="footer.credits">Credits: national statistical and mapping agencies, UN OCHA, GADM, OpenStreetMap contributors</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="assets/js/i18n.js?v=20260927-i18n6"></script>
+<script src="assets/js/i18n-extra.js?v=20260930-discovery4"></script>
+<script src="assets/js/main.js?v=20260930-release4"></script>
+<script src="assets/js/docs-locales.js?v=20260928-docs1"></script>
+<script>
+/* ==========================================================================
+   GTAmap 文档站渲染器 / Mini Markdown renderer
+   零依赖：fetch docs/*.md → 极简 Markdown 渲染（标题/列表/表格/代码块/引用/链接）。
+   fetch 失败（如 file:// 直接打开）时降级为文档原文链接列表。
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  /* ---------------- 文档清单（对应 docs/ 下全部 .md） ---------------- */
+  var DOCS = [
+    { slug: 'getting-started', file: 'getting-started.md',  icon: '🚀', key: 'docs.doc.gettingStarted', title: '5 分钟上手' },
+    { slug: 'data-format',     file: 'data-format.md',      icon: '🧾', key: 'docs.doc.dataFormat', title: '数据格式与字段字典' },
+    { slug: 'methods',         file: 'methods.md',          icon: '🔬', key: 'docs.doc.methods', title: '方法学摘要' },
+    { slug: 'attribution',     file: 'attribution.md',      icon: '⚖️', key: 'docs.doc.attribution', title: '引用与许可' },
+    { slug: 'faq',             file: 'faq.md',              icon: '❓', key: 'docs.doc.faq', title: '常见问题 FAQ' },
+    { slug: 'changelog',       file: 'changelog.md',        icon: '🕓', key: 'docs.doc.changelog', title: '版本演进 Changelog' },
+    { slug: 'glossary',        file: 'glossary.md',         icon: '📚', key: 'docs.doc.glossary', title: '术语表 Glossary' },
+    { slug: 'cartographic-policy', file: '制图标准与边界政策.md', displayFile: 'cartographic-policy.md', icon: '🗺️', key: 'docs.doc.cartographicPolicy', title: '制图标准与边界政策' },
+  ];
+
+  var article = document.getElementById('doc-article');
+  var navUl = document.getElementById('doc-nav');
+  var slugCount = {};
+
+  function tr(key, params, fallback) {
+    var value = typeof window.t === 'function' ? window.t(key, params) : key;
+    return value !== key ? value : (fallback || key);
+  }
+  function docTitle(doc) { return tr(doc.key, null, doc.title); }
+  function currentLang() { return window.GTAMAP_I18N ? window.GTAMAP_I18N.getLang() : 'zh'; }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /* 站内文档链接（xxx.html → docs.html?doc=xxx）；站点页面与外链原样保留 */
+  function rewriteLink(href) {
+    var m = String(href).match(/^([A-Za-z0-9-]+)\.html$/);
+    if (m) {
+      for (var i = 0; i < DOCS.length; i++) {
+        if (DOCS[i].slug === m[1]) return 'docs.html?doc=' + m[1];
+      }
+    }
+    var md = String(href).match(/^(?:docs\/)?([^/]+\.md)(#[^\s]*)?$/i);
+    if (md) {
+      for (var j = 0; j < DOCS.length; j++) {
+        if (DOCS[j].file.toLowerCase() === md[1].toLowerCase()) {
+          return 'docs.html?doc=' + DOCS[j].slug + (md[2] || '');
+        }
+      }
+    }
+    return href;
+  }
+
+  /* 行内格式：`code` **bold** *italic* [text](url) */
+  function inline(text) {
+    var t = escapeHtml(text);
+    t = t.replace(/`([^`]+)`/g, '<code>$1</code>');
+    t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    t = t.replace(/\*([^*\s][^*]*)\*/g, '<em>$1</em>');
+    t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, text2, href) {
+      var h = rewriteLink(href);
+      var ext = /^https?:/i.test(h);
+      return '<a href="' + h + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + text2 + '</a>';
+    });
+    return t;
+  }
+
+  /* 标题锚点：保留中英文与数字，唯一化 */
+  function headingId(text) {
+    var base = text.replace(/<[^>]+>/g, '').replace(/[`*]/g, '').trim()
+      .replace(/[^\p{L}\p{N} -]/gu, '').replace(/\s+/g, '-').toLowerCase() || 'sec';
+    slugCount[base] = (slugCount[base] || 0) + 1;
+    return slugCount[base] > 1 ? base + '-' + slugCount[base] : base;
+  }
+
+  /* 极简 Markdown 渲染：先摘出围栏代码块，再逐行解析块级结构 */
+  function renderMarkdown(src) {
+    var codes = [];
+    src = src.replace(/```([^\n`]*)\n([\s\S]*?)```/g, function (m, lang, code) {
+      codes.push({ lang: lang.trim(), code: code });
+      return '\u0000CODE' + (codes.length - 1) + '\u0000';
+    });
+
+    var out = [], lines = src.split(/\r?\n/), i = 0;
+    var isTableRow = function (s) { return /^\s*\|.*\|\s*$/.test(s); };
+    var isTableSep = function (s) { return /^\s*\|?[\s:|-]+\|?\s*$/.test(s) && /-/.test(s); };
+
+    function flushCode(ph) {
+      var m = ph.match(/\u0000CODE(\d+)\u0000/);
+      var c = m ? codes[Number(m[1])] : null;
+      if (!c) return '';
+      var id = 'mdcode-' + idSeq++;
+      return '<div class="code-block"><div class="code-head"><span>' +
+        escapeHtml(c.lang || 'text') + '</span>' +
+        '<button class="copy-btn" type="button" data-copy-target="#' + id + '" data-i18n="docs.copyCode">复制</button></div>' +
+        '<pre><code id="' + id + '">' + escapeHtml(c.code.replace(/\n$/, '')) + '</code></pre></div>';
+    }
+
+    while (i < lines.length) {
+      var line = lines[i];
+
+      if (/^\u0000CODE\d+\u0000$/.test(line.trim())) { out.push(flushCode(line.trim())); i++; continue; }
+
+      if (!line.trim()) { i++; continue; }
+
+      var h = line.match(/^(#{1,4})\s+(.*)$/);                       /* 标题 */
+      if (h) {
+        var lv = h[1].length, txt = inline(h[2].replace(/\s*#+\s*$/, ''));
+        out.push('<h' + lv + ' id="' + headingId(txt) + '">' + txt + '</h' + lv + '>');
+        i++; continue;
+      }
+
+      if (/^\s*-{3,}\s*$/.test(line)) { out.push('<hr>'); i++; continue; }
+
+      if (line.trim().charAt(0) === '>') {                            /* 引用块 */
+        var qs = [];
+        while (i < lines.length && lines[i].trim().charAt(0) === '>') {
+          qs.push(inline(lines[i].replace(/^\s*>\s?/, ''))); i++;
+        }
+        out.push('<blockquote><p>' + qs.join('<br>') + '</p></blockquote>');
+        continue;
+      }
+
+      if (isTableRow(line) && i + 1 < lines.length && isTableSep(lines[i + 1])) {  /* 表格 */
+        var head = splitRow(line), aligns = splitRow(lines[i + 1]).map(function (a) {
+          a = a.trim();
+          return a.charAt(0) === ':' && a.slice(-1) === ':' ? 'center' : a.slice(-1) === ':' ? 'right' : 'left';
+        });
+        i += 2;
+        var body = [];
+        while (i < lines.length && isTableRow(lines[i])) { body.push(splitRow(lines[i])); i++; }
+        out.push('<div class="table-wrap"><table class="data-table"><thead><tr>' +
+          head.map(function (c, k) {
+            return '<th scope="col"' + (aligns[k] !== 'left' ? ' style="text-align:' + aligns[k] + '"' : '') + '>' + inline(c) + '</th>';
+          }).join('') + '</tr></thead><tbody>' +
+          body.map(function (r) {
+            return '<tr>' + head.map(function (_, k) {
+              return '<td' + (aligns[k] !== 'left' ? ' style="text-align:' + aligns[k] + '"' : '') + '>' + inline(r[k] || '') + '</td>';
+            }).join('') + '</tr>';
+          }).join('') + '</tbody></table></div>');
+        continue;
+      }
+
+      var li = line.match(/^(\s*)([-*]|\d+[.)])\s+(.*)$/);            /* 列表（支持两级） */
+      if (li) {
+        var ordered = /\d/.test(li[2]);
+        var items = [];
+        while (i < lines.length) {
+          var m2 = lines[i].match(/^(\s*)([-*]|\d+[.)])\s+(.*)$/);
+          if (!m2) break;
+          var depth = m2[1].length >= 2 ? 1 : 0;
+          items.push({ d: depth, t: inline(m2[3].replace(/\s*$/, '')), o: /\d/.test(m2[2]) });
+          i++;
+        }
+        out.push(buildList(items, 0, items[0].o));
+        continue;
+      }
+
+      var para = [];                                                   /* 段落 */
+      while (i < lines.length && lines[i].trim() &&
+             !/^(#{1,4})\s/.test(lines[i]) && !/^\u0000CODE\d+\u0000$/.test(lines[i].trim()) &&
+             !isTableRow(lines[i]) && lines[i].trim().charAt(0) !== '>' &&
+             !/^(\s*)([-*]|\d+[.)])\s+/.test(lines[i]) && !/^\s*-{3,}\s*$/.test(lines[i])) {
+        para.push(inline(lines[i])); i++;
+      }
+      if (para.length) out.push('<p>' + para.join('<br>') + '</p>');
+    }
+    return out.join('\n');
+  }
+
+  function splitRow(s) {
+    return s.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(function (c) { return c.trim(); });
+  }
+
+  function buildList(items, depth, ordered) {
+    var tag = ordered ? 'ol' : 'ul', html = '<' + tag + '>', open = false;
+    for (var k = 0; k < items.length; k++) {
+      var it = items[k];
+      if (it.d === depth) {
+        if (open) html += '</li>';
+        html += '<li>' + it.t;
+        if (k + 1 < items.length && items[k + 1].d > depth) {
+          var sub = [];
+          var j = k + 1;
+          while (j < items.length && items[j].d > depth) { sub.push(items[j]); j++; }
+          html += buildList(sub, depth + 1, sub[0].o);
+          k = j - 1;
+        }
+        html += '</li>';
+        open = false;
+      }
+    }
+    return html + '</' + tag + '>';
+  }
+
+  var idSeq = 0;
+
+  /* ---------------- 侧栏目录 ---------------- */
+  function buildNav(activeSlug) {
+    var html = '';
+    DOCS.forEach(function (d) {
+      html += '<li><a href="docs.html?doc=' + d.slug + '"' +
+        (d.slug === activeSlug ? ' class="is-active" aria-current="page"' : '') +
+        '><span class="doc-icon" aria-hidden="true">' + d.icon + '</span><span>' + escapeHtml(docTitle(d)) +
+        '<span class="doc-file">' + escapeHtml(d.displayFile || d.file) + '</span></span></a></li>';
+    });
+    navUl.innerHTML = html;
+  }
+
+  /* ---------------- 加载失败降级：文档原文链接列表 ---------------- */
+  function renderFallback(slug) {
+    buildNav(slug);
+    var isFile = location.protocol === 'file:';
+    article.innerHTML =
+      '<div class="notice notice-warn"><span class="notice-icon" aria-hidden="true">!</span><div>' +
+      '<p><strong>' + tr('docs.fallback.title', null, '文档正文无法在当前环境加载。') + '</strong> ' +
+      (isFile ? tr('docs.fallback.file', null, '通过 file:// 访问时，浏览器会阻止读取本地文件。') : tr('docs.fallback.fetch', null, '无法读取 docs/*.md。')) +
+      ' ' + tr('docs.fallback.how', null, '请通过 HTTP 访问本站，或直接打开下方 Markdown 原文。') + '</p></div></div>' +
+      '<h2>' + tr('docs.fallback.all', null, '全部文档（Markdown 原文）') + '</h2><div class="doc-fallback"><ol>' +
+      DOCS.map(function (d) {
+        return '<li><a href="docs/' + d.file + '">' + d.icon + ' ' + escapeHtml(docTitle(d)) + '</a> ' +
+          '<span class="doc-file">docs/' + d.file + '</span></li>';
+      }).join('') + '</ol></div>' +
+      '<p class="small muted">' + tr('docs.fallback.note', null, '部署后本页会自动恢复为渲染视图。') + '</p>';
+    if (slug) document.title = tr('docs.hero.title', null, '文档中心') + ' · GTAmap';
+    if (window.GTAMAP_I18N) window.GTAMAP_I18N.applyTo(article);
+  }
+
+  /* ---------------- 启动 ---------------- */
+  function boot() {
+    var params = new URLSearchParams(location.search);
+    var slug = (params.get('doc') || 'getting-started').toLowerCase();
+    var doc = null;
+    for (var i = 0; i < DOCS.length; i++) if (DOCS[i].slug === slug) doc = DOCS[i];
+    if (!doc) doc = DOCS[0];
+
+    buildNav(doc.slug);
+    document.title = docTitle(doc) + ' · ' + tr('docs.hero.title', null, '文档中心') + ' · GTAmap';
+
+    var loadedText = null;
+    var failed = false;
+
+    function renderDoc(text) {
+      slugCount = {};
+      var displayFile = doc.displayFile || doc.file;
+      var meta = tr('docs.meta', { file: displayFile }, 'GTAmap v1.0 · docs/' + displayFile + ' · view Markdown source');
+      var lang = currentLang();
+      var canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical && new URLSearchParams(location.search).has('doc')) canonical.href = 'https://gtamapdata.org/docs/' + lang + '/' + doc.slug;
+      document.querySelectorAll('[data-static-doc]').forEach(function (link) {
+        var slug = link.getAttribute('data-static-doc');
+        var item = DOCS.find(function (d) { return d.slug === slug; });
+        link.href = 'docs/' + lang + '/' + slug + '.html';
+        if (item) link.textContent = docTitle(item);
+      });
+      var localized = window.GTAMAP_DOCS_LOCALIZED && window.GTAMAP_DOCS_LOCALIZED[doc.slug]
+        ? window.GTAMAP_DOCS_LOCALIZED[doc.slug][lang] : null;
+      var content;
+      if (lang === 'zh') {
+        content = renderMarkdown(text);
+      } else {
+        content = '<div class="notice notice-info"><span class="notice-icon" aria-hidden="true">i</span><div>' +
+          '<p>' + tr('docs.languageNote', null, 'A concise localized guide is shown below; the complete Chinese source follows.') + '</p></div></div>' +
+          (localized ? renderMarkdown(localized) : '') +
+          '<details><summary>' + tr('docs.showSource', null, 'Show the complete Chinese source') + '</summary>' +
+          renderMarkdown(text) + '</details>';
+      }
+      article.innerHTML = '<p class="doc-meta">' + meta + '</p>' + content;
+      if (window.GTAMAP_I18N) window.GTAMAP_I18N.applyTo(article);
+      if (window.GTAMAP && window.GTAMAP.initCopyButtons) window.GTAMAP.initCopyButtons(article);
+    }
+
+    function done(text) {
+      loadedText = text;
+      renderDoc(text);
+      var hash = decodeURIComponent(location.hash || '').slice(1);
+      if (hash) {
+        var el = document.getElementById(hash);
+        if (el) { el.scrollIntoView(); return; }
+      }
+      window.scrollTo(0, 0);
+    }
+
+    document.addEventListener('gtamap:langchange', function () {
+      buildNav(doc.slug);
+      document.title = docTitle(doc) + ' · ' + tr('docs.hero.title', null, '文档中心') + ' · GTAmap';
+      if (loadedText !== null) renderDoc(loadedText);
+      else if (failed) renderFallback(doc.slug);
+    });
+
+    if (typeof window.GTAMAP !== 'undefined' && window.GTAMAP.fetchText) {
+      window.GTAMAP.fetchText('docs/' + doc.file).then(function (text) {
+        if (text) done(text); else renderFallback(doc.slug);
+      });
+    } else if (typeof fetch === 'function') {
+      fetch('docs/' + doc.file).then(function (r) {
+        return r.ok ? r.text() : Promise.reject();
+      }).then(done).catch(function () { renderFallback(doc.slug); });
+    } else {
+      renderFallback(doc.slug);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+
+
+</body></html>

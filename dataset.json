@@ -1,0 +1,2006 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": "https://gtamapdata.org/#dataset",
+  "name": "GTAmap v1.1: Global Multi-year Administrative Divisions Dataset",
+  "description": "Global administrative boundaries: 244 country/territory packages with source-specific time coverage. The project focuses on 2000 onward, but observed snapshot years across all packages range from 1986 (Norway) to 2026; individual packages hold discrete observed years with gaps left as-is, not a continuous annual series. Four global anchor years (2000, 2010, 2020, 2025) are worldwide snapshots. Feature-level provenance and confidence, and documented change-event tables. Web-map geometry is simplified; country GeoParquet packages provide research geometry.",
+  "url": "https://gtamapdata.org/",
+  "version": "1.1",
+  "datePublished": "2026-09-29",
+  "dateModified": "2026-09-30",
+  "temporalCoverage": "1986/2026",
+  "creator": {
+    "@type": "Organization",
+    "name": "GTAmap Project",
+    "url": "https://gtamapdata.org/"
+  },
+  "keywords": [
+    "administrative boundaries",
+    "GeoParquet",
+    "historical GIS",
+    "boundary changes",
+    "ADM0",
+    "ADM1",
+    "ADM2"
+  ],
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Global"
+  },
+  "inLanguage": [
+    "en",
+    "zh",
+    "ja",
+    "fr",
+    "ko",
+    "pt",
+    "de",
+    "hi",
+    "es"
+  ],
+  "license": "https://gtamapdata.org/docs/en/attribution",
+  "conditionsOfAccess": "Licences are layered by source; public download does not grant third-party rights. Original software is Apache-2.0; original documentation, catalog and coverage statistics are CC BY 4.0; third-party data and geometry retain source terms (GADM non-commercial/redistribution-restricted; OSM ODbL); no blanket CC BY applies to the data packages.",
+  "citation": "GTAmap Project. (2026). GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026) [Data set]. Version 1.1. https://gtamapdata.org/",
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "all_events.csv",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/all_events.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "5946889 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "country_manifest.csv",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/country_manifest.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "12034 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "events_summary.csv",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/events_summary.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "1677 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "manifest.csv",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/manifest.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "110551 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ABW.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ABW.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "41982 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/AFG.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/AFG.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "14896473 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/AGO.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/AGO.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2163319 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/AIA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/AIA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "110214 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ALB.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ALB.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1236617 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/AND.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/AND.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "153274 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ARE.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ARE.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "3448882 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ARG.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ARG.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "80658668 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ARM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ARM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "353330 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ASM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ASM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "6478156 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ATA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ATA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "10271861 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ATF.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ATF.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1294231 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ATG.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ATG.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "129445 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/AUS.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/AUS.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "689506477 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/AUT.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/AUT.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1136956882 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/AZE.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/AZE.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1417774 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BDI.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BDI.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "26474680 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BEL.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BEL.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "195775095 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BEN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BEN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "605406 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BES.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BES.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "118490 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BFA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BFA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "25129434 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BGD.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BGD.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "18974160 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BGR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BGR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "8460963 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BHR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BHR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "438253 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BHS.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BHS.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "19550099 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BIH.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BIH.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "657277 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BLM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BLM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "217571 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BLR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BLR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2082050 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BLZ.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BLZ.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "890175 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BMU.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BMU.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "243992 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BOL.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BOL.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "10226943 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BRA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BRA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "3082056538 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BRB.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BRB.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "142646 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BRN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BRN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "600830 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BTN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BTN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2771566 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BVT.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BVT.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "12910 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/BWA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/BWA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2273321 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/CAF.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/CAF.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2686167 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/CAN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/CAN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "887279642 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/CHE.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/CHE.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "344748367 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/CHL.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/CHL.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "676988930 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/CHN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/CHN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2472040215 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/CIV.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/CIV.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "3084865 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/CMR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/CMR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2897714 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/COD.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/COD.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "7190818 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/COG.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/COG.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "903141 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/COK.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/COK.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "294615 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/COL.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/COL.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "314067357 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/COM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/COM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "752425 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/CPV.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/CPV.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "12990122 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/CRI.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/CRI.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "37493556 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/CUB.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/CUB.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "4975813 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/CUW.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/CUW.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "69834 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/CYM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/CYM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "170387 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/CYP.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/CYP.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2798695 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/CZE.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/CZE.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "19614440 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/DEU.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/DEU.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "215221814 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/DJI.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/DJI.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "388391 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/DMA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/DMA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "134393 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/DNK.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/DNK.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "54785002 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/DOM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/DOM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "10795308 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/DZA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/DZA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "18388534 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ECU.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ECU.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "127806092 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/EGY.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/EGY.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "13219797 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ERI.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ERI.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2576676 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ESH.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ESH.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1019447 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ESP.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ESP.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "30798335 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/EST.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/EST.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "166429437 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ETH.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ETH.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "7320527 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/FIN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/FIN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "47032973 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/FJI.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/FJI.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "6776362 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/FLK.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/FLK.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1961105 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/FRA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/FRA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "763183185 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/FRO.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/FRO.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "545996 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/FSM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/FSM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "959612 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/GAB.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/GAB.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "984705 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/GBR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/GBR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "143643341 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/GEO.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/GEO.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1456383 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/GGY.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/GGY.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "247793 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/GHA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/GHA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "14451323 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/GIB.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/GIB.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "31127 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/GIN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/GIN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1183562 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/GLP.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/GLP.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "10063219 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/GMB.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/GMB.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "514488 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/GNB.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/GNB.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1082687 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/GNQ.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/GNQ.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "6991363 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/GRC.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/GRC.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "31063163 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/GRD.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/GRD.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "134148 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/GRL.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/GRL.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "20408213 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/GTM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/GTM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "3516245 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/GUF.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/GUF.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "6031075 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/GUM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/GUM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "7178460 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/GUY.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/GUY.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1442515 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/HMD.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/HMD.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "76533 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/HND.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/HND.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "60283644 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/HRV.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/HRV.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "19307725 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/HTI.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/HTI.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1953952 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/HUN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/HUN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "3762732 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/IDN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/IDN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1278721917 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/IMN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/IMN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "410890 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/IND.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/IND.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "188197375 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/IOT.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/IOT.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "41060 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/IRL.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/IRL.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "286962165 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/IRN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/IRN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "22515834 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/IRQ.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/IRQ.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "5112671 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ISL.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ISL.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "178108756 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ISR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ISR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "299086 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ITA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ITA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "108130128 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/JAM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/JAM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2503782 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/JEY.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/JEY.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "53543 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/JOR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/JOR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "782872 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/JPN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/JPN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "7351024917 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/KAZ.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/KAZ.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "9458983 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/KEN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/KEN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "16118431 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/KGZ.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/KGZ.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "5506251 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/KHM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/KHM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "8918843 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/KIR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/KIR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "4397019 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/KNA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/KNA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "249445 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/KOR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/KOR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "17833118 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/KWT.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/KWT.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "993847 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/LAO.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/LAO.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "5987986 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/LBN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/LBN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "4740919 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/LBR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/LBR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1460977 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/LBY.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/LBY.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "5131458 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/LCA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/LCA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "5533101 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/LIE.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/LIE.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "524542 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/LKA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/LKA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "17671706 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/LSO.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/LSO.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "3172531 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/LTU.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/LTU.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "12693895 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/LUX.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/LUX.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1795245 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/LVA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/LVA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "7780217 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MAF.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MAF.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "16655 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MAR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MAR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "3517159 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MCO.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MCO.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "108217 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MDA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MDA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "6610383 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MDG.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MDG.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "16881023 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MDV.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MDV.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "620680 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MEX.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MEX.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "311677663 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MHL.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MHL.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1667718 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MKD.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MKD.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1276947 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MLI.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MLI.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2593538 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MLT.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MLT.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "792189 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MMR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MMR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "9176524 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MNE.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MNE.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "621577 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MNG.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MNG.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "5230476 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MNP.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MNP.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "9806809 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MOZ.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MOZ.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "14571585 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MRT.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MRT.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2371217 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MSR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MSR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "73556 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MTQ.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MTQ.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "6809922 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MUS.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MUS.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1699634 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MWI.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MWI.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "12176306 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MYS.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MYS.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "6114124 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/MYT.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/MYT.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "297744 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/NAM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/NAM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "3846302 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/NCL.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/NCL.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "9697131 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/NER.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/NER.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "978270 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/NGA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/NGA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "13396188 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/NIC.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/NIC.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "11900268 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/NIU.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/NIU.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "94567 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/NLD.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/NLD.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "248530345 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/NOR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/NOR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "974089186 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/NPL.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/NPL.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "823324 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/NRU.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/NRU.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "285763 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/NZL.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/NZL.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "171049206 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/OMN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/OMN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "6874920 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/PAK.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/PAK.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "5015358 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/PAN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/PAN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "3567262 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/PCN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/PCN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "41999 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/PER.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/PER.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "16020377 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/PHL.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/PHL.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "897359376 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/PLW.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/PLW.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1115078 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/PNG.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/PNG.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "10258992 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/POL.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/POL.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "38454345 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/PRI.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/PRI.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "59037235 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/PRK.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/PRK.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2018070 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/PRT.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/PRT.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "30552940 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/PRY.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/PRY.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "19146870 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/PSE.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/PSE.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "264903 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/PYF.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/PYF.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "12989553 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/QAT.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/QAT.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "9393226 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/REU.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/REU.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "469684 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ROU.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ROU.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "478637171 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/RUS.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/RUS.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "80112017 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/RWA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/RWA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "4142796 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SAU.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SAU.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "9757050 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SDN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SDN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1851361 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SEN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SEN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "6025707 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SGP.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SGP.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "942309 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SGS.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SGS.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2677268 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SHN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SHN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "964660 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SJM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SJM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1736277 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SLB.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SLB.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "8041988 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SLE.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SLE.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2295678 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SLV.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SLV.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "990959 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SMR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SMR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "235002 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SOM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SOM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "5925091 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SPM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SPM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "66884 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SRB.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SRB.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2909301 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SSD.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SSD.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "3927662 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/STP.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/STP.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "150528 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SUR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SUR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "568832 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SVK.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SVK.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "8014619 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SVN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SVN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "10603213 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SWE.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SWE.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "39190625 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SWZ.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SWZ.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2572226 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SXM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SXM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "14168 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SYC.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SYC.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "16370126 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/SYR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/SYR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "4920596 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/TCA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/TCA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "374835 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/TCD.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/TCD.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1307519 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/TGO.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/TGO.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1877380 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/THA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/THA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "95413167 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/TJK.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/TJK.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "914843 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/TKL.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/TKL.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "110833 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/TKM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/TKM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "780469 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/TLS.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/TLS.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2871772 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/TON.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/TON.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "3619985 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/TTO.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/TTO.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "338885 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/TUN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/TUN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "4336250 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/TUR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/TUR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "39492055 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/TUV.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/TUV.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "286638 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/TWN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/TWN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2109922 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/TZA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/TZA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "13228040 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/UGA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/UGA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "16915416 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/UKR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/UKR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "10766395 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/UMI.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/UMI.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "74482 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/URY.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/URY.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "3623739 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/USA.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/USA.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "2406168190 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/UZB.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/UZB.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "3301228 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/VAT.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/VAT.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "37316 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/VCT.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/VCT.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "220717 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/VEN.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/VEN.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "10007293 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/VGB.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/VGB.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "179597 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/VIR.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/VIR.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "347487 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/VNM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/VNM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "17835707 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/VUT.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/VUT.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "3026123 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/WLF.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/WLF.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "129974 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/WSM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/WSM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "900469 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/XKX.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/XKX.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "518938 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/YEM.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/YEM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "10084328 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ZAF.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ZAF.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "50105984 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ZMB.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ZMB.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "14804631 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "countries/ZWE.zip",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/countries/ZWE.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "7867979 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "web/global_adm0_2000.geojson",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2000.geojson",
+      "encodingFormat": "application/geo+json",
+      "contentSize": "979852 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "web/global_adm0_2010.geojson",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2010.geojson",
+      "encodingFormat": "application/geo+json",
+      "contentSize": "980250 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "web/global_adm0_2020.geojson",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2020.geojson",
+      "encodingFormat": "application/geo+json",
+      "contentSize": "972543 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "web/global_adm0_2025.geojson",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2025.geojson",
+      "encodingFormat": "application/geo+json",
+      "contentSize": "874563 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "web/global_adm1_2000.geojson",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2000.geojson",
+      "encodingFormat": "application/geo+json",
+      "contentSize": "8987402 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "web/global_adm1_2010.geojson",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2010.geojson",
+      "encodingFormat": "application/geo+json",
+      "contentSize": "13090346 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "web/global_adm1_2020.geojson",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2020.geojson",
+      "encodingFormat": "application/geo+json",
+      "contentSize": "6828340 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "web/global_adm1_2025.geojson",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2025.geojson",
+      "encodingFormat": "application/geo+json",
+      "contentSize": "162862622 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "web/global_adm2_2025_africa.geojson",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_africa.geojson",
+      "encodingFormat": "application/geo+json",
+      "contentSize": "3214202 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "web/global_adm2_2025_asia.geojson",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_asia.geojson",
+      "encodingFormat": "application/geo+json",
+      "contentSize": "4615264 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "web/global_adm2_2025_europe.geojson",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_europe.geojson",
+      "encodingFormat": "application/geo+json",
+      "contentSize": "7412600 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "web/global_adm2_2025_north_america.geojson",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_north_america.geojson",
+      "encodingFormat": "application/geo+json",
+      "contentSize": "11897946 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "web/global_adm2_2025_oceania.geojson",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_oceania.geojson",
+      "encodingFormat": "application/geo+json",
+      "contentSize": "700762 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "web/global_adm2_2025_other.geojson",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_other.geojson",
+      "encodingFormat": "application/geo+json",
+      "contentSize": "3425 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "web/global_adm2_2025_south_america.geojson",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_south_america.geojson",
+      "encodingFormat": "application/geo+json",
+      "contentSize": "3499331 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "pmtiles/map/adm0_2000.pmtiles",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm0_2000.pmtiles",
+      "encodingFormat": "application/vnd.pmtiles",
+      "contentSize": "22466207 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "pmtiles/map/adm0_2010.pmtiles",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm0_2010.pmtiles",
+      "encodingFormat": "application/vnd.pmtiles",
+      "contentSize": "22510063 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "pmtiles/map/adm0_2020.pmtiles",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm0_2020.pmtiles",
+      "encodingFormat": "application/vnd.pmtiles",
+      "contentSize": "22400287 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "pmtiles/map/adm0_2025.pmtiles",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm0_2025.pmtiles",
+      "encodingFormat": "application/vnd.pmtiles",
+      "contentSize": "4178565 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "pmtiles/map/adm0_world.pmtiles",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm0_world.pmtiles",
+      "encodingFormat": "application/vnd.pmtiles",
+      "contentSize": "4178565 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "pmtiles/map/adm1_2000.pmtiles",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm1_2000.pmtiles",
+      "encodingFormat": "application/vnd.pmtiles",
+      "contentSize": "8842752 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "pmtiles/map/adm1_2010.pmtiles",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm1_2010.pmtiles",
+      "encodingFormat": "application/vnd.pmtiles",
+      "contentSize": "8939635 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "pmtiles/map/adm1_2020.pmtiles",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm1_2020.pmtiles",
+      "encodingFormat": "application/vnd.pmtiles",
+      "contentSize": "8767703 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "pmtiles/map/adm1_2025.pmtiles",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm1_2025.pmtiles",
+      "encodingFormat": "application/vnd.pmtiles",
+      "contentSize": "13258759 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "pmtiles/map/adm1_world.pmtiles",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm1_world.pmtiles",
+      "encodingFormat": "application/vnd.pmtiles",
+      "contentSize": "13258759 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "pmtiles/map/adm2_2025_africa.pmtiles",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_africa.pmtiles",
+      "encodingFormat": "application/vnd.pmtiles",
+      "contentSize": "13997359 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "pmtiles/map/adm2_2025_asia.pmtiles",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_asia.pmtiles",
+      "encodingFormat": "application/vnd.pmtiles",
+      "contentSize": "27170422 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "pmtiles/map/adm2_2025_europe.pmtiles",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_europe.pmtiles",
+      "encodingFormat": "application/vnd.pmtiles",
+      "contentSize": "24646206 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "pmtiles/map/adm2_2025_north_america.pmtiles",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_north_america.pmtiles",
+      "encodingFormat": "application/vnd.pmtiles",
+      "contentSize": "20429080 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "pmtiles/map/adm2_2025_oceania.pmtiles",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_oceania.pmtiles",
+      "encodingFormat": "application/vnd.pmtiles",
+      "contentSize": "4190277 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "pmtiles/map/adm2_2025_other.pmtiles",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_other.pmtiles",
+      "encodingFormat": "application/vnd.pmtiles",
+      "contentSize": "37396 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "pmtiles/map/adm2_2025_south_america.pmtiles",
+      "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_south_america.pmtiles",
+      "encodingFormat": "application/vnd.pmtiles",
+      "contentSize": "21291204 bytes"
+    }
+  ]
+}

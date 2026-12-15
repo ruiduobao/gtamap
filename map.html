@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://gtamapdata.org/map">
+<!-- ---- 图标 / Icons（SVG 优先，ICO 兜底老浏览器） ---- -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/img/og-cover.png">
+<!-- ---- 主题色 / Theme colour（与 CSS 品牌色一致） ---- -->
+<meta name="theme-color" content="#0b6b6b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e141b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<!-- ---- 分享卡片 / Open Graph + Twitter Card ---- -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GTAmap">
+<meta property="og:title" data-i18n-attr="content:meta.map.title" content="Map explorer · GTAmap Global Administrative Divisions Dataset">
+<meta property="og:description" content="在线浏览 GTAmap 四个全球锚点年（2000 / 2010 / 2020 / 2025）的行政区划边界，支持 ADM0 / ADM1 / ADM2 层级切换、按置信度着色、国家搜索定位与单元属性查询。Browse GTAmap global administrative boundaries online.">
+<meta property="og:url" content="https://gtamapdata.org/map">
+<meta property="og:image" content="https://gtamapdata.org/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GTAmap — 全球多年度行政区划数据集 / Global Multi-year Administrative Divisions Dataset">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" data-i18n-attr="content:meta.map.title" content="Map explorer · GTAmap Global Administrative Divisions Dataset">
+<meta name="twitter:description" content="在线浏览 GTAmap 四个全球锚点年（2000 / 2010 / 2020 / 2025）的行政区划边界，支持 ADM0 / ADM1 / ADM2 层级切换、按置信度着色、国家搜索定位与单元属性查询。Browse GTAmap global administrative boundaries online.">
+<meta name="twitter:image" content="https://gtamapdata.org/assets/img/og-cover.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.map.title">Map explorer · GTAmap Global Administrative Divisions Dataset</title>
+<meta name="description" data-i18n-attr="content:meta.map.desc" content="Browse GTAmap boundaries online for the four global anchor years (2000/2010/2020/2025): switch ADM0/ADM1/ADM2, colour by confidence grade, search and locate countries, and inspect unit attributes.">
+<meta name="keywords" content="行政区划地图,全球边界,ADM0,ADM1,ADM2,置信度,GTAmap,map explorer">
+<meta name="author" content="GTAmap Project">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/map.css?v=20260930-feature-formats3">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
+<link rel="stylesheet" href="assets/css/polish.css?v=20260930-discovery4">
+<link rel="alternate" type="application/ld+json" href="dataset.json" data-discovery-meta=""><script type="application/ld+json" data-discovery-meta="">{"@context":"https://schema.org","@type":"WebPage","url":"https://gtamapdata.org/map","name":"Map explorer · GTAmap Global Administrative Divisions Dataset","isPartOf":{"@type":"WebSite","name":"GTAmap","url":"https://gtamapdata.org/"},"about":{"@id":"https://gtamapdata.org/#dataset"}}</script></head>
+<body>
+<a class="skip-link" href="#main" data-i18n="common.skip" data-i18n-auto="1">Skip to main content</a>
+
+<!-- ============================ 顶部导航 ============================ -->
+<header class="site-header">
+  <div class="container">
+    <a class="site-brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">GT</span>
+      <span>GTAmap</span>
+      <span class="brand-sub" data-i18n="common.brand.sub" data-i18n-auto="1">Global multi-year administrative divisions</span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle="" aria-expanded="false" aria-controls="site-nav" data-i18n="common.menu">☰ Menu</button>
+    <button class="theme-toggle" type="button" data-theme-toggle="">◐ 主题</button>
+    <select class="lang-select" data-lang-select="" data-i18n-attr="aria-label:common.lang.aria" aria-label="Choose interface language"></select>
+    <nav class="site-nav" id="site-nav" data-i18n-attr="aria-label:common.nav.aria" aria-label="Main navigation">
+      <a class="nav-link" href="index.html" data-i18n="footer.l.home">Home</a>
+      <a class="nav-link" href="download.html" data-i18n="footer.l.download">Download data</a>
+      <a class="nav-link" href="map.html" aria-current="page" data-i18n="footer.l.map">Map explorer</a>
+      <a class="nav-link" href="docs.html" data-i18n="footer.l.docs">Documentation</a>
+      <a class="nav-link" href="about.html" data-i18n="footer.l.about">About the project</a>
+      <a class="nav-link" href="feedback.html" data-i18n="footer.l.feedback">Feedback &amp; corrections</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================ 页面标题 ============================ -->
+  <section class="map-page-head">
+    <div class="container">
+      <span class="eyebrow" data-i18n="map.hero.eyebrow">Map explorer</span>
+      <h1 data-i18n="map.hero.title">Browse global administrative boundaries online</h1>
+        <p class="lead" data-i18n="map.hero.lead">Pick a level (ADM0 / ADM1 / ADM2) and a year (2000 / 2010 / 2020 / 2025), click any unit on the map to see its name, source and confidence, or search a country name / ISO3 to locate it. Base map: Esri World Light Gray (© Esri · © OpenStreetMap contributors · and the GIS user community).</p>
+    </div>
+  </section>
+
+  <!-- ============================ 工具栏 + 地图 ============================ -->
+  <section class="map-stage">
+    <div class="container">
+
+      <div class="map-toolbar card">
+        <div class="map-toolbar-head" style="display:flex;flex-wrap:wrap;gap:0.5rem 0.9rem;align-items:center;justify-content:space-between;margin-bottom:0.65rem">
+          <button class="map-toolbar-toggle btn btn-sm" type="button" data-toolbar-toggle="" data-i18n="map.toolbar.toggle" aria-expanded="false" aria-controls="map-toolbar-body">⚙ Layers &amp; filters ▾</button>
+          <a class="btn btn-sm btn-primary map-community-entry" id="map-community-entry" href="community.html?year=2025&amp;level=adm0" data-community-i18n="community.entry.map" data-community-i18n-fallback="Community map editor →">Community map editor →</a>
+        </div>
+        <div class="map-toolbar-body" id="map-toolbar-body">
+
+          <div class="map-ctrl-group">
+            <span class="map-ctrl-label" id="label-level" data-i18n="map.ctrl.level">Level</span>
+            <div class="seg" role="group" aria-labelledby="label-level">
+              <button class="seg-btn" type="button" data-level="adm0" aria-pressed="true" data-i18n-attr="title:map.seg.adm0" title="Country"><span>ADM0</span><span class="seg-sub" data-i18n="map.seg.adm0">Country</span></button>
+              <button class="seg-btn" type="button" data-level="adm1" aria-pressed="false" data-i18n-attr="title:level.adm1.name" title="First-level" data-i18n="index.anchors.th.adm1" data-i18n-auto="1">ADM1 first-level</button>
+              <button class="seg-btn" type="button" data-level="adm2" aria-pressed="false" data-i18n-attr="title:map.seg.adm2.title" title="Second-level (2025 only)" data-i18n="index.anchors.th.adm2" data-i18n-auto="1">ADM2 second-level</button>
+            </div>
+          </div>
+
+          <div class="map-ctrl-group">
+            <span class="map-ctrl-label" id="label-year" data-i18n="map.ctrl.year">Year</span>
+            <div class="seg" role="group" aria-labelledby="label-year">
+              <button class="seg-btn" type="button" data-year-btn="2000" aria-pressed="false">2000</button>
+              <button class="seg-btn" type="button" data-year-btn="2010" aria-pressed="false">2010</button>
+              <button class="seg-btn" type="button" data-year-btn="2020" aria-pressed="false">2020</button>
+              <button class="seg-btn" type="button" data-year-btn="2025" aria-pressed="true">2025</button>
+            </div>
+          </div>
+
+          <div class="map-ctrl-group">
+            <span class="map-ctrl-label" id="label-color" data-i18n="map.ctrl.color">Colouring</span>
+            <div class="seg" role="group" aria-labelledby="label-color">
+              <button class="seg-btn" type="button" data-color="mono" aria-pressed="true" data-i18n="map.ctrl.mono" data-i18n-auto="1">Single colour</button>
+              <button class="seg-btn" type="button" data-color="grade" aria-pressed="false" data-i18n="map.ctrl.grade" data-i18n-auto="1">By grade</button>
+            </div>
+          </div>
+
+          <div class="map-ctrl-group map-ctrl-search">
+            <label class="map-ctrl-label" for="map-search" data-i18n="map.ctrl.search">Search &amp; locate</label>
+            <div class="map-search-wrap">
+              <input class="input" type="search" id="map-search" autocomplete="off" data-i18n-attr="placeholder:map.search.placeholder" placeholder="Country name or ISO3, e.g. Brazil / BRA" aria-describedby="map-search-hint">
+              <div class="map-search-results" id="map-search-results" hidden=""></div>
+            </div>
+            <span class="visually-hidden" id="map-search-hint" data-i18n="map.search.hint">Type a country name or ISO3 code; press Enter to fly to the first result</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 地图主体 -->
+      <div class="map-shell" id="map-shell">
+        <div class="map-canvas" id="map" role="application" data-i18n-attr="aria-label:map.canvas.aria" aria-label="GTAmap global administrative divisions map"></div>
+
+        <noscript>
+          <div class="map-toast is-static" data-i18n="map.noscript">This page needs JavaScript to load the map and data.</div>
+        </noscript>
+
+        <!-- 状态条 -->
+        <div class="map-status" id="map-status" data-state="loading" role="status" aria-live="polite">
+          <span class="map-status-dot" aria-hidden="true"></span>
+          <span class="map-status-text" id="map-status-text" data-i18n="map.status.init">Initializing map…</span>
+          <button class="btn btn-sm" type="button" id="map-retry" data-i18n="map.retry" hidden="">Retry</button>
+        </div>
+
+        <!-- 图例（按置信度着色时显示） -->
+        <div class="map-legend" id="map-legend" hidden="">
+          <div class="map-legend-head">
+            <span data-i18n="map.legend.title">Confidence</span>
+            <button class="map-icon-btn" type="button" id="map-legend-close" data-i18n-attr="aria-label:map.legend.close" aria-label="Close legend">×</button>
+          </div>
+          <ul class="map-legend-list" id="map-legend-list"></ul>
+        </div>
+
+        <!-- 单元属性面板 -->
+        <aside class="map-panel" id="map-panel" hidden="" data-i18n-attr="aria-label:map.panel.aria" aria-label="Unit properties">
+          <div class="map-panel-head">
+            <strong id="map-panel-title">—</strong>
+            <button class="map-icon-btn" type="button" id="map-panel-close" data-i18n-attr="aria-label:map.panel.close" aria-label="Close panel">×</button>
+          </div>
+          <div class="map-panel-body" id="map-panel-body"></div>
+        </aside>
+
+        <!-- 轻提示 -->
+        <div class="map-toast" id="map-toast" hidden="" role="alert"></div>
+      </div>
+
+      <p class="small faint map-data-note" data-i18n-html="map.dataNote">Data: <code>data/pmtiles/map/*.pmtiles</code> (MapLibre vector tiles · PMTiles v3 · zoom 0–8, range requests on demand). If vector tiles are unavailable the page falls back automatically to <code>data/web/global_adm{0,1,2}_&lt;year&gt;.geojson</code> (WGS84 · EPSG:4326); the GeoJSON files are large, so the first load may take tens of seconds.</p>
+    </div>
+  </section>
+
+  <!-- ============================ 使用说明 ============================ -->
+  <section class="section section-tight" aria-labelledby="h-map-notes">
+    <div class="container">
+      <h2 id="h-map-notes" class="visually-hidden" data-i18n="map.notes.heading">How to use</h2>
+      <div class="grid grid-3">
+        <div class="card" data-i18n="map.notes.inspect.body" data-i18n-auto="1">Click an administrative unit, then choose SHP, GPKG, SVG or GeoJSON to download it.</div>
+        <div class="card" data-i18n-html="map.notes.color.body" data-i18n-auto="1">A official direct (green) · B official via aggregator (blue) · C OSM/third party (orange) · D derived (red). See the <a href="about.html">about page</a> for what the grades mean.</div>
+        <div class="card" data-i18n="map.notes.years.body" data-i18n-auto="1">ADM0 / ADM1 cover all four anchor years; ADM2 is available for the 2025 snapshot only (split into files by continent), so choosing another year automatically falls back to ADM1.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================== 页脚 ============================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>GTAmap</h3>
+        <p data-i18n="footer.tagline" data-i18n-auto="1">Global multi-year administrative divisions (2000–2026). Three levels, per-feature provenance, event-driven.</p>
+        <div class="footer-cite">GTAmap Project (2026). GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026) [Data set].</div>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.pages" data-i18n-auto="1">Pages</h3>
+        <ul>
+          <li><a href="index.html" data-i18n="footer.l.home" data-i18n-auto="1">Home</a></li>
+          <li><a href="download.html" data-i18n="footer.l.download" data-i18n-auto="1">Download data</a></li>
+          <li><a href="map.html" data-i18n="footer.l.map" data-i18n-auto="1">Map explorer</a></li>
+          <li><a href="about.html" data-i18n="footer.l.about" data-i18n-auto="1">About the project</a></li>
+          <li><a href="feedback.html" data-i18n="footer.l.feedback" data-i18n-auto="1">Feedback &amp; corrections</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.data" data-i18n-auto="1">Data</h3>
+        <ul>
+          <li><a href="download.html#global" data-i18n="footer.l.global" data-i18n-auto="1">Global anchor-year packages</a></li>
+          <li><a href="download.html#countries" data-i18n="footer.l.countries" data-i18n-auto="1">Download by country</a></li>
+          <li><a href="download.html#events" data-i18n="footer.l.events" data-i18n-auto="1">Event library</a></li>
+          <li><a href="download.html#citation" data-i18n="footer.l.citation" data-i18n-auto="1">How to cite</a></li>
+          <li><a href="download.html#license" data-i18n="footer.l.license" data-i18n-auto="1">Licence</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.docs" data-i18n-auto="1">Popular docs</h3>
+        <ul>
+          <li><a href="feedback.html" data-i18n="footer.l.contact" data-i18n-auto="1">Report an issue / data correction</a></li>
+          <li><a href="mailto:contact@example.org">contact@example.org</a> <span data-i18n="common.placeholder">placeholder</span></li>
+          <li data-i18n="footer.sitePlaceholder" data-i18n-auto="1">Feedback: see &lt;a href="feedback.html"&gt;feedback.html&lt;/a&gt;</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year="">2026</span> GTAmap Project · <span data-i18n="footer.bottom.license.map">Code Apache-2.0 · original docs/catalog/coverage stats CC BY 4.0 · third-party data and geometry follow source terms (no blanket CC BY; GADM non-commercial, OSM ODbL)</span></span>
+      <span data-i18n="footer.bottom.credits.map">Basemap © Esri · HERE · Garmin · © OpenStreetMap contributors · and the GIS user community · Credits: national statistical and mapping agencies, UN OCHA and GADM</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="assets/js/i18n.js?v=20260927-i18n6"></script>
+<script src="assets/js/i18n-extra.js?v=20260930-discovery4"></script>
+<script src="assets/js/community-i18n.js"></script>
+<script src="assets/js/main.js?v=20260930-release4"></script>
+<script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js" onerror="window.__MAPLIBRE_LOAD_FAILED__=true"></script>
+<!-- PMTiles v3.2.0（锁定 3.x：v4 API 有变）；加载失败不影响页面，map.js 会自动回退 GeoJSON 数据源 -->
+<script src="https://unpkg.com/pmtiles@3.2.0/dist/pmtiles.js" onerror="window.__PMTILES_LOAD_FAILED__=true"></script>
+<script>window.__PMTILES_LOAD_FAILED__ = window.__PMTILES_LOAD_FAILED__ || (typeof window.pmtiles === 'undefined');</script>
+<script src="assets/js/source-name-en.js?v=20260928-source-en1"></script>
+<script src="assets/js/feature-export.js?v=20260930-feature-formats3"></script>
+<script src="assets/js/map.js?v=20260930-feature-formats3"></script>
+<!-- The optional claim-line overlay is intentionally not loaded on the public global map. -->
+
+
+
+</body></html>

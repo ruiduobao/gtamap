@@ -1,0 +1,30 @@
+# GTAmap
+
+> Global multi-year administrative boundaries for research. Public release: v1.1, 2026-09-29. 244 country/territory ZIPs. Actual years and levels vary by country; do not infer uniform annual coverage from the dataset title.
+
+## Discover and download
+- [Machine-readable file catalog](https://gtamapdata.org/catalog.json): direct public URLs, sizes, member-level SHA-256 notes, CRS, geometry type, version and statistics.
+- [Schema.org Dataset metadata](https://gtamapdata.org/dataset.json): creator, scope and downloadable distributions.
+- [Download data](https://gtamapdata.org/download): country ZIPs and global web snapshots.
+- [Map](https://gtamapdata.org/map): select a feature and click SHP, GPKG, SVG or GeoJSON. SHP is packaged as ZIP. These exports use web-map geometry; loaded vector tiles can be clipped and generalized. Use country packages for research resolution.
+- [Member checksums](https://data.gtamapdata.org/data/packages/v1.1/manifest.csv): 701 of 712 unpacked member paths carry SHA-256; this is not a whole-ZIP hash list.
+- [Whole-ZIP checksums](open-data/v1.1-country-packages.csv): 244 country ZIPs with exact bytes and whole-ZIP SHA-256.
+- [Complete member checksums](open-data/v1.1-release-members.csv): all 712 release members with SHA-256.
+- [Asset inventory](open-data/v1.1-assets.csv): verified local/remote asset rows including the 12 global GeoParquet files.
+- [Source terms index](open-data/v1.1-source-terms.csv): per-source field and licence counts.
+- [Rights-clear US Census subset](open-data/us-census/README.md): 12 verbatim TIGER/Line members with manifest and reuse notes.
+
+## Documentation and citation
+- [Quick start](https://gtamapdata.org/docs/en/getting-started)
+- [Fields and formats](https://gtamapdata.org/docs/en/data-format)
+- [Methods](https://gtamapdata.org/docs/en/methods)
+- [Attribution and source terms](https://gtamapdata.org/docs/en/attribution): preserve src_name, src_url and src_license; source-specific terms vary; no blanket CC BY applies to data packages.
+- [BibTeX](https://gtamapdata.org/citation.bib)
+- [RIS](https://gtamapdata.org/citation.ris)
+- [Citation File Format](https://gtamapdata.org/CITATION.cff)
+- [Corrections](https://gtamapdata.org/feedback)
+
+## Data interpretation
+Country time-series files are GeoParquet. Coordinate reference system: EPSG:4326. Global anchor years: 2000, 2010, 2020, 2025. ADM2 web snapshots: 2025. Match units with unit_id, not names alone; record snapshot_year, level and provenance. Country and global source conventions may differ. Confidence is expressed by conf_grade A–D. Event dates with OSM provenance are mapping dates, not automatically legal effective dates.
+
+There is no confirmed GTAmap DOI yet. Use the release v1.1 citation with the project URL. https://zenodo.org/ is only the repository homepage, not a GTAmap dataset record. This static catalog is not a query API. No account is required for public downloads. Bulk files support HTTP Range.

@@ -1,0 +1,2039 @@
+{
+  "schema_version": "1.0",
+  "version": "1.1",
+  "updated": "2026-09-30",
+  "base_url": "https://data.gtamapdata.org/data/packages/v1.1/",
+  "dataset_url": "https://gtamapdata.org/dataset.json",
+  "stats": {
+    "version": "v1.1",
+    "generated": "2026-09-30",
+    "anchors": [
+      2000,
+      2010,
+      2020,
+      2025
+    ],
+    "country_zips": 244,
+    "countries": 243,
+    "regions": 1,
+    "regions_note": "TWN = 中国台湾地区（China Taiwan region），不作为独立国家实体计入 countries",
+    "size_gb": 43.01,
+    "timeseries_rows": 511244,
+    "global_geoparquet_files": 12,
+    "global_geoparquet_bytes": 14662831444,
+    "global_geoparquet_gb": 14.66,
+    "levels": {
+      "adm0": 243,
+      "adm1": 3492,
+      "adm2": 55075
+    },
+    "adm2_units_2025": 55075,
+    "grade_dist": {
+      "A": 31452,
+      "B": 20183,
+      "C": 2815,
+      "D": 625
+    },
+    "events_total": 20006,
+    "event_datasets": 177,
+    "map_files": [
+      "events_summary.json",
+      "global_adm0_2000.geojson",
+      "global_adm0_2010.geojson",
+      "global_adm0_2020.geojson",
+      "global_adm0_2025.geojson",
+      "global_adm1_2000.geojson",
+      "global_adm1_2010.geojson",
+      "global_adm1_2020.geojson",
+      "global_adm1_2025.geojson",
+      "global_adm2_2025_africa.geojson",
+      "global_adm2_2025_asia.geojson",
+      "global_adm2_2025_europe.geojson",
+      "global_adm2_2025_north_america.geojson",
+      "global_adm2_2025_oceania.geojson",
+      "global_adm2_2025_other.geojson",
+      "global_adm2_2025_south_america.geojson"
+    ],
+    "files": 297,
+    "adm2_not_current_carried_back_units_2025": 54160,
+    "adm2_official_actual_units_2025": 54151,
+    "geometry_count_note": "adm2_not_current_carried_back_units_2025 includes all 2025 ADM2 geometries whose geom_origin is not current_carried_back; it is broader than official_actual. adm2_official_actual_units_2025 counts only geom_origin=official_actual."
+  },
+  "geometry_crs": "EPSG:4326",
+  "doi": null,
+  "citation": "GTAmap Project. (2026). GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026) [Data set]. Version 1.1. https://gtamapdata.org/",
+  "source_terms": "https://gtamapdata.org/docs/en/attribution",
+  "license_note": "Layered by source; no blanket CC BY. Original software Apache-2.0; original documentation, catalog and coverage statistics CC BY 4.0; third-party data and geometry retain source terms (GADM non-commercial/redistribution-restricted; OSM ODbL); per-feature src_license is authoritative.",
+  "checksum_manifest": "https://data.gtamapdata.org/data/packages/v1.1/manifest.csv",
+  "checksum_scope": "manifest.csv lists 712 unpacked member paths; 701 carry SHA-256 (683 country/crosswalk Parquet + 12 global GeoParquet); no country ZIP, web GeoJSON or PMTiles hashes. Country ZIP sizes are in country_manifest.csv; whole-ZIP SHA-256 values are in open-data/v1.1-country-packages.csv; all 712 member hashes are in open-data/v1.1-release-members.csv. Repository-relative paths resolve from the site root; upstream v1.1 data objects remain at their verified data.gtamapdata.org URLs.",
+  "country_manifest": "https://data.gtamapdata.org/data/packages/v1.1/country_manifest.csv",
+  "verification_tables": {
+    "country_packages": "open-data/v1.1-country-packages.csv",
+    "release_members": "open-data/v1.1-release-members.csv",
+    "assets": "open-data/v1.1-assets.csv",
+    "source_terms": "open-data/v1.1-source-terms.csv",
+    "us_census_readme": "open-data/us-census/README.md"
+  },
+  "files": [
+    {
+      "path": "all_events.csv",
+      "bytes": 5946889,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/all_events.csv",
+      "media_type": "text/csv",
+      "geometry": null
+    },
+    {
+      "path": "country_manifest.csv",
+      "bytes": 12034,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/country_manifest.csv",
+      "media_type": "text/csv",
+      "geometry": null
+    },
+    {
+      "path": "events_summary.csv",
+      "bytes": 1677,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/events_summary.csv",
+      "media_type": "text/csv",
+      "geometry": null
+    },
+    {
+      "path": "manifest.csv",
+      "bytes": 110551,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/manifest.csv",
+      "media_type": "text/csv",
+      "geometry": null
+    },
+    {
+      "path": "countries/ABW.zip",
+      "bytes": 41982,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ABW.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/AFG.zip",
+      "bytes": 14896473,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/AFG.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/AGO.zip",
+      "bytes": 2163319,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/AGO.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/AIA.zip",
+      "bytes": 110214,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/AIA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ALB.zip",
+      "bytes": 1236617,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ALB.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/AND.zip",
+      "bytes": 153274,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/AND.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ARE.zip",
+      "bytes": 3448882,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ARE.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ARG.zip",
+      "bytes": 80658668,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ARG.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ARM.zip",
+      "bytes": 353330,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ARM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ASM.zip",
+      "bytes": 6478156,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ASM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ATA.zip",
+      "bytes": 10271861,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ATA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ATF.zip",
+      "bytes": 1294231,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ATF.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ATG.zip",
+      "bytes": 129445,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ATG.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/AUS.zip",
+      "bytes": 689506477,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/AUS.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/AUT.zip",
+      "bytes": 1136956882,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/AUT.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/AZE.zip",
+      "bytes": 1417774,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/AZE.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BDI.zip",
+      "bytes": 26474680,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BDI.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BEL.zip",
+      "bytes": 195775095,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BEL.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BEN.zip",
+      "bytes": 605406,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BEN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BES.zip",
+      "bytes": 118490,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BES.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BFA.zip",
+      "bytes": 25129434,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BFA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BGD.zip",
+      "bytes": 18974160,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BGD.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BGR.zip",
+      "bytes": 8460963,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BGR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BHR.zip",
+      "bytes": 438253,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BHR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BHS.zip",
+      "bytes": 19550099,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BHS.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BIH.zip",
+      "bytes": 657277,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BIH.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BLM.zip",
+      "bytes": 217571,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BLM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BLR.zip",
+      "bytes": 2082050,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BLR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BLZ.zip",
+      "bytes": 890175,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BLZ.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BMU.zip",
+      "bytes": 243992,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BMU.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BOL.zip",
+      "bytes": 10226943,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BOL.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BRA.zip",
+      "bytes": 3082056538,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BRA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BRB.zip",
+      "bytes": 142646,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BRB.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BRN.zip",
+      "bytes": 600830,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BRN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BTN.zip",
+      "bytes": 2771566,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BTN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BVT.zip",
+      "bytes": 12910,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BVT.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/BWA.zip",
+      "bytes": 2273321,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/BWA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/CAF.zip",
+      "bytes": 2686167,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/CAF.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/CAN.zip",
+      "bytes": 887279642,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/CAN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/CHE.zip",
+      "bytes": 344748367,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/CHE.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/CHL.zip",
+      "bytes": 676988930,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/CHL.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/CHN.zip",
+      "bytes": 2472040215,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/CHN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/CIV.zip",
+      "bytes": 3084865,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/CIV.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/CMR.zip",
+      "bytes": 2897714,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/CMR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/COD.zip",
+      "bytes": 7190818,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/COD.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/COG.zip",
+      "bytes": 903141,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/COG.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/COK.zip",
+      "bytes": 294615,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/COK.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/COL.zip",
+      "bytes": 314067357,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/COL.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/COM.zip",
+      "bytes": 752425,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/COM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/CPV.zip",
+      "bytes": 12990122,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/CPV.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/CRI.zip",
+      "bytes": 37493556,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/CRI.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/CUB.zip",
+      "bytes": 4975813,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/CUB.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/CUW.zip",
+      "bytes": 69834,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/CUW.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/CYM.zip",
+      "bytes": 170387,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/CYM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/CYP.zip",
+      "bytes": 2798695,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/CYP.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/CZE.zip",
+      "bytes": 19614440,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/CZE.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/DEU.zip",
+      "bytes": 215221814,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/DEU.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/DJI.zip",
+      "bytes": 388391,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/DJI.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/DMA.zip",
+      "bytes": 134393,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/DMA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/DNK.zip",
+      "bytes": 54785002,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/DNK.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/DOM.zip",
+      "bytes": 10795308,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/DOM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/DZA.zip",
+      "bytes": 18388534,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/DZA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ECU.zip",
+      "bytes": 127806092,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ECU.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/EGY.zip",
+      "bytes": 13219797,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/EGY.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ERI.zip",
+      "bytes": 2576676,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ERI.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ESH.zip",
+      "bytes": 1019447,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ESH.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ESP.zip",
+      "bytes": 30798335,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ESP.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/EST.zip",
+      "bytes": 166429437,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/EST.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ETH.zip",
+      "bytes": 7320527,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ETH.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/FIN.zip",
+      "bytes": 47032973,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/FIN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/FJI.zip",
+      "bytes": 6776362,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/FJI.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/FLK.zip",
+      "bytes": 1961105,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/FLK.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/FRA.zip",
+      "bytes": 763183185,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/FRA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/FRO.zip",
+      "bytes": 545996,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/FRO.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/FSM.zip",
+      "bytes": 959612,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/FSM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/GAB.zip",
+      "bytes": 984705,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/GAB.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/GBR.zip",
+      "bytes": 143643341,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/GBR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/GEO.zip",
+      "bytes": 1456383,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/GEO.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/GGY.zip",
+      "bytes": 247793,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/GGY.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/GHA.zip",
+      "bytes": 14451323,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/GHA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/GIB.zip",
+      "bytes": 31127,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/GIB.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/GIN.zip",
+      "bytes": 1183562,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/GIN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/GLP.zip",
+      "bytes": 10063219,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/GLP.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/GMB.zip",
+      "bytes": 514488,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/GMB.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/GNB.zip",
+      "bytes": 1082687,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/GNB.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/GNQ.zip",
+      "bytes": 6991363,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/GNQ.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/GRC.zip",
+      "bytes": 31063163,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/GRC.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/GRD.zip",
+      "bytes": 134148,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/GRD.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/GRL.zip",
+      "bytes": 20408213,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/GRL.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/GTM.zip",
+      "bytes": 3516245,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/GTM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/GUF.zip",
+      "bytes": 6031075,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/GUF.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/GUM.zip",
+      "bytes": 7178460,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/GUM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/GUY.zip",
+      "bytes": 1442515,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/GUY.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/HMD.zip",
+      "bytes": 76533,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/HMD.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/HND.zip",
+      "bytes": 60283644,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/HND.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/HRV.zip",
+      "bytes": 19307725,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/HRV.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/HTI.zip",
+      "bytes": 1953952,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/HTI.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/HUN.zip",
+      "bytes": 3762732,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/HUN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/IDN.zip",
+      "bytes": 1278721917,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/IDN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/IMN.zip",
+      "bytes": 410890,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/IMN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/IND.zip",
+      "bytes": 188197375,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/IND.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/IOT.zip",
+      "bytes": 41060,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/IOT.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/IRL.zip",
+      "bytes": 286962165,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/IRL.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/IRN.zip",
+      "bytes": 22515834,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/IRN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/IRQ.zip",
+      "bytes": 5112671,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/IRQ.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ISL.zip",
+      "bytes": 178108756,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ISL.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ISR.zip",
+      "bytes": 299086,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ISR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ITA.zip",
+      "bytes": 108130128,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ITA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/JAM.zip",
+      "bytes": 2503782,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/JAM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/JEY.zip",
+      "bytes": 53543,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/JEY.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/JOR.zip",
+      "bytes": 782872,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/JOR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/JPN.zip",
+      "bytes": 7351024917,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/JPN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/KAZ.zip",
+      "bytes": 9458983,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/KAZ.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/KEN.zip",
+      "bytes": 16118431,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/KEN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/KGZ.zip",
+      "bytes": 5506251,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/KGZ.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/KHM.zip",
+      "bytes": 8918843,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/KHM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/KIR.zip",
+      "bytes": 4397019,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/KIR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/KNA.zip",
+      "bytes": 249445,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/KNA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/KOR.zip",
+      "bytes": 17833118,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/KOR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/KWT.zip",
+      "bytes": 993847,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/KWT.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/LAO.zip",
+      "bytes": 5987986,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/LAO.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/LBN.zip",
+      "bytes": 4740919,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/LBN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/LBR.zip",
+      "bytes": 1460977,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/LBR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/LBY.zip",
+      "bytes": 5131458,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/LBY.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/LCA.zip",
+      "bytes": 5533101,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/LCA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/LIE.zip",
+      "bytes": 524542,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/LIE.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/LKA.zip",
+      "bytes": 17671706,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/LKA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/LSO.zip",
+      "bytes": 3172531,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/LSO.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/LTU.zip",
+      "bytes": 12693895,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/LTU.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/LUX.zip",
+      "bytes": 1795245,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/LUX.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/LVA.zip",
+      "bytes": 7780217,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/LVA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MAF.zip",
+      "bytes": 16655,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MAF.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MAR.zip",
+      "bytes": 3517159,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MAR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MCO.zip",
+      "bytes": 108217,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MCO.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MDA.zip",
+      "bytes": 6610383,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MDA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MDG.zip",
+      "bytes": 16881023,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MDG.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MDV.zip",
+      "bytes": 620680,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MDV.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MEX.zip",
+      "bytes": 311677663,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MEX.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MHL.zip",
+      "bytes": 1667718,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MHL.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MKD.zip",
+      "bytes": 1276947,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MKD.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MLI.zip",
+      "bytes": 2593538,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MLI.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MLT.zip",
+      "bytes": 792189,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MLT.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MMR.zip",
+      "bytes": 9176524,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MMR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MNE.zip",
+      "bytes": 621577,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MNE.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MNG.zip",
+      "bytes": 5230476,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MNG.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MNP.zip",
+      "bytes": 9806809,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MNP.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MOZ.zip",
+      "bytes": 14571585,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MOZ.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MRT.zip",
+      "bytes": 2371217,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MRT.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MSR.zip",
+      "bytes": 73556,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MSR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MTQ.zip",
+      "bytes": 6809922,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MTQ.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MUS.zip",
+      "bytes": 1699634,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MUS.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MWI.zip",
+      "bytes": 12176306,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MWI.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MYS.zip",
+      "bytes": 6114124,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MYS.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/MYT.zip",
+      "bytes": 297744,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/MYT.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/NAM.zip",
+      "bytes": 3846302,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/NAM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/NCL.zip",
+      "bytes": 9697131,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/NCL.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/NER.zip",
+      "bytes": 978270,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/NER.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/NGA.zip",
+      "bytes": 13396188,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/NGA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/NIC.zip",
+      "bytes": 11900268,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/NIC.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/NIU.zip",
+      "bytes": 94567,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/NIU.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/NLD.zip",
+      "bytes": 248530345,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/NLD.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/NOR.zip",
+      "bytes": 974089186,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/NOR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/NPL.zip",
+      "bytes": 823324,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/NPL.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/NRU.zip",
+      "bytes": 285763,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/NRU.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/NZL.zip",
+      "bytes": 171049206,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/NZL.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/OMN.zip",
+      "bytes": 6874920,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/OMN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/PAK.zip",
+      "bytes": 5015358,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/PAK.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/PAN.zip",
+      "bytes": 3567262,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/PAN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/PCN.zip",
+      "bytes": 41999,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/PCN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/PER.zip",
+      "bytes": 16020377,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/PER.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/PHL.zip",
+      "bytes": 897359376,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/PHL.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/PLW.zip",
+      "bytes": 1115078,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/PLW.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/PNG.zip",
+      "bytes": 10258992,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/PNG.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/POL.zip",
+      "bytes": 38454345,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/POL.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/PRI.zip",
+      "bytes": 59037235,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/PRI.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/PRK.zip",
+      "bytes": 2018070,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/PRK.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/PRT.zip",
+      "bytes": 30552940,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/PRT.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/PRY.zip",
+      "bytes": 19146870,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/PRY.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/PSE.zip",
+      "bytes": 264903,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/PSE.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/PYF.zip",
+      "bytes": 12989553,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/PYF.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/QAT.zip",
+      "bytes": 9393226,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/QAT.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/REU.zip",
+      "bytes": 469684,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/REU.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ROU.zip",
+      "bytes": 478637171,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ROU.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/RUS.zip",
+      "bytes": 80112017,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/RUS.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/RWA.zip",
+      "bytes": 4142796,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/RWA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SAU.zip",
+      "bytes": 9757050,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SAU.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SDN.zip",
+      "bytes": 1851361,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SDN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SEN.zip",
+      "bytes": 6025707,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SEN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SGP.zip",
+      "bytes": 942309,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SGP.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SGS.zip",
+      "bytes": 2677268,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SGS.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SHN.zip",
+      "bytes": 964660,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SHN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SJM.zip",
+      "bytes": 1736277,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SJM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SLB.zip",
+      "bytes": 8041988,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SLB.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SLE.zip",
+      "bytes": 2295678,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SLE.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SLV.zip",
+      "bytes": 990959,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SLV.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SMR.zip",
+      "bytes": 235002,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SMR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SOM.zip",
+      "bytes": 5925091,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SOM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SPM.zip",
+      "bytes": 66884,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SPM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SRB.zip",
+      "bytes": 2909301,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SRB.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SSD.zip",
+      "bytes": 3927662,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SSD.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/STP.zip",
+      "bytes": 150528,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/STP.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SUR.zip",
+      "bytes": 568832,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SUR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SVK.zip",
+      "bytes": 8014619,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SVK.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SVN.zip",
+      "bytes": 10603213,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SVN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SWE.zip",
+      "bytes": 39190625,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SWE.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SWZ.zip",
+      "bytes": 2572226,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SWZ.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SXM.zip",
+      "bytes": 14168,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SXM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SYC.zip",
+      "bytes": 16370126,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SYC.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/SYR.zip",
+      "bytes": 4920596,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/SYR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/TCA.zip",
+      "bytes": 374835,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/TCA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/TCD.zip",
+      "bytes": 1307519,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/TCD.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/TGO.zip",
+      "bytes": 1877380,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/TGO.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/THA.zip",
+      "bytes": 95413167,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/THA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/TJK.zip",
+      "bytes": 914843,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/TJK.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/TKL.zip",
+      "bytes": 110833,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/TKL.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/TKM.zip",
+      "bytes": 780469,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/TKM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/TLS.zip",
+      "bytes": 2871772,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/TLS.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/TON.zip",
+      "bytes": 3619985,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/TON.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/TTO.zip",
+      "bytes": 338885,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/TTO.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/TUN.zip",
+      "bytes": 4336250,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/TUN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/TUR.zip",
+      "bytes": 39492055,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/TUR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/TUV.zip",
+      "bytes": 286638,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/TUV.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/TWN.zip",
+      "bytes": 2109922,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/TWN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/TZA.zip",
+      "bytes": 13228040,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/TZA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/UGA.zip",
+      "bytes": 16915416,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/UGA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/UKR.zip",
+      "bytes": 10766395,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/UKR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/UMI.zip",
+      "bytes": 74482,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/UMI.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/URY.zip",
+      "bytes": 3623739,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/URY.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/USA.zip",
+      "bytes": 2406168190,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/USA.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/UZB.zip",
+      "bytes": 3301228,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/UZB.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/VAT.zip",
+      "bytes": 37316,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/VAT.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/VCT.zip",
+      "bytes": 220717,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/VCT.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/VEN.zip",
+      "bytes": 10007293,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/VEN.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/VGB.zip",
+      "bytes": 179597,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/VGB.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/VIR.zip",
+      "bytes": 347487,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/VIR.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/VNM.zip",
+      "bytes": 17835707,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/VNM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/VUT.zip",
+      "bytes": 3026123,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/VUT.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/WLF.zip",
+      "bytes": 129974,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/WLF.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/WSM.zip",
+      "bytes": 900469,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/WSM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/XKX.zip",
+      "bytes": 518938,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/XKX.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/YEM.zip",
+      "bytes": 10084328,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/YEM.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ZAF.zip",
+      "bytes": 50105984,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ZAF.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ZMB.zip",
+      "bytes": 14804631,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ZMB.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "countries/ZWE.zip",
+      "bytes": 7867979,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ZWE.zip",
+      "media_type": "application/zip",
+      "geometry": "country research geometry, see bundled README"
+    },
+    {
+      "path": "web/global_adm0_2000.geojson",
+      "bytes": 979852,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2000.geojson",
+      "media_type": "application/geo+json",
+      "geometry": "simplified web geometry"
+    },
+    {
+      "path": "web/global_adm0_2010.geojson",
+      "bytes": 980250,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2010.geojson",
+      "media_type": "application/geo+json",
+      "geometry": "simplified web geometry"
+    },
+    {
+      "path": "web/global_adm0_2020.geojson",
+      "bytes": 972543,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2020.geojson",
+      "media_type": "application/geo+json",
+      "geometry": "simplified web geometry"
+    },
+    {
+      "path": "web/global_adm0_2025.geojson",
+      "bytes": 874563,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2025.geojson",
+      "media_type": "application/geo+json",
+      "geometry": "simplified web geometry"
+    },
+    {
+      "path": "web/global_adm1_2000.geojson",
+      "bytes": 8987402,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2000.geojson",
+      "media_type": "application/geo+json",
+      "geometry": "simplified web geometry"
+    },
+    {
+      "path": "web/global_adm1_2010.geojson",
+      "bytes": 13090346,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2010.geojson",
+      "media_type": "application/geo+json",
+      "geometry": "simplified web geometry"
+    },
+    {
+      "path": "web/global_adm1_2020.geojson",
+      "bytes": 6828340,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2020.geojson",
+      "media_type": "application/geo+json",
+      "geometry": "simplified web geometry"
+    },
+    {
+      "path": "web/global_adm1_2025.geojson",
+      "bytes": 162862622,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2025.geojson",
+      "media_type": "application/geo+json",
+      "geometry": "simplified web geometry"
+    },
+    {
+      "path": "web/global_adm2_2025_africa.geojson",
+      "bytes": 3214202,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_africa.geojson",
+      "media_type": "application/geo+json",
+      "geometry": "simplified web geometry"
+    },
+    {
+      "path": "web/global_adm2_2025_asia.geojson",
+      "bytes": 4615264,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_asia.geojson",
+      "media_type": "application/geo+json",
+      "geometry": "simplified web geometry"
+    },
+    {
+      "path": "web/global_adm2_2025_europe.geojson",
+      "bytes": 7412600,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_europe.geojson",
+      "media_type": "application/geo+json",
+      "geometry": "simplified web geometry"
+    },
+    {
+      "path": "web/global_adm2_2025_north_america.geojson",
+      "bytes": 11897946,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_north_america.geojson",
+      "media_type": "application/geo+json",
+      "geometry": "simplified web geometry"
+    },
+    {
+      "path": "web/global_adm2_2025_oceania.geojson",
+      "bytes": 700762,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_oceania.geojson",
+      "media_type": "application/geo+json",
+      "geometry": "simplified web geometry"
+    },
+    {
+      "path": "web/global_adm2_2025_other.geojson",
+      "bytes": 3425,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_other.geojson",
+      "media_type": "application/geo+json",
+      "geometry": "simplified web geometry"
+    },
+    {
+      "path": "web/global_adm2_2025_south_america.geojson",
+      "bytes": 3499331,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_south_america.geojson",
+      "media_type": "application/geo+json",
+      "geometry": "simplified web geometry"
+    },
+    {
+      "path": "pmtiles/map/adm0_2000.pmtiles",
+      "bytes": 22466207,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm0_2000.pmtiles",
+      "media_type": "application/vnd.pmtiles",
+      "geometry": "generalized vector tiles"
+    },
+    {
+      "path": "pmtiles/map/adm0_2010.pmtiles",
+      "bytes": 22510063,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm0_2010.pmtiles",
+      "media_type": "application/vnd.pmtiles",
+      "geometry": "generalized vector tiles"
+    },
+    {
+      "path": "pmtiles/map/adm0_2020.pmtiles",
+      "bytes": 22400287,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm0_2020.pmtiles",
+      "media_type": "application/vnd.pmtiles",
+      "geometry": "generalized vector tiles"
+    },
+    {
+      "path": "pmtiles/map/adm0_2025.pmtiles",
+      "bytes": 4178565,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm0_2025.pmtiles",
+      "media_type": "application/vnd.pmtiles",
+      "geometry": "generalized vector tiles"
+    },
+    {
+      "path": "pmtiles/map/adm0_world.pmtiles",
+      "bytes": 4178565,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm0_world.pmtiles",
+      "media_type": "application/vnd.pmtiles",
+      "geometry": "generalized vector tiles"
+    },
+    {
+      "path": "pmtiles/map/adm1_2000.pmtiles",
+      "bytes": 8842752,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm1_2000.pmtiles",
+      "media_type": "application/vnd.pmtiles",
+      "geometry": "generalized vector tiles"
+    },
+    {
+      "path": "pmtiles/map/adm1_2010.pmtiles",
+      "bytes": 8939635,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm1_2010.pmtiles",
+      "media_type": "application/vnd.pmtiles",
+      "geometry": "generalized vector tiles"
+    },
+    {
+      "path": "pmtiles/map/adm1_2020.pmtiles",
+      "bytes": 8767703,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm1_2020.pmtiles",
+      "media_type": "application/vnd.pmtiles",
+      "geometry": "generalized vector tiles"
+    },
+    {
+      "path": "pmtiles/map/adm1_2025.pmtiles",
+      "bytes": 13258759,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm1_2025.pmtiles",
+      "media_type": "application/vnd.pmtiles",
+      "geometry": "generalized vector tiles"
+    },
+    {
+      "path": "pmtiles/map/adm1_world.pmtiles",
+      "bytes": 13258759,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm1_world.pmtiles",
+      "media_type": "application/vnd.pmtiles",
+      "geometry": "generalized vector tiles"
+    },
+    {
+      "path": "pmtiles/map/adm2_2025_africa.pmtiles",
+      "bytes": 13997359,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_africa.pmtiles",
+      "media_type": "application/vnd.pmtiles",
+      "geometry": "generalized vector tiles"
+    },
+    {
+      "path": "pmtiles/map/adm2_2025_asia.pmtiles",
+      "bytes": 27170422,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_asia.pmtiles",
+      "media_type": "application/vnd.pmtiles",
+      "geometry": "generalized vector tiles"
+    },
+    {
+      "path": "pmtiles/map/adm2_2025_europe.pmtiles",
+      "bytes": 24646206,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_europe.pmtiles",
+      "media_type": "application/vnd.pmtiles",
+      "geometry": "generalized vector tiles"
+    },
+    {
+      "path": "pmtiles/map/adm2_2025_north_america.pmtiles",
+      "bytes": 20429080,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_north_america.pmtiles",
+      "media_type": "application/vnd.pmtiles",
+      "geometry": "generalized vector tiles"
+    },
+    {
+      "path": "pmtiles/map/adm2_2025_oceania.pmtiles",
+      "bytes": 4190277,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_oceania.pmtiles",
+      "media_type": "application/vnd.pmtiles",
+      "geometry": "generalized vector tiles"
+    },
+    {
+      "path": "pmtiles/map/adm2_2025_other.pmtiles",
+      "bytes": 37396,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_other.pmtiles",
+      "media_type": "application/vnd.pmtiles",
+      "geometry": "generalized vector tiles"
+    },
+    {
+      "path": "pmtiles/map/adm2_2025_south_america.pmtiles",
+      "bytes": 21291204,
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_south_america.pmtiles",
+      "media_type": "application/vnd.pmtiles",
+      "geometry": "generalized vector tiles"
+    }
+  ]
+}

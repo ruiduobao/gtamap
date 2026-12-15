@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5 分钟上手 · GTAmap</title><meta name="description" content="&gt; 本页带你从零开始：下载一个国家的数据包 → 用 Python 读出某一年的边界 → 做几个最常用的筛选。
+&gt; 全程只需要 `geopandas` 与 `pandas`，无需注册、无需 API Key。
+
+## 0. 环境准备
+
+```bash
+pip install geopandas pandas pyarrow
+```
+
+- Python ≥ 3.9"><link rel="canonical" href="https://gtamapdata.org/docs/zh/getting-started"><link rel="alternate" hreflang="en" href="https://gtamapdata.org/docs/en/getting-started">
+<link rel="alternate" hreflang="zh-CN" href="https://gtamapdata.org/docs/zh/getting-started">
+<link rel="alternate" hreflang="ja" href="https://gtamapdata.org/docs/ja/getting-started">
+<link rel="alternate" hreflang="fr" href="https://gtamapdata.org/docs/fr/getting-started">
+<link rel="alternate" hreflang="ko" href="https://gtamapdata.org/docs/ko/getting-started">
+<link rel="alternate" hreflang="pt" href="https://gtamapdata.org/docs/pt/getting-started">
+<link rel="alternate" hreflang="de" href="https://gtamapdata.org/docs/de/getting-started">
+<link rel="alternate" hreflang="hi" href="https://gtamapdata.org/docs/hi/getting-started">
+<link rel="alternate" hreflang="es" href="https://gtamapdata.org/docs/es/getting-started"><link rel="alternate" hreflang="x-default" href="https://gtamapdata.org/docs/en/getting-started"><link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="../../assets/css/style.css"><link rel="stylesheet" href="../../assets/css/polish.css?v=20260930-discovery4"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"5 分钟上手","inLanguage":"zh-CN","url":"https://gtamapdata.org/docs/zh/getting-started","dateModified":"2026-09-30","about":{"@id":"https://gtamapdata.org/#dataset"},"publisher":{"@type":"Organization","name":"GTAmap Project","url":"https://gtamapdata.org/"}}</script></head><body><header class="site-header"><div class="container"><a class="site-brand" href="../../index.html">GTAmap</a><nav><a href="../../download.html">数据下载</a> · <a href="../../map.html">地图浏览</a> · <a href="../../docs.html">文档中心</a></nav></div></header><main class="container section"><nav aria-label="Language"><a href="../../docs/en/getting-started.html" lang="en">English</a> · <a href="../../docs/zh/getting-started.html" lang="zh-CN">简体中文</a> · <a href="../../docs/ja/getting-started.html" lang="ja">日本語</a> · <a href="../../docs/fr/getting-started.html" lang="fr">Français</a> · <a href="../../docs/ko/getting-started.html" lang="ko">한국어</a> · <a href="../../docs/pt/getting-started.html" lang="pt">Português</a> · <a href="../../docs/de/getting-started.html" lang="de">Deutsch</a> · <a href="../../docs/hi/getting-started.html" lang="hi">हिन्दी</a> · <a href="../../docs/es/getting-started.html" lang="es">Español</a></nav><nav class="doc-static-links"><ul><li><a href="../../docs/zh/getting-started.html" aria-current="page">5 分钟上手</a></li><li><a href="../../docs/zh/data-format.html">数据格式与字段字典</a></li><li><a href="../../docs/zh/methods.html">方法学摘要</a></li><li><a href="../../docs/zh/attribution.html">引用与许可</a></li><li><a href="../../docs/zh/faq.html">常见问题 FAQ</a></li><li><a href="../../docs/zh/changelog.html">版本演进 Changelog</a></li><li><a href="../../docs/zh/glossary.html">术语表 Glossary</a></li><li><a href="../../docs/zh/cartographic-policy.html">制图标准与边界政策</a></li></ul></nav><article class="prose"><h1 id="5-分钟上手-getting-started">5 分钟上手 / Getting Started</h1>
+<blockquote><p>本页带你从零开始：下载一个国家的数据包 → 用 Python 读出某一年的边界 → 做几个最常用的筛选。<br>全程只需要 <code>geopandas</code> 与 <code>pandas</code>，无需注册、无需 API Key。</p></blockquote>
+<h2 id="0-环境准备">0. 环境准备</h2>
+<div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" type="button" data-copy-target="#mdcode-0" data-i18n="docs.copyCode">复制</button></div><pre><code id="mdcode-0">pip install geopandas pandas pyarrow</code></pre></div>
+<ul><li>Python ≥ 3.9；<code>pyarrow</code> 用于读取 Parquet，<strong>必装</strong>。</li><li>不写代码？用 <a href="https://qgis.org" target="_blank" rel="noopener">QGIS</a>（3.x 及以上）可以直接打开全球锚点年附带的 <code>.gpkg</code> 文件，双击图层即可显示。</li><li>数据格式细节（20 列字段字典、枚举值含义）见 <a href="../../docs/zh/data-format.html">data-format</a>。</li></ul>
+<h2 id="1-下载一个国家包">1. 下载一个国家包</h2>
+<p>进入 <a href="../../download.html#countries">数据下载页</a>，按洲筛选或直接搜索国家名（如&quot;巴西&quot;或 <code>BRA</code>），点击下载 zip。</p>
+<p>解压后的目录结构：</p>
+<div class="code-block"><div class="code-head"><span>text</span><button class="copy-btn" type="button" data-copy-target="#mdcode-1" data-i18n="docs.copyCode">复制</button></div><pre><code id="mdcode-1">BRA/
+├─ BRA_adm0_timeseries.parquet   # 国家面，逐年
+├─ BRA_adm1_timeseries.parquet   # 州级，逐年
+├─ BRA_adm2_timeseries.parquet   # 市级，逐年（18 个年份，2000–2025）
+└─ BRA_events.csv                # 变更事件（3,876 条）</code></pre></div>
+<blockquote><p>只想要&quot;全世界同一年&quot;的快照？改下 <a href="../../download.html#global">全球锚点年包</a>（2000 / 2010 / 2020 / 2025 × ADM0/1/2，共 12 个文件）。</p></blockquote>
+<h2 id="2-三行代码读出某一年的边界">2. 三行代码读出某一年的边界</h2>
+<div class="code-block"><div class="code-head"><span>python</span><button class="copy-btn" type="button" data-copy-target="#mdcode-2" data-i18n="docs.copyCode">复制</button></div><pre><code id="mdcode-2">import geopandas as gpd
+
+bra = gpd.read_parquet(&quot;BRA/BRA_adm2_timeseries.parquet&quot;)
+bra_2010 = bra[bra.snapshot_year == 2010]      # 2010 年的 5,567 个市级边界
+bra_2010.plot()                                 # 画出来看看</code></pre></div>
+<ul><li>每一行 = <strong>某个行政单元在某一年快照的边界</strong>；<code>snapshot_year</code> 是筛选时间的唯一入口。</li><li>坐标系为 WGS84（EPSG:4326），可直接叠加 OSM / 卫星影像。</li><li>同一单元跨年共用同一个 <code>unit_id</code>，所以&quot;追踪一个市 20 年的变化&quot;只需按 <code>unit_id</code> 分组。</li></ul>
+<h2 id="3-常用筛选示例">3. 常用筛选示例</h2>
+<h3 id="31-只要quot真实官方几何quot">3.1 只要&quot;真实官方几何&quot;</h3>
+<p>数据集中约 9% 的要素来自 GADM 锚点替代或回填，严格分析时应剔除：</p>
+<div class="code-block"><div class="code-head"><span>python</span><button class="copy-btn" type="button" data-copy-target="#mdcode-3" data-i18n="docs.copyCode">复制</button></div><pre><code id="mdcode-3">real = bra[bra.geom_origin == &quot;official_actual&quot;]</code></pre></div>
+<p>全球尺度同理：</p>
+<div class="code-block"><div class="code-head"><span>python</span><button class="copy-btn" type="button" data-copy-target="#mdcode-4" data-i18n="docs.copyCode">复制</button></div><pre><code id="mdcode-4">world = gpd.read_parquet(&quot;global/2025/gtamap_adm2_2025.geoparquet&quot;)
+real = world[world.geom_origin == &quot;official_actual&quot;]   # 98.3% 的 ADM2 保留</code></pre></div>
+<h3 id="32-只要高置信度子集">3.2 只要高置信度子集</h3>
+<div class="code-block"><div class="code-head"><span>python</span><button class="copy-btn" type="button" data-copy-target="#mdcode-5" data-i18n="docs.copyCode">复制</button></div><pre><code id="mdcode-5">strict = world[world.conf_grade.isin([&quot;A&quot;, &quot;B&quot;])]</code></pre></div>
+<p>等级含义：A = 官方直采，B = 官方经聚合器/GADM 回退，C = OSM 等社区源，D = 派生推断。详见 <a href="../../docs/zh/data-format.html">data-format</a> 与 <a href="../../docs/zh/methods.html">methods</a>。</p>
+<h3 id="33-追踪某个单元的沿革">3.3 追踪某个单元的沿革</h3>
+<div class="code-block"><div class="code-head"><span>python</span><button class="copy-btn" type="button" data-copy-target="#mdcode-6" data-i18n="docs.copyCode">复制</button></div><pre><code id="mdcode-6"># 找出 2010 年叫 &quot;Acre&quot; 的州，再看它 20 年的面积变化
+u = bra[(bra.level == &quot;ADM1&quot;) &amp; (bra.name == &quot;Acre&quot;)]
+hist = bra[bra.unit_id.isin(u.unit_id)][[&quot;snapshot_year&quot;, &quot;name&quot;, &quot;area_km2&quot;]]
+print(hist.sort_values(&quot;snapshot_year&quot;))</code></pre></div>
+<h3 id="34-列出某国的变更事件">3.4 列出某国的变更事件</h3>
+<div class="code-block"><div class="code-head"><span>python</span><button class="copy-btn" type="button" data-copy-target="#mdcode-7" data-i18n="docs.copyCode">复制</button></div><pre><code id="mdcode-7">import pandas as pd
+
+ev = pd.read_csv(&quot;BRA/BRA_events.csv&quot;)         # 3,876 条
+print(ev[ev.event_type != &quot;boundary_adjustment&quot;].head())
+# 列：event_id / event_type / effective_date / date_precision / date_basis /
+#     detail / source / legal_reference / confidence / from_snapshot / to_snapshot</code></pre></div>
+<h3 id="35-中国的省地县三级20002026">3.5 中国的省—地—县三级（2000–2026）</h3>
+<div class="code-block"><div class="code-head"><span>python</span><button class="copy-btn" type="button" data-copy-target="#mdcode-8" data-i18n="docs.copyCode">复制</button></div><pre><code id="mdcode-8">chn = gpd.read_parquet(&quot;CHN/CHN_adm3_timeseries.parquet&quot;)   # 县级为 ADM3
+chn_2000 = chn[chn.snapshot_year == 2000]      # 2000 年的 2,871 个县级单元</code></pre></div>
+<p>中国包来自 CTAmap v2.1，覆盖 2000–2026 共 27 个年份，是全国少有的逐年县级序列。</p>
+<h2 id="4-下一步">4. 下一步</h2>
+<ul><li><a href="../../docs/zh/data-format.html">数据格式与字段字典</a>：20 列逐列解释 + <code>geom_origin</code> / <code>conf_grade</code> / <code>date_precision</code> 枚举含义</li><li><a href="../../docs/zh/methods.html">方法学摘要</a>：数据从哪来、事件怎么生成、与 GADM / geoBoundaries 的差异</li><li><a href="../../docs/zh/attribution.html">引用与许可</a>：BibTeX / APA / GB/T 7714 模板，商用前必读</li><li><a href="../../docs/zh/faq.html">FAQ</a>：面积对不上、年份缺失等常见问题</li><li>发现错误？请到 <a href="../../feedback.html">反馈页</a> 提交，或直接去 GitHub 提 Issue。</li></ul><h2>5 分钟上手</h2><pre><code>import geopandas as gpd
+gdf = gpd.read_parquet("AFG_adm1_timeseries.parquet")
+print(gdf[["unit_id", "snapshot_year", "name"]].head())</code></pre><p><a href="../../map.html">SHP · GPKG · SVG · GeoJSON</a> · <a href="../../download.html">数据下载</a></p></article></main></body></html>

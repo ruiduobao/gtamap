@@ -1,0 +1,31 @@
+# GTAmap — robots.txt
+# Global multi-year administrative divisions dataset
+
+User-agent: *
+Allow: /
+
+# Keep bulk data payloads and deployment internals out of search results.
+Disallow: /data/
+Disallow: /deploy/
+Disallow: /assets/js/countries.js
+
+# Static localized documentation and machine-readable discovery are crawlable.
+Allow: /docs.html
+Allow: /docs/
+Allow: /catalog.json
+Allow: /dataset.json
+Allow: /llms.txt
+Disallow: /scripts/
+Disallow: /HANDOFF
+
+# Exclude large downloadable data files if they are ever served outside /data/.
+Disallow: /*.parquet$
+Disallow: /*.gpkg$
+Disallow: /*.geoparquet$
+Disallow: /*.zip$
+Disallow: /*.tar.gz$
+
+Sitemap: https://gtamapdata.org/sitemap.xml
+
+# Current public release: GTAmap v1.1 (2026-09-29)
+# Contact and corrections: https://gtamapdata.org/feedback.html
