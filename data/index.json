@@ -1,0 +1,4637 @@
+{
+ "generated": "2026-09-30 04:34",
+ "files": [
+  {
+   "path": "all_events.csv",
+   "bytes": 5946889
+  },
+  {
+   "path": "country_manifest.csv",
+   "bytes": 12034
+  },
+  {
+   "path": "country_zip_contents.json",
+   "bytes": 30157
+  },
+  {
+   "path": "events_summary.csv",
+   "bytes": 1677
+  },
+  {
+   "path": "index.json",
+   "bytes": 138410
+  },
+  {
+   "path": "manifest.csv",
+   "bytes": 110551
+  },
+  {
+   "path": "stats.json",
+   "bytes": 1282
+  },
+  {
+   "path": "countries/ABW.zip",
+   "bytes": 41982
+  },
+  {
+   "path": "countries/AFG.zip",
+   "bytes": 14896473
+  },
+  {
+   "path": "countries/AGO.zip",
+   "bytes": 2163319
+  },
+  {
+   "path": "countries/AIA.zip",
+   "bytes": 110214
+  },
+  {
+   "path": "countries/ALB.zip",
+   "bytes": 1236617
+  },
+  {
+   "path": "countries/AND.zip",
+   "bytes": 153274
+  },
+  {
+   "path": "countries/ARE.zip",
+   "bytes": 3448882
+  },
+  {
+   "path": "countries/ARG.zip",
+   "bytes": 80658668
+  },
+  {
+   "path": "countries/ARM.zip",
+   "bytes": 353330
+  },
+  {
+   "path": "countries/ASM.zip",
+   "bytes": 6478156
+  },
+  {
+   "path": "countries/ATA.zip",
+   "bytes": 10271861
+  },
+  {
+   "path": "countries/ATF.zip",
+   "bytes": 1294231
+  },
+  {
+   "path": "countries/ATG.zip",
+   "bytes": 129445
+  },
+  {
+   "path": "countries/AUS.zip",
+   "bytes": 689506477
+  },
+  {
+   "path": "countries/AUT.zip",
+   "bytes": 1136956882
+  },
+  {
+   "path": "countries/AZE.zip",
+   "bytes": 1417774
+  },
+  {
+   "path": "countries/BDI.zip",
+   "bytes": 26474680
+  },
+  {
+   "path": "countries/BEL.zip",
+   "bytes": 195775095
+  },
+  {
+   "path": "countries/BEN.zip",
+   "bytes": 605406
+  },
+  {
+   "path": "countries/BES.zip",
+   "bytes": 118490
+  },
+  {
+   "path": "countries/BFA.zip",
+   "bytes": 25129434
+  },
+  {
+   "path": "countries/BGD.zip",
+   "bytes": 18974160
+  },
+  {
+   "path": "countries/BGR.zip",
+   "bytes": 8460963
+  },
+  {
+   "path": "countries/BHR.zip",
+   "bytes": 438253
+  },
+  {
+   "path": "countries/BHS.zip",
+   "bytes": 19550099
+  },
+  {
+   "path": "countries/BIH.zip",
+   "bytes": 657277
+  },
+  {
+   "path": "countries/BLM.zip",
+   "bytes": 217571
+  },
+  {
+   "path": "countries/BLR.zip",
+   "bytes": 2082050
+  },
+  {
+   "path": "countries/BLZ.zip",
+   "bytes": 890175
+  },
+  {
+   "path": "countries/BMU.zip",
+   "bytes": 243992
+  },
+  {
+   "path": "countries/BOL.zip",
+   "bytes": 10226943
+  },
+  {
+   "path": "countries/BRA.zip",
+   "bytes": 3082056538
+  },
+  {
+   "path": "countries/BRB.zip",
+   "bytes": 142646
+  },
+  {
+   "path": "countries/BRN.zip",
+   "bytes": 600830
+  },
+  {
+   "path": "countries/BTN.zip",
+   "bytes": 2771566
+  },
+  {
+   "path": "countries/BVT.zip",
+   "bytes": 12910
+  },
+  {
+   "path": "countries/BWA.zip",
+   "bytes": 2273321
+  },
+  {
+   "path": "countries/CAF.zip",
+   "bytes": 2686167
+  },
+  {
+   "path": "countries/CAN.zip",
+   "bytes": 887279642
+  },
+  {
+   "path": "countries/CHE.zip",
+   "bytes": 344748367
+  },
+  {
+   "path": "countries/CHL.zip",
+   "bytes": 676988930
+  },
+  {
+   "path": "countries/CHN.zip",
+   "bytes": 2472040215
+  },
+  {
+   "path": "countries/CIV.zip",
+   "bytes": 3084865
+  },
+  {
+   "path": "countries/CMR.zip",
+   "bytes": 2897714
+  },
+  {
+   "path": "countries/COD.zip",
+   "bytes": 7190818
+  },
+  {
+   "path": "countries/COG.zip",
+   "bytes": 903141
+  },
+  {
+   "path": "countries/COK.zip",
+   "bytes": 294615
+  },
+  {
+   "path": "countries/COL.zip",
+   "bytes": 314067357
+  },
+  {
+   "path": "countries/COM.zip",
+   "bytes": 752425
+  },
+  {
+   "path": "countries/CPV.zip",
+   "bytes": 12990122
+  },
+  {
+   "path": "countries/CRI.zip",
+   "bytes": 37493556
+  },
+  {
+   "path": "countries/CUB.zip",
+   "bytes": 4975813
+  },
+  {
+   "path": "countries/CUW.zip",
+   "bytes": 69834
+  },
+  {
+   "path": "countries/CYM.zip",
+   "bytes": 170387
+  },
+  {
+   "path": "countries/CYP.zip",
+   "bytes": 2798695
+  },
+  {
+   "path": "countries/CZE.zip",
+   "bytes": 19614440
+  },
+  {
+   "path": "countries/DEU.zip",
+   "bytes": 215221814
+  },
+  {
+   "path": "countries/DJI.zip",
+   "bytes": 388391
+  },
+  {
+   "path": "countries/DMA.zip",
+   "bytes": 134393
+  },
+  {
+   "path": "countries/DNK.zip",
+   "bytes": 54785002
+  },
+  {
+   "path": "countries/DOM.zip",
+   "bytes": 10795308
+  },
+  {
+   "path": "countries/DZA.zip",
+   "bytes": 18388534
+  },
+  {
+   "path": "countries/ECU.zip",
+   "bytes": 127806092
+  },
+  {
+   "path": "countries/EGY.zip",
+   "bytes": 13219797
+  },
+  {
+   "path": "countries/ERI.zip",
+   "bytes": 2576676
+  },
+  {
+   "path": "countries/ESH.zip",
+   "bytes": 1019447
+  },
+  {
+   "path": "countries/ESP.zip",
+   "bytes": 30798335
+  },
+  {
+   "path": "countries/EST.zip",
+   "bytes": 166429437
+  },
+  {
+   "path": "countries/ETH.zip",
+   "bytes": 7320527
+  },
+  {
+   "path": "countries/FIN.zip",
+   "bytes": 47032973
+  },
+  {
+   "path": "countries/FJI.zip",
+   "bytes": 6776362
+  },
+  {
+   "path": "countries/FLK.zip",
+   "bytes": 1961105
+  },
+  {
+   "path": "countries/FRA.zip",
+   "bytes": 763183185
+  },
+  {
+   "path": "countries/FRO.zip",
+   "bytes": 545996
+  },
+  {
+   "path": "countries/FSM.zip",
+   "bytes": 959612
+  },
+  {
+   "path": "countries/GAB.zip",
+   "bytes": 984705
+  },
+  {
+   "path": "countries/GBR.zip",
+   "bytes": 143643341
+  },
+  {
+   "path": "countries/GEO.zip",
+   "bytes": 1456383
+  },
+  {
+   "path": "countries/GGY.zip",
+   "bytes": 247793
+  },
+  {
+   "path": "countries/GHA.zip",
+   "bytes": 14451323
+  },
+  {
+   "path": "countries/GIB.zip",
+   "bytes": 31127
+  },
+  {
+   "path": "countries/GIN.zip",
+   "bytes": 1183562
+  },
+  {
+   "path": "countries/GLP.zip",
+   "bytes": 10063219
+  },
+  {
+   "path": "countries/GMB.zip",
+   "bytes": 514488
+  },
+  {
+   "path": "countries/GNB.zip",
+   "bytes": 1082687
+  },
+  {
+   "path": "countries/GNQ.zip",
+   "bytes": 6991363
+  },
+  {
+   "path": "countries/GRC.zip",
+   "bytes": 31063163
+  },
+  {
+   "path": "countries/GRD.zip",
+   "bytes": 134148
+  },
+  {
+   "path": "countries/GRL.zip",
+   "bytes": 20408213
+  },
+  {
+   "path": "countries/GTM.zip",
+   "bytes": 3516245
+  },
+  {
+   "path": "countries/GUF.zip",
+   "bytes": 6031075
+  },
+  {
+   "path": "countries/GUM.zip",
+   "bytes": 7178460
+  },
+  {
+   "path": "countries/GUY.zip",
+   "bytes": 1442515
+  },
+  {
+   "path": "countries/HMD.zip",
+   "bytes": 76533
+  },
+  {
+   "path": "countries/HND.zip",
+   "bytes": 60283644
+  },
+  {
+   "path": "countries/HRV.zip",
+   "bytes": 19307725
+  },
+  {
+   "path": "countries/HTI.zip",
+   "bytes": 1953952
+  },
+  {
+   "path": "countries/HUN.zip",
+   "bytes": 3762732
+  },
+  {
+   "path": "countries/IDN.zip",
+   "bytes": 1278721917
+  },
+  {
+   "path": "countries/IMN.zip",
+   "bytes": 410890
+  },
+  {
+   "path": "countries/IND.zip",
+   "bytes": 188197375
+  },
+  {
+   "path": "countries/IOT.zip",
+   "bytes": 41060
+  },
+  {
+   "path": "countries/IRL.zip",
+   "bytes": 286962165
+  },
+  {
+   "path": "countries/IRN.zip",
+   "bytes": 22515834
+  },
+  {
+   "path": "countries/IRQ.zip",
+   "bytes": 5112671
+  },
+  {
+   "path": "countries/ISL.zip",
+   "bytes": 178108756
+  },
+  {
+   "path": "countries/ISR.zip",
+   "bytes": 299086
+  },
+  {
+   "path": "countries/ITA.zip",
+   "bytes": 108130128
+  },
+  {
+   "path": "countries/JAM.zip",
+   "bytes": 2503782
+  },
+  {
+   "path": "countries/JEY.zip",
+   "bytes": 53543
+  },
+  {
+   "path": "countries/JOR.zip",
+   "bytes": 782872
+  },
+  {
+   "path": "countries/JPN.zip",
+   "bytes": 7351024917
+  },
+  {
+   "path": "countries/KAZ.zip",
+   "bytes": 9458983
+  },
+  {
+   "path": "countries/KEN.zip",
+   "bytes": 16118431
+  },
+  {
+   "path": "countries/KGZ.zip",
+   "bytes": 5506251
+  },
+  {
+   "path": "countries/KHM.zip",
+   "bytes": 8918843
+  },
+  {
+   "path": "countries/KIR.zip",
+   "bytes": 4397019
+  },
+  {
+   "path": "countries/KNA.zip",
+   "bytes": 249445
+  },
+  {
+   "path": "countries/KOR.zip",
+   "bytes": 17833118
+  },
+  {
+   "path": "countries/KWT.zip",
+   "bytes": 993847
+  },
+  {
+   "path": "countries/LAO.zip",
+   "bytes": 5987986
+  },
+  {
+   "path": "countries/LBN.zip",
+   "bytes": 4740919
+  },
+  {
+   "path": "countries/LBR.zip",
+   "bytes": 1460977
+  },
+  {
+   "path": "countries/LBY.zip",
+   "bytes": 5131458
+  },
+  {
+   "path": "countries/LCA.zip",
+   "bytes": 5533101
+  },
+  {
+   "path": "countries/LIE.zip",
+   "bytes": 524542
+  },
+  {
+   "path": "countries/LKA.zip",
+   "bytes": 17671706
+  },
+  {
+   "path": "countries/LSO.zip",
+   "bytes": 3172531
+  },
+  {
+   "path": "countries/LTU.zip",
+   "bytes": 12693895
+  },
+  {
+   "path": "countries/LUX.zip",
+   "bytes": 1795245
+  },
+  {
+   "path": "countries/LVA.zip",
+   "bytes": 7780217
+  },
+  {
+   "path": "countries/MAF.zip",
+   "bytes": 16655
+  },
+  {
+   "path": "countries/MAR.zip",
+   "bytes": 3517159
+  },
+  {
+   "path": "countries/MCO.zip",
+   "bytes": 108217
+  },
+  {
+   "path": "countries/MDA.zip",
+   "bytes": 6610383
+  },
+  {
+   "path": "countries/MDG.zip",
+   "bytes": 16881023
+  },
+  {
+   "path": "countries/MDV.zip",
+   "bytes": 620680
+  },
+  {
+   "path": "countries/MEX.zip",
+   "bytes": 311677663
+  },
+  {
+   "path": "countries/MHL.zip",
+   "bytes": 1667718
+  },
+  {
+   "path": "countries/MKD.zip",
+   "bytes": 1276947
+  },
+  {
+   "path": "countries/MLI.zip",
+   "bytes": 2593538
+  },
+  {
+   "path": "countries/MLT.zip",
+   "bytes": 792189
+  },
+  {
+   "path": "countries/MMR.zip",
+   "bytes": 9176524
+  },
+  {
+   "path": "countries/MNE.zip",
+   "bytes": 621577
+  },
+  {
+   "path": "countries/MNG.zip",
+   "bytes": 5230476
+  },
+  {
+   "path": "countries/MNP.zip",
+   "bytes": 9806809
+  },
+  {
+   "path": "countries/MOZ.zip",
+   "bytes": 14571585
+  },
+  {
+   "path": "countries/MRT.zip",
+   "bytes": 2371217
+  },
+  {
+   "path": "countries/MSR.zip",
+   "bytes": 73556
+  },
+  {
+   "path": "countries/MTQ.zip",
+   "bytes": 6809922
+  },
+  {
+   "path": "countries/MUS.zip",
+   "bytes": 1699634
+  },
+  {
+   "path": "countries/MWI.zip",
+   "bytes": 12176306
+  },
+  {
+   "path": "countries/MYS.zip",
+   "bytes": 6114124
+  },
+  {
+   "path": "countries/MYT.zip",
+   "bytes": 297744
+  },
+  {
+   "path": "countries/NAM.zip",
+   "bytes": 3846302
+  },
+  {
+   "path": "countries/NCL.zip",
+   "bytes": 9697131
+  },
+  {
+   "path": "countries/NER.zip",
+   "bytes": 978270
+  },
+  {
+   "path": "countries/NGA.zip",
+   "bytes": 13396188
+  },
+  {
+   "path": "countries/NIC.zip",
+   "bytes": 11900268
+  },
+  {
+   "path": "countries/NIU.zip",
+   "bytes": 94567
+  },
+  {
+   "path": "countries/NLD.zip",
+   "bytes": 248530345
+  },
+  {
+   "path": "countries/NOR.zip",
+   "bytes": 974089186
+  },
+  {
+   "path": "countries/NPL.zip",
+   "bytes": 823324
+  },
+  {
+   "path": "countries/NRU.zip",
+   "bytes": 285763
+  },
+  {
+   "path": "countries/NZL.zip",
+   "bytes": 171049206
+  },
+  {
+   "path": "countries/OMN.zip",
+   "bytes": 6874920
+  },
+  {
+   "path": "countries/PAK.zip",
+   "bytes": 5015358
+  },
+  {
+   "path": "countries/PAN.zip",
+   "bytes": 3567262
+  },
+  {
+   "path": "countries/PCN.zip",
+   "bytes": 41999
+  },
+  {
+   "path": "countries/PER.zip",
+   "bytes": 16020377
+  },
+  {
+   "path": "countries/PHL.zip",
+   "bytes": 897359376
+  },
+  {
+   "path": "countries/PLW.zip",
+   "bytes": 1115078
+  },
+  {
+   "path": "countries/PNG.zip",
+   "bytes": 10258992
+  },
+  {
+   "path": "countries/POL.zip",
+   "bytes": 38454345
+  },
+  {
+   "path": "countries/PRI.zip",
+   "bytes": 59037235
+  },
+  {
+   "path": "countries/PRK.zip",
+   "bytes": 2018070
+  },
+  {
+   "path": "countries/PRT.zip",
+   "bytes": 30552940
+  },
+  {
+   "path": "countries/PRY.zip",
+   "bytes": 19146870
+  },
+  {
+   "path": "countries/PSE.zip",
+   "bytes": 264903
+  },
+  {
+   "path": "countries/PYF.zip",
+   "bytes": 12989553
+  },
+  {
+   "path": "countries/QAT.zip",
+   "bytes": 9393226
+  },
+  {
+   "path": "countries/REU.zip",
+   "bytes": 469684
+  },
+  {
+   "path": "countries/ROU.zip",
+   "bytes": 478637171
+  },
+  {
+   "path": "countries/RUS.zip",
+   "bytes": 80112017
+  },
+  {
+   "path": "countries/RWA.zip",
+   "bytes": 4142796
+  },
+  {
+   "path": "countries/SAU.zip",
+   "bytes": 9757050
+  },
+  {
+   "path": "countries/SDN.zip",
+   "bytes": 1851361
+  },
+  {
+   "path": "countries/SEN.zip",
+   "bytes": 6025707
+  },
+  {
+   "path": "countries/SGP.zip",
+   "bytes": 942309
+  },
+  {
+   "path": "countries/SGS.zip",
+   "bytes": 2677268
+  },
+  {
+   "path": "countries/SHN.zip",
+   "bytes": 964660
+  },
+  {
+   "path": "countries/SJM.zip",
+   "bytes": 1736277
+  },
+  {
+   "path": "countries/SLB.zip",
+   "bytes": 8041988
+  },
+  {
+   "path": "countries/SLE.zip",
+   "bytes": 2295678
+  },
+  {
+   "path": "countries/SLV.zip",
+   "bytes": 990959
+  },
+  {
+   "path": "countries/SMR.zip",
+   "bytes": 235002
+  },
+  {
+   "path": "countries/SOM.zip",
+   "bytes": 5925091
+  },
+  {
+   "path": "countries/SPM.zip",
+   "bytes": 66884
+  },
+  {
+   "path": "countries/SRB.zip",
+   "bytes": 2909301
+  },
+  {
+   "path": "countries/SSD.zip",
+   "bytes": 3927662
+  },
+  {
+   "path": "countries/STP.zip",
+   "bytes": 150528
+  },
+  {
+   "path": "countries/SUR.zip",
+   "bytes": 568832
+  },
+  {
+   "path": "countries/SVK.zip",
+   "bytes": 8014619
+  },
+  {
+   "path": "countries/SVN.zip",
+   "bytes": 10603213
+  },
+  {
+   "path": "countries/SWE.zip",
+   "bytes": 39190625
+  },
+  {
+   "path": "countries/SWZ.zip",
+   "bytes": 2572226
+  },
+  {
+   "path": "countries/SXM.zip",
+   "bytes": 14168
+  },
+  {
+   "path": "countries/SYC.zip",
+   "bytes": 16370126
+  },
+  {
+   "path": "countries/SYR.zip",
+   "bytes": 4920596
+  },
+  {
+   "path": "countries/TCA.zip",
+   "bytes": 374835
+  },
+  {
+   "path": "countries/TCD.zip",
+   "bytes": 1307519
+  },
+  {
+   "path": "countries/TGO.zip",
+   "bytes": 1877380
+  },
+  {
+   "path": "countries/THA.zip",
+   "bytes": 95413167
+  },
+  {
+   "path": "countries/TJK.zip",
+   "bytes": 914843
+  },
+  {
+   "path": "countries/TKL.zip",
+   "bytes": 110833
+  },
+  {
+   "path": "countries/TKM.zip",
+   "bytes": 780469
+  },
+  {
+   "path": "countries/TLS.zip",
+   "bytes": 2871772
+  },
+  {
+   "path": "countries/TON.zip",
+   "bytes": 3619985
+  },
+  {
+   "path": "countries/TTO.zip",
+   "bytes": 338885
+  },
+  {
+   "path": "countries/TUN.zip",
+   "bytes": 4336250
+  },
+  {
+   "path": "countries/TUR.zip",
+   "bytes": 39492055
+  },
+  {
+   "path": "countries/TUV.zip",
+   "bytes": 286638
+  },
+  {
+   "path": "countries/TWN.zip",
+   "bytes": 2109922
+  },
+  {
+   "path": "countries/TZA.zip",
+   "bytes": 13228040
+  },
+  {
+   "path": "countries/UGA.zip",
+   "bytes": 16915416
+  },
+  {
+   "path": "countries/UKR.zip",
+   "bytes": 10766395
+  },
+  {
+   "path": "countries/UMI.zip",
+   "bytes": 74482
+  },
+  {
+   "path": "countries/URY.zip",
+   "bytes": 3623739
+  },
+  {
+   "path": "countries/USA.zip",
+   "bytes": 2406168190
+  },
+  {
+   "path": "countries/UZB.zip",
+   "bytes": 3301228
+  },
+  {
+   "path": "countries/VAT.zip",
+   "bytes": 37316
+  },
+  {
+   "path": "countries/VCT.zip",
+   "bytes": 220717
+  },
+  {
+   "path": "countries/VEN.zip",
+   "bytes": 10007293
+  },
+  {
+   "path": "countries/VGB.zip",
+   "bytes": 179597
+  },
+  {
+   "path": "countries/VIR.zip",
+   "bytes": 347487
+  },
+  {
+   "path": "countries/VNM.zip",
+   "bytes": 17835707
+  },
+  {
+   "path": "countries/VUT.zip",
+   "bytes": 3026123
+  },
+  {
+   "path": "countries/WLF.zip",
+   "bytes": 129974
+  },
+  {
+   "path": "countries/WSM.zip",
+   "bytes": 900469
+  },
+  {
+   "path": "countries/XKX.zip",
+   "bytes": 518938
+  },
+  {
+   "path": "countries/YEM.zip",
+   "bytes": 10084328
+  },
+  {
+   "path": "countries/ZAF.zip",
+   "bytes": 50105984
+  },
+  {
+   "path": "countries/ZMB.zip",
+   "bytes": 14804631
+  },
+  {
+   "path": "countries/ZWE.zip",
+   "bytes": 7867979
+  },
+  {
+   "path": "pmtiles/index.json",
+   "bytes": 9802
+  },
+  {
+   "path": "web/events_summary.json",
+   "bytes": 5816
+  },
+  {
+   "path": "web/global_adm0_2000.geojson",
+   "bytes": 979852
+  },
+  {
+   "path": "web/global_adm0_2010.geojson",
+   "bytes": 980250
+  },
+  {
+   "path": "web/global_adm0_2020.geojson",
+   "bytes": 972543
+  },
+  {
+   "path": "web/global_adm0_2025.geojson",
+   "bytes": 874563
+  },
+  {
+   "path": "web/global_adm1_2000.geojson",
+   "bytes": 8987402
+  },
+  {
+   "path": "web/global_adm1_2010.geojson",
+   "bytes": 13090346
+  },
+  {
+   "path": "web/global_adm1_2020.geojson",
+   "bytes": 6828340
+  },
+  {
+   "path": "web/global_adm1_2025.geojson",
+   "bytes": 162862622
+  },
+  {
+   "path": "web/global_adm2_2025_africa.geojson",
+   "bytes": 3214202
+  },
+  {
+   "path": "web/global_adm2_2025_asia.geojson",
+   "bytes": 4615264
+  },
+  {
+   "path": "web/global_adm2_2025_europe.geojson",
+   "bytes": 7412600
+  },
+  {
+   "path": "web/global_adm2_2025_north_america.geojson",
+   "bytes": 11897946
+  },
+  {
+   "path": "web/global_adm2_2025_oceania.geojson",
+   "bytes": 700762
+  },
+  {
+   "path": "web/global_adm2_2025_other.geojson",
+   "bytes": 3425
+  },
+  {
+   "path": "web/global_adm2_2025_south_america.geojson",
+   "bytes": 3499331
+  },
+  {
+   "path": "QA_GATE.csv",
+   "bytes": 151312,
+   "sha256": "nan"
+  },
+  {
+   "path": "RELEASE_NOTES.md",
+   "bytes": 9295,
+   "sha256": "nan"
+  },
+  {
+   "path": "countries/coverage_latam2_addendum.csv",
+   "bytes": 1671,
+   "sha256": "nan"
+  },
+  {
+   "path": "countries/ABW/ABW_adm0_timeseries.parquet",
+   "bytes": 41179,
+   "sha256": "ebcdd08388b83dd002807741c343abc2078b08369f6a217a5e2810b817544ac5"
+  },
+  {
+   "path": "countries/AFG/AFG_adm0_timeseries.parquet",
+   "bytes": 887952,
+   "sha256": "4574c9c2eb5f5025d408df30ffd804a2699c8d98c6f1e6a4fead2023c3d7ab10"
+  },
+  {
+   "path": "countries/AFG/AFG_adm1_timeseries.parquet",
+   "bytes": 4225650,
+   "sha256": "e5f949fe1aabf9d6b2de6f5e691f6c400316f0cb9eed7cfb0308cd850c5c0cd4"
+  },
+  {
+   "path": "countries/AFG/AFG_adm2_timeseries.parquet",
+   "bytes": 9780752,
+   "sha256": "a61cfff95a0319b34898dd8daad269b6da43f6e1de7fa4d67919d0a5d1194d5f"
+  },
+  {
+   "path": "countries/AGO/AGO_adm0_timeseries.parquet",
+   "bytes": 372843,
+   "sha256": "6709c483eff4d49f0f8944b6b144e416b2278eae64d3656c1faf1057236fc89c"
+  },
+  {
+   "path": "countries/AGO/AGO_adm1_timeseries.parquet",
+   "bytes": 546406,
+   "sha256": "d691b34df1db42bd5ae64b26d2797bff37f1b30bd50e5ae0f1aa5c5f6b49e75c"
+  },
+  {
+   "path": "countries/AGO/AGO_adm2_timeseries.parquet",
+   "bytes": 1242761,
+   "sha256": "fb9d688aed599fe6df4b1f2789b1cfbdcded25c803ad3e5767aadef172e1f7a2"
+  },
+  {
+   "path": "countries/AIA/AIA_adm0_timeseries.parquet",
+   "bytes": 41953,
+   "sha256": "04b7e9e9624a7ad56f1d22750c6883e659933f8cf632eacffb04b616507982f2"
+  },
+  {
+   "path": "countries/AIA/AIA_adm1_timeseries.parquet",
+   "bytes": 67319,
+   "sha256": "8b37a2bbb4d3518eaed8f2de597013b03d1a83b7ab0344e1ab9f44678be3ea67"
+  },
+  {
+   "path": "countries/ALB/ALB_adm0_timeseries.parquet",
+   "bytes": 223152,
+   "sha256": "04b5138ee60d01ecf39590067c7590a193130488cd2afe93a0b7397748ab2008"
+  },
+  {
+   "path": "countries/ALB/ALB_adm1_timeseries.parquet",
+   "bytes": 401159,
+   "sha256": "6eb12b275e0cc3d85e76eb07557ea0a13150e201a86bddcaaf15c0cd1144194d"
+  },
+  {
+   "path": "countries/ALB/ALB_adm2_timeseries.parquet",
+   "bytes": 611229,
+   "sha256": "af9dd9fc86ae6d1db3dd1b522c0d18eabb0ae0b453b690152aa7777391308021"
+  },
+  {
+   "path": "countries/AND/AND_adm0_timeseries.parquet",
+   "bytes": 54150,
+   "sha256": "64e8c39962ba83979a793e9722bba153c876925f0b713e3d4116642d4426bba8"
+  },
+  {
+   "path": "countries/AND/AND_adm1_timeseries.parquet",
+   "bytes": 98183,
+   "sha256": "72be376b25e758a05c0d6daa7fbaa375a44830509d8aaa5628732f8a613f1fa8"
+  },
+  {
+   "path": "countries/ARE/ARE_adm0_timeseries.parquet",
+   "bytes": 1616184,
+   "sha256": "231b84defa8478788a0c9cf057075cbc9fe63ccb4064d442b9f6d4f039f50165"
+  },
+  {
+   "path": "countries/ARE/ARE_adm1_timeseries.parquet",
+   "bytes": 1817234,
+   "sha256": "3952760725657226bd7f04e5813c0c1406fceb9813bde553978aa2bd3d530a39"
+  },
+  {
+   "path": "countries/ARE/ARE_adm2_timeseries.parquet",
+   "bytes": 13726,
+   "sha256": "2a636e623711eb93e2267611919ea410c9df008186391d63180896e795b80254"
+  },
+  {
+   "path": "countries/ARG/ARG_adm0_timeseries.parquet",
+   "bytes": 15037881,
+   "sha256": "5102c9a33dce193079e3985492f9d9c7a0f2d029222c22aa55bbe889c61ec631"
+  },
+  {
+   "path": "countries/ARG/ARG_adm1_timeseries.parquet",
+   "bytes": 19026786,
+   "sha256": "8b9f279034f7a6250d19b8746303087d483bb1086f6b74a89c57bbeb18f32440"
+  },
+  {
+   "path": "countries/ARG/ARG_adm2_timeseries.parquet",
+   "bytes": 46590112,
+   "sha256": "de0aa664531f2ba3aba89b298433c6027a69c2e91e094f008f63eb5a0af52f59"
+  },
+  {
+   "path": "countries/ARM/ARM_adm0_timeseries.parquet",
+   "bytes": 39866,
+   "sha256": "33e92c9dae6854bc380c52d191fb91da776e247da4de08f27f307b889bcba3f2"
+  },
+  {
+   "path": "countries/ARM/ARM_adm1_timeseries.parquet",
+   "bytes": 107610,
+   "sha256": "f9ebd4eeb9223ed64771b4b8cb5d2cc709ed39ac1b417d957d4d6cea0828a812"
+  },
+  {
+   "path": "countries/ARM/ARM_adm2_timeseries.parquet",
+   "bytes": 204777,
+   "sha256": "daf6dc69446cd10297b963bd2d42cb381129a2d8b316494e0108b9c244c4fe8a"
+  },
+  {
+   "path": "countries/ASM/ASM_adm0_timeseries.parquet",
+   "bytes": 2040321,
+   "sha256": "04488418d464f65798ec7b53f4ee5eeb67a4af8b47b0aa03e3472900f7600a9b"
+  },
+  {
+   "path": "countries/ASM/ASM_adm1_timeseries.parquet",
+   "bytes": 2160991,
+   "sha256": "dd6414858dc58ccd17fddd81118dccc8032e51a8c87a963f50aa36e9456939cb"
+  },
+  {
+   "path": "countries/ASM/ASM_adm2_timeseries.parquet",
+   "bytes": 2275188,
+   "sha256": "98cd3b209368359afcf71aa4c5253556e3d165bb4f12392672fe000ac1c00e7f"
+  },
+  {
+   "path": "countries/ATA/ATA_adm0_timeseries.parquet",
+   "bytes": 10271059,
+   "sha256": "66460227cf89f8c2bb7c4f637fc0c614dac0e5d463d70b5600eba7c8004c3698"
+  },
+  {
+   "path": "countries/ATF/ATF_adm0_timeseries.parquet",
+   "bytes": 645824,
+   "sha256": "7e078d22045016bb3419070f06d16bbc4f185dda6f23ed77109483c003beb791"
+  },
+  {
+   "path": "countries/ATF/ATF_adm1_timeseries.parquet",
+   "bytes": 647465,
+   "sha256": "c16d309fbcf4c91969e3c4a5c0063dacd4221f3026017412f137af9225e30a06"
+  },
+  {
+   "path": "countries/ATG/ATG_adm0_timeseries.parquet",
+   "bytes": 46477,
+   "sha256": "1103eb398cf6af4e2aef5b1051e0b96d140b1d7240ccb690454cbac92001703e"
+  },
+  {
+   "path": "countries/ATG/ATG_adm1_timeseries.parquet",
+   "bytes": 67928,
+   "sha256": "d5fbfe6960a9fb41482d5b790bc180e342fbba484291f9b8de7463c319260b21"
+  },
+  {
+   "path": "countries/ATG/ATG_adm2_timeseries.parquet",
+   "bytes": 13731,
+   "sha256": "8ea866fbacec7ac4cb876c6bcfdf71b71d003db3784902339139f2027f34010a"
+  },
+  {
+   "path": "countries/AUS/AUS_adm0_timeseries.parquet",
+   "bytes": 163316516,
+   "sha256": "6d7cbb84648f5015b70bb0873dadb634d046520f40e2b0fd9044c9c43d0b1459"
+  },
+  {
+   "path": "countries/AUS/AUS_adm1_timeseries.parquet",
+   "bytes": 180982496,
+   "sha256": "4b711449127bd2f17c21c81e4824aa70d00180d84a6b8605c2c11b7cb9716271"
+  },
+  {
+   "path": "countries/AUS/AUS_adm2_timeseries.parquet",
+   "bytes": 345204685,
+   "sha256": "fe343b68e5978ba5acf81bfc39b9cca9b833ff12692b8e7291cef2c43ad86ec6"
+  },
+  {
+   "path": "countries/AUT/AUT_adm0_timeseries.parquet",
+   "bytes": 78684780,
+   "sha256": "d7e766b8c9d28b77a60f3075bf93e9efcc8913cec57a184c50b34423affcf549"
+  },
+  {
+   "path": "countries/AUT/AUT_adm1_timeseries.parquet",
+   "bytes": 125619068,
+   "sha256": "f4666539901422b1557e795389c21ac2f8b426647d589c9afca4fa1b4fe5399e"
+  },
+  {
+   "path": "countries/AUT/AUT_adm2_timeseries.parquet",
+   "bytes": 932640546,
+   "sha256": "c976e5b856701feb5dafe905ab36b86318e34561852e82e5209f609984d6ae57"
+  },
+  {
+   "path": "countries/AZE/AZE_adm0_timeseries.parquet",
+   "bytes": 182096,
+   "sha256": "2bc3b4efbec6beb4433a96cd510c129dcebfa67c98f1f13042ddea85becd8ee4"
+  },
+  {
+   "path": "countries/AZE/AZE_adm1_timeseries.parquet",
+   "bytes": 347859,
+   "sha256": "5f9be6d7e203ed3830fdc44995a7f22ca8fb71acf5770a2d0f4989ba2e16cf18"
+  },
+  {
+   "path": "countries/AZE/AZE_adm2_timeseries.parquet",
+   "bytes": 886740,
+   "sha256": "262d5336bb6007cdd64121572f0b0097d534ce56f4e197a0442b24f9e110b40c"
+  },
+  {
+   "path": "countries/BDI/BDI_adm0_timeseries.parquet",
+   "bytes": 1987542,
+   "sha256": "667309a3856c3b848b1f923d866c22660aba8d01d35fd9178ae9f7e5bdda5f87"
+  },
+  {
+   "path": "countries/BDI/BDI_adm1_timeseries.parquet",
+   "bytes": 7069984,
+   "sha256": "fb55549654b099eaaeb9cabca2218a2ef3d0ae0a2d79646ce0df8f2f487c9c57"
+  },
+  {
+   "path": "countries/BDI/BDI_adm2_timeseries.parquet",
+   "bytes": 17414179,
+   "sha256": "50d06df93ee9ba676070bd776e0e68d44f87d54fc328573f327c538c777676af"
+  },
+  {
+   "path": "countries/BEL/BEL_adm0_timeseries.parquet",
+   "bytes": 8179242,
+   "sha256": "b603ef38363abfa60d56bfc615095e3986ca51804c683c23d2c15e8e3e76929e"
+  },
+  {
+   "path": "countries/BEL/BEL_adm1_timeseries.parquet",
+   "bytes": 14911434,
+   "sha256": "09641a8f14fd299e04fc50f5ac45ca4f5dfc25e7f6cae5db9de6072ecbf15a1f"
+  },
+  {
+   "path": "countries/BEL/BEL_adm2_timeseries.parquet",
+   "bytes": 172681801,
+   "sha256": "e56b0ff5f5a5b84565b5cc8448e4b2be0a5b4d2a1c12a01bb5f65bc375061ba7"
+  },
+  {
+   "path": "countries/BEN/BEN_adm0_timeseries.parquet",
+   "bytes": 115961,
+   "sha256": "093ec34a116e41bc7451c5a82da7f07457f37843307bfa6015b3f19c8bb27610"
+  },
+  {
+   "path": "countries/BEN/BEN_adm1_timeseries.parquet",
+   "bytes": 166369,
+   "sha256": "60344cac18d50c7d4790852d03bc991615400962f1fdde0d541ac6f692151e6e"
+  },
+  {
+   "path": "countries/BEN/BEN_adm2_timeseries.parquet",
+   "bytes": 321766,
+   "sha256": "ea3c2ad0d0501abf3a6a866afded4bd6db75a4f432626dad21fe5aa2dfe61ead"
+  },
+  {
+   "path": "countries/BES/BES_adm0_timeseries.parquet",
+   "bytes": 58431,
+   "sha256": "4f174511c41ab689e0ec87d4acc41b6cd2739bb47e0271b72d971429763cabf3"
+  },
+  {
+   "path": "countries/BES/BES_adm1_timeseries.parquet",
+   "bytes": 59119,
+   "sha256": "ea21a56fa135f6002e64193ca62965fff0231156484a298f703963684ed1fd12"
+  },
+  {
+   "path": "countries/BFA/BFA_adm0_timeseries.parquet",
+   "bytes": 1234965,
+   "sha256": "2490f567aa45fa8d51cb7f0630251df7811d8c6d8f7be761c9140aa0881ff83b"
+  },
+  {
+   "path": "countries/BFA/BFA_adm1_timeseries.parquet",
+   "bytes": 8486313,
+   "sha256": "6398305c2080ce3411a5983e5511be3a39629e6e572b6b40f22cd3e3040ba6c5"
+  },
+  {
+   "path": "countries/BFA/BFA_adm2_timeseries.parquet",
+   "bytes": 15405953,
+   "sha256": "7545ada4839b36a4f8bed705033f91e437f6cc9e64a89cca7e6d4c34cb83824c"
+  },
+  {
+   "path": "countries/BGD/BGD_adm0_timeseries.parquet",
+   "bytes": 2130353,
+   "sha256": "2684b917afc0212f42ea7c13211e62887d74fa1490ba834fbd1fb656a4c4f7c9"
+  },
+  {
+   "path": "countries/BGD/BGD_adm1_timeseries.parquet",
+   "bytes": 4829814,
+   "sha256": "b985ffa1b6fe4d41de01cdef9a07c3b0c2dd25eba1028a6aedd0ba996da07e06"
+  },
+  {
+   "path": "countries/BGD/BGD_adm2_timeseries.parquet",
+   "bytes": 12012682,
+   "sha256": "c462b523887304f5ddead61231b622c1e7572af89ff86a5d89f702a771b08fd6"
+  },
+  {
+   "path": "countries/BGR/BGR_adm0_timeseries.parquet",
+   "bytes": 1138475,
+   "sha256": "c8680c71c103476ed6e82e14975432d33b7aca1da0f53e390a09615cdc831558"
+  },
+  {
+   "path": "countries/BGR/BGR_adm1_timeseries.parquet",
+   "bytes": 2729891,
+   "sha256": "e08fae95e249c2fa32e2da9253b176f87830b221fd9bf3475c6eb1db90b02222"
+  },
+  {
+   "path": "countries/BGR/BGR_adm2_timeseries.parquet",
+   "bytes": 4591284,
+   "sha256": "00e252fd2d714664d8fc0eb76dbedeede77b8957617b9aeb1baee894ee81383a"
+  },
+  {
+   "path": "countries/BHR/BHR_adm0_timeseries.parquet",
+   "bytes": 177376,
+   "sha256": "40162de7e0c9508525ae398513cf017bcb8a65db42f7f0c32583492e0eda0307"
+  },
+  {
+   "path": "countries/BHR/BHR_adm1_timeseries.parquet",
+   "bytes": 245220,
+   "sha256": "09f3408bcec10319f3bae12710ff3ed39d70465c6034d0e2ec7f539245ee5c98"
+  },
+  {
+   "path": "countries/BHR/BHR_adm2_timeseries.parquet",
+   "bytes": 13726,
+   "sha256": "2a636e623711eb93e2267611919ea410c9df008186391d63180896e795b80254"
+  },
+  {
+   "path": "countries/BHS/BHS_adm0_timeseries.parquet",
+   "bytes": 6467592,
+   "sha256": "0d966445fd156ee47ae750c50cb30820b5c82094e3519e2226f2607fc2b004bf"
+  },
+  {
+   "path": "countries/BHS/BHS_adm1_timeseries.parquet",
+   "bytes": 6544985,
+   "sha256": "db057c12827c203359249ad9857d6164dc487adf14075f7224bc5f105fb1d6dc"
+  },
+  {
+   "path": "countries/BHS/BHS_adm2_timeseries.parquet",
+   "bytes": 6536211,
+   "sha256": "986d08603425101df5a8411b8bf0aab5c05ba9589fa5cf25bafc991ee41af233"
+  },
+  {
+   "path": "countries/BIH/BIH_adm0_timeseries.parquet",
+   "bytes": 76191,
+   "sha256": "e83479462e54509ee84d7533cd2489e88e502b3fb45efc2e55717a8007b6305e"
+  },
+  {
+   "path": "countries/BIH/BIH_adm1_timeseries.parquet",
+   "bytes": 220449,
+   "sha256": "4e06979dbee1d112efa55447c7584e924ac4a438ec93fc1f1cdc44db4559435c"
+  },
+  {
+   "path": "countries/BIH/BIH_adm2_timeseries.parquet",
+   "bytes": 359560,
+   "sha256": "e0a1458a38c4c833406fc6d659101f2ead935c148ae0c555c9942215f14e3444"
+  },
+  {
+   "path": "countries/BLM/BLM_adm0_timeseries.parquet",
+   "bytes": 46348,
+   "sha256": "e302cdb0fbadc99236a81a92027df65aa65cd963a103950a03bd419c8bc4983e"
+  },
+  {
+   "path": "countries/BLM/BLM_adm1_timeseries.parquet",
+   "bytes": 37333,
+   "sha256": "0cac6cd70e015ff1d19496c5b9da1e8c26e91e6c6dae2d10804c3c759e296e61"
+  },
+  {
+   "path": "countries/BLM/BLM_adm2_timeseries.parquet",
+   "bytes": 132817,
+   "sha256": "e6b292394e21638cebb817bf24f98fcf7969a18858c2b10ef8587ddf7228be2b"
+  },
+  {
+   "path": "countries/BLR/BLR_adm0_timeseries.parquet",
+   "bytes": 235963,
+   "sha256": "3c2ed24062def8bd18c484c3d2d181bbb3118359d6d3cbad88fd662b0bc34dfc"
+  },
+  {
+   "path": "countries/BLR/BLR_adm1_timeseries.parquet",
+   "bytes": 450243,
+   "sha256": "04f7405dcf4ca92358b6e9ef7f4bfb1af10a813976c3d05cd4ad69c77ff511a6"
+  },
+  {
+   "path": "countries/BLR/BLR_adm2_timeseries.parquet",
+   "bytes": 1394766,
+   "sha256": "56117c33eda718d0d176bda6d2f26764bfbfb692f7a8cea634368712312abc22"
+  },
+  {
+   "path": "countries/BLZ/BLZ_adm0_timeseries.parquet",
+   "bytes": 237722,
+   "sha256": "04c9b6677cd049c095759b924eb76759bd0a8a34bb669b6110d819f545222bdd"
+  },
+  {
+   "path": "countries/BLZ/BLZ_adm1_timeseries.parquet",
+   "bytes": 252625,
+   "sha256": "13ca71c1bd83f44b138e6d90bcce2e6bf46881e48fedd0a5361bba0434f4cc49"
+  },
+  {
+   "path": "countries/BLZ/BLZ_adm2_timeseries.parquet",
+   "bytes": 398519,
+   "sha256": "8dc90c9d149cdf09a6ec4e72c2afa796f0f0577225c1d1390f4ee243e93e2c16"
+  },
+  {
+   "path": "countries/BMU/BMU_adm0_timeseries.parquet",
+   "bytes": 63560,
+   "sha256": "52fcbf809c30a2fdea69019fc4732d0a565d33eddd0df0f423312a73f2948865"
+  },
+  {
+   "path": "countries/BMU/BMU_adm1_timeseries.parquet",
+   "bytes": 179492,
+   "sha256": "ce36d87b80b532c21a0c5900b39bfd012671a40f266eb32d463b78b6f855b6c0"
+  },
+  {
+   "path": "countries/BOL/BOL_adm0_timeseries.parquet",
+   "bytes": 855790,
+   "sha256": "aedb356d8877caff80f7ec65855ed29fc26942afce05ffd5e62cb5e1e25b56a2"
+  },
+  {
+   "path": "countries/BOL/BOL_adm1_timeseries.parquet",
+   "bytes": 2536711,
+   "sha256": "b34cf44b6108632e6461ea6641ce387991c0b85d23606076226448220983bd34"
+  },
+  {
+   "path": "countries/BOL/BOL_adm2_timeseries.parquet",
+   "bytes": 6833131,
+   "sha256": "4644911e590b2fc85d511106e491f3e06f9b55aa7ca61ce8b6242ad481fa1359"
+  },
+  {
+   "path": "countries/BRA/BRA_adm0_timeseries.parquet",
+   "bytes": 88386695,
+   "sha256": "c2e180d874dfd769a9807977e8c9f3304c04057d2c6c25207e49c60f2d68e0d4"
+  },
+  {
+   "path": "countries/BRA/BRA_adm1_timeseries.parquet",
+   "bytes": 183950386,
+   "sha256": "c22b32d1da2aa2b3a8f8dd69ba65dfd54b24f46bd7e997d3d23070267785535b"
+  },
+  {
+   "path": "countries/BRA/BRA_adm2_timeseries.parquet",
+   "bytes": 2809718246,
+   "sha256": "d89c16a3c4dd76ee241de4505ae52ca5d153504f55a50e7eadcd5df281c4cc3b"
+  },
+  {
+   "path": "countries/BRB/BRB_adm0_timeseries.parquet",
+   "bytes": 32776,
+   "sha256": "1c4111227d097fae511dc221e842372253291e4a1fb4e2af617a5ea1c942f9cf"
+  },
+  {
+   "path": "countries/BRB/BRB_adm1_timeseries.parquet",
+   "bytes": 94831,
+   "sha256": "2713b1d57053abd7582e5b44571eb6bbe142a845f89b1fdf7d203633a30bdb90"
+  },
+  {
+   "path": "countries/BRB/BRB_adm2_timeseries.parquet",
+   "bytes": 13731,
+   "sha256": "8ea866fbacec7ac4cb876c6bcfdf71b71d003db3784902339139f2027f34010a"
+  },
+  {
+   "path": "countries/BRN/BRN_adm0_timeseries.parquet",
+   "bytes": 108941,
+   "sha256": "f0f51489acbf9df02e8b0f11a1c1785efbb8ad39f1819cd7ea51da18bbe149c0"
+  },
+  {
+   "path": "countries/BRN/BRN_adm1_timeseries.parquet",
+   "bytes": 142372,
+   "sha256": "6110f6e7a1f96ea228e71c1b4e92fd1dc3b059717a674d44690f394d9b79261b"
+  },
+  {
+   "path": "countries/BRN/BRN_adm2_timeseries.parquet",
+   "bytes": 348439,
+   "sha256": "4cc45711c669cef65ed6e93487b46502108ae76af56811b178c3fda5df994700"
+  },
+  {
+   "path": "countries/BTN/BTN_adm0_timeseries.parquet",
+   "bytes": 75758,
+   "sha256": "8729d0d3db56354bfcff71a98c9367f254c31c98fec3e2755294aad8448bf494"
+  },
+  {
+   "path": "countries/BTN/BTN_adm1_timeseries.parquet",
+   "bytes": 625527,
+   "sha256": "06d30154d9edc4ebe34c69402b255894fd3aa0ad963caea78a722a658fe0b7c0"
+  },
+  {
+   "path": "countries/BTN/BTN_adm2_timeseries.parquet",
+   "bytes": 2068971,
+   "sha256": "cdf29e91b32d5b1f1eab40a2487b54c7fbf3fc857da1f1ed7505e1388c45aab0"
+  },
+  {
+   "path": "countries/BVT/BVT_adm0_timeseries.parquet",
+   "bytes": 12107,
+   "sha256": "8daa88387cb4a37f82cbdadbb092d38b3dbd70acd5eb2cf65999f94d6eed4953"
+  },
+  {
+   "path": "countries/BWA/BWA_adm0_timeseries.parquet",
+   "bytes": 689739,
+   "sha256": "115459962cf062b5faa2122a35de199e5cc579f31c842777684f81093ae69d71"
+  },
+  {
+   "path": "countries/BWA/BWA_adm1_timeseries.parquet",
+   "bytes": 795628,
+   "sha256": "209bda77c958faed6202b37f68c6806a514fc1e9570a9a821d2e4f87aefc7d9f"
+  },
+  {
+   "path": "countries/BWA/BWA_adm2_timeseries.parquet",
+   "bytes": 786643,
+   "sha256": "a626bcc5bd882e81f4ce7b07d438924678e9c44829a7323db8dee65399490db0"
+  },
+  {
+   "path": "countries/CAF/CAF_adm0_timeseries.parquet",
+   "bytes": 259872,
+   "sha256": "10fb06af2cd682d9c210582362696b904661ab5452a12abc81ef97fe0431d197"
+  },
+  {
+   "path": "countries/CAF/CAF_adm1_timeseries.parquet",
+   "bytes": 758101,
+   "sha256": "cda13f98b1532fcf7876bbb8e339f74f26d746dd0ea03b2182d3d2948c772270"
+  },
+  {
+   "path": "countries/CAF/CAF_adm2_timeseries.parquet",
+   "bytes": 1665816,
+   "sha256": "82a860998bdc83d05981f0269f6d2b4e0558dcc147091532f6b33d270eed212b"
+  },
+  {
+   "path": "countries/CAN/CAN_adm0_timeseries.parquet",
+   "bytes": 321085083,
+   "sha256": "3442a9d5a3e093745199bddbaf119484ec6f353be24b461aed11f2c8def8e333"
+  },
+  {
+   "path": "countries/CAN/CAN_adm1_timeseries.parquet",
+   "bytes": 253180141,
+   "sha256": "895cbd64007f37dc7e4e241ccf282d315711dceac272a6c187d44ff61c5400da"
+  },
+  {
+   "path": "countries/CAN/CAN_adm2_timeseries.parquet",
+   "bytes": 313013336,
+   "sha256": "936a09954c68ce2d95b22da3c7aa426a975d205b06d02928bac3c6e34d40d965"
+  },
+  {
+   "path": "countries/CHE/CHE_adm0_timeseries.parquet",
+   "bytes": 10245650,
+   "sha256": "b27c669d6f25916ae07e1737a8243867fe76c33180393393a013398b952dff43"
+  },
+  {
+   "path": "countries/CHE/CHE_adm1_timeseries.parquet",
+   "bytes": 38891120,
+   "sha256": "2afc447db57c5dce3c064227193dc5bbb10286d726771a8f699de2ab24336111"
+  },
+  {
+   "path": "countries/CHE/CHE_adm2_timeseries.parquet",
+   "bytes": 295603310,
+   "sha256": "3a6f16647c921516d8dfeabe1d58d454e3aefe873fab3fc3c0aaabd05581e87c"
+  },
+  {
+   "path": "countries/CHL/CHL_adm0_timeseries.parquet",
+   "bytes": 212998409,
+   "sha256": "f7a792a1dfc1c9908b41aeb2e4c2c5f51e1dfc0bcb18fb9f3202ebed851ae1f7"
+  },
+  {
+   "path": "countries/CHL/CHL_adm1_timeseries.parquet",
+   "bytes": 217840725,
+   "sha256": "6d728b7bffa53f25cb23018cdced1f4fd2044d8200f66d99fedaa6167c5f709b"
+  },
+  {
+   "path": "countries/CHL/CHL_adm2_timeseries.parquet",
+   "bytes": 246146962,
+   "sha256": "5e2d38584fdc502691dcad084538198c43fbb658bda83e8168af52dc6a1dfcf7"
+  },
+  {
+   "path": "countries/CHN/CHN_adm0_timeseries.parquet",
+   "bytes": 68082560,
+   "sha256": "8441357389b2f4be04620ea7006175843f23d8c4341a567f152e75b9ec8d8204"
+  },
+  {
+   "path": "countries/CHN/CHN_adm1_timeseries.parquet",
+   "bytes": 266509532,
+   "sha256": "801ce44806b1d61adb54a96e6f38afe3f3ceff7b665e17624f87ddc31d95261f"
+  },
+  {
+   "path": "countries/CHN/CHN_adm2_timeseries.parquet",
+   "bytes": 672526308,
+   "sha256": "e72c80cf2fe12a538d12b1e4955a4686d940d402cccfe4affbdfa088bc1f4be6"
+  },
+  {
+   "path": "countries/CHN/CHN_adm3_timeseries.parquet",
+   "bytes": 1464791446,
+   "sha256": "b591db5e08f2be4938b77e0de25a346b621ea3f5a8014360f2e23137585ed3a5"
+  },
+  {
+   "path": "countries/CHN/CHN_south_china_sea_claim_line.gpkg",
+   "bytes": 106496,
+   "sha256": "nan"
+  },
+  {
+   "path": "countries/CIV/CIV_adm0_timeseries.parquet",
+   "bytes": 216588,
+   "sha256": "59205c58732848bf9f17ab7ae3d6db3b6dcecd19292b277e459bdb43f0efe4d0"
+  },
+  {
+   "path": "countries/CIV/CIV_adm1_timeseries.parquet",
+   "bytes": 1187564,
+   "sha256": "e55149d7cfec7e20b24d87f04d2ca42bac73abe2a37eb7e5d647cf64a066922e"
+  },
+  {
+   "path": "countries/CIV/CIV_adm2_timeseries.parquet",
+   "bytes": 1679400,
+   "sha256": "05e9811131bbbcd7e45cc8ea68e0f3837c8f999df3b6b5d618e928970ac58b90"
+  },
+  {
+   "path": "countries/CMR/CMR_adm0_timeseries.parquet",
+   "bytes": 439391,
+   "sha256": "a58038f5d714dca65da5a20bef366e3737dc1366753c5fd65013afb6de3a9f58"
+  },
+  {
+   "path": "countries/CMR/CMR_adm1_timeseries.parquet",
+   "bytes": 836520,
+   "sha256": "902d34d7b537f6a291323c0c892daa827c6e2dd83f95b0c65810e0c660d11563"
+  },
+  {
+   "path": "countries/CMR/CMR_adm2_timeseries.parquet",
+   "bytes": 1620493,
+   "sha256": "414a9b2c0612c2c635ab6293e13b23a489713591c03e8f03f18513c18543dd97"
+  },
+  {
+   "path": "countries/COD/COD_adm0_timeseries.parquet",
+   "bytes": 672926,
+   "sha256": "6c80f624bcb4d8191a3b679fe12074c228678e76818cdd4d98bd6d16ba22b402"
+  },
+  {
+   "path": "countries/COD/COD_adm1_timeseries.parquet",
+   "bytes": 2377546,
+   "sha256": "4b400f47021d9fba3b442aff4c8d2290aaf7091d613de56ae4798d29500cac18"
+  },
+  {
+   "path": "countries/COD/COD_adm2_timeseries.parquet",
+   "bytes": 4139267,
+   "sha256": "89dbbc39ec7f1e7913c5267b29d70e0326a5c27ae6c07dc2073419b614600dea"
+  },
+  {
+   "path": "countries/COG/COG_adm0_timeseries.parquet",
+   "bytes": 123905,
+   "sha256": "0f9bc69f04d811068fd027ea8d24e8f3e871a2f782a015bc957a6433b1330c41"
+  },
+  {
+   "path": "countries/COG/COG_adm1_timeseries.parquet",
+   "bytes": 253779,
+   "sha256": "dacc4144047c4901e5637a6c8ca43be62f79acf63288545b17931035607713bb"
+  },
+  {
+   "path": "countries/COG/COG_adm2_timeseries.parquet",
+   "bytes": 524147,
+   "sha256": "aa389d6267bec56e1e3a75ad0c5c10f3b6b2c7ebc576c540f22c0917e0f13415"
+  },
+  {
+   "path": "countries/COK/COK_adm0_timeseries.parquet",
+   "bytes": 161107,
+   "sha256": "fc3894806a16aac55d35ab72ece004c52bd90ea74df8f095069983275cbff109"
+  },
+  {
+   "path": "countries/COK/COK_adm1_timeseries.parquet",
+   "bytes": 132566,
+   "sha256": "9d80d60556ed6b62fdb5b1e0d11b5ebfb1a6d4107a51a1a27488c8fc4bebd7c6"
+  },
+  {
+   "path": "countries/COL/COL_adm0_timeseries.parquet",
+   "bytes": 11949801,
+   "sha256": "6c6d921d8e3bae76e6676b43d3f87cbad103e95de2a331b620731603a2184c53"
+  },
+  {
+   "path": "countries/COL/COL_adm1_timeseries.parquet",
+   "bytes": 44562527,
+   "sha256": "760a1e0f777d9c74412d36f9ba76613a228067cbcb42e3a8ceb056e6e6ede00f"
+  },
+  {
+   "path": "countries/COL/COL_adm2_timeseries.parquet",
+   "bytes": 257551949,
+   "sha256": "dde9a9484ac60c37e8b796aab20cacffff4ae71b381bb3e331a4222f6171ed80"
+  },
+  {
+   "path": "countries/COM/COM_adm0_timeseries.parquet",
+   "bytes": 238202,
+   "sha256": "fbe0e7118a76e06a2a6fe09746c0a6ae4bfd747ff57bd403b4df0b98a530939f"
+  },
+  {
+   "path": "countries/COM/COM_adm1_timeseries.parquet",
+   "bytes": 238835,
+   "sha256": "3c4e4e135eb4602d1fd2ffb5f2fbf4f1f1464fd1f133af867e83a97b053b5595"
+  },
+  {
+   "path": "countries/COM/COM_adm2_timeseries.parquet",
+   "bytes": 274078,
+   "sha256": "992ad68703d2856691d49191eafd011d7f2aa7e9ee310e480374a3bf8dceca06"
+  },
+  {
+   "path": "countries/CPV/CPV_adm0_timeseries.parquet",
+   "bytes": 3861443,
+   "sha256": "8488d5ff560faf68ba6df18065e79ddcc07039d27e0191a698d5f300e445a99f"
+  },
+  {
+   "path": "countries/CPV/CPV_adm1_timeseries.parquet",
+   "bytes": 4456833,
+   "sha256": "1bbaa3d3840f9dd43ff09f9f104d3096368643690a94c3876a997280d806dc7c"
+  },
+  {
+   "path": "countries/CPV/CPV_adm2_timeseries.parquet",
+   "bytes": 4670233,
+   "sha256": "c1c72deeadab1bf3a13581d8cba42dcdf7f3851fae735bab9df850cb93aaa981"
+  },
+  {
+   "path": "countries/CRI/CRI_adm0_timeseries.parquet",
+   "bytes": 8035632,
+   "sha256": "6aa3f5f9075939ece3f5ef72819c0165aff1d76a6ef17751984aa894437ffa91"
+  },
+  {
+   "path": "countries/CRI/CRI_adm1_timeseries.parquet",
+   "bytes": 10784294,
+   "sha256": "c4d9129d04d385ab3535ca2a4ffe06ad12aeecd5105390025842ddfb66cf7421"
+  },
+  {
+   "path": "countries/CRI/CRI_adm2_timeseries.parquet",
+   "bytes": 18672318,
+   "sha256": "654643a09a44e0b7118e3aab2bf9ef6bde3ab9975ba316bacd5fbf7a8d209957"
+  },
+  {
+   "path": "countries/CUB/CUB_adm0_timeseries.parquet",
+   "bytes": 1481062,
+   "sha256": "87818fa4dd250c254cd7520c87b808b81ed80e6faed22307ab20a3cf1fb6170e"
+  },
+  {
+   "path": "countries/CUB/CUB_adm1_timeseries.parquet",
+   "bytes": 1584235,
+   "sha256": "7ab531781e5c59faa3bd4cc2055e10302bcb21676a45067105dec6efec29fb85"
+  },
+  {
+   "path": "countries/CUB/CUB_adm2_timeseries.parquet",
+   "bytes": 1897215,
+   "sha256": "96d1a1baf9a7fdee15813041829bda80db1ff2c341254d4d9b6d08f5c8ab936f"
+  },
+  {
+   "path": "countries/CUW/CUW_adm0_timeseries.parquet",
+   "bytes": 69030,
+   "sha256": "0c2bbe4d25da24a7a73777fa6f7a9ec9710ac8541b10ff3b53cda76eb796a676"
+  },
+  {
+   "path": "countries/CYM/CYM_adm0_timeseries.parquet",
+   "bytes": 68055,
+   "sha256": "03856ef6794654084bc8de3cf6b46f29b588ffbbf43aca61489d17a6f59ead5c"
+  },
+  {
+   "path": "countries/CYM/CYM_adm1_timeseries.parquet",
+   "bytes": 101391,
+   "sha256": "003d15a7c19024f065a09758201af7666a98e86d510683b13bf4f75dab0b7c2f"
+  },
+  {
+   "path": "countries/CYP/CYP_adm0_timeseries.parquet",
+   "bytes": 146253,
+   "sha256": "f0d267d1252e0847e8eea57b71ec2672f14fc9f07c6aafad67baefd4b0800aaa"
+  },
+  {
+   "path": "countries/CYP/CYP_adm1_timeseries.parquet",
+   "bytes": 290809,
+   "sha256": "c888a470613b3a88096a37f23c9cbd3f54a8441167bba37e493a071bb612bfca"
+  },
+  {
+   "path": "countries/CYP/CYP_adm2_timeseries.parquet",
+   "bytes": 2360553,
+   "sha256": "462b8c2e3a7378565e0989c369b25fd82a1dcfff67d826acd53d79266b76f6b8"
+  },
+  {
+   "path": "countries/CZE/CZE_adm0_timeseries.parquet",
+   "bytes": 1928426,
+   "sha256": "4b15511e1d187116c6e8d0a33832d91f67278f54f7ddb230372201e9a474caeb"
+  },
+  {
+   "path": "countries/CZE/CZE_adm1_timeseries.parquet",
+   "bytes": 5692165,
+   "sha256": "b523886bebc5f86e7916556ebe246c3800351e86a05ca57232fc5d4a1b8eadd8"
+  },
+  {
+   "path": "countries/CZE/CZE_adm2_timeseries.parquet",
+   "bytes": 11992771,
+   "sha256": "f5ce7881d5cd4d7bff6c2a3c2cc987e068bfd5c15e2b84ab493f31a5740e044a"
+  },
+  {
+   "path": "countries/DEU/DEU_adm0_timeseries.parquet",
+   "bytes": 17538764,
+   "sha256": "1ad30c89e9d94d3e719289042efe9d623ef939fb4ab0a105f8338ba9ebf0f62b"
+  },
+  {
+   "path": "countries/DEU/DEU_adm1_timeseries.parquet",
+   "bytes": 41094683,
+   "sha256": "c60662b990d87978c415ba30e7060b1d14741324bd887b34064b84037bc44b11"
+  },
+  {
+   "path": "countries/DEU/DEU_adm2_timeseries.parquet",
+   "bytes": 156582548,
+   "sha256": "1751bddc770682b6fd4fe6486ffd18f213f7f531f628417838a958325699baf0"
+  },
+  {
+   "path": "countries/DJI/DJI_adm0_timeseries.parquet",
+   "bytes": 108230,
+   "sha256": "2953836eaa39989c798a729dacb923044819f0c1ec0ebf1d6cbd276ac7d6182d"
+  },
+  {
+   "path": "countries/DJI/DJI_adm1_timeseries.parquet",
+   "bytes": 128636,
+   "sha256": "48d14f81b906a182c586c7fe66cedccc88aa3704633f2fc810b51c4d9f580ed6"
+  },
+  {
+   "path": "countries/DJI/DJI_adm2_timeseries.parquet",
+   "bytes": 150214,
+   "sha256": "4133677122ee8983a4529c1ccf82a13d77a8121c463620d0fb514ff3305adf77"
+  },
+  {
+   "path": "countries/DMA/DMA_adm0_timeseries.parquet",
+   "bytes": 38627,
+   "sha256": "c588a67c5ab3e3205f48d8bde664f4045f2b4cadd9eaca0e3da8248618261b99"
+  },
+  {
+   "path": "countries/DMA/DMA_adm1_timeseries.parquet",
+   "bytes": 80728,
+   "sha256": "062a980e10a0bac48773d2173931f61f214fe06fa074ef0cbba769a4378e7c77"
+  },
+  {
+   "path": "countries/DMA/DMA_adm2_timeseries.parquet",
+   "bytes": 13731,
+   "sha256": "8ea866fbacec7ac4cb876c6bcfdf71b71d003db3784902339139f2027f34010a"
+  },
+  {
+   "path": "countries/DNK/DNK_adm0_timeseries.parquet",
+   "bytes": 15581372,
+   "sha256": "c8f539d2641a9011e35a15029193aca8d9447b4a4b6a3d90be889d9430a9e104"
+  },
+  {
+   "path": "countries/DNK/DNK_adm1_timeseries.parquet",
+   "bytes": 16150778,
+   "sha256": "03a370d89aa1759335dbf5ed2d9b0423f0578f8d21d1702c739a930a18ef8823"
+  },
+  {
+   "path": "countries/DNK/DNK_adm2_timeseries.parquet",
+   "bytes": 23047855,
+   "sha256": "56317150d4b880afcd0318653fd7c00ebd89a97d778de1ebe6c97b6b8f507688"
+  },
+  {
+   "path": "countries/DOM/DOM_adm0_timeseries.parquet",
+   "bytes": 1034905,
+   "sha256": "3ad3abfabf381bf88a9bba06ae191a4be2a7800b419b0c8c4243ce65ff1f6ff9"
+  },
+  {
+   "path": "countries/DOM/DOM_adm1_timeseries.parquet",
+   "bytes": 3244620,
+   "sha256": "569e5533f06be26e84fed6bae35393744c1ae9db2938d284b85d07f84de3e752"
+  },
+  {
+   "path": "countries/DOM/DOM_adm2_timeseries.parquet",
+   "bytes": 6514472,
+   "sha256": "a3fc79242fc796e9a5d3a4c106c1558e8c5a620fabd8ae022e9c19e614c260c0"
+  },
+  {
+   "path": "countries/DZA/DZA_adm0_timeseries.parquet",
+   "bytes": 514144,
+   "sha256": "4dd822b42bd54cfabaf6f64ac384cbd77356220a4e047499a0b1ce5bcce07385"
+  },
+  {
+   "path": "countries/DZA/DZA_adm1_timeseries.parquet",
+   "bytes": 3228856,
+   "sha256": "ed70bcdbe1f32f4499bc40c8c779b34306005474622b4a93d588c7d86b2184ed"
+  },
+  {
+   "path": "countries/DZA/DZA_adm2_timeseries.parquet",
+   "bytes": 14644453,
+   "sha256": "a3ac598b337337a98f3e05bbc9fd7ff53e0671775a584ccc354e1b8b62ef5bde"
+  },
+  {
+   "path": "countries/ECU/ECU_adm0_timeseries.parquet",
+   "bytes": 3748916,
+   "sha256": "93fade4c0deb3c466c425a589ce59e7d046d7623c1c13de6b3ff964f88d76384"
+  },
+  {
+   "path": "countries/ECU/ECU_adm1_timeseries.parquet",
+   "bytes": 29744851,
+   "sha256": "c5911cedd52e60c6d88993d373e38876ae274dc412f3747a110108e0351cc204"
+  },
+  {
+   "path": "countries/ECU/ECU_adm2_timeseries.parquet",
+   "bytes": 94311015,
+   "sha256": "c272b10c3615928e05171d9b25edd7e483ce422d2163a45dd626e59cf3a8cb1e"
+  },
+  {
+   "path": "countries/EGY/EGY_adm0_timeseries.parquet",
+   "bytes": 2780613,
+   "sha256": "740c600a0e28a3ea9f56e585fbe0dd6e885361f4a11395bb5b1c1129c21bece2"
+  },
+  {
+   "path": "countries/EGY/EGY_adm1_timeseries.parquet",
+   "bytes": 3275028,
+   "sha256": "86f65945c9977d27de9500314874998bffc117f34aa01d4dbddecf07ed53d13f"
+  },
+  {
+   "path": "countries/EGY/EGY_adm2_timeseries.parquet",
+   "bytes": 7162843,
+   "sha256": "4dbee026cdee82732589ee317ffe523892dcaa28ff63cd9eebf161303723bbc8"
+  },
+  {
+   "path": "countries/ERI/ERI_adm0_timeseries.parquet",
+   "bytes": 428543,
+   "sha256": "a7b294f349f3113a88515da6f9b6c755c5aefd10f34a69911d7d2b1572aba77d"
+  },
+  {
+   "path": "countries/ERI/ERI_adm1_timeseries.parquet",
+   "bytes": 574178,
+   "sha256": "9cdfd580392598b569982007291d925928d38dbc7838c1df33f244c410efdd17"
+  },
+  {
+   "path": "countries/ERI/ERI_adm2_timeseries.parquet",
+   "bytes": 1572643,
+   "sha256": "97ceebcc75bae378bf564c82b54350fa5a4a443aa5345bd75fc7183edf251387"
+  },
+  {
+   "path": "countries/ESH/ESH_adm0_timeseries.parquet",
+   "bytes": 190562,
+   "sha256": "5909eba33eec703397236594a2767f90058bacec3af014d247232ce11c1d7bc7"
+  },
+  {
+   "path": "countries/ESH/ESH_adm1_timeseries.parquet",
+   "bytes": 248371,
+   "sha256": "38c64c655312e56d1ac473a8e6ea0f258730f51786d3f8727bf0d7a00b78245f"
+  },
+  {
+   "path": "countries/ESH/ESH_adm2_timeseries.parquet",
+   "bytes": 579434,
+   "sha256": "28b5355d4ffccbf3b760b68bd560f114cb358c898ae412d1d61f084d8960bd38"
+  },
+  {
+   "path": "countries/ESP/ESP_adm0_timeseries.parquet",
+   "bytes": 8524850,
+   "sha256": "34f2823bdc050641308d58720e6b329f1a2f4f59b642a36d5675734f31fe5a5d"
+  },
+  {
+   "path": "countries/ESP/ESP_adm1_timeseries.parquet",
+   "bytes": 10308269,
+   "sha256": "6331af4d00f0cdba2f4cf852961f0d7c259c7640b34429b5f32d53a29291d1cb"
+  },
+  {
+   "path": "countries/ESP/ESP_adm2_timeseries.parquet",
+   "bytes": 11963236,
+   "sha256": "75604cfec94b3d919fd1abd0abb1d60ada55164d1384018d04c874eea6e3a28d"
+  },
+  {
+   "path": "countries/EST/EST_adm0_timeseries.parquet",
+   "bytes": 44620315,
+   "sha256": "fdfef373baa57e2e672180796bbae58e2dd4de473cb12024a392ff24ad546788"
+  },
+  {
+   "path": "countries/EST/EST_adm1_timeseries.parquet",
+   "bytes": 45941792,
+   "sha256": "615744744d1bf334560a64791c8de0322eb9dcb81a6258b9fb6afd6c71837960"
+  },
+  {
+   "path": "countries/EST/EST_adm2_timeseries.parquet",
+   "bytes": 75856058,
+   "sha256": "74104c68baeb738b480a51e5fa4149714709791bcf524eb8d55662be4eead32a"
+  },
+  {
+   "path": "countries/ETH/ETH_adm0_timeseries.parquet",
+   "bytes": 593622,
+   "sha256": "eb6b97c2c66094636c6c3934a9c3467466790d2635ba6d3bc033af578d681ed7"
+  },
+  {
+   "path": "countries/ETH/ETH_adm1_timeseries.parquet",
+   "bytes": 1533845,
+   "sha256": "ea0433511fefaef7e116277fd0945625a8e65967e4c61e43bef9956320218194"
+  },
+  {
+   "path": "countries/ETH/ETH_adm2_timeseries.parquet",
+   "bytes": 5187795,
+   "sha256": "8c5990522a2347b3ea164587ed4d3d21c8a8d063c8a7398ffed715c525f68e76"
+  },
+  {
+   "path": "countries/FIN/FIN_adm0_timeseries.parquet",
+   "bytes": 10533232,
+   "sha256": "b203ff42f3e780d6e203ee2027fa65b6bfc2887d3b7c0b6c766e926cc77915a3"
+  },
+  {
+   "path": "countries/FIN/FIN_adm1_timeseries.parquet",
+   "bytes": 12028321,
+   "sha256": "1896767215ab6e475a96aaf4b86ef4d5b28823e0dd6ccab71adb950654b2e509"
+  },
+  {
+   "path": "countries/FIN/FIN_adm2_timeseries.parquet",
+   "bytes": 24468874,
+   "sha256": "c93bd04f1f0e3d9ddb8ea6e52cfdea62204cbc01714ea0d579145b6fa32a054d"
+  },
+  {
+   "path": "countries/FJI/FJI_adm0_timeseries.parquet",
+   "bytes": 1827458,
+   "sha256": "3cbac399a472e726d65bb01a98af1d888d8b0697875f5286b0463b7013639e2b"
+  },
+  {
+   "path": "countries/FJI/FJI_adm1_timeseries.parquet",
+   "bytes": 2157915,
+   "sha256": "705e129d8c9ee70ab12305e8712ff14c268d915eab54013dba15539d3df12923"
+  },
+  {
+   "path": "countries/FJI/FJI_adm2_timeseries.parquet",
+   "bytes": 2789913,
+   "sha256": "64e0c435daf9737d36a3bb798998ef527ec1c98e77ae08be5d712254f77d7b02"
+  },
+  {
+   "path": "countries/FLK/FLK_adm0_timeseries.parquet",
+   "bytes": 1960302,
+   "sha256": "9bdde79c96716b9e00ba5659533233615fedc06d09429de8035535fa4b4be64f"
+  },
+  {
+   "path": "countries/FRA/FRA_adm0_timeseries.parquet",
+   "bytes": 166079921,
+   "sha256": "a53990257f5bd4a8ca1115eeec8f53770daf423f0bb884a06c2f6bd34a3d36b7"
+  },
+  {
+   "path": "countries/FRA/FRA_adm1_timeseries.parquet",
+   "bytes": 234128298,
+   "sha256": "a5b2dea9c8f83dc1782838c2390da3c48cc2c2aae3f52d86b62e6787f2f3f00a"
+  },
+  {
+   "path": "countries/FRA/FRA_adm2_timeseries.parquet",
+   "bytes": 362886306,
+   "sha256": "616efff503e0a4db61a0275c446c9ea02369fcb5b4ee84aaa74890d72f306865"
+  },
+  {
+   "path": "countries/FRO/FRO_adm0_timeseries.parquet",
+   "bytes": 113767,
+   "sha256": "69ca93a030b6b1efc1b4885d0f156e26692f67e0b18d1cfbe4bcc18020d1ce93"
+  },
+  {
+   "path": "countries/FRO/FRO_adm1_timeseries.parquet",
+   "bytes": 141086,
+   "sha256": "5141445af48010650c4ca9561d7b58e876a7ee152aa8bee3f357ae1db1374ba2"
+  },
+  {
+   "path": "countries/FRO/FRO_adm2_timeseries.parquet",
+   "bytes": 290065,
+   "sha256": "c9c8b1130f03fa0c55d69b1cf3d0180a15c192c9766859e90d943065e6fea059"
+  },
+  {
+   "path": "countries/FSM/FSM_adm0_timeseries.parquet",
+   "bytes": 315078,
+   "sha256": "bc5cf923afab38e931b0b5db6b6984b1ca5726fdec0e335dfcaca4a6cc9a21f3"
+  },
+  {
+   "path": "countries/FSM/FSM_adm1_timeseries.parquet",
+   "bytes": 287818,
+   "sha256": "4dcc43098f7aa9ffbb74d22dbed5bab4f7f9f9195699a254087647b1e1ea12d0"
+  },
+  {
+   "path": "countries/FSM/FSM_adm2_timeseries.parquet",
+   "bytes": 355406,
+   "sha256": "ebfe9c29168d545cb93d40bcfb1bf1e058d7b8bf86e53587f7a62a09be6bb8d7"
+  },
+  {
+   "path": "countries/GAB/GAB_adm0_timeseries.parquet",
+   "bytes": 306622,
+   "sha256": "49f94771c4d5e4e0199aa8c2d419966075c029f12ca2e314443fd0de5cac1506"
+  },
+  {
+   "path": "countries/GAB/GAB_adm1_timeseries.parquet",
+   "bytes": 390991,
+   "sha256": "6958f80ddcb6ebed47bea1a4935d0bdb1f4bae628ffefda5e3a31434112c914f"
+  },
+  {
+   "path": "countries/GAB/GAB_adm2_timeseries.parquet",
+   "bytes": 285782,
+   "sha256": "89e40f94fb64fbb216e5f29df4b91689becb72813ef1926dcfeb29845eba5edd"
+  },
+  {
+   "path": "countries/GBR/GBR_adm0_timeseries.parquet",
+   "bytes": 34369376,
+   "sha256": "da6c190f64809431bb573001ff7afd08ec4fce5d347f96d157d47e83b6971f26"
+  },
+  {
+   "path": "countries/GBR/GBR_adm1_timeseries.parquet",
+   "bytes": 35137627,
+   "sha256": "c38f510a830e35d9cf7d2637e18262d0987d01a7a550f0e9dbd744b070d0d4c2"
+  },
+  {
+   "path": "countries/GBR/GBR_adm2_timeseries.parquet",
+   "bytes": 74133391,
+   "sha256": "db87965c2ef31104e6733b79c5ce8caeeddbadc3d1089334c386321947b5aa70"
+  },
+  {
+   "path": "countries/GEO/GEO_adm0_timeseries.parquet",
+   "bytes": 205947,
+   "sha256": "34d9d1af8619e44feaefadd9de6044548b23056c8b6492272a8fffabdd45c912"
+  },
+  {
+   "path": "countries/GEO/GEO_adm1_timeseries.parquet",
+   "bytes": 441664,
+   "sha256": "d6ae1ee4e67eb26c877b5968bdcc03bc2a01821122efe14df1b5001e5f32a160"
+  },
+  {
+   "path": "countries/GEO/GEO_adm2_timeseries.parquet",
+   "bytes": 807693,
+   "sha256": "fcbf07b3f35ed9efcd3328b834a3ed77889b3e12f180549c0b910efbd20b8ff6"
+  },
+  {
+   "path": "countries/GGY/GGY_adm0_timeseries.parquet",
+   "bytes": 63217,
+   "sha256": "b64fe762bc544d17bde1bd8596b3dee1ed31ee8deef9adadb61f4cdf18bc686b"
+  },
+  {
+   "path": "countries/GGY/GGY_adm1_timeseries.parquet",
+   "bytes": 183635,
+   "sha256": "7e50812746c2ad77701f87bf3af6f5fd339e0b9353b2e64a24837a9a42cbc1d8"
+  },
+  {
+   "path": "countries/GHA/GHA_adm0_timeseries.parquet",
+   "bytes": 665757,
+   "sha256": "ecc47cc9f85557d54d931fb10886b60595fe1687baeae28cf32206882629a049"
+  },
+  {
+   "path": "countries/GHA/GHA_adm1_timeseries.parquet",
+   "bytes": 3367834,
+   "sha256": "3494f3529f0a5daa8883362f159e9c4dcb01a6bf7bc1241ff994c2fb2fe4a006"
+  },
+  {
+   "path": "countries/GHA/GHA_adm2_timeseries.parquet",
+   "bytes": 10416653,
+   "sha256": "08535ef74935fa2dfb50530c1953a4b546dcf8d8b8e685dc23a63a85951b018f"
+  },
+  {
+   "path": "countries/GIB/GIB_adm0_timeseries.parquet",
+   "bytes": 30324,
+   "sha256": "7fcf11be4983c665db8af04437639b110860334c6f7c871a91ab272080b0fc57"
+  },
+  {
+   "path": "countries/GIN/GIN_adm0_timeseries.parquet",
+   "bytes": 314701,
+   "sha256": "91e815aa64c21f060b4e5b4be7d93dcd172b2948bb6b0535598add5f36d6f5cc"
+  },
+  {
+   "path": "countries/GIN/GIN_adm1_timeseries.parquet",
+   "bytes": 382945,
+   "sha256": "76e67edd8ae98602df497a98f08d01f7ab89db7a3dfa768be9b4ecdb90efb135"
+  },
+  {
+   "path": "countries/GIN/GIN_adm2_timeseries.parquet",
+   "bytes": 484604,
+   "sha256": "189772339491456e0411168bcc805beb8b1dd68b4df9ba4cf0955150a4619ce1"
+  },
+  {
+   "path": "countries/GLP/GLP_adm0_timeseries.parquet",
+   "bytes": 2974090,
+   "sha256": "c6f89ede176c88cde14d2727c8f2177813729121dcf92c41d7a4e9bc01e6d631"
+  },
+  {
+   "path": "countries/GLP/GLP_adm1_timeseries.parquet",
+   "bytes": 2974620,
+   "sha256": "78a6aa9e9cf1da70e43894ec3a4587e446911db59479cb2474dc0a49828ddff4"
+  },
+  {
+   "path": "countries/GLP/GLP_adm2_timeseries.parquet",
+   "bytes": 4113199,
+   "sha256": "58d9e6ad21bec9e01d8325d2463a81cf8272b09094fc1b61b4540838d01524d6"
+  },
+  {
+   "path": "countries/GMB/GMB_adm0_timeseries.parquet",
+   "bytes": 62882,
+   "sha256": "ea7c8311eb84f0ddc2ae0df32f3af1c444af9c3e03c6305c1d1589495a037ad3"
+  },
+  {
+   "path": "countries/GMB/GMB_adm1_timeseries.parquet",
+   "bytes": 132096,
+   "sha256": "73beb4809ca9198a9aba9898ed52a6b423e96982232224bd4ed97c5170abddfe"
+  },
+  {
+   "path": "countries/GMB/GMB_adm2_timeseries.parquet",
+   "bytes": 318199,
+   "sha256": "8e34760998d554c8f7d2246a92392e35435ccbc42fe6df46052f3191da0299d8"
+  },
+  {
+   "path": "countries/GNB/GNB_adm0_timeseries.parquet",
+   "bytes": 400131,
+   "sha256": "a128323468512cb84668bcb165d5af9d7ebebcc11c6193c3e5da4875bb7d5bcf"
+  },
+  {
+   "path": "countries/GNB/GNB_adm1_timeseries.parquet",
+   "bytes": 448529,
+   "sha256": "4190bbb79ff47eaedcd4cb007b601ee28a9301416b3ef466a93a8808fed4f2e1"
+  },
+  {
+   "path": "countries/GNB/GNB_adm2_timeseries.parquet",
+   "bytes": 232718,
+   "sha256": "400d6bd24e0b086d82ecd974b67e6ebca376a22700c303d2223a6bb2ba905f20"
+  },
+  {
+   "path": "countries/GNQ/GNQ_adm0_timeseries.parquet",
+   "bytes": 99290,
+   "sha256": "b10dc0bf2882063f34cf50345db6a08f1b1ae7590d0c76fecc01e3b7a1880d1d"
+  },
+  {
+   "path": "countries/GNQ/GNQ_adm1_timeseries.parquet",
+   "bytes": 2132161,
+   "sha256": "ee32ff67240b19dc904efe0e7fb1a43cb53ab4701ddbe6f8202d26142f902e87"
+  },
+  {
+   "path": "countries/GNQ/GNQ_adm2_timeseries.parquet",
+   "bytes": 4758601,
+   "sha256": "2e76433dfd1b7dc4c7512a7f032fec517468f0afea07da1353d3438b7c610844"
+  },
+  {
+   "path": "countries/GRC/GRC_adm0_timeseries.parquet",
+   "bytes": 9543047,
+   "sha256": "08f1fcb0b7309bbd2309d89287d0cacafb11d669ad5b2e3f5117c0112417c04a"
+  },
+  {
+   "path": "countries/GRC/GRC_adm1_timeseries.parquet",
+   "bytes": 10049365,
+   "sha256": "cb62690ac01fbfd3742595fcc1579b92ae40c0aa413a160f6a683ef0c09f7328"
+  },
+  {
+   "path": "countries/GRC/GRC_adm2_timeseries.parquet",
+   "bytes": 11469440,
+   "sha256": "8b6ba23447146387312156ab160debb2cdefb3fcf684fb7a6141ad89f4479f99"
+  },
+  {
+   "path": "countries/GRD/GRD_adm0_timeseries.parquet",
+   "bytes": 47402,
+   "sha256": "07170f9f11f99f1031e9c46f4bb370ee30e057adbfa63f9c3241b3dc1558cb6e"
+  },
+  {
+   "path": "countries/GRD/GRD_adm1_timeseries.parquet",
+   "bytes": 71706,
+   "sha256": "48b8484919ce0a7d65306e5641e7e2f00937d8c6e6487b27a19b8484f695c9d9"
+  },
+  {
+   "path": "countries/GRD/GRD_adm2_timeseries.parquet",
+   "bytes": 13731,
+   "sha256": "8ea866fbacec7ac4cb876c6bcfdf71b71d003db3784902339139f2027f34010a"
+  },
+  {
+   "path": "countries/GRL/GRL_adm0_timeseries.parquet",
+   "bytes": 10285964,
+   "sha256": "d72183daca6b86b4eda54b372b2a3862facdf8da7407ec3bfe7371f4a5b1b073"
+  },
+  {
+   "path": "countries/GRL/GRL_adm1_timeseries.parquet",
+   "bytes": 10121310,
+   "sha256": "1f3fa84500dd22d158bc848a5a495a42dccb1e932066647bedb38bba72987c94"
+  },
+  {
+   "path": "countries/GTM/GTM_adm0_timeseries.parquet",
+   "bytes": 193072,
+   "sha256": "607590ce348342ed22e1ee4c22c6f9a7f3c7ebc67639c4d401a6fb0b4b5db5d1"
+  },
+  {
+   "path": "countries/GTM/GTM_adm1_timeseries.parquet",
+   "bytes": 758396,
+   "sha256": "5d2b3718ca02d85438df88593833c26ea6ba79148b8499f52ef52c906522be38"
+  },
+  {
+   "path": "countries/GTM/GTM_adm2_timeseries.parquet",
+   "bytes": 2563465,
+   "sha256": "92b8c02abaf209c0b0eed8e8920220bb1b694ed104ee948f644fc42bdcb69bc7"
+  },
+  {
+   "path": "countries/GUF/GUF_adm0_timeseries.parquet",
+   "bytes": 1067137,
+   "sha256": "1cc304fa7c675131893bfe193081130be43e2b50dc7aaed1559eb20c5f8022df"
+  },
+  {
+   "path": "countries/GUF/GUF_adm1_timeseries.parquet",
+   "bytes": 1447438,
+   "sha256": "2dda61d4fcbefb89eb5a4b6e62e1e74872ff7cdc1b3561473bb177956d6076c2"
+  },
+  {
+   "path": "countries/GUF/GUF_adm2_timeseries.parquet",
+   "bytes": 3515189,
+   "sha256": "719f9dfc1d4f31cb55b075862e86e8dd1d732fa17a2e8cfdbdf8f8f401bdf315"
+  },
+  {
+   "path": "countries/GUM/GUM_adm0_timeseries.parquet",
+   "bytes": 1839306,
+   "sha256": "19cd4444bd2ec05e4540025086458370f29288ee51b2900b7792df71b9df4909"
+  },
+  {
+   "path": "countries/GUM/GUM_adm1_timeseries.parquet",
+   "bytes": 2818112,
+   "sha256": "bbeac1edc2b3eb55754a58e16db29ff133a4d2dde2999e8949e42c1bead5af7a"
+  },
+  {
+   "path": "countries/GUM/GUM_adm2_timeseries.parquet",
+   "bytes": 2519250,
+   "sha256": "d327429c4bd3f62017333bd256cfdbd10a4ed4247fa22dfafe0b5ed31b2cf382"
+  },
+  {
+   "path": "countries/GUY/GUY_adm0_timeseries.parquet",
+   "bytes": 331390,
+   "sha256": "810fb9963132e665489e0b33e248afcba13222037f2283af04caecb6d0c4c202"
+  },
+  {
+   "path": "countries/GUY/GUY_adm1_timeseries.parquet",
+   "bytes": 911909,
+   "sha256": "4a074b0cc08d113062af43589bf83caf39affd5f0bd75a825274c79be2d0fe70"
+  },
+  {
+   "path": "countries/GUY/GUY_adm2_timeseries.parquet",
+   "bytes": 197905,
+   "sha256": "be67bad681441cf1b9ea24a5e0e2a1daed48ccad9a226da43b83226a7c5ca0b6"
+  },
+  {
+   "path": "countries/HMD/HMD_adm0_timeseries.parquet",
+   "bytes": 75730,
+   "sha256": "4dd4ecb36396e0cab884845145fd4500e9987091a901894c39d9c0c2465109a0"
+  },
+  {
+   "path": "countries/HND/HND_adm0_timeseries.parquet",
+   "bytes": 10049868,
+   "sha256": "c1cfb63a918552bbe6ee1acf23592da74fd6651098d57b3075d091a9e77999e1"
+  },
+  {
+   "path": "countries/HND/HND_adm1_timeseries.parquet",
+   "bytes": 15542025,
+   "sha256": "82301f4f81ff04e1879e7d61970dbf440e6472b87fb57b06a89631bbafd5f4eb"
+  },
+  {
+   "path": "countries/HND/HND_adm2_timeseries.parquet",
+   "bytes": 34690440,
+   "sha256": "b02a3ce3a2a6faf1831cff313b8751eeaf86080ee700c5406279297832c2776c"
+  },
+  {
+   "path": "countries/HRV/HRV_adm0_timeseries.parquet",
+   "bytes": 5759726,
+   "sha256": "97efafc2fcf5b3b06dc8fdfca9e385df4350113a7adeaa540b451c49b06b7b59"
+  },
+  {
+   "path": "countries/HRV/HRV_adm1_timeseries.parquet",
+   "bytes": 6652828,
+   "sha256": "f6afccc2d43e72a8c59ff2aa91b1f6e4065f0bc75cb431b0c000fd0194630d28"
+  },
+  {
+   "path": "countries/HRV/HRV_adm2_timeseries.parquet",
+   "bytes": 6892101,
+   "sha256": "00503e0bc73b06f34352cc3fac748de8ffe79011bd23649b700e4cb9a0f5fe99"
+  },
+  {
+   "path": "countries/HTI/HTI_adm0_timeseries.parquet",
+   "bytes": 342191,
+   "sha256": "76cea489d8864d8ef25cdcd25abb5eac220d16e87e1b8a4a7e5e08a8d0586b9a"
+  },
+  {
+   "path": "countries/HTI/HTI_adm1_timeseries.parquet",
+   "bytes": 498637,
+   "sha256": "f5d56dda46321c1763b45c787fabe8254563bc03aa81f9c7d5ab8b0f201fe13a"
+  },
+  {
+   "path": "countries/HTI/HTI_adm2_timeseries.parquet",
+   "bytes": 1111814,
+   "sha256": "6acefc69c597e9408c4e21cabd698eaecca1f8048fe7c9eac189ccf53f34a053"
+  },
+  {
+   "path": "countries/HUN/HUN_adm0_timeseries.parquet",
+   "bytes": 422037,
+   "sha256": "fe60932e724f46a221e85d88075911a0cc6490c6802988a5070bfd8b548eb1b8"
+  },
+  {
+   "path": "countries/HUN/HUN_adm1_timeseries.parquet",
+   "bytes": 1057223,
+   "sha256": "fa5ab59112357c07fc280700d6dd8a4b531962032c66414a3a48abd5887c8460"
+  },
+  {
+   "path": "countries/HUN/HUN_adm2_timeseries.parquet",
+   "bytes": 2282391,
+   "sha256": "da1f2a7ca221c289c4366bef98946ac37530197e6c33e73be1d3199f3a5ade92"
+  },
+  {
+   "path": "countries/IDN/IDN_adm0_timeseries.parquet",
+   "bytes": 382487475,
+   "sha256": "fc8f69be3797a1c6bf6162e78e17af3c1ee1ee16b6ba01d238e9276db798330e"
+  },
+  {
+   "path": "countries/IDN/IDN_adm1_timeseries.parquet",
+   "bytes": 401385596,
+   "sha256": "0aa1c94c90ad1a3dcc2b7c705747d5749f80187209ebad615b4e16cc51b2f000"
+  },
+  {
+   "path": "countries/IDN/IDN_adm2_timeseries.parquet",
+   "bytes": 494845625,
+   "sha256": "b5506d9ad38ad4590a3165f32d2793d13491eb12b127f96a7a4aa444ba3a67dc"
+  },
+  {
+   "path": "countries/IMN/IMN_adm0_timeseries.parquet",
+   "bytes": 66253,
+   "sha256": "48b5851e7375ae31ac67b1251dc6e20de9cdf7111242d5647c03a04de6f28719"
+  },
+  {
+   "path": "countries/IMN/IMN_adm1_timeseries.parquet",
+   "bytes": 236591,
+   "sha256": "6ce4c30f138eb1d9320a9ec0380371e8837108d0997b557b5c1afde7ce58c16d"
+  },
+  {
+   "path": "countries/IMN/IMN_adm2_timeseries.parquet",
+   "bytes": 106968,
+   "sha256": "bcc9a3914defaac6fac56243e09a6dd51301cddd9487f7aab40c0f9746ce4075"
+  },
+  {
+   "path": "countries/IND/IND_adm0_timeseries.parquet",
+   "bytes": 15696871,
+   "sha256": "330e1685c99cdafbe6ed0161da4b735ad098a5c51804c50d92176a1b0626c917"
+  },
+  {
+   "path": "countries/IND/IND_adm1_timeseries.parquet",
+   "bytes": 41690646,
+   "sha256": "5dc3ef81b5ac99b186eda00802ab1da9b399a023d48454e450b4e8d7c6971603"
+  },
+  {
+   "path": "countries/IND/IND_adm2_timeseries.parquet",
+   "bytes": 130805658,
+   "sha256": "0ac1dc1b4dbfd43da0459bf7c13334ab3f3f583999bf59afebc92207ad44ec0f"
+  },
+  {
+   "path": "countries/IOT/IOT_adm0_timeseries.parquet",
+   "bytes": 40256,
+   "sha256": "5a5e8a7c425a12fff208fb8c0e4e1031c10fb85cc03946591137feed75aa202b"
+  },
+  {
+   "path": "countries/IRL/IRL_adm0_timeseries.parquet",
+   "bytes": 84891472,
+   "sha256": "9ec696be720522391d18a72c538277caf3296cb963081968ac6fefaca51d39e5"
+  },
+  {
+   "path": "countries/IRL/IRL_adm1_timeseries.parquet",
+   "bytes": 90318211,
+   "sha256": "0dd51c6834e9cde5954a1a2384342f0b597d11ef9cb0aaf3f157c2f9b681537d"
+  },
+  {
+   "path": "countries/IRL/IRL_adm2_timeseries.parquet",
+   "bytes": 111750829,
+   "sha256": "754267a909ec5745814cf1f565ae0abceeb6b21e7da23819c019292292fc8e14"
+  },
+  {
+   "path": "countries/IRN/IRN_adm0_timeseries.parquet",
+   "bytes": 4323118,
+   "sha256": "d279da15d80495c8a112493be1a092a93f874cf89d1e7e1c3ce07160eafa47f0"
+  },
+  {
+   "path": "countries/IRN/IRN_adm1_timeseries.parquet",
+   "bytes": 6083531,
+   "sha256": "f0af572b9d702127356e4ba9e05dcddc3a8ee8301e97cad7a3e7168ac0b69d88"
+  },
+  {
+   "path": "countries/IRN/IRN_adm2_timeseries.parquet",
+   "bytes": 12058819,
+   "sha256": "c9267128fad767751130752de2d52c868b5450d10a0fbf368f94676af07a74e8"
+  },
+  {
+   "path": "countries/IRQ/IRQ_adm0_timeseries.parquet",
+   "bytes": 344754,
+   "sha256": "a78600dcdc04a029990465f8f0ce02b9753b2d7c49d16b826ba7ee5577043e3a"
+  },
+  {
+   "path": "countries/IRQ/IRQ_adm1_timeseries.parquet",
+   "bytes": 1447634,
+   "sha256": "e51166951ef48e9b40e05f88af87be0d21be903fb068775d7cda157bdb30feb5"
+  },
+  {
+   "path": "countries/IRQ/IRQ_adm2_timeseries.parquet",
+   "bytes": 3315668,
+   "sha256": "33a9756d782e66c41c23ce7f1eb14771a299dfbe0c84d1a6e1e7abb7a3d1310e"
+  },
+  {
+   "path": "countries/ISL/ISL_adm0_timeseries.parquet",
+   "bytes": 46337574,
+   "sha256": "d137086665a3263ade9af149c6cf626b150856da866e57b452dbb3da812b7952"
+  },
+  {
+   "path": "countries/ISL/ISL_adm1_timeseries.parquet",
+   "bytes": 52060701,
+   "sha256": "f9509192861c736b5314592a78f6c1ee0aa182097fd62a3e929b424be22aaca1"
+  },
+  {
+   "path": "countries/ISL/ISL_adm2_timeseries.parquet",
+   "bytes": 79706379,
+   "sha256": "89f30d9b41c4eecd71a132f854ca788ad71e78a8e6f653f0ec2be90ecb56be17"
+  },
+  {
+   "path": "countries/ISR/ISR_adm0_timeseries.parquet",
+   "bytes": 64463,
+   "sha256": "e1cad0c60720e0aca7ee986275ca083eef2021d6b8039dd90465304e9b93d96c"
+  },
+  {
+   "path": "countries/ISR/ISR_adm1_timeseries.parquet",
+   "bytes": 98089,
+   "sha256": "b9ffdfbe888c29193ab1a9e66a0e581e3045dd122ad85cedb177f49b20d5a2d4"
+  },
+  {
+   "path": "countries/ISR/ISR_adm2_timeseries.parquet",
+   "bytes": 135223,
+   "sha256": "30fb1f87000505feec87a4a3beff7d091d0ec3474c48ba35409f5d484d687bd1"
+  },
+  {
+   "path": "countries/ITA/ITA_adm0_timeseries.parquet",
+   "bytes": 14431701,
+   "sha256": "042f488ef151c171d36a0f2b7b6554ec4eecc3065f97b18b6444fc4eba47e1fd"
+  },
+  {
+   "path": "countries/ITA/ITA_adm1_timeseries.parquet",
+   "bytes": 31417686,
+   "sha256": "8a6bec2c8eace125f7eb24d22d7926eb4867026b9b2ee6c89594ea7cbf92fc69"
+  },
+  {
+   "path": "countries/ITA/ITA_adm2_timeseries.parquet",
+   "bytes": 62277453,
+   "sha256": "2d74034d55772be689b3eca93e9adb12db0745134f7e10204fcac51da03a4035"
+  },
+  {
+   "path": "countries/JAM/JAM_adm0_timeseries.parquet",
+   "bytes": 454429,
+   "sha256": "50331ecb31e3754f7c2e701890329f3942e1fd775c501963c40a513967842787"
+  },
+  {
+   "path": "countries/JAM/JAM_adm1_timeseries.parquet",
+   "bytes": 662487,
+   "sha256": "3f4c4c223ad6bc88a0c8ed53aa82d81b8b18f6e8a70650ad75af8bf401af64c0"
+  },
+  {
+   "path": "countries/JAM/JAM_adm2_timeseries.parquet",
+   "bytes": 1385556,
+   "sha256": "aa7ac8a48bd210106517ca920e8bfcafa80c707ee9307a972dd3e9105d01ca23"
+  },
+  {
+   "path": "countries/JEY/JEY_adm0_timeseries.parquet",
+   "bytes": 20568,
+   "sha256": "4597e451c36d4efa34e1c3f240f9468b0e4f7c22808fa4d5728026574b4f0fa1"
+  },
+  {
+   "path": "countries/JEY/JEY_adm1_timeseries.parquet",
+   "bytes": 32033,
+   "sha256": "52fe812b946a3d1291be270cc2dc5a4e198f58b374127869e30c9eb4fbce986a"
+  },
+  {
+   "path": "countries/JOR/JOR_adm0_timeseries.parquet",
+   "bytes": 80245,
+   "sha256": "f13bba44539c45cd37608afeb8b0803f0d4da2a5871070923a60efcb8da797c0"
+  },
+  {
+   "path": "countries/JOR/JOR_adm1_timeseries.parquet",
+   "bytes": 253606,
+   "sha256": "6deedfcb3dcae79d61dcd2daa227fc54d106b07c58eb82de291624c37336a048"
+  },
+  {
+   "path": "countries/JOR/JOR_adm2_timeseries.parquet",
+   "bytes": 447711,
+   "sha256": "2353957d674bdcbe9d4a7296d1e434b4bd214ec0508b7cfcedbb884a4590ac11"
+  },
+  {
+   "path": "countries/JPN/JPN_adm0_timeseries.parquet",
+   "bytes": 1830210327,
+   "sha256": "9147c8e64db246982e907c7351cb15e36fdbec297c77f832a260bfa56387c05f"
+  },
+  {
+   "path": "countries/JPN/JPN_adm1_timeseries.parquet",
+   "bytes": 2014768886,
+   "sha256": "40776a00f925d66505dec6eec35c6b22e95a72fdc6b88c7fca3827ae37b020b6"
+  },
+  {
+   "path": "countries/JPN/JPN_adm2_timeseries.parquet",
+   "bytes": 3506001031,
+   "sha256": "7f31f0537968756f935b205dd84f6ac019f26161126351bfb65368ae79644cac"
+  },
+  {
+   "path": "countries/KAZ/KAZ_adm0_timeseries.parquet",
+   "bytes": 1579660,
+   "sha256": "f700c81816e243e06d4a954cc1e2e79130be7b339ba85e258a4a518512925466"
+  },
+  {
+   "path": "countries/KAZ/KAZ_adm1_timeseries.parquet",
+   "bytes": 2003051,
+   "sha256": "8031a5724fcd3a095d4c574aef93c2f67b99b3ecdf9b6b222fe3522350f8af03"
+  },
+  {
+   "path": "countries/KAZ/KAZ_adm2_timeseries.parquet",
+   "bytes": 5847246,
+   "sha256": "d2c651f4f94b467b6cb3a4af3a71d3554beaee81a820f571bad5ce5df882de3c"
+  },
+  {
+   "path": "countries/KEN/KEN_adm0_timeseries.parquet",
+   "bytes": 584769,
+   "sha256": "e336d19fd641fbd16c58dfdc9fd713ed76b3aca3fe1f0d2dca8ff1dfec5329f0"
+  },
+  {
+   "path": "countries/KEN/KEN_adm1_timeseries.parquet",
+   "bytes": 7587445,
+   "sha256": "872015cf54cab13371478080695cec6ccc880cda99a28a2bed195f4bbba126be"
+  },
+  {
+   "path": "countries/KEN/KEN_adm2_timeseries.parquet",
+   "bytes": 7944545,
+   "sha256": "19ea1a465e74d06169a7684c27183b4040641d619316a6aaa26a24606182797b"
+  },
+  {
+   "path": "countries/KGZ/KGZ_adm0_timeseries.parquet",
+   "bytes": 1263512,
+   "sha256": "6b3240f6a888f00eb0c0bd87e13b6b02665f720f89dfd6882e8febeae9613930"
+  },
+  {
+   "path": "countries/KGZ/KGZ_adm1_timeseries.parquet",
+   "bytes": 1896265,
+   "sha256": "6d4ed7e7694bcc341edab2cef3ac9bde0922dbe53e7ff43b111f99945b742d74"
+  },
+  {
+   "path": "countries/KGZ/KGZ_adm2_timeseries.parquet",
+   "bytes": 2344219,
+   "sha256": "ca3e713a9be7e7620ce9f455cc449c6d0b7ef00de3af1037951a820fc3ff9bac"
+  },
+  {
+   "path": "countries/KHM/KHM_adm0_timeseries.parquet",
+   "bytes": 963628,
+   "sha256": "9a01c5326e306adf816ffbc8e7d746bd6176d133c3a470ae29f7a33598e14fdf"
+  },
+  {
+   "path": "countries/KHM/KHM_adm1_timeseries.parquet",
+   "bytes": 2692999,
+   "sha256": "686a577597eb686df2fb69a109bc61136ffbb8595d6906216a884869472030c5"
+  },
+  {
+   "path": "countries/KHM/KHM_adm2_timeseries.parquet",
+   "bytes": 5261136,
+   "sha256": "a3ea0b150907d292b14eab11f0e2f15193e4cddbd0e46f772a9859c009e06c81"
+  },
+  {
+   "path": "countries/KIR/KIR_adm0_timeseries.parquet",
+   "bytes": 635414,
+   "sha256": "fab0c98624f0ca00cad2759beb69a92e9ece5396504931665887898ace361550"
+  },
+  {
+   "path": "countries/KIR/KIR_adm1_timeseries.parquet",
+   "bytes": 1822502,
+   "sha256": "990e02c680ed183d532a69e77b6f0cf0096ecd3ddc4b29b830f3f62f1f704044"
+  },
+  {
+   "path": "countries/KIR/KIR_adm2_timeseries.parquet",
+   "bytes": 1937793,
+   "sha256": "467d13f670b49028078a89067809e481d236e70cb9f18780ace827e54e859451"
+  },
+  {
+   "path": "countries/KNA/KNA_adm0_timeseries.parquet",
+   "bytes": 70609,
+   "sha256": "049eaaa614837c1464d17d4c05d682001a6edb0089c2fc84fdcea36b0a4ec94b"
+  },
+  {
+   "path": "countries/KNA/KNA_adm1_timeseries.parquet",
+   "bytes": 163795,
+   "sha256": "f22e45ae9e1eb0f31228693d60c7719d1a71c691c67bfd27e8aeb52ff7b6da5d"
+  },
+  {
+   "path": "countries/KNA/KNA_adm2_timeseries.parquet",
+   "bytes": 13731,
+   "sha256": "8ea866fbacec7ac4cb876c6bcfdf71b71d003db3784902339139f2027f34010a"
+  },
+  {
+   "path": "countries/KOR/KOR_adm0_timeseries.parquet",
+   "bytes": 4699280,
+   "sha256": "4498bb7ab83e0046556a5d22dab1919f13021bec2c0bdd99f3c02a4cea9d5802"
+  },
+  {
+   "path": "countries/KOR/KOR_adm1_timeseries.parquet",
+   "bytes": 5396499,
+   "sha256": "4823e997af65ed1e2b23a50b4b9708f9a4298ffac33e0dcd5ef47930dfc85d9f"
+  },
+  {
+   "path": "countries/KOR/KOR_adm2_timeseries.parquet",
+   "bytes": 7736259,
+   "sha256": "c6ee858ada47e8c128d83fbd79a98beda05bc8924d0f09cef49950c9689bc7c6"
+  },
+  {
+   "path": "countries/KWT/KWT_adm0_timeseries.parquet",
+   "bytes": 294303,
+   "sha256": "5dc4fb376e3cc0298159272808c09059432f1ae74fa864e8fb575ea6d50f013c"
+  },
+  {
+   "path": "countries/KWT/KWT_adm1_timeseries.parquet",
+   "bytes": 346826,
+   "sha256": "2e08544f3b134135bbe00bde4f60247c51a070209b822fc85c6716d96929ae67"
+  },
+  {
+   "path": "countries/KWT/KWT_adm2_timeseries.parquet",
+   "bytes": 351404,
+   "sha256": "aefe70073ae8b73e97eb26dc6596d3481a7497df67f5cc8e0921ccbcced774c6"
+  },
+  {
+   "path": "countries/LAO/LAO_adm0_timeseries.parquet",
+   "bytes": 1000388,
+   "sha256": "b52c6188f1751be90b7d5bdce8e0d275a2632d9820f34fba35eb7d886a650a2a"
+  },
+  {
+   "path": "countries/LAO/LAO_adm1_timeseries.parquet",
+   "bytes": 1900751,
+   "sha256": "9b56e2a0d847b71a7a422e64468c2a9bd9fae24cae0552aaa0326359b0d37a0f"
+  },
+  {
+   "path": "countries/LAO/LAO_adm2_timeseries.parquet",
+   "bytes": 3085538,
+   "sha256": "ca13a811746db8796737c21c0ebffd868d8d6f32b781663307d1317ce44ea8b9"
+  },
+  {
+   "path": "countries/LBN/LBN_adm0_timeseries.parquet",
+   "bytes": 805009,
+   "sha256": "d6335bdabe8c495405a1d464976509bac2040e737e2ecad311a3a1e33d69c8ab"
+  },
+  {
+   "path": "countries/LBN/LBN_adm1_timeseries.parquet",
+   "bytes": 1710322,
+   "sha256": "6c7b2bf531fc735a8011fec4ed1da3164feaebdfcd26e6ac26eb994a8cd6b8fc"
+  },
+  {
+   "path": "countries/LBN/LBN_adm2_timeseries.parquet",
+   "bytes": 2223517,
+   "sha256": "6779aefa2427083b0f3769dd74c15d8ed2fe05f1e14985cbd98927baf22240f4"
+  },
+  {
+   "path": "countries/LBR/LBR_adm0_timeseries.parquet",
+   "bytes": 159536,
+   "sha256": "a8806da50b78ca27bc4c6c6275939399293c9cb5640773bd4fbd15aaf2def94f"
+  },
+  {
+   "path": "countries/LBR/LBR_adm1_timeseries.parquet",
+   "bytes": 401032,
+   "sha256": "e24a2a1acd015068e6e8eca5f56775f4e0af90e3a188ba177d5962360f3ce03b"
+  },
+  {
+   "path": "countries/LBR/LBR_adm2_timeseries.parquet",
+   "bytes": 899098,
+   "sha256": "8ac953a10089e1bfc1e754f295f1f89cf065dd0615fa2ffbd81e2347fb1b8f87"
+  },
+  {
+   "path": "countries/LBY/LBY_adm0_timeseries.parquet",
+   "bytes": 879776,
+   "sha256": "4cc4badc9d35d563dc90cbaea5e33dd01ebaa0697c818dff42902a75246c8f7f"
+  },
+  {
+   "path": "countries/LBY/LBY_adm1_timeseries.parquet",
+   "bytes": 4250740,
+   "sha256": "3683926784cd6326dd22a3480871ac56779b644907174a0d2095210a1772e701"
+  },
+  {
+   "path": "countries/LCA/LCA_adm0_timeseries.parquet",
+   "bytes": 539043,
+   "sha256": "ab199ca9663c5aa3d511d35f08bb0b1a6323a57762f16687cb544f7231c2d4b6"
+  },
+  {
+   "path": "countries/LCA/LCA_adm1_timeseries.parquet",
+   "bytes": 904030,
+   "sha256": "f55ed93f0bca0d55b927057db865f4d8751944c00d94f96e6e2cf068586b91ea"
+  },
+  {
+   "path": "countries/LCA/LCA_adm2_timeseries.parquet",
+   "bytes": 4088717,
+   "sha256": "8c8e44caa3176c51521728b2d91b40ee872bca9976cdf0d28d5a06e540197474"
+  },
+  {
+   "path": "countries/LIE/LIE_adm0_timeseries.parquet",
+   "bytes": 68783,
+   "sha256": "9ca2fa59d36b3055c70254e6f7d83e749d707224ed47bccfeddd8b5fe46619c4"
+  },
+  {
+   "path": "countries/LIE/LIE_adm1_timeseries.parquet",
+   "bytes": 454818,
+   "sha256": "c9b6d8200c3b0ff9257bffd2b9ad75b00833d5ecf994bf08fb200ac6d0b3ea19"
+  },
+  {
+   "path": "countries/LKA/LKA_adm0_timeseries.parquet",
+   "bytes": 3971234,
+   "sha256": "46523e99fa52aa353207c7f163389b7e2d285b45a173589fa9a6799a1d6fda08"
+  },
+  {
+   "path": "countries/LKA/LKA_adm1_timeseries.parquet",
+   "bytes": 6182988,
+   "sha256": "8dbc285e126e2859410700e2384603d9244af8fccfd298aa9874f53da6bec175"
+  },
+  {
+   "path": "countries/LKA/LKA_adm2_timeseries.parquet",
+   "bytes": 7516173,
+   "sha256": "21e636da34ffd9bc266144ecc10f5b2f80891a642df8d5bd093faf52af43d300"
+  },
+  {
+   "path": "countries/LSO/LSO_adm0_timeseries.parquet",
+   "bytes": 295974,
+   "sha256": "dedc8a41ac9089433c921b7b0d4d64bb2ce00e39ad8607de8d089ba61a7d6f95"
+  },
+  {
+   "path": "countries/LSO/LSO_adm1_timeseries.parquet",
+   "bytes": 906832,
+   "sha256": "6c73358f03c6c0d4d752332edf8b4eb9edecb2a6d7c1f161246e50268760c995"
+  },
+  {
+   "path": "countries/LSO/LSO_adm2_timeseries.parquet",
+   "bytes": 1968414,
+   "sha256": "69c0b44fbd6892f155dc61f0446b765c3b10ccede4a9c5362e3fe532f6656d0f"
+  },
+  {
+   "path": "countries/LTU/LTU_adm0_timeseries.parquet",
+   "bytes": 1805373,
+   "sha256": "70eaa8256ff929a90d9bb16e609e77d422bd000046b70c328ecb2044770d8f06"
+  },
+  {
+   "path": "countries/LTU/LTU_adm1_timeseries.parquet",
+   "bytes": 3886256,
+   "sha256": "89f507d19a7fb6d1aa95f61bfc50d7497f0dba4b87eb060bdb94fb46ef72e6e4"
+  },
+  {
+   "path": "countries/LTU/LTU_adm2_timeseries.parquet",
+   "bytes": 7000956,
+   "sha256": "29ec2e8dd7d946788ca0f16459760f606230fb1cb915a1dca48dc650c29195ad"
+  },
+  {
+   "path": "countries/LUX/LUX_adm0_timeseries.parquet",
+   "bytes": 98042,
+   "sha256": "53ac8f93266b7a0ee12eecdba973d11a880c6d557f7a9d2a5398144a8e2972e3"
+  },
+  {
+   "path": "countries/LUX/LUX_adm1_timeseries.parquet",
+   "bytes": 349669,
+   "sha256": "fae15017d4857af59bcb17f22103ba5d7333e6d64ba4b0fa3e12e7c84f9bee99"
+  },
+  {
+   "path": "countries/LUX/LUX_adm2_timeseries.parquet",
+   "bytes": 1345916,
+   "sha256": "d5007c7022c0847ee8bf8838d94a76386e4da7e122e3800d37b80fb237f9f89a"
+  },
+  {
+   "path": "countries/LVA/LVA_adm0_timeseries.parquet",
+   "bytes": 373214,
+   "sha256": "4044a943687bb66f9e6a8fc4aa1967fedecefa901dc353417088f59fc56a633e"
+  },
+  {
+   "path": "countries/LVA/LVA_adm1_timeseries.parquet",
+   "bytes": 882061,
+   "sha256": "19c7c675a5a19f56cc0ea7bdfb11e8b3a25c192c1e47ed31dc6cadf487c7a14f"
+  },
+  {
+   "path": "countries/LVA/LVA_adm2_timeseries.parquet",
+   "bytes": 6521833,
+   "sha256": "d5cf62d3374f3afe86e2db3ee4aca3293d8c38d3ce15e9c5989b3c0815e44654"
+  },
+  {
+   "path": "countries/MAF/MAF_adm0_timeseries.parquet",
+   "bytes": 15852,
+   "sha256": "acfc9e3f6a3cd55f0fa28d30a7ff32c7c5ee60d2b179b9af679e0486cb2edac1"
+  },
+  {
+   "path": "countries/MAR/MAR_adm0_timeseries.parquet",
+   "bytes": 418945,
+   "sha256": "c887a89b072f9a8a275290743ace23e53dd6a7c807a5af8de73229aa03f775bd"
+  },
+  {
+   "path": "countries/MAR/MAR_adm1_timeseries.parquet",
+   "bytes": 1306520,
+   "sha256": "ce6ae8ed5b685b56573214098ed7b68fb7b270810463d77de20e9527e3f5502f"
+  },
+  {
+   "path": "countries/MAR/MAR_adm2_timeseries.parquet",
+   "bytes": 1790383,
+   "sha256": "d6aa082c0311062fc3671c2b98edd946443490f74e59739a94a5c13a6ad41f17"
+  },
+  {
+   "path": "countries/MCO/MCO_adm0_timeseries.parquet",
+   "bytes": 44309,
+   "sha256": "fed632def17fa0e6d8c46d67daeb094fccb9f07c9bd13398f78a7db1217c8635"
+  },
+  {
+   "path": "countries/MCO/MCO_adm1_timeseries.parquet",
+   "bytes": 27257,
+   "sha256": "3417a48ad90de4e48b1b25c9d5797c8cd1311a7dcb2627dd262aff4bcdfffc66"
+  },
+  {
+   "path": "countries/MCO/MCO_adm2_timeseries.parquet",
+   "bytes": 35573,
+   "sha256": "7664234ae29f0fde44ed1769c962bd7c36dddd3a58b2192715c431d7cc9e0a2a"
+  },
+  {
+   "path": "countries/MDA/MDA_adm0_timeseries.parquet",
+   "bytes": 228399,
+   "sha256": "dde972693a016790a66d26ee519824af121c3f1b2e6f576d7d85ba365e54e373"
+  },
+  {
+   "path": "countries/MDA/MDA_adm1_timeseries.parquet",
+   "bytes": 924827,
+   "sha256": "6780aed7bdf62e0bebe30faf40651240259d20abb2c0a69de77a32f4c34b81dc"
+  },
+  {
+   "path": "countries/MDA/MDA_adm2_timeseries.parquet",
+   "bytes": 5455845,
+   "sha256": "c6d10728a2bf97d9f226d4d7544ba5470136318ecf863f8f686dab67d5d6256b"
+  },
+  {
+   "path": "countries/MDG/MDG_adm0_timeseries.parquet",
+   "bytes": 1235972,
+   "sha256": "df0dfe8b01e342796a9eb31ad45d26c53ccb8a563acdad658a63fe9cc13f2f2b"
+  },
+  {
+   "path": "countries/MDG/MDG_adm1_timeseries.parquet",
+   "bytes": 6216014,
+   "sha256": "932096718d22015b552b1479f598c94e598da76862ca874a48f0121957292e8e"
+  },
+  {
+   "path": "countries/MDG/MDG_adm2_timeseries.parquet",
+   "bytes": 9427726,
+   "sha256": "c7daf0c484102287a0ee2c41d83eff66863b1d730e29f426b528e61c58ed277e"
+  },
+  {
+   "path": "countries/MDV/MDV_adm0_timeseries.parquet",
+   "bytes": 238979,
+   "sha256": "b041e5c3a7bc3347e7c1ad1c0e4d4f4f6e3d773671b9ce580f7689d960d2efd0"
+  },
+  {
+   "path": "countries/MDV/MDV_adm1_timeseries.parquet",
+   "bytes": 218844,
+   "sha256": "c95a5070bc8f8b4de618c1d5528eaa2cc4957a7cad756d79be76f16047dfb893"
+  },
+  {
+   "path": "countries/MDV/MDV_adm2_timeseries.parquet",
+   "bytes": 161549,
+   "sha256": "b7a55343087f817bf50e6e4df431678ee24befd98c16b9588dc7fe78adcec396"
+  },
+  {
+   "path": "countries/MEX/MEX_adm0_timeseries.parquet",
+   "bytes": 25606218,
+   "sha256": "16fdc52c8edbbdd8f49b609f6d42a3203ea9ad6d08540c5d101ed56db6a26bda"
+  },
+  {
+   "path": "countries/MEX/MEX_adm1_timeseries.parquet",
+   "bytes": 52991915,
+   "sha256": "c322b696a2b010f8c5c338d292065b2e6c4361ffc709c628b7d487927fc59bf9"
+  },
+  {
+   "path": "countries/MEX/MEX_adm2_timeseries.parquet",
+   "bytes": 233076690,
+   "sha256": "e135e1bf4dcdf51f6c6558c7c74c5c8018edf4385667d4cd735fa1c75867146f"
+  },
+  {
+   "path": "countries/MHL/MHL_adm0_timeseries.parquet",
+   "bytes": 568752,
+   "sha256": "14046833d8ba1ba854d3d86a7455dddeca9be64cc82d0535bf06cb7389d82e65"
+  },
+  {
+   "path": "countries/MHL/MHL_adm1_timeseries.parquet",
+   "bytes": 403547,
+   "sha256": "d63cec1e79f6cbff9732b4bf94f3566219599765b4b71bc91f056d2c0885e103"
+  },
+  {
+   "path": "countries/MHL/MHL_adm2_timeseries.parquet",
+   "bytes": 694108,
+   "sha256": "3951ca46ccab3deadbbfc9f8838a912c4abc9a9b37525559595d0854f7d1b444"
+  },
+  {
+   "path": "countries/MKD/MKD_adm0_timeseries.parquet",
+   "bytes": 110148,
+   "sha256": "5248a231736d5da623c1c196da9f1d1a4beb0c9a0bdbc482a2b1d0bd9922878a"
+  },
+  {
+   "path": "countries/MKD/MKD_adm1_timeseries.parquet",
+   "bytes": 1049732,
+   "sha256": "efcf0e4ff7f26c4c26a16e3873fec8ce3231cf5d4b73e36c0bf2e462c3f368a7"
+  },
+  {
+   "path": "countries/MKD/MKD_adm2_timeseries.parquet",
+   "bytes": 115987,
+   "sha256": "86209dca578d1ed803aeb8108a8bd0ba26ac84c5867dc44e04e31c7af94aa3d4"
+  },
+  {
+   "path": "countries/MLI/MLI_adm0_timeseries.parquet",
+   "bytes": 387756,
+   "sha256": "d34945b3bcb50d19e0f2a1f31ed614dce7663da4d508486ef13fcfaa342c1680"
+  },
+  {
+   "path": "countries/MLI/MLI_adm1_timeseries.parquet",
+   "bytes": 699298,
+   "sha256": "94aa58ed242d8e07103fdfbc4e300876cf0e93f16a5bef6f5ee3ca76ac68c3b3"
+  },
+  {
+   "path": "countries/MLI/MLI_adm2_timeseries.parquet",
+   "bytes": 1501045,
+   "sha256": "c9caeeb364198f83b1838dc423aeb02c9491751c342c5ceeb5fcbc00ad5c67b1"
+  },
+  {
+   "path": "countries/MLT/MLT_adm0_timeseries.parquet",
+   "bytes": 153868,
+   "sha256": "be8be4c8bc29a00fd5deebd5eb17e3071dab140a731ea45cd2261b49449f0214"
+  },
+  {
+   "path": "countries/MLT/MLT_adm1_timeseries.parquet",
+   "bytes": 198155,
+   "sha256": "5057f77b323ad4a8e3298e1d625166278b9be8091dae1e97aa1ded37e0928548"
+  },
+  {
+   "path": "countries/MLT/MLT_adm2_timeseries.parquet",
+   "bytes": 438856,
+   "sha256": "1e05844c90c15fb0b67a2a3bc8f5413245ea09ca00b79a7fb1eb2081af6ff193"
+  },
+  {
+   "path": "countries/MMR/MMR_adm0_timeseries.parquet",
+   "bytes": 2965770,
+   "sha256": "ea68f8dd54c7497d445a64d2acc93ef090d06d3a8103aa7377d7a9ae13396a7b"
+  },
+  {
+   "path": "countries/MMR/MMR_adm1_timeseries.parquet",
+   "bytes": 3217021,
+   "sha256": "39c5c5f99f8fde729dcb5f2e2c217170659a3029618016aaef190a51f79c046d"
+  },
+  {
+   "path": "countries/MMR/MMR_adm2_timeseries.parquet",
+   "bytes": 2992422,
+   "sha256": "842b5e519980eee4534d99eaad2167f8f488dab0de3456c46d003cc6002424d8"
+  },
+  {
+   "path": "countries/MNE/MNE_adm0_timeseries.parquet",
+   "bytes": 174583,
+   "sha256": "f641cab00fd76e5d07c0fdc32a38c574c6af96dbbb419484ab5b77b32e329eba"
+  },
+  {
+   "path": "countries/MNE/MNE_adm1_timeseries.parquet",
+   "bytes": 446053,
+   "sha256": "cc2b20dab0faccbce9091e5ccd06dcb11630149fa6c1889533c109ceb5cb5100"
+  },
+  {
+   "path": "countries/MNG/MNG_adm0_timeseries.parquet",
+   "bytes": 539549,
+   "sha256": "1eeaf73acb6f310c35f77f48c6f17890ee62ea5cdc2527b10f17e9ca9d87e78d"
+  },
+  {
+   "path": "countries/MNG/MNG_adm1_timeseries.parquet",
+   "bytes": 1164577,
+   "sha256": "4d195370f8cb4cdbc7b8f9ceff4f1e92d1e3a89831247315a8e0cbc58054e751"
+  },
+  {
+   "path": "countries/MNG/MNG_adm2_timeseries.parquet",
+   "bytes": 3525038,
+   "sha256": "a3916746e82c15bb4a6bc9e0c987c7be0f23f6905f10455176c143a43eb183b5"
+  },
+  {
+   "path": "countries/MNP/MNP_adm0_timeseries.parquet",
+   "bytes": 3260732,
+   "sha256": "0adeb98b37cee671aa9e7af1c4b93cc7549704e95f53010a3b8c10ffbcd4c7d4"
+  },
+  {
+   "path": "countries/MNP/MNP_adm1_timeseries.parquet",
+   "bytes": 3269515,
+   "sha256": "41753af3f88ac59c13b769d9021441ed369915a4f21b7548532fd28132b96b7b"
+  },
+  {
+   "path": "countries/MNP/MNP_adm2_timeseries.parquet",
+   "bytes": 3275254,
+   "sha256": "f6b2a6dbcea71ae579459d404da3b71c0cc566d2eeb68b9c2a9e33a62bde776d"
+  },
+  {
+   "path": "countries/MOZ/MOZ_adm0_timeseries.parquet",
+   "bytes": 1205972,
+   "sha256": "e82818b40ceaa3e2cd8b51bd6c64db1dc19cca57199764cacb97bdd1d4aded7b"
+  },
+  {
+   "path": "countries/MOZ/MOZ_adm1_timeseries.parquet",
+   "bytes": 3052524,
+   "sha256": "55641ee183a57a06650cbea31c5fc451ba4ba317e8bcb383ca67b5218910c201"
+  },
+  {
+   "path": "countries/MOZ/MOZ_adm2_timeseries.parquet",
+   "bytes": 10311782,
+   "sha256": "56b5c1c7fa3f5a04283a843ca0d954f648183f8fd0e784a5cc7e93c01bde1190"
+  },
+  {
+   "path": "countries/MRT/MRT_adm0_timeseries.parquet",
+   "bytes": 604839,
+   "sha256": "c7877fdfa13074ede6f1b9b922fe797654478fb3d3eaa7fde6071916e0bbc19c"
+  },
+  {
+   "path": "countries/MRT/MRT_adm1_timeseries.parquet",
+   "bytes": 867486,
+   "sha256": "63389a6aaaf1a5aaad22a2ee7968c9f1636c8fbbee1a11f242bd330b70b4db9e"
+  },
+  {
+   "path": "countries/MRT/MRT_adm2_timeseries.parquet",
+   "bytes": 894759,
+   "sha256": "a0d1215833f1f30e9e2b426a679edb08c6b5fcc508f2b7ae0331f93c3c27ac32"
+  },
+  {
+   "path": "countries/MSR/MSR_adm0_timeseries.parquet",
+   "bytes": 33656,
+   "sha256": "ac9581b67721205338f437d7b84da46a6d5dba5406bba663e0420d875bf37a3a"
+  },
+  {
+   "path": "countries/MSR/MSR_adm1_timeseries.parquet",
+   "bytes": 38960,
+   "sha256": "eba6fa23924a9310d52c2abe6df48c697bf8061a0d2c83c87950f41dba618d23"
+  },
+  {
+   "path": "countries/MTQ/MTQ_adm0_timeseries.parquet",
+   "bytes": 1715885,
+   "sha256": "141b6a5337b508ef33803063bef2b0c65f47bf9eaa973041d784eccbaabdca12"
+  },
+  {
+   "path": "countries/MTQ/MTQ_adm1_timeseries.parquet",
+   "bytes": 2014400,
+   "sha256": "a7f4911e17cf20170d583add059f6b6388670ad2405af51b73cf18b79425bb65"
+  },
+  {
+   "path": "countries/MTQ/MTQ_adm2_timeseries.parquet",
+   "bytes": 3078328,
+   "sha256": "80fd996aeaf2665c203d8668ebc813b85623f48ccdaabe2d1c730b2e86d2fd66"
+  },
+  {
+   "path": "countries/MUS/MUS_adm0_timeseries.parquet",
+   "bytes": 681931,
+   "sha256": "5194838e79056fff39de17df42886791741e6c7abf79280af6acd8b69a774540"
+  },
+  {
+   "path": "countries/MUS/MUS_adm1_timeseries.parquet",
+   "bytes": 1003092,
+   "sha256": "52e03b0af27d353d0a89fe03a5c3e6b35eb5f3e969fa0edfde099616b61b1dac"
+  },
+  {
+   "path": "countries/MUS/MUS_adm2_timeseries.parquet",
+   "bytes": 13302,
+   "sha256": "f52751efcd901a431a09a979b62435effc8773c4427efd109710698989d3f4b8"
+  },
+  {
+   "path": "countries/MWI/MWI_adm0_timeseries.parquet",
+   "bytes": 2725694,
+   "sha256": "a1d8f79f048f58af7555ce2422d75bcd0cce6baec4f8c5f26164ccb640ea699c"
+  },
+  {
+   "path": "countries/MWI/MWI_adm1_timeseries.parquet",
+   "bytes": 3092383,
+   "sha256": "3fe88f4995236e0a465af94c82e72f3159d3c3d7b53e2ca11fb791cd9352bb8d"
+  },
+  {
+   "path": "countries/MWI/MWI_adm2_timeseries.parquet",
+   "bytes": 6356918,
+   "sha256": "3c9ba2d843a596ba8ab399f222d11b00ee93f607333413a3bc91c0ed7bc8ec70"
+  },
+  {
+   "path": "countries/MYS/MYS_adm0_timeseries.parquet",
+   "bytes": 1022490,
+   "sha256": "ff0d38adff167478104433c82a1c7eb7d97253735e9ba9bdc78bee10f42ebfda"
+  },
+  {
+   "path": "countries/MYS/MYS_adm1_timeseries.parquet",
+   "bytes": 1446315,
+   "sha256": "6a1e37fcfdcccf921c39ebc39f245e8940cd8481e256089950aeece85d5c7934"
+  },
+  {
+   "path": "countries/MYS/MYS_adm2_timeseries.parquet",
+   "bytes": 3643688,
+   "sha256": "732e0c976cbebb21811c4b2f87a7b525642d9fc516984843db72b77cd07d3fdb"
+  },
+  {
+   "path": "countries/MYT/MYT_adm0_timeseries.parquet",
+   "bytes": 81329,
+   "sha256": "882d406b92b84ea18b643a88852fedf0b0ddf75ec168556544f65a960cd68e6f"
+  },
+  {
+   "path": "countries/MYT/MYT_adm1_timeseries.parquet",
+   "bytes": 215473,
+   "sha256": "73fb7b0393e201ae14c251f6605dae6adf4654cd6e6a4112705e7771bce0255c"
+  },
+  {
+   "path": "countries/NAM/NAM_adm0_timeseries.parquet",
+   "bytes": 776142,
+   "sha256": "6159727a4d0533f7f9f93795d847c7f26bd7adb73910f74207ec10fab2a7f452"
+  },
+  {
+   "path": "countries/NAM/NAM_adm1_timeseries.parquet",
+   "bytes": 1176796,
+   "sha256": "bceb393db7ffa11ce479ea5b4af7bae324bfa783545ad91b523043486a8352da"
+  },
+  {
+   "path": "countries/NAM/NAM_adm2_timeseries.parquet",
+   "bytes": 1892054,
+   "sha256": "8c13c8ebebdd9489ae8f07a0c730660b53978a51251e89958ab266a6843b7876"
+  },
+  {
+   "path": "countries/NCL/NCL_adm0_timeseries.parquet",
+   "bytes": 2862034,
+   "sha256": "2da67c9b37257283d489960b1043d0ba3585c856a918074f0f43f077d15365a5"
+  },
+  {
+   "path": "countries/NCL/NCL_adm1_timeseries.parquet",
+   "bytes": 2846915,
+   "sha256": "ae498aa60a4d233c9b017bd5aa018f678af0ca200bc261b6ec43dd0b196b998d"
+  },
+  {
+   "path": "countries/NCL/NCL_adm2_timeseries.parquet",
+   "bytes": 3986873,
+   "sha256": "75fc34e8857ac2331ae7724721b585412fdda231fc9d26aeaaf9cd3bee6600aa"
+  },
+  {
+   "path": "countries/NER/NER_adm0_timeseries.parquet",
+   "bytes": 115880,
+   "sha256": "551ec32248b1ffb2f37abd09cd85ea5e27c1b972092c2f6b212d8c6a0c21a87c"
+  },
+  {
+   "path": "countries/NER/NER_adm1_timeseries.parquet",
+   "bytes": 176412,
+   "sha256": "ede543024b2ca5c7db697427e898377a21b64c4db237546b8d5596c119eee2c5"
+  },
+  {
+   "path": "countries/NER/NER_adm2_timeseries.parquet",
+   "bytes": 682970,
+   "sha256": "7c488d62d90750b42ede784e9db194eb498d1d279c76a4732244edbdd3f57b9f"
+  },
+  {
+   "path": "countries/NGA/NGA_adm0_timeseries.parquet",
+   "bytes": 1644382,
+   "sha256": "d98430527d348359cfd899333a2a114b65f5a4e643fcecceb123537faf2eb700"
+  },
+  {
+   "path": "countries/NGA/NGA_adm1_timeseries.parquet",
+   "bytes": 2377501,
+   "sha256": "f59a8f35a22bf5873b316e4c9763bb9b1f239d512541a933a90158b03ba9913e"
+  },
+  {
+   "path": "countries/NGA/NGA_adm2_timeseries.parquet",
+   "bytes": 9355421,
+   "sha256": "61565857218bcb100f263e1be4ac3c0bebef0f4ad7a8f8986b6665715e89e0f7"
+  },
+  {
+   "path": "countries/NIC/NIC_adm0_timeseries.parquet",
+   "bytes": 2032598,
+   "sha256": "450880407ce34da82fb2a6f584930ece14d5748ef87ff0a413194c1b4ab857eb"
+  },
+  {
+   "path": "countries/NIC/NIC_adm1_timeseries.parquet",
+   "bytes": 3385400,
+   "sha256": "28e4df6550996b3a371cd14f944098ff9f52661f7024fd1d274eb2bdb082efa6"
+  },
+  {
+   "path": "countries/NIC/NIC_adm2_timeseries.parquet",
+   "bytes": 6480958,
+   "sha256": "b3783424b4d390e6c6df67572812f976a76217e0dbbef2c8190b8dcd54586d93"
+  },
+  {
+   "path": "countries/NIU/NIU_adm0_timeseries.parquet",
+   "bytes": 40496,
+   "sha256": "05db795460ac5203b3789164aca307b0b95ee6162482909c26ae9facf8805158"
+  },
+  {
+   "path": "countries/NIU/NIU_adm1_timeseries.parquet",
+   "bytes": 53128,
+   "sha256": "1bda5acac2c2e7e12d3bd5ebb015f5c21faa7765d01292fdb5c757cfad6f3aad"
+  },
+  {
+   "path": "countries/NLD/NLD_adm0_timeseries.parquet",
+   "bytes": 13370894,
+   "sha256": "9e849d1f1dca4b52b21015047b7de00c0c23d4ac90a7a75229bc4ccf7a5b699b"
+  },
+  {
+   "path": "countries/NLD/NLD_adm1_timeseries.parquet",
+   "bytes": 38570338,
+   "sha256": "922ded13bff20c3ef2ebd7efad2f34b031f458b4f161fb9047de3c93aeb38198"
+  },
+  {
+   "path": "countries/NLD/NLD_adm2_timeseries.parquet",
+   "bytes": 196582003,
+   "sha256": "e974463dee1e5c02d4ed7253e4f3c0edaae490ee1ab67831b9668d24d910ded2"
+  },
+  {
+   "path": "countries/NOR/NOR_adm0_timeseries.parquet",
+   "bytes": 105621428,
+   "sha256": "e0f931dfd14466521bea5bd3c59f137745331b0aa5563b55d0c66b02889c63b1"
+  },
+  {
+   "path": "countries/NOR/NOR_adm1_timeseries.parquet",
+   "bytes": 202600284,
+   "sha256": "e62bd92ddf9ba5e5bd9d88d3dd0c73107b79ee543dd734f221cd7434a2d72806"
+  },
+  {
+   "path": "countries/NOR/NOR_adm2_timeseries.parquet",
+   "bytes": 665853434,
+   "sha256": "cdbe40ca12c4d129e09bf3cbb843eff04f4598ed2b218ac329dc41bff6f86a3b"
+  },
+  {
+   "path": "countries/NPL/NPL_adm0_timeseries.parquet",
+   "bytes": 76251,
+   "sha256": "1c0deb464b73ef2c60627998a55c38719e454ec22ae9dd9b995cdc44070e3229"
+  },
+  {
+   "path": "countries/NPL/NPL_adm1_timeseries.parquet",
+   "bytes": 181905,
+   "sha256": "5c54a2ebbc9af5ada3e86e495d26e6ffa482a19f4f74b70d4f8915f3b593701d"
+  },
+  {
+   "path": "countries/NPL/NPL_adm2_timeseries.parquet",
+   "bytes": 563564,
+   "sha256": "d6a6aaf511899f34b23b2fc74d28c5ca422fdea5e4b2c7144ade35c4b00d9784"
+  },
+  {
+   "path": "countries/NRU/NRU_adm0_timeseries.parquet",
+   "bytes": 34374,
+   "sha256": "db574ef291cc0ba9f519d5a5abfa30a09ffbe82bff435cac866da6a391ad920b"
+  },
+  {
+   "path": "countries/NRU/NRU_adm1_timeseries.parquet",
+   "bytes": 250447,
+   "sha256": "489f702ac5770c11c8fe77882c97d3cb0e23a6ad50cadd191a261c69bab887bd"
+  },
+  {
+   "path": "countries/NZL/NZL_adm0_timeseries.parquet",
+   "bytes": 5043723,
+   "sha256": "6943cf5d33e331d4617af3c8d1bb220636cb57f73650552addf1bc061ff2d7fa"
+  },
+  {
+   "path": "countries/NZL/NZL_adm1_timeseries.parquet",
+   "bytes": 67250042,
+   "sha256": "341c1ef7a2056d34ffd57d748115a8488a8d6c732af5200cc3a4868fc99fc4a3"
+  },
+  {
+   "path": "countries/NZL/NZL_adm2_timeseries.parquet",
+   "bytes": 98753498,
+   "sha256": "ae246a2e35fd4b15f5261096b7a380dab87f3735d29e1ce8e227ac1dce3cd3a1"
+  },
+  {
+   "path": "countries/OMN/OMN_adm0_timeseries.parquet",
+   "bytes": 2479052,
+   "sha256": "2c8ae49afb88aad66bec1f084ef9dc1847316e78b12eb4e16844178f51ff1cf1"
+  },
+  {
+   "path": "countries/OMN/OMN_adm1_timeseries.parquet",
+   "bytes": 2618917,
+   "sha256": "8b9c9f2ce11eb8d1a6ccddcac3a6a6859da7a26a5f3a741c3539f9f9e8ae7a74"
+  },
+  {
+   "path": "countries/OMN/OMN_adm2_timeseries.parquet",
+   "bytes": 1774396,
+   "sha256": "f319edc28cb7f55fe0243dc5551a00c4abe6def2aaa9ecaa570eb5c1125415a7"
+  },
+  {
+   "path": "countries/PAK/PAK_adm0_timeseries.parquet",
+   "bytes": 152264,
+   "sha256": "4e3b7c28d474d82178ac924e9fee41f53630aff61b8cb016126980d137a1c115"
+  },
+  {
+   "path": "countries/PAK/PAK_adm1_timeseries.parquet",
+   "bytes": 367606,
+   "sha256": "cb2eadfcdffc8cdbc663cb42bce8436dab55fcbcf8ef42fc0aaafca70a03a8b9"
+  },
+  {
+   "path": "countries/PAK/PAK_adm2_timeseries.parquet",
+   "bytes": 4493362,
+   "sha256": "b72eebec4823a9c5a66680e87ba977df47e57e39b6aeb26925db8bd6932e0a99"
+  },
+  {
+   "path": "countries/PAN/PAN_adm0_timeseries.parquet",
+   "bytes": 852911,
+   "sha256": "72be86baac9d130466cbbcdd3f1c7d78ec8b09467e057a23eb6e736a9909bd74"
+  },
+  {
+   "path": "countries/PAN/PAN_adm1_timeseries.parquet",
+   "bytes": 1184464,
+   "sha256": "205c131be664cb32df7ed94d19aaf01877b6c010188d68524a5dca0cb969c7d3"
+  },
+  {
+   "path": "countries/PAN/PAN_adm2_timeseries.parquet",
+   "bytes": 1528576,
+   "sha256": "32a4477407ae35c2428657e713a7fa250f98f0384905cd0651b4f8becc387fd3"
+  },
+  {
+   "path": "countries/PCN/PCN_adm0_timeseries.parquet",
+   "bytes": 41196,
+   "sha256": "14aa9ef6ec19b2095965b33a4d9e2d847c9448ecd8fbba0f8c2bfd7e3907a06b"
+  },
+  {
+   "path": "countries/PER/PER_adm0_timeseries.parquet",
+   "bytes": 1299969,
+   "sha256": "8f6e8e5495b75be75331cc24e9d1f0b5fb72d9ce26a86ba8438441acc531d026"
+  },
+  {
+   "path": "countries/PER/PER_adm1_timeseries.parquet",
+   "bytes": 4692044,
+   "sha256": "205dfc59cfafaf5c43c05b11433832d515982fd3e2643fd8a4f9f66726054ef1"
+  },
+  {
+   "path": "countries/PER/PER_adm2_timeseries.parquet",
+   "bytes": 10027052,
+   "sha256": "d3d807e8b476634e6295e94e6e72f92fec18096493db422212f6091506398312"
+  },
+  {
+   "path": "countries/PHL/PHL_adm0_timeseries.parquet",
+   "bytes": 296623772,
+   "sha256": "3499f45260fc0cccd0298f72e9846453fe0adc0a107c8ce090c9e12cdbc1c707"
+  },
+  {
+   "path": "countries/PHL/PHL_adm1_timeseries.parquet",
+   "bytes": 298878000,
+   "sha256": "b852bf00442c8d60e327e66a190ab66d846b4ae606de8021280ae5cdd1881e6b"
+  },
+  {
+   "path": "countries/PHL/PHL_adm2_timeseries.parquet",
+   "bytes": 301855616,
+   "sha256": "9bc23191e1413ba8bb9311baabfee076edf2453180a8679427eb718e4dff698f"
+  },
+  {
+   "path": "countries/PLW/PLW_adm0_timeseries.parquet",
+   "bytes": 207838,
+   "sha256": "88c6bcc9b1ddc96b2462fe8ee489c9d9233fab50bcd7ba7fbdd5f37dd56b67ae"
+  },
+  {
+   "path": "countries/PLW/PLW_adm1_timeseries.parquet",
+   "bytes": 352268,
+   "sha256": "f271a32f9c13d2743f8afa4108f2fe5acc2d789af71af0159e6ca5c54a71db0e"
+  },
+  {
+   "path": "countries/PLW/PLW_adm2_timeseries.parquet",
+   "bytes": 553893,
+   "sha256": "e2df52d00e7abc85f6212c6a793a33b47eb3d3727e2549f45c6a0e04bb4e2dbe"
+  },
+  {
+   "path": "countries/PNG/PNG_adm0_timeseries.parquet",
+   "bytes": 3230090,
+   "sha256": "68dd25e3a602a25a42631628963f91df266162cfc227e573c47343c793bd20a0"
+  },
+  {
+   "path": "countries/PNG/PNG_adm1_timeseries.parquet",
+   "bytes": 3376254,
+   "sha256": "827aa5901e0f6e321ebd194b3a31661d7cdaf90e313b6523fb1a12ccbc2546fe"
+  },
+  {
+   "path": "countries/PNG/PNG_adm2_timeseries.parquet",
+   "bytes": 3651336,
+   "sha256": "0c30701aad08d64902882ebaa02413b47e0cbed88704160a44683c03daf0c368"
+  },
+  {
+   "path": "countries/POL/POL_adm0_timeseries.parquet",
+   "bytes": 1046976,
+   "sha256": "235074eac4705f74d759dc97f4ae33b3ef2aea1a04855b7e6265f9c7e96fd8d3"
+  },
+  {
+   "path": "countries/POL/POL_adm1_timeseries.parquet",
+   "bytes": 6060824,
+   "sha256": "0b3d78f1cc8211a8e91cdf298e80a848dd10ef978ba549f32d72370a929646bb"
+  },
+  {
+   "path": "countries/POL/POL_adm2_timeseries.parquet",
+   "bytes": 31345465,
+   "sha256": "791bd04d69101dd9836d00d46e5e9c2917cdb3ba3e50e9b09f3afba497b71113"
+  },
+  {
+   "path": "countries/PRI/PRI_adm0_timeseries.parquet",
+   "bytes": 14912673,
+   "sha256": "f9bbea221328700af70a26bf907f53702290f81abaa50056e7fdc35071de5299"
+  },
+  {
+   "path": "countries/PRI/PRI_adm1_timeseries.parquet",
+   "bytes": 3969424,
+   "sha256": "620e0f7594d0de89586025dfce39149d83b376f516dca7fbbd774e9afc87bd21"
+  },
+  {
+   "path": "countries/PRI/PRI_adm2_timeseries.parquet",
+   "bytes": 40153631,
+   "sha256": "1a09d85cb65dbc3accf8414518f8c235d4a16fe0703e412c18bd6c5ce245757f"
+  },
+  {
+   "path": "countries/PRK/PRK_adm0_timeseries.parquet",
+   "bytes": 523667,
+   "sha256": "2120dd234ba4f44681f90b23e475eb94989b45dcf02f314b7a57eb6d9fcc0a01"
+  },
+  {
+   "path": "countries/PRK/PRK_adm1_timeseries.parquet",
+   "bytes": 531996,
+   "sha256": "1103ee2a3413ad1082664fe06d6d59adac8a97ca7f975a7ceb7f0fd7c2f6a7b9"
+  },
+  {
+   "path": "countries/PRK/PRK_adm2_timeseries.parquet",
+   "bytes": 949660,
+   "sha256": "fd24455f756bf13af9f91d4281f050f76b292afc751d263d674081142cdf6ef1"
+  },
+  {
+   "path": "countries/PRT/PRT_adm0_timeseries.parquet",
+   "bytes": 3309637,
+   "sha256": "3894b456536d76e8e2778a65fd286a9c0acf0cfbd31932cdf31b6f0c056e934f"
+  },
+  {
+   "path": "countries/PRT/PRT_adm1_timeseries.parquet",
+   "bytes": 5318107,
+   "sha256": "c81a2074bb144d2367a68865bd8a33510516d41574d6cfc4de7169ab32a8ff91"
+  },
+  {
+   "path": "countries/PRT/PRT_adm2_timeseries.parquet",
+   "bytes": 21923881,
+   "sha256": "adf7a503b2bde392ff3c8c15bd1d3260e617c05f24f72dd015df021edd5b9009"
+  },
+  {
+   "path": "countries/PRY/PRY_adm0_timeseries.parquet",
+   "bytes": 536126,
+   "sha256": "274d8b592b2aded464eec1fef07d4215ea1bc62d245d68c89a2e5558f25a42bd"
+  },
+  {
+   "path": "countries/PRY/PRY_adm1_timeseries.parquet",
+   "bytes": 3883261,
+   "sha256": "cde72471c029b59b79ee2a322e517e0932f8b9c5c1ac38a18815398ddc8a177b"
+  },
+  {
+   "path": "countries/PRY/PRY_adm2_timeseries.parquet",
+   "bytes": 14726170,
+   "sha256": "9e29b0a9579c1fd15a0c53700226d8a632fb772ac20febc33b17d26ba4555570"
+  },
+  {
+   "path": "countries/PSE/PSE_adm0_timeseries.parquet",
+   "bytes": 48885,
+   "sha256": "fa81127265b741ac40d575aaa18e787d8554d23b31085ff0f8da84e16dca249d"
+  },
+  {
+   "path": "countries/PSE/PSE_adm1_timeseries.parquet",
+   "bytes": 63517,
+   "sha256": "70e22c4521b9195c79a278add8a5cdef28fc5ba98a60ea39339849a70a52cc14"
+  },
+  {
+   "path": "countries/PSE/PSE_adm2_timeseries.parquet",
+   "bytes": 151425,
+   "sha256": "6ecca048e0ba67180b1051972ad837e06723973aab14da7761319c934af70185"
+  },
+  {
+   "path": "countries/PYF/PYF_adm0_timeseries.parquet",
+   "bytes": 4255173,
+   "sha256": "6f306c8a80325fd57e8a7c9a43cc2588276c360bc2d705cf5f67029bf2a5c07e"
+  },
+  {
+   "path": "countries/PYF/PYF_adm1_timeseries.parquet",
+   "bytes": 4253337,
+   "sha256": "6707df497cd9c72128e8018d76cb42e25096e9a3d406ce3ab7ce8d49745ed5aa"
+  },
+  {
+   "path": "countries/PYF/PYF_adm2_timeseries.parquet",
+   "bytes": 4479734,
+   "sha256": "cb18bce32bbea2596420d09487320353f8864e837ff9e9a139a09e2c23a86e8a"
+  },
+  {
+   "path": "countries/QAT/QAT_adm0_timeseries.parquet",
+   "bytes": 2898949,
+   "sha256": "940e1cf2b4c109b28b669beaf8b2a87e8839ca0e63c2106599120a35059ce77f"
+  },
+  {
+   "path": "countries/QAT/QAT_adm1_timeseries.parquet",
+   "bytes": 2996126,
+   "sha256": "18c5517306053e81f477ab0522c19bcd612db7993e4a85acb7feef4fba5ff0e7"
+  },
+  {
+   "path": "countries/QAT/QAT_adm2_timeseries.parquet",
+   "bytes": 3494075,
+   "sha256": "975eeb2517c922032fc23a2ffce89c90886900b74515659dc495652270282cfc"
+  },
+  {
+   "path": "countries/REU/REU_adm0_timeseries.parquet",
+   "bytes": 72805,
+   "sha256": "1b3321d90ac2f84f9e550d33218237e23877c8cea5cd4f46173a67b90d49e1f7"
+  },
+  {
+   "path": "countries/REU/REU_adm1_timeseries.parquet",
+   "bytes": 130709,
+   "sha256": "6fb3a72fb7a2a276c89ebb32bf11d42f2e4771083f2da383871556659b28ea2f"
+  },
+  {
+   "path": "countries/REU/REU_adm2_timeseries.parquet",
+   "bytes": 265092,
+   "sha256": "3cba4ff426f104defae09d5208a7ac67126c117784d38aac544fac7b301c3ffc"
+  },
+  {
+   "path": "countries/ROU/ROU_adm0_timeseries.parquet",
+   "bytes": 2971673,
+   "sha256": "71bdcd6c77be2a26408579b181eb8684133f1642331d84ff4fc3b608095c5f88"
+  },
+  {
+   "path": "countries/ROU/ROU_adm1_timeseries.parquet",
+   "bytes": 59766229,
+   "sha256": "db6979b7cda76e749d1058cc8809ca42c48892f6abc069c5d4aa9d63f58b7edf"
+  },
+  {
+   "path": "countries/ROU/ROU_adm2_timeseries.parquet",
+   "bytes": 415892152,
+   "sha256": "d77fb036355024fe60c2213ded893756e763f70810784ba1dd1d1f6c9d2ea83e"
+  },
+  {
+   "path": "countries/RUS/RUS_adm0_timeseries.parquet",
+   "bytes": 20994403,
+   "sha256": "3596820bf7c413d0fb33bfffc9acb2f8c519b7857564e1dd5ced992d09bd7e7c"
+  },
+  {
+   "path": "countries/RUS/RUS_adm1_timeseries.parquet",
+   "bytes": 22682741,
+   "sha256": "d70908420e625da553c63beb5c9d42c332fd96fd75c38fabec4ad1029e0c53ad"
+  },
+  {
+   "path": "countries/RUS/RUS_adm2_timeseries.parquet",
+   "bytes": 36433790,
+   "sha256": "fc9d1ebad04accec0037a5aeaef0ff66498b6a26decb34f0704787b92083da26"
+  },
+  {
+   "path": "countries/RWA/RWA_adm0_timeseries.parquet",
+   "bytes": 506333,
+   "sha256": "ecc0f6dd90729367ff645b437a067ac7edcdef1e2485f3524a1ea1c59b6a4602"
+  },
+  {
+   "path": "countries/RWA/RWA_adm1_timeseries.parquet",
+   "bytes": 1025857,
+   "sha256": "0698c0d32b69df6740d6acf7ca43e0f652f6e659f217fe299c5253395794eb19"
+  },
+  {
+   "path": "countries/RWA/RWA_adm2_timeseries.parquet",
+   "bytes": 2609295,
+   "sha256": "466f1f336f0463500f2b820dc96259a92af307611fccc57579e25fb7f2fa6ef4"
+  },
+  {
+   "path": "countries/SAU/SAU_adm0_timeseries.parquet",
+   "bytes": 2035958,
+   "sha256": "353c21586584954f0144d2fd43557a8095f678c08076b07a9f629fa67f38bf19"
+  },
+  {
+   "path": "countries/SAU/SAU_adm1_timeseries.parquet",
+   "bytes": 3824145,
+   "sha256": "c061924c6c62d1847db82daa3816162fecff6c437f6856d88ec79946e35df364"
+  },
+  {
+   "path": "countries/SAU/SAU_adm2_timeseries.parquet",
+   "bytes": 3895635,
+   "sha256": "81b43186cc9e222808fb236c23be510ec716326d6a8cd9e66a9b6df663670179"
+  },
+  {
+   "path": "countries/SDN/SDN_adm0_timeseries.parquet",
+   "bytes": 274616,
+   "sha256": "9f023dc1ddfd37eea99ea7c6039e75a9ca284170e4d83efefee23c3508fe1f7b"
+  },
+  {
+   "path": "countries/SDN/SDN_adm1_timeseries.parquet",
+   "bytes": 473675,
+   "sha256": "f2d8fff62d113e832d5beb2ae6efbc34fcaab0c3b067d136dc26b9add4058872"
+  },
+  {
+   "path": "countries/SDN/SDN_adm2_timeseries.parquet",
+   "bytes": 1101761,
+   "sha256": "9bfc625d964034bdf3f7472919366215eb039f566c30050cf2dc1d195e9a21d4"
+  },
+  {
+   "path": "countries/SEN/SEN_adm0_timeseries.parquet",
+   "bytes": 487914,
+   "sha256": "6442aa74d646e6a66f717a4fa1b9a940735afc39f99108711683f1f415e8fc4d"
+  },
+  {
+   "path": "countries/SEN/SEN_adm1_timeseries.parquet",
+   "bytes": 1105802,
+   "sha256": "de5ebcf6825fe82af58294d29d60bbaf9a70c007ab48d3e4d3e5cbd19b4df900"
+  },
+  {
+   "path": "countries/SEN/SEN_adm2_timeseries.parquet",
+   "bytes": 4430167,
+   "sha256": "e6a7f68b98b4b3e6b92d70bf9adcac555c89350e41504650d1387dddfa9ca5e7"
+  },
+  {
+   "path": "countries/SGP/SGP_adm0_timeseries.parquet",
+   "bytes": 174921,
+   "sha256": "bfdec1eb7c9a7c0c9f307b9785a46bd804a7c05d2b1a4e9d088387732a41ef15"
+  },
+  {
+   "path": "countries/SGP/SGP_adm1_timeseries.parquet",
+   "bytes": 235160,
+   "sha256": "266aabccd8cbc402161ff141c711f6d04dcb1a8fb105a32e9f28d44af0d50257"
+  },
+  {
+   "path": "countries/SGP/SGP_adm2_timeseries.parquet",
+   "bytes": 531153,
+   "sha256": "dfa10df0880de10ff9fa4d990952d213340a7041bc98fea9cccddea5e5caacf1"
+  },
+  {
+   "path": "countries/SGS/SGS_adm0_timeseries.parquet",
+   "bytes": 2676466,
+   "sha256": "ed416d8e45c7e418321e72190df03cec8c2a8c6d5043d977576023f244063bb6"
+  },
+  {
+   "path": "countries/SHN/SHN_adm0_timeseries.parquet",
+   "bytes": 186117,
+   "sha256": "844afa2ae99bcba0b0142c1de88231b3e1b40a63794e80c95dfe56f6497c7ad9"
+  },
+  {
+   "path": "countries/SHN/SHN_adm1_timeseries.parquet",
+   "bytes": 190498,
+   "sha256": "f8e72e4920677f34061cd2fcbe1a34667176965e201437ae27c0bdb06b3a7d9f"
+  },
+  {
+   "path": "countries/SHN/SHN_adm2_timeseries.parquet",
+   "bytes": 586969,
+   "sha256": "147178ae8a3ae57da7729805dcf72b1addc7bafa6fe2f8b1ece529fe402fd903"
+  },
+  {
+   "path": "countries/SJM/SJM_adm0_timeseries.parquet",
+   "bytes": 862720,
+   "sha256": "b654d859649d32e5f6c79ed00d765e2c5f811aac360a42cd3ad354b686fa57cd"
+  },
+  {
+   "path": "countries/SJM/SJM_adm1_timeseries.parquet",
+   "bytes": 872615,
+   "sha256": "ba92513088d49f1a09c7e29b5ac6edfedfbb377524c86995ffa902b98b108c0b"
+  },
+  {
+   "path": "countries/SLB/SLB_adm0_timeseries.parquet",
+   "bytes": 2632469,
+   "sha256": "2d77f9b2c422e86dfcb8af9c71529dd599c39a4bf6646e15c97d74352bf78c59"
+  },
+  {
+   "path": "countries/SLB/SLB_adm1_timeseries.parquet",
+   "bytes": 2659562,
+   "sha256": "bce6a315c52881e52ff87f9c6241555a3b2d5bd74cbb851863191920e33a37d0"
+  },
+  {
+   "path": "countries/SLB/SLB_adm2_timeseries.parquet",
+   "bytes": 2748648,
+   "sha256": "ae436a522d15aedfa1dfe48ae5a3206f41172c72a41653c75f529caeac2f2150"
+  },
+  {
+   "path": "countries/SLE/SLE_adm0_timeseries.parquet",
+   "bytes": 507080,
+   "sha256": "38b9200b6de8136db4e89174d04bb70380af1d0e9ae69772ceb9832d4827620f"
+  },
+  {
+   "path": "countries/SLE/SLE_adm1_timeseries.parquet",
+   "bytes": 917053,
+   "sha256": "a3760817c2128e48975e405b8abf21b48939faeb9e0b5a0a03c72a5dbdb114fc"
+  },
+  {
+   "path": "countries/SLE/SLE_adm2_timeseries.parquet",
+   "bytes": 869666,
+   "sha256": "e361c701ec7abf03cda9d90fa661cb8093079850aed03abe92ccaaad616d6dcf"
+  },
+  {
+   "path": "countries/SLV/SLV_adm0_timeseries.parquet",
+   "bytes": 130541,
+   "sha256": "00bc7edfe2ceffa2ed1ac7f732cae118ab5031080541fd1540919c41443b0ece"
+  },
+  {
+   "path": "countries/SLV/SLV_adm1_timeseries.parquet",
+   "bytes": 332449,
+   "sha256": "0fd634b2021ceb2afe03ca64a91be577e3b11cf965ef08a5306f42526a41ac79"
+  },
+  {
+   "path": "countries/SLV/SLV_adm2_timeseries.parquet",
+   "bytes": 526657,
+   "sha256": "e4a200d32511d5927ad1ba490672cb4823c340624cbcacd06a16d9229eafb7c8"
+  },
+  {
+   "path": "countries/SMR/SMR_adm0_timeseries.parquet",
+   "bytes": 72959,
+   "sha256": "a3e7a894241705e7d9bc871ebc997d5ebf610f1a24140e8a0643610f7a5c80b2"
+  },
+  {
+   "path": "countries/SMR/SMR_adm1_timeseries.parquet",
+   "bytes": 161102,
+   "sha256": "ab78856e9a84fa20a4eedb5488e7d8a0d1330d5bd4d653ea22b908a5423385b8"
+  },
+  {
+   "path": "countries/SOM/SOM_adm0_timeseries.parquet",
+   "bytes": 1769876,
+   "sha256": "e283506f64a5bfce950aab6bdc6bf234c250fa7e85f4250c060694a4761db3a8"
+  },
+  {
+   "path": "countries/SOM/SOM_adm1_timeseries.parquet",
+   "bytes": 1996414,
+   "sha256": "0af48bf492bc98fc62483c4d2cc57b4a68625f48a778d4a03d1b7df68bb0a4a9"
+  },
+  {
+   "path": "countries/SOM/SOM_adm2_timeseries.parquet",
+   "bytes": 2154851,
+   "sha256": "5ed08fad8c338be5ccaddd6adf3df5eb1f7a3a0d84de5eb1cabed51db65a1c73"
+  },
+  {
+   "path": "countries/SPM/SPM_adm0_timeseries.parquet",
+   "bytes": 32879,
+   "sha256": "5c729d807d9c0c024d1e2952779f753991114b2bd1c6ed723c73bc359d5557d2"
+  },
+  {
+   "path": "countries/SPM/SPM_adm1_timeseries.parquet",
+   "bytes": 33064,
+   "sha256": "6377c0a26c038ef557763decf4e65bb6669eab5239b02ba9e7d1f32a67c97f81"
+  },
+  {
+   "path": "countries/SRB/SRB_adm0_timeseries.parquet",
+   "bytes": 305109,
+   "sha256": "bca3b5d85410dfa034828e35d1fbc2777ed2bb4703a48244850339de8157043c"
+  },
+  {
+   "path": "countries/SRB/SRB_adm1_timeseries.parquet",
+   "bytes": 807021,
+   "sha256": "10216fd46a03882156fe0f2cfa1980af8a85622c6e41cf2edcb4568e2ba2d5a9"
+  },
+  {
+   "path": "countries/SRB/SRB_adm2_timeseries.parquet",
+   "bytes": 1795860,
+   "sha256": "ba8123a4da1e5f850bc9a564d2e117b5efecd824dba6effe3f1d425d1ad3ac0c"
+  },
+  {
+   "path": "countries/SSD/SSD_adm0_timeseries.parquet",
+   "bytes": 939839,
+   "sha256": "609124a37308a5859b2fe5f4cce454fe9b90d1d20467458c523d213e4752b74c"
+  },
+  {
+   "path": "countries/SSD/SSD_adm1_timeseries.parquet",
+   "bytes": 1160107,
+   "sha256": "87a0900823c9498e574d7bb53c01a62e368f65b1032b985cb88bf074ce548b05"
+  },
+  {
+   "path": "countries/SSD/SSD_adm2_timeseries.parquet",
+   "bytes": 1823895,
+   "sha256": "a5e114dc662643b102b9280c61b0b2821d2a527674c317c0f51ab751f6a17508"
+  },
+  {
+   "path": "countries/STP/STP_adm0_timeseries.parquet",
+   "bytes": 51045,
+   "sha256": "45610f9ba9448fc86b70e4f2cd41f5687b13a801ce7ac8f1725d39b9f8783790"
+  },
+  {
+   "path": "countries/STP/STP_adm1_timeseries.parquet",
+   "bytes": 84566,
+   "sha256": "67c4432e1845e4493c011d1fae9cd54db99a7f89dd0df7420d324f00a40ae292"
+  },
+  {
+   "path": "countries/STP/STP_adm2_timeseries.parquet",
+   "bytes": 13302,
+   "sha256": "f52751efcd901a431a09a979b62435effc8773c4427efd109710698989d3f4b8"
+  },
+  {
+   "path": "countries/SUR/SUR_adm0_timeseries.parquet",
+   "bytes": 65563,
+   "sha256": "485a6269a2ca55e81d2c823800a46301138f43666a4be8f3394be06c41e1b908"
+  },
+  {
+   "path": "countries/SUR/SUR_adm1_timeseries.parquet",
+   "bytes": 160743,
+   "sha256": "0dc7d6ca0b40e10a72ef99e686b9713b9c257e7de20c0629ab0d86295fe1ae86"
+  },
+  {
+   "path": "countries/SUR/SUR_adm2_timeseries.parquet",
+   "bytes": 341216,
+   "sha256": "0279a63ab7077073131867fd4d2c315d8951b1dec0dc8995baaeb76ff7322b1f"
+  },
+  {
+   "path": "countries/SVK/SVK_adm0_timeseries.parquet",
+   "bytes": 679663,
+   "sha256": "c6b2a83941bf0c5bfa42762ca5f9d1212fa2fc820e13137dee764e5bbfea2e76"
+  },
+  {
+   "path": "countries/SVK/SVK_adm1_timeseries.parquet",
+   "bytes": 2005687,
+   "sha256": "2c305af561b742204640764b0e1c1103d0c27156c8d891267c17cff20275b60b"
+  },
+  {
+   "path": "countries/SVK/SVK_adm2_timeseries.parquet",
+   "bytes": 5328189,
+   "sha256": "8f90b97fe4560389fc3415ba58538fe329a45eb21e8f2967ff16a37487bcd747"
+  },
+  {
+   "path": "countries/SVN/SVN_adm0_timeseries.parquet",
+   "bytes": 847524,
+   "sha256": "f59e8118d05fe91e0392cc8b12fb6ee989768acca9cabf485aec1814b5e38a16"
+  },
+  {
+   "path": "countries/SVN/SVN_adm1_timeseries.parquet",
+   "bytes": 2202921,
+   "sha256": "441f9de1779936cd592b73deffdfaec3a10dc920ff6e2b8c247e77cedc8d615a"
+  },
+  {
+   "path": "countries/SVN/SVN_adm2_timeseries.parquet",
+   "bytes": 7551458,
+   "sha256": "87996a1bd7f19603ee1cd26c0b4a5e8a3b7f7b6bc82432e1d7764fd0b848f826"
+  },
+  {
+   "path": "countries/SWE/SWE_adm0_timeseries.parquet",
+   "bytes": 3730878,
+   "sha256": "a55ded18e3a44e1ac36dde739916b3050254fc62bfb4463b00805b9fdb9f9fdd"
+  },
+  {
+   "path": "countries/SWE/SWE_adm1_timeseries.parquet",
+   "bytes": 8010565,
+   "sha256": "79a063ed4122229b38d43e6b8789a591ee232f959897c000366284dd39bee514"
+  },
+  {
+   "path": "countries/SWE/SWE_adm2_timeseries.parquet",
+   "bytes": 27447869,
+   "sha256": "e8dd9a67ede3b7766b40fcd7fd610d952dfb86aedb78284f511ab0b124372714"
+  },
+  {
+   "path": "countries/SWZ/SWZ_adm0_timeseries.parquet",
+   "bytes": 46756,
+   "sha256": "c8dcc95ddd83702a9a74ff8a0f191d00be2c05607955902da485ef0b8ee9d366"
+  },
+  {
+   "path": "countries/SWZ/SWZ_adm1_timeseries.parquet",
+   "bytes": 330253,
+   "sha256": "875a17218a793f742feee97a87517fcd319bdea78fa4dfda372f64f613b4cc44"
+  },
+  {
+   "path": "countries/SWZ/SWZ_adm2_timeseries.parquet",
+   "bytes": 2193906,
+   "sha256": "fb14ed66ff67199f1135649ff046bfea28058527793ccfb5a788626c185f333d"
+  },
+  {
+   "path": "countries/SXM/SXM_adm0_timeseries.parquet",
+   "bytes": 13364,
+   "sha256": "c34103b120bc9232e9a64909635c679ec58a12d3dc49866c43529a199f7a643e"
+  },
+  {
+   "path": "countries/SYC/SYC_adm0_timeseries.parquet",
+   "bytes": 5459378,
+   "sha256": "ae4d8302c87c0727ecb8976db20d6d1ad8b83347d68a94b5874be4699cda6a7d"
+  },
+  {
+   "path": "countries/SYC/SYC_adm1_timeseries.parquet",
+   "bytes": 5419903,
+   "sha256": "150c397e258338ce56386b09991a04e0606c80fd75d8af9e324cb428658f239b"
+  },
+  {
+   "path": "countries/SYC/SYC_adm2_timeseries.parquet",
+   "bytes": 5489535,
+   "sha256": "6127684d3f5ebeb3151406871fb1a9291e2e7cfd54381b9691c50c66591050ab"
+  },
+  {
+   "path": "countries/SYR/SYR_adm0_timeseries.parquet",
+   "bytes": 443731,
+   "sha256": "27e1a1f5d01c6704b5a7e398bf0f92f33c8fcbfac175c1d0a2572a8cba4f5884"
+  },
+  {
+   "path": "countries/SYR/SYR_adm1_timeseries.parquet",
+   "bytes": 1400443,
+   "sha256": "e36085e17bf81c5b2db3f4d667af0bbc539cbcea5428caa55a92570f72b70d52"
+  },
+  {
+   "path": "countries/SYR/SYR_adm2_timeseries.parquet",
+   "bytes": 3074575,
+   "sha256": "58dabaa2ec722fc431dbc15dd105f4deaa04567579853b7d4e659e758b6341b2"
+  },
+  {
+   "path": "countries/TCA/TCA_adm0_timeseries.parquet",
+   "bytes": 179098,
+   "sha256": "77805b615a6a3ac19054036f3a1482b946cc65cc8b5a1834e6ffa20f4fd12312"
+  },
+  {
+   "path": "countries/TCA/TCA_adm1_timeseries.parquet",
+   "bytes": 194797,
+   "sha256": "51b612c4726b235cea46f60ff46ee7c20e2a8e8c341ed4e3ce338e35a8c816c6"
+  },
+  {
+   "path": "countries/TCD/TCD_adm0_timeseries.parquet",
+   "bytes": 159268,
+   "sha256": "324dc4a3ced93f6a1fbb4bdeee6556789456433f7b3aa159562972fbc52d51a4"
+  },
+  {
+   "path": "countries/TCD/TCD_adm1_timeseries.parquet",
+   "bytes": 513591,
+   "sha256": "07d49154daa0bb052013433c557516d1a788062925b909bba5e0615726486ee6"
+  },
+  {
+   "path": "countries/TCD/TCD_adm2_timeseries.parquet",
+   "bytes": 631542,
+   "sha256": "1b32959dccde66c387aae4dd23892046abaf903918d0510825baf66b762a6ab9"
+  },
+  {
+   "path": "countries/TGO/TGO_adm0_timeseries.parquet",
+   "bytes": 546522,
+   "sha256": "0f5714c778a4f6bcc28a9c9ba50d4c2f46cb7d160c13f100dbdea3a4762ce70b"
+  },
+  {
+   "path": "countries/TGO/TGO_adm1_timeseries.parquet",
+   "bytes": 624939,
+   "sha256": "c6b87ba8ed788eb43ad96fc4b4eb304a0abb31539917b493dd2af2f9d4d74df3"
+  },
+  {
+   "path": "countries/TGO/TGO_adm2_timeseries.parquet",
+   "bytes": 703637,
+   "sha256": "54b97e4707c503148d624f79aac14fbb7a3b2bdac0e5a7f78025058d99477210"
+  },
+  {
+   "path": "countries/THA/THA_adm0_timeseries.parquet",
+   "bytes": 2365968,
+   "sha256": "9eb0f1037846325e071e41212a5ef6cfccba8fd7614873193e645f09af41192e"
+  },
+  {
+   "path": "countries/THA/THA_adm1_timeseries.parquet",
+   "bytes": 8068457,
+   "sha256": "137e61b7540615472b2ae8975cb58b8ea6ae0fb74b4751a8502ab8bcff2ad5fc"
+  },
+  {
+   "path": "countries/THA/THA_adm2_timeseries.parquet",
+   "bytes": 84977086,
+   "sha256": "4ac4a73f1e5d1cc9bb68d0a669c0d37954b776a60e4a00674cbb7a9850a036fe"
+  },
+  {
+   "path": "countries/TJK/TJK_adm0_timeseries.parquet",
+   "bytes": 202870,
+   "sha256": "6997e4f61ea584169d6dbbf6bdaa5dbb53d7f0bdd81dc421807e204f75171d94"
+  },
+  {
+   "path": "countries/TJK/TJK_adm1_timeseries.parquet",
+   "bytes": 229237,
+   "sha256": "e0b9c6bba4a770d665d3ab83e575379ec0ef9ccf2d3201b8a09702d410c46269"
+  },
+  {
+   "path": "countries/TJK/TJK_adm2_timeseries.parquet",
+   "bytes": 481424,
+   "sha256": "0bc9300bf00c04681448273e632fdb19cd161fc207e0846777fd025640fdee9f"
+  },
+  {
+   "path": "countries/TKL/TKL_adm0_timeseries.parquet",
+   "bytes": 54409,
+   "sha256": "764ffcfbedee57b163b685a2677abddcdc27c4b14d941790f4730ea9a09dd79f"
+  },
+  {
+   "path": "countries/TKL/TKL_adm1_timeseries.parquet",
+   "bytes": 55483,
+   "sha256": "e43ac23bec78d3189267a70eec06f829f694e3b26d87c6df783a82e916223236"
+  },
+  {
+   "path": "countries/TKM/TKM_adm0_timeseries.parquet",
+   "bytes": 210935,
+   "sha256": "5a9a7b276937e49ee2a0eea439157ad59047600a5ef8bc98b47d8b00adee05c0"
+  },
+  {
+   "path": "countries/TKM/TKM_adm1_timeseries.parquet",
+   "bytes": 253960,
+   "sha256": "76caa2fb2d998932a832aca99483a55f30284280aec69ad51c915b5dd9325921"
+  },
+  {
+   "path": "countries/TKM/TKM_adm2_timeseries.parquet",
+   "bytes": 314263,
+   "sha256": "3943a4c4d71d72f3aa8f608fe74fd7739dcd0039ef1d29f49917f98c128f902d"
+  },
+  {
+   "path": "countries/TLS/TLS_adm0_timeseries.parquet",
+   "bytes": 629857,
+   "sha256": "c80531e469ba22e452f043d006a9f1df1a5b5b03df7549c61bea2734e2fbd515"
+  },
+  {
+   "path": "countries/TLS/TLS_adm1_timeseries.parquet",
+   "bytes": 909900,
+   "sha256": "d694324689fbd5820a009edbc16781d59dc386ce63b065dd025d546557a6c95f"
+  },
+  {
+   "path": "countries/TLS/TLS_adm2_timeseries.parquet",
+   "bytes": 1330704,
+   "sha256": "d02c7096b2d9e95c2403c12c532847a43640cb8f62b18113a993cc5ecda1fc97"
+  },
+  {
+   "path": "countries/TON/TON_adm0_timeseries.parquet",
+   "bytes": 1718135,
+   "sha256": "d01ada3acc02628a3840f49eeeaebc985ae3b46397400527c67e921150327455"
+  },
+  {
+   "path": "countries/TON/TON_adm1_timeseries.parquet",
+   "bytes": 1734640,
+   "sha256": "ad025833873952e907873a07d1cfa2570751cc332fd8d1762d4d67aaf3052e81"
+  },
+  {
+   "path": "countries/TON/TON_adm2_timeseries.parquet",
+   "bytes": 165899,
+   "sha256": "b6f0f5c96b4a5a7847ac93dab12f58ffb343fd18579dd13130bd77df826fb75b"
+  },
+  {
+   "path": "countries/TTO/TTO_adm0_timeseries.parquet",
+   "bytes": 127319,
+   "sha256": "c69178764eb8e6e0d7b19ad77c3ec2b8e3af5992bdb29fbede95f3ab0b1af59d"
+  },
+  {
+   "path": "countries/TTO/TTO_adm1_timeseries.parquet",
+   "bytes": 196529,
+   "sha256": "8b996728cadb7073511c1070b18d531aa6968a0cf06c29e5d726c9a334b5a87d"
+  },
+  {
+   "path": "countries/TTO/TTO_adm2_timeseries.parquet",
+   "bytes": 13728,
+   "sha256": "6e9e588dde9ca00daef7a72bcc3b05dea1b5a10114a0de197125ec718af7eb3d"
+  },
+  {
+   "path": "countries/TUN/TUN_adm0_timeseries.parquet",
+   "bytes": 713342,
+   "sha256": "cf98099a10e6672fef9a3b41408620704c370e1692886061feac481e59d12ad5"
+  },
+  {
+   "path": "countries/TUN/TUN_adm1_timeseries.parquet",
+   "bytes": 976619,
+   "sha256": "ab4cea35c55d13f7715ffa04a67c5f687f1939dfc47312b8f1910a13a2a8c169"
+  },
+  {
+   "path": "countries/TUN/TUN_adm2_timeseries.parquet",
+   "bytes": 2645208,
+   "sha256": "1d479de1aebc29f51cf04d45b34bb4bb9802a7664652dbe29dfa27630e218409"
+  },
+  {
+   "path": "countries/TUR/TUR_adm0_timeseries.parquet",
+   "bytes": 6891477,
+   "sha256": "12ede019e887c2d85db5aa520cde073461eb9e06833ec7e369be6b813d1d5158"
+  },
+  {
+   "path": "countries/TUR/TUR_adm1_timeseries.parquet",
+   "bytes": 10875659,
+   "sha256": "cfbb10260daf4f17686e4217467e676f0d19baf067fbc9b7be286a9265099504"
+  },
+  {
+   "path": "countries/TUR/TUR_adm2_timeseries.parquet",
+   "bytes": 21705177,
+   "sha256": "f59e7b01e64ecedc6f21743419f5f25e5e6f8ae33a51392cb1f83a4761b06a0f"
+  },
+  {
+   "path": "countries/TUV/TUV_adm0_timeseries.parquet",
+   "bytes": 99843,
+   "sha256": "8c1e4172a77605612970f1fe3bf038c48c62607f0e81b3bd40b37da4ac4f49a5"
+  },
+  {
+   "path": "countries/TUV/TUV_adm1_timeseries.parquet",
+   "bytes": 129531,
+   "sha256": "44b67c480f3a16eecc27b671ed773433c57e6f4a872e826202adca5c1ad8fcbd"
+  },
+  {
+   "path": "countries/TUV/TUV_adm2_timeseries.parquet",
+   "bytes": 56184,
+   "sha256": "4acd6bec93084e4373d2052b14d7107c66823e4e125adc651c0e3c9b9768dc0e"
+  },
+  {
+   "path": "countries/TWN/TWN_adm0_timeseries.parquet",
+   "bytes": 633851,
+   "sha256": "54915b38b7f7d8e27b680b87479729c0b8ec23a6c0ea972a30fbbea813eb69ec"
+  },
+  {
+   "path": "countries/TWN/TWN_adm1_timeseries.parquet",
+   "bytes": 739794,
+   "sha256": "322a389b954f1507b9e6db372a7651fe341e7af47581d839f92ec9116448d875"
+  },
+  {
+   "path": "countries/TWN/TWN_adm2_timeseries.parquet",
+   "bytes": 734959,
+   "sha256": "4aec7b35c1a1d53baf4a03b72e96a2c034393be08da75d0306f330a446a7c0f1"
+  },
+  {
+   "path": "countries/TZA/TZA_adm0_timeseries.parquet",
+   "bytes": 2216970,
+   "sha256": "615fdba2b1b38de69fdafbc5cb27991fe5810a17698e04012c961ffd9ce197c5"
+  },
+  {
+   "path": "countries/TZA/TZA_adm1_timeseries.parquet",
+   "bytes": 4169647,
+   "sha256": "d44b1a4bacaa971b78f2e0eeadec0f5da79c3ad5b49ca1a1c950d5d94f9d306f"
+  },
+  {
+   "path": "countries/TZA/TZA_adm2_timeseries.parquet",
+   "bytes": 6840113,
+   "sha256": "a8d5d6a193f55d0524178e6ab42325bdbbcd1b47af6628437f83f9016ce62182"
+  },
+  {
+   "path": "countries/UGA/UGA_adm0_timeseries.parquet",
+   "bytes": 1063100,
+   "sha256": "fa62ef5b5bdc89607290605280cd1657af19ac88693cf1e605ba54c7335cf2d5"
+  },
+  {
+   "path": "countries/UGA/UGA_adm1_timeseries.parquet",
+   "bytes": 3378999,
+   "sha256": "d38397e4663fe5703cf8ff8151a836fa94fc1559cf01148d238fe06c50f76b3e"
+  },
+  {
+   "path": "countries/UGA/UGA_adm2_timeseries.parquet",
+   "bytes": 12468429,
+   "sha256": "99405ea50cc9e81c945d4a7b949ecc8288a1447afb3e120387521d1a46704d98"
+  },
+  {
+   "path": "countries/UKR/UKR_adm0_timeseries.parquet",
+   "bytes": 1556789,
+   "sha256": "7f3446da75f8bdc24589dd8b39cd1bcbe19023ed58613e2afeac7ef8d3f82582"
+  },
+  {
+   "path": "countries/UKR/UKR_adm1_timeseries.parquet",
+   "bytes": 2262712,
+   "sha256": "e08c927330798296243ac51c4802bd5b14fc55d8ce9aa6098d17a19b80165c23"
+  },
+  {
+   "path": "countries/UKR/UKR_adm2_timeseries.parquet",
+   "bytes": 6945811,
+   "sha256": "41a7e4d0da173c33d927a33155f2e69e545060f4b75ef03851acacc6c685ac05"
+  },
+  {
+   "path": "countries/UMI/UMI_adm0_timeseries.parquet",
+   "bytes": 36309,
+   "sha256": "5adf11a22587ff7b2cfab9fa876966b267f97966c99539a5e1f866cd645ffce1"
+  },
+  {
+   "path": "countries/UMI/UMI_adm1_timeseries.parquet",
+   "bytes": 37230,
+   "sha256": "112d026b59c8262837ac0815dec52b55e18cd58b7d6d40bdf0449cbbe4397755"
+  },
+  {
+   "path": "countries/URY/URY_adm0_timeseries.parquet",
+   "bytes": 142493,
+   "sha256": "53ee6a33834f60a26de838c0bde89ab61c224521c3af8157904592f315476758"
+  },
+  {
+   "path": "countries/URY/URY_adm1_timeseries.parquet",
+   "bytes": 2085380,
+   "sha256": "6006f8050ed4efce6b27cecc61b581a47c483359bdfb4278982aa3893b2ac4cb"
+  },
+  {
+   "path": "countries/URY/URY_adm2_timeseries.parquet",
+   "bytes": 1394554,
+   "sha256": "f67fe076833a35cdf426282066284e15e186947978dcdc62dace325612c7139e"
+  },
+  {
+   "path": "countries/USA/USA_adm0_timeseries.parquet",
+   "bytes": 139632693,
+   "sha256": "52449705bb3d17906a0b694f3ad68de6aebdca18ade02d3cf2012e6a850ded81"
+  },
+  {
+   "path": "countries/USA/USA_adm1_timeseries.parquet",
+   "bytes": 327440519,
+   "sha256": "3d2e206719d56111271cf15b315b3afb80a73068e26c7765b93d94df9406d916"
+  },
+  {
+   "path": "countries/USA/USA_adm2_timeseries.parquet",
+   "bytes": 1939089793,
+   "sha256": "8120628779186bfb0dfcd6117713eb178f9182eb971b30cd2dabe51a2bac3728"
+  },
+  {
+   "path": "countries/UZB/UZB_adm0_timeseries.parquet",
+   "bytes": 250348,
+   "sha256": "b538584e542fbcee4f5b2feb93207fec449baef95426078d9e0dd8c574f26a7d"
+  },
+  {
+   "path": "countries/UZB/UZB_adm1_timeseries.parquet",
+   "bytes": 510825,
+   "sha256": "b380f09617cb0d597db7efae243497ebe8606bb7ce6786a34fdcea0e19d04cf9"
+  },
+  {
+   "path": "countries/UZB/UZB_adm2_timeseries.parquet",
+   "bytes": 2538341,
+   "sha256": "01bc305ff70a81c6333d80f501a877bb5f430320d5647813006e053e4f32b409"
+  },
+  {
+   "path": "countries/VAT/VAT_adm0_timeseries.parquet",
+   "bytes": 36513,
+   "sha256": "9cf69aa1076878b44395a6be24dfafbb273f5d72635cbbb72123d2b3d0d47d4d"
+  },
+  {
+   "path": "countries/VCT/VCT_adm0_timeseries.parquet",
+   "bytes": 93951,
+   "sha256": "5bf6bca3e61a19b7c03e3bee2fba0576b250aa917c121b6bcd00836adf4f1698"
+  },
+  {
+   "path": "countries/VCT/VCT_adm1_timeseries.parquet",
+   "bytes": 111726,
+   "sha256": "fed1a406dfce52983c27e16302178a6c501b5f3c4e791a642e6b7d5dbd7473e5"
+  },
+  {
+   "path": "countries/VCT/VCT_adm2_timeseries.parquet",
+   "bytes": 13731,
+   "sha256": "8ea866fbacec7ac4cb876c6bcfdf71b71d003db3784902339139f2027f34010a"
+  },
+  {
+   "path": "countries/VEN/VEN_adm0_timeseries.parquet",
+   "bytes": 1240284,
+   "sha256": "d63031c8e7c93eb721652dbabec001bdd852779594382a18adfe5c6372584a97"
+  },
+  {
+   "path": "countries/VEN/VEN_adm1_timeseries.parquet",
+   "bytes": 2801508,
+   "sha256": "9625de4eb4b42ce254b91eba4537a5a0ce0e53629a3e3837df8c0e463fae552a"
+  },
+  {
+   "path": "countries/VEN/VEN_adm2_timeseries.parquet",
+   "bytes": 5964187,
+   "sha256": "a9564423b76e94f5ee39497bf186dfb39ee418979d929d64db7ef5e68608186d"
+  },
+  {
+   "path": "countries/VGB/VGB_adm0_timeseries.parquet",
+   "bytes": 82882,
+   "sha256": "e3464a955bd0d7ccd7ac8a1fdb321f7a5d03a213e98477ec95bd112bae625bf8"
+  },
+  {
+   "path": "countries/VGB/VGB_adm1_timeseries.parquet",
+   "bytes": 95776,
+   "sha256": "002497e1103c5d3ae6c76c0e45bdbbb9aaa0b0100ade5456f30625d5da9d53d6"
+  },
+  {
+   "path": "countries/VIR/VIR_adm0_timeseries.parquet",
+   "bytes": 92279,
+   "sha256": "5b99eaa30a8257c7ac64ee6289c3371096e03673889021c93ba3daee14e78e17"
+  },
+  {
+   "path": "countries/VIR/VIR_adm1_timeseries.parquet",
+   "bytes": 99626,
+   "sha256": "99b501e6cad35e990d6a1abd733d515a9fc63e75735716cbb29204bfb3896536"
+  },
+  {
+   "path": "countries/VIR/VIR_adm2_timeseries.parquet",
+   "bytes": 154503,
+   "sha256": "86ce824a25d7a10e875eb4b8a6167c645005055909ed7ffef07058473ae8747d"
+  },
+  {
+   "path": "countries/VNM/VNM_adm0_timeseries.parquet",
+   "bytes": 1321130,
+   "sha256": "a7c3883e69e1f8850f3982ce06edf4bca2bce4bd1313f1e51ae97e6320afc659"
+  },
+  {
+   "path": "countries/VNM/VNM_adm1_timeseries.parquet",
+   "bytes": 1506415,
+   "sha256": "f81b67c29e2644ca472d5298ac9ffbc02a85630c9bbb3c78d2f8cd999efb8f3f"
+  },
+  {
+   "path": "countries/VNM/VNM_adm2_timeseries.parquet",
+   "bytes": 15005563,
+   "sha256": "6c0efb77a8cb3a697ca9a84ebdaae2dfb4b6e72c40dde7e9258c4f1749d73b39"
+  },
+  {
+   "path": "countries/VUT/VUT_adm0_timeseries.parquet",
+   "bytes": 856976,
+   "sha256": "a104865ac4ce1374192e735171c1b3b56e5e3db83106c9e2956b3cf4ca26f6e6"
+  },
+  {
+   "path": "countries/VUT/VUT_adm1_timeseries.parquet",
+   "bytes": 868126,
+   "sha256": "cac3f1d8eb3dd03c6beda7771f01c2f3032542ed53c0c2a558414849e0358c99"
+  },
+  {
+   "path": "countries/VUT/VUT_adm2_timeseries.parquet",
+   "bytes": 1299712,
+   "sha256": "ddf95589b4acc071ccf0dc6e19cbd75b7695d1e49a61f3ec7439e2570b1fb0a8"
+  },
+  {
+   "path": "countries/WLF/WLF_adm0_timeseries.parquet",
+   "bytes": 40067,
+   "sha256": "e8bd4f979d3256b3ef577becc7d5fb0c3a6a4905472adec29c4515be42f5a180"
+  },
+  {
+   "path": "countries/WLF/WLF_adm1_timeseries.parquet",
+   "bytes": 46372,
+   "sha256": "6423815caa733dcda16469e207144c8254eca9c495240cce1360aa51d3375ce6"
+  },
+  {
+   "path": "countries/WLF/WLF_adm2_timeseries.parquet",
+   "bytes": 42226,
+   "sha256": "b659e2437939db486488cf80adcaed20ebf3d7dd2e60ac5cd985baa03607722f"
+  },
+  {
+   "path": "countries/WSM/WSM_adm0_timeseries.parquet",
+   "bytes": 201364,
+   "sha256": "1f0cdc034982746f2c248d0eff5cfbe2259ef460a5733cb0b216f6e4793f99a1"
+  },
+  {
+   "path": "countries/WSM/WSM_adm1_timeseries.parquet",
+   "bytes": 269110,
+   "sha256": "507143d24eea51d9b178c8b43e220eaf81bf342b82b622bf1d85617d582afb47"
+  },
+  {
+   "path": "countries/WSM/WSM_adm2_timeseries.parquet",
+   "bytes": 428919,
+   "sha256": "b98b7a0fe33be603611f3c1b1975874343fef74a7bd7f65da0084948f1732b15"
+  },
+  {
+   "path": "countries/XKX/XKX_adm0_timeseries.parquet",
+   "bytes": 53798,
+   "sha256": "49bae9a0e7e4690d22426f703cedef3e550d12bf4637f9fc29cda4d52bba96b6"
+  },
+  {
+   "path": "countries/XKX/XKX_adm1_timeseries.parquet",
+   "bytes": 138201,
+   "sha256": "f6e0b566844d68cee4bac6e73f329c8c018cd3901746bbf4ce265d8116f0c4d6"
+  },
+  {
+   "path": "countries/XKX/XKX_adm2_timeseries.parquet",
+   "bytes": 325859,
+   "sha256": "f150db05066e3c0b1b30025eac9220f78e505223266ae6a3573bb74c9a1390fa"
+  },
+  {
+   "path": "countries/YEM/YEM_adm0_timeseries.parquet",
+   "bytes": 1585341,
+   "sha256": "634b02e551e502bb6ab7763d2a759c73dac9b44eb7668d949644b1b8819806d8"
+  },
+  {
+   "path": "countries/YEM/YEM_adm1_timeseries.parquet",
+   "bytes": 3063476,
+   "sha256": "df2cdab9b4c5d5c50a22485c97e0d310339c6b1801e7dc0594b3dd48a7483e93"
+  },
+  {
+   "path": "countries/YEM/YEM_adm2_timeseries.parquet",
+   "bytes": 5433730,
+   "sha256": "ddf41517c457f715f3fef2a8fcf7fe15c6dbaba88097b52232ee5dc354a000e8"
+  },
+  {
+   "path": "countries/ZAF/ZAF_adm0_timeseries.parquet",
+   "bytes": 7497177,
+   "sha256": "60f717c8fb4357408f2ff19066fb5d8f295555bb476f9499b7338183dee5781e"
+  },
+  {
+   "path": "countries/ZAF/ZAF_adm1_timeseries.parquet",
+   "bytes": 11797591,
+   "sha256": "64d397b7af2d98cc4029bc64a6468ed4a7809007224e5df04902af7ea0d69c7e"
+  },
+  {
+   "path": "countries/ZAF/ZAF_adm2_timeseries.parquet",
+   "bytes": 30809905,
+   "sha256": "e8bd7bd87bf1d25ba6a6c0077a562f1c3a958d25800183b06a4fff774cf53562"
+  },
+  {
+   "path": "countries/ZMB/ZMB_adm0_timeseries.parquet",
+   "bytes": 453443,
+   "sha256": "74dcfe462bd5d9fce81889e8cd4b13e633ec0b243799ef891a49b78062465ed1"
+  },
+  {
+   "path": "countries/ZMB/ZMB_adm1_timeseries.parquet",
+   "bytes": 3234252,
+   "sha256": "4501038bbc7e774473edf093560836177d6ef52590f9dd2ac67a09046cb59faa"
+  },
+  {
+   "path": "countries/ZMB/ZMB_adm2_timeseries.parquet",
+   "bytes": 11115627,
+   "sha256": "5418bb712c3fc5a8a56bd7c5d029951bcf80caded7b0f9ca629964d2d705cb21"
+  },
+  {
+   "path": "countries/ZWE/ZWE_adm0_timeseries.parquet",
+   "bytes": 541826,
+   "sha256": "96e8492992cad2a18c7afbe631bd57963041d7d0569c10724e28af6e8365b7e6"
+  },
+  {
+   "path": "countries/ZWE/ZWE_adm1_timeseries.parquet",
+   "bytes": 2163192,
+   "sha256": "bf020432e7f6bffce7ee0f0323ac39818c26b906853105bbd09286e8a00e09a5"
+  },
+  {
+   "path": "countries/ZWE/ZWE_adm2_timeseries.parquet",
+   "bytes": 5161652,
+   "sha256": "4bcdf8d6053fb2619bd8d0c8369156bb7aa26016c52fca39e8fc2648f97c659f"
+  },
+  {
+   "path": "crosswalk/BRA_ADM1_2000_2010.parquet",
+   "bytes": 9917,
+   "sha256": "d65e76da0db735276edb610ab3191e7baa0a0d9c6df996f5ebeba568d3de77ba"
+  },
+  {
+   "path": "crosswalk/BRA_ADM1_2000_2010_summary.csv",
+   "bytes": 2101,
+   "sha256": "nan"
+  },
+  {
+   "path": "crosswalk/BRA_ADM1_2010_2020.parquet",
+   "bytes": 9886,
+   "sha256": "8717720a8685f3f8ab315a0d649bf7ed058df49fc449d74b3113bd6a36398b31"
+  },
+  {
+   "path": "crosswalk/BRA_ADM1_2010_2020_summary.csv",
+   "bytes": 2095,
+   "sha256": "nan"
+  },
+  {
+   "path": "crosswalk/BRA_ADM1_2020_2025.parquet",
+   "bytes": 9656,
+   "sha256": "82f58c671b68519bcfe9dea3191cd4cce13e7689e7e418c667ba03f054a0ec8a"
+  },
+  {
+   "path": "crosswalk/BRA_ADM1_2020_2025_summary.csv",
+   "bytes": 1967,
+   "sha256": "nan"
+  },
+  {
+   "path": "crosswalk/BRA_ADM2_2000_2010.parquet",
+   "bytes": 639654,
+   "sha256": "ef40b4c6cceb43731c9aa48992c51136f7cf74c1db6fe8c302081b525c09fd25"
+  },
+  {
+   "path": "crosswalk/BRA_ADM2_2000_2010_summary.csv",
+   "bytes": 451380,
+   "sha256": "nan"
+  },
+  {
+   "path": "crosswalk/BRA_ADM2_2010_2020.parquet",
+   "bytes": 591442,
+   "sha256": "8acee4dcf2ab79ab274dd200458dc739b1f31bb06f177d0bf255170711cb52c8"
+  },
+  {
+   "path": "crosswalk/BRA_ADM2_2010_2020_summary.csv",
+   "bytes": 437623,
+   "sha256": "nan"
+  },
+  {
+   "path": "crosswalk/BRA_ADM2_2020_2025.parquet",
+   "bytes": 504876,
+   "sha256": "cad7a7be5af4a1be2db5667f41a4fce220b99f17066254656ed8b27db638346e"
+  },
+  {
+   "path": "crosswalk/BRA_ADM2_2020_2025_summary.csv",
+   "bytes": 417996,
+   "sha256": "nan"
+  },
+  {
+   "path": "crosswalk/README.md",
+   "bytes": 1408,
+   "sha256": "nan"
+  },
+  {
+   "path": "global/2000/gtamap_adm0_2000.geoparquet",
+   "bytes": 521681753,
+   "sha256": "c8a5ab884640e6263571a45135f37681b71764d5c0d24cad4dc0a3709368d125"
+  },
+  {
+   "path": "global/2000/gtamap_adm1_2000.geoparquet",
+   "bytes": 755279343,
+   "sha256": "cc9e8f47f6724f1aa89f7d1b95aeda4d6be870fed5210903dd0127d839a793cd"
+  },
+  {
+   "path": "global/2000/gtamap_adm2_2000.geoparquet",
+   "bytes": 1682321676,
+   "sha256": "72682280c9b0df0fc3032c429932cca0b2e545ac3028b6e0dfca6174a7da831d"
+  },
+  {
+   "path": "global/2010/gtamap_adm0_2010.geoparquet",
+   "bytes": 581734521,
+   "sha256": "b03c3b46b4628a7308f2030fa65da2ec42cbd4e01e10a20444232586a612213e"
+  },
+  {
+   "path": "global/2010/gtamap_adm1_2010.geoparquet",
+   "bytes": 819178693,
+   "sha256": "673d276af847117183c15d3095d49985d0c02a226b3c9215d4e014f5975d1e53"
+  },
+  {
+   "path": "global/2010/gtamap_adm2_2010.geoparquet",
+   "bytes": 1821253335,
+   "sha256": "999e5d1fcaf1b990a1cbe8af8945c411d0be1a622fbead5cf26ebfa7ef025813"
+  },
+  {
+   "path": "global/2020/gtamap_adm0_2020.geoparquet",
+   "bytes": 646818488,
+   "sha256": "9554ad6e8c92a857045e094be522f297e3b8ce49dd7d88dc64a98bb3764e62c7"
+  },
+  {
+   "path": "global/2020/gtamap_adm1_2020.geoparquet",
+   "bytes": 892281215,
+   "sha256": "c613b897339307dfcfae054134b354769272c6773e83bfea172cbda048d53345"
+  },
+  {
+   "path": "global/2020/gtamap_adm2_2020.geoparquet",
+   "bytes": 2018936790,
+   "sha256": "6b03d966d092d6ae74fa331f66b86977ac6fd8b60d4d77cb3802a9b0c6c5db5d"
+  },
+  {
+   "path": "global/2025/gtamap_adm0_2025.geoparquet",
+   "bytes": 1027982658,
+   "sha256": "1768e55d789bc223735b24eddc3347544fa0274d9157e1ae4b42b3c685af1046"
+  },
+  {
+   "path": "global/2025/gtamap_adm1_2025.geoparquet",
+   "bytes": 1296226235,
+   "sha256": "6eb1f19500b8d415d46bc0ed7d6900dc42acddd71335ff5f2db1cc8ce81286ef"
+  },
+  {
+   "path": "global/2025/gtamap_adm2_2025.geoparquet",
+   "bytes": 2599136737,
+   "sha256": "d0a8c4a49f171538c84eee88eeee3c489de8807663ca2891377225791def2fd6"
+  }
+ ]
+}

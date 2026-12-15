@@ -1,0 +1,53 @@
+{
+ "version": "v1.1",
+ "generated": "2026-09-30",
+ "anchors": [
+  2000,
+  2010,
+  2020,
+  2025
+ ],
+ "country_zips": 244,
+ "countries": 243,
+ "regions": 1,
+ "regions_note": "TWN = 中国台湾地区（China Taiwan region），不作为独立国家实体计入 countries",
+ "size_gb": 43.01,
+ "timeseries_rows": 511244,
+ "global_geoparquet_files": 12,
+ "global_geoparquet_bytes": 14662831444,
+ "global_geoparquet_gb": 14.66,
+ "levels": {
+  "adm0": 243,
+  "adm1": 3492,
+  "adm2": 55075
+ },
+ "adm2_units_2025": 55075,
+ "adm2_official": 54160,
+ "grade_dist": {
+  "A": 31452,
+  "B": 20183,
+  "C": 2815,
+  "D": 625
+ },
+ "events_total": 20006,
+ "event_datasets": 177,
+ "map_files": [
+  "events_summary.json",
+  "global_adm0_2000.geojson",
+  "global_adm0_2010.geojson",
+  "global_adm0_2020.geojson",
+  "global_adm0_2025.geojson",
+  "global_adm1_2000.geojson",
+  "global_adm1_2010.geojson",
+  "global_adm1_2020.geojson",
+  "global_adm1_2025.geojson",
+  "global_adm2_2025_africa.geojson",
+  "global_adm2_2025_asia.geojson",
+  "global_adm2_2025_europe.geojson",
+  "global_adm2_2025_north_america.geojson",
+  "global_adm2_2025_oceania.geojson",
+  "global_adm2_2025_other.geojson",
+  "global_adm2_2025_south_america.geojson"
+ ],
+ "files": 297
+}

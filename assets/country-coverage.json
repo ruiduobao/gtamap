@@ -1,0 +1,9321 @@
+{
+  "release_version": "v1.1",
+  "countries": {
+    "ABW": {
+      "name": "Aruba",
+      "zip_bytes": 41982,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "AFG": {
+      "name": "Afghanistan",
+      "zip_bytes": 14896473,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2007,
+            2014,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 102,
+          "years": [
+            2007,
+            2014,
+            2025
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 799,
+          "years": [
+            2014,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "AGO": {
+      "name": "Angola",
+      "zip_bytes": 2163319,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2018
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 18,
+          "years": [
+            2018
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 161,
+          "years": [
+            2018
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "AIA": {
+      "name": "Anguilla",
+      "zip_bytes": 110214,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 18,
+          "years": [
+            2022
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ALB": {
+      "name": "Albania",
+      "zip_bytes": 1236617,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 24,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 74,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "AND": {
+      "name": "Andorra",
+      "zip_bytes": 153274,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 14,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ARE": {
+      "name": "United Arab Emirates",
+      "zip_bytes": 3448882,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2017,
+            2023
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 14,
+          "years": [
+            2017,
+            2023
+          ]
+        },
+        "2": {
+          "status": "zero_rows_file",
+          "rows": 0,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ARG": {
+      "name": "Argentina",
+      "zip_bytes": 80658668,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2017,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 48,
+          "years": [
+            2017,
+            2025
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 1055,
+          "years": [
+            2017,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ARM": {
+      "name": "ARM",
+      "zip_bytes": 353330,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 11,
+          "years": [
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 156,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ASM": {
+      "name": "American Samoa",
+      "zip_bytes": 6478156,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2014,
+            2016,
+            2018,
+            2020,
+            2022,
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 30,
+          "years": [
+            2014,
+            2016,
+            2018,
+            2020,
+            2022,
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 96,
+          "years": [
+            2014,
+            2016,
+            2018,
+            2020,
+            2022,
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ATA": {
+      "name": "Antarctica",
+      "zip_bytes": 10271861,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ATF": {
+      "name": "French Southern Territories",
+      "zip_bytes": 1294231,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 16,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ATG": {
+      "name": "Antigua and Barbuda",
+      "zip_bytes": 129445,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2019
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 8,
+          "years": [
+            2019
+          ]
+        },
+        "2": {
+          "status": "zero_rows_file",
+          "rows": 0,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "AUS": {
+      "name": "Australia",
+      "zip_bytes": 689506477,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 7,
+          "years": [
+            2011,
+            2016,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 61,
+          "years": [
+            2011,
+            2016,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 3840,
+          "years": [
+            2011,
+            2016,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "AUT": {
+      "name": "Austria",
+      "zip_bytes": 1136956882,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 16,
+          "years": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 144,
+          "years": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 34923,
+          "years": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "AZE": {
+      "name": "Azerbaijan",
+      "zip_bytes": 1417774,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 20,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 158,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BDI": {
+      "name": "Burundi",
+      "zip_bytes": 26474680,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2006,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 23,
+          "years": [
+            2006,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 161,
+          "years": [
+            2006,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BEL": {
+      "name": "Belgium",
+      "zip_bytes": 195775095,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 9,
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 27,
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 5205,
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BEN": {
+      "name": "Benin",
+      "zip_bytes": 605406,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2019
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 12,
+          "years": [
+            2019
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 77,
+          "years": [
+            2019
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BES": {
+      "name": "Bonaire, Sint Eustatius and Saba",
+      "zip_bytes": 118490,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BFA": {
+      "name": "Burkina Faso",
+      "zip_bytes": 25129434,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2018,
+            2020,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 43,
+          "years": [
+            2018,
+            2020,
+            2025
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 137,
+          "years": [
+            2018,
+            2020,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BGD": {
+      "name": "Bangledesh",
+      "zip_bytes": 18974160,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2023
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 8,
+          "years": [
+            2023
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 64,
+          "years": [
+            2023
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BGR": {
+      "name": "Bulgaria",
+      "zip_bytes": 8460963,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2021,
+            2022,
+            2023,
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 112,
+          "years": [
+            2021,
+            2022,
+            2023,
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 1060,
+          "years": [
+            2021,
+            2022,
+            2023,
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BHR": {
+      "name": "Bahrain",
+      "zip_bytes": 438253,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2005,
+            2017
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 16,
+          "years": [
+            2005,
+            2017
+          ]
+        },
+        "2": {
+          "status": "zero_rows_file",
+          "rows": 0,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BHS": {
+      "name": "Commonwealth of The Bahamas",
+      "zip_bytes": 19550099,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2009
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 29,
+          "years": [
+            2009
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 33,
+          "years": [
+            2009
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BIH": {
+      "name": "Bosnia and Herzegovina",
+      "zip_bytes": 657277,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 36,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BLM": {
+      "name": "Saint-Barthélemy",
+      "zip_bytes": 217571,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 42,
+          "years": [
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BLR": {
+      "name": "Belarus",
+      "zip_bytes": 2082050,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 13,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 236,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BLZ": {
+      "name": "Belize",
+      "zip_bytes": 890175,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2021
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2021
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 31,
+          "years": [
+            2021
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BMU": {
+      "name": "Bermuda",
+      "zip_bytes": 243992,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 22,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BOL": {
+      "name": "BOL",
+      "zip_bytes": 10226943,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 9,
+          "years": [
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 112,
+          "years": [
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BRA": {
+      "name": "Brazil",
+      "zip_bytes": 3082056538,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 18,
+          "years": [
+            2000,
+            2001,
+            2005,
+            2007,
+            2010,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 486,
+          "years": [
+            2000,
+            2001,
+            2005,
+            2007,
+            2010,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 100205,
+          "years": [
+            2000,
+            2001,
+            2005,
+            2007,
+            2010,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BRB": {
+      "name": "Barbados",
+      "zip_bytes": 142646,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2005
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 11,
+          "years": [
+            2005
+          ]
+        },
+        "2": {
+          "status": "zero_rows_file",
+          "rows": 0,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BRN": {
+      "name": "Brunei",
+      "zip_bytes": 600830,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 8,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 71,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BTN": {
+      "name": "Bhutan",
+      "zip_bytes": 2771566,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2020
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 20,
+          "years": [
+            2020
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 205,
+          "years": [
+            2020
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BVT": {
+      "name": "Bouvet Island",
+      "zip_bytes": 12910,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "1": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "BWA": {
+      "name": "Botswana",
+      "zip_bytes": 2273321,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2011
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 17,
+          "years": [
+            2011
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 28,
+          "years": [
+            2011
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "CAF": {
+      "name": "Central African Republic",
+      "zip_bytes": 2686167,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2015,
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 37,
+          "years": [
+            2015,
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 157,
+          "years": [
+            2015,
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "CAN": {
+      "name": "Canada",
+      "zip_bytes": 887279642,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2006,
+            2011,
+            2016,
+            2021
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 52,
+          "years": [
+            2006,
+            2011,
+            2016,
+            2021
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 1167,
+          "years": [
+            2006,
+            2011,
+            2016,
+            2021
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "CHE": {
+      "name": "Switzerland",
+      "zip_bytes": 344748367,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 11,
+          "years": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 286,
+          "years": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 24171,
+          "years": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "CHL": {
+      "name": "Chile",
+      "zip_bytes": 676988930,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2021,
+            2022,
+            2023
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 48,
+          "years": [
+            2021,
+            2022,
+            2023
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 1033,
+          "years": [
+            2021,
+            2022,
+            2023
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "CHN": {
+      "name": "China",
+      "zip_bytes": 2472040215,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 27,
+          "years": [
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 918,
+          "years": [
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 9945,
+          "years": [
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "3": {
+          "status": "features",
+          "rows": 77319,
+          "years": [
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        }
+      }
+    },
+    "CIV": {
+      "name": "Côte d'Ivoire",
+      "zip_bytes": 3084865,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2018
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 33,
+          "years": [
+            2018
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 108,
+          "years": [
+            2018
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "CMR": {
+      "name": "the Republic of Cameroon",
+      "zip_bytes": 2897714,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2019
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 10,
+          "years": [
+            2019
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 58,
+          "years": [
+            2019
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "COD": {
+      "name": "Democratic Republic of the Congo",
+      "zip_bytes": 7190818,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 52,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 480,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "COG": {
+      "name": "Republic of the Congo",
+      "zip_bytes": 903141,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2019
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 12,
+          "years": [
+            2019
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 89,
+          "years": [
+            2019
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "COK": {
+      "name": "Cook Islands",
+      "zip_bytes": 294615,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 11,
+          "years": [
+            2022
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "COL": {
+      "name": "Colombia",
+      "zip_bytes": 314067357,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2018,
+            2024,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 99,
+          "years": [
+            2018,
+            2024,
+            2025
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 3364,
+          "years": [
+            2018,
+            2024,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "COM": {
+      "name": "Comoros",
+      "zip_bytes": 752425,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2019
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2019
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 17,
+          "years": [
+            2019
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "CPV": {
+      "name": "Cabo Verde",
+      "zip_bytes": 12990122,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 22,
+          "years": [
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 32,
+          "years": [
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "CRI": {
+      "name": "Costa Rica",
+      "zip_bytes": 37493556,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 7,
+          "years": [
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 84,
+          "years": [
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "CUB": {
+      "name": "Cuba",
+      "zip_bytes": 4975813,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2023
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 16,
+          "years": [
+            2023
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 168,
+          "years": [
+            2023
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "CUW": {
+      "name": "Curaçao",
+      "zip_bytes": 69834,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "CYM": {
+      "name": "Cayman Islands",
+      "zip_bytes": 170387,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 13,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "CYP": {
+      "name": "Cyprus",
+      "zip_bytes": 2798695,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 17,
+          "years": [
+            2018,
+            2022,
+            2025
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 2440,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "CZE": {
+      "name": "Czechia",
+      "zip_bytes": 19614440,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 14,
+          "years": [
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 77,
+          "years": [
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "DEU": {
+      "name": "the Federal Republic of Germany",
+      "zip_bytes": 215221814,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 19,
+          "years": [
+            1998,
+            2000,
+            2002,
+            2004,
+            2006,
+            2008,
+            2010,
+            2012,
+            2014,
+            2016,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 304,
+          "years": [
+            1998,
+            2000,
+            2002,
+            2004,
+            2006,
+            2008,
+            2010,
+            2012,
+            2014,
+            2016,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 7849,
+          "years": [
+            1998,
+            2000,
+            2002,
+            2004,
+            2006,
+            2008,
+            2010,
+            2012,
+            2014,
+            2016,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "DJI": {
+      "name": "The Repubic of Djibouti",
+      "zip_bytes": 388391,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 20,
+          "years": [
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "DMA": {
+      "name": "Dominica",
+      "zip_bytes": 134393,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2005
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 10,
+          "years": [
+            2005
+          ]
+        },
+        "2": {
+          "status": "zero_rows_file",
+          "rows": 0,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "DNK": {
+      "name": "Denmark",
+      "zip_bytes": 54785002,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 5,
+          "years": [
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 99,
+          "years": [
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "DOM": {
+      "name": "Dominican Republic",
+      "zip_bytes": 10795308,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2021
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 32,
+          "years": [
+            2021
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 155,
+          "years": [
+            2021
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "DZA": {
+      "name": "Algeria",
+      "zip_bytes": 18388534,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 96,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 3008,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ECU": {
+      "name": "Ecuador",
+      "zip_bytes": 127806092,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 24,
+          "years": [
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 221,
+          "years": [
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "EGY": {
+      "name": "Egypt",
+      "zip_bytes": 13219797,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2017,
+            2020
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 54,
+          "years": [
+            2017,
+            2020
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 730,
+          "years": [
+            2017,
+            2020
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ERI": {
+      "name": "Eritrea",
+      "zip_bytes": 2576676,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2020
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2020
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 58,
+          "years": [
+            2020
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ESH": {
+      "name": "Western Sahara",
+      "zip_bytes": 1019447,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 16,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 28,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ESP": {
+      "name": "Spain",
+      "zip_bytes": 30798335,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2010,
+            2013,
+            2014,
+            2015,
+            2017,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 114,
+          "years": [
+            2010,
+            2013,
+            2014,
+            2015,
+            2017,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 312,
+          "years": [
+            2010,
+            2013,
+            2014,
+            2015,
+            2017,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "EST": {
+      "name": "Estonia",
+      "zip_bytes": 166429437,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 30,
+          "years": [
+            1994,
+            1997,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 450,
+          "years": [
+            1994,
+            1997,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 5561,
+          "years": [
+            1994,
+            1997,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ETH": {
+      "name": "Ethiopia",
+      "zip_bytes": 7320527,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2021,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 28,
+          "years": [
+            2021,
+            2025
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 211,
+          "years": [
+            2021,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "FIN": {
+      "name": "Finland",
+      "zip_bytes": 47032973,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 14,
+          "years": [
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 266,
+          "years": [
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 4365,
+          "years": [
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "FJI": {
+      "name": "Fiji",
+      "zip_bytes": 6776362,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 10,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 30,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "FLK": {
+      "name": "Falkland Islands",
+      "zip_bytes": 1961105,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "FRA": {
+      "name": "France",
+      "zip_bytes": 763183185,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 10,
+          "years": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 180,
+          "years": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 1010,
+          "years": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "FRO": {
+      "name": "Faroe Islands",
+      "zip_bytes": 545996,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 12,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 60,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "FSM": {
+      "name": "Micronesia",
+      "zip_bytes": 959612,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 8,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 74,
+          "years": [
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "GAB": {
+      "name": "Gabon",
+      "zip_bytes": 984705,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 9,
+          "years": [
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 48,
+          "years": [
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "GBR": {
+      "name": "United Kingdom",
+      "zip_bytes": 143643341,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 18,
+          "years": [
+            2008,
+            2009,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 64,
+          "years": [
+            2008,
+            2009,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 6803,
+          "years": [
+            2008,
+            2009,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "GEO": {
+      "name": "Georgia",
+      "zip_bytes": 1456383,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 24,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 138,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "GGY": {
+      "name": "Guernsey",
+      "zip_bytes": 247793,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 27,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "GHA": {
+      "name": "Ghana",
+      "zip_bytes": 14451323,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 26,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 397,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "GIB": {
+      "name": "Gibraltar",
+      "zip_bytes": 31127,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "GIN": {
+      "name": "Guinea",
+      "zip_bytes": 1183562,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2016
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 8,
+          "years": [
+            2016
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 34,
+          "years": [
+            2016
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "GLP": {
+      "name": "Guadeloupe",
+      "zip_bytes": 10063219,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2025,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2025,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 64,
+          "years": [
+            2025,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "GMB": {
+      "name": "Gambia",
+      "zip_bytes": 514488,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 8,
+          "years": [
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 49,
+          "years": [
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "GNB": {
+      "name": "Guinea-Bissau",
+      "zip_bytes": 1082687,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2021
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 9,
+          "years": [
+            2021
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 39,
+          "years": [
+            2021
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "GNQ": {
+      "name": "Equatorial Guinea",
+      "zip_bytes": 6991363,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2021
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 7,
+          "years": [
+            2021
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 32,
+          "years": [
+            2021
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "GRC": {
+      "name": "Greece",
+      "zip_bytes": 31063163,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 14,
+          "years": [
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 75,
+          "years": [
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "GRD": {
+      "name": "Grenada",
+      "zip_bytes": 134148,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2017
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 7,
+          "years": [
+            2017
+          ]
+        },
+        "2": {
+          "status": "zero_rows_file",
+          "rows": 0,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "GRL": {
+      "name": "Greenland",
+      "zip_bytes": 20408213,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 10,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "GTM": {
+      "name": "Guatemala",
+      "zip_bytes": 3516245,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2019
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 22,
+          "years": [
+            2019
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 342,
+          "years": [
+            2019
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "GUF": {
+      "name": "French Guiana",
+      "zip_bytes": 6031075,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2025,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2025,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 44,
+          "years": [
+            2025,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "GUM": {
+      "name": "Guam",
+      "zip_bytes": 7178460,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2014,
+            2016,
+            2018,
+            2020,
+            2022,
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 114,
+          "years": [
+            2014,
+            2016,
+            2018,
+            2020,
+            2022,
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 114,
+          "years": [
+            2014,
+            2016,
+            2018,
+            2020,
+            2022,
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "GUY": {
+      "name": "Guyana",
+      "zip_bytes": 1442515,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2021
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 10,
+          "years": [
+            2021
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 27,
+          "years": [
+            2021
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "HMD": {
+      "name": "Heard Island and McDonald Islands",
+      "zip_bytes": 76533,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "1": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "HND": {
+      "name": "Honduras",
+      "zip_bytes": 60283644,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2016
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 18,
+          "years": [
+            2016
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 298,
+          "years": [
+            2016
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "HRV": {
+      "name": "Croatia",
+      "zip_bytes": 19307725,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2021,
+            2022,
+            2023,
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 84,
+          "years": [
+            2021,
+            2022,
+            2023,
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 2224,
+          "years": [
+            2021,
+            2022,
+            2023,
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "HTI": {
+      "name": "Haiti",
+      "zip_bytes": 1953952,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2018
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 10,
+          "years": [
+            2018
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 140,
+          "years": [
+            2018
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "HUN": {
+      "name": "Hungary",
+      "zip_bytes": 3762732,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 40,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 336,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "IDN": {
+      "name": "Indonesia",
+      "zip_bytes": 1278721917,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2020,
+            2023,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 107,
+          "years": [
+            2020,
+            2023,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 1510,
+          "years": [
+            2020,
+            2023,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "IMN": {
+      "name": "Isle of Man",
+      "zip_bytes": 410890,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 27,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 24,
+          "years": [
+            2018
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "IND": {
+      "name": "India",
+      "zip_bytes": 188197375,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2019,
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 72,
+          "years": [
+            2019,
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 1546,
+          "years": [
+            2019,
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "IOT": {
+      "name": "British Indian Ocean Territory",
+      "zip_bytes": 41060,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "1": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "IRL": {
+      "name": "Ireland",
+      "zip_bytes": 286962165,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2015,
+            2019,
+            2024,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 16,
+          "years": [
+            2015,
+            2019,
+            2024,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 124,
+          "years": [
+            2015,
+            2019,
+            2024,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "IRN": {
+      "name": "Iran (Islamic Republic of)",
+      "zip_bytes": 22515834,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2017,
+            2019
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 62,
+          "years": [
+            2017,
+            2019
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 859,
+          "years": [
+            2017,
+            2019
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "IRQ": {
+      "name": "Iraq",
+      "zip_bytes": 5112671,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 5,
+          "years": [
+            2014,
+            2015,
+            2019,
+            2021,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 90,
+          "years": [
+            2014,
+            2015,
+            2019,
+            2021,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 311,
+          "years": [
+            2015,
+            2019,
+            2021
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ISL": {
+      "name": "Iceland",
+      "zip_bytes": 178108756,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 27,
+          "years": [
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 216,
+          "years": [
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 2173,
+          "years": [
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ISR": {
+      "name": "Israel",
+      "zip_bytes": 299086,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2021
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2021
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 15,
+          "years": [
+            2021
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ITA": {
+      "name": "Italy",
+      "zip_bytes": 108130128,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 27,
+          "years": [
+            1991,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 540,
+          "years": [
+            1991,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 2881,
+          "years": [
+            1991,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "JAM": {
+      "name": "Jamaica",
+      "zip_bytes": 2503782,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 14,
+          "years": [
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 131,
+          "years": [
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "JEY": {
+      "name": "Jersey",
+      "zip_bytes": 53543,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 48,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "JOR": {
+      "name": "the Hashemite Kingdom of Jordan",
+      "zip_bytes": 782872,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2006
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 12,
+          "years": [
+            2006
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 52,
+          "years": [
+            2006
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "JPN": {
+      "name": "Japan",
+      "zip_bytes": 7351024917,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 22,
+          "years": [
+            2000,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 1034,
+          "years": [
+            2000,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 43811,
+          "years": [
+            2000,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "KAZ": {
+      "name": "Kazakhstan",
+      "zip_bytes": 9458983,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2017,
+            2019,
+            2023
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 53,
+          "years": [
+            2017,
+            2019,
+            2023
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 604,
+          "years": [
+            2017,
+            2019,
+            2023
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "KEN": {
+      "name": "Kenya",
+      "zip_bytes": 16118431,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2020
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 94,
+          "years": [
+            2018,
+            2020
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 580,
+          "years": [
+            2018,
+            2020
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "KGZ": {
+      "name": "Kyrgyzstan",
+      "zip_bytes": 5506251,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2010,
+            2017,
+            2018,
+            2021
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 28,
+          "years": [
+            2010,
+            2017,
+            2018,
+            2021
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 134,
+          "years": [
+            2010,
+            2018,
+            2021
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "KHM": {
+      "name": "Cambodia",
+      "zip_bytes": 8918843,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 50,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 380,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "KIR": {
+      "name": "Kiribati",
+      "zip_bytes": 4397019,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2020
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 36,
+          "years": [
+            2020
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "KNA": {
+      "name": "Saint Kitts and Nevis",
+      "zip_bytes": 249445,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2021
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 14,
+          "years": [
+            2021
+          ]
+        },
+        "2": {
+          "status": "zero_rows_file",
+          "rows": 0,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "KOR": {
+      "name": "South Korea",
+      "zip_bytes": 17833118,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 34,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 458,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "KWT": {
+      "name": "Kuwait",
+      "zip_bytes": 993847,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2011,
+            2017,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 18,
+          "years": [
+            2011,
+            2017,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 137,
+          "years": [
+            2011
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "LAO": {
+      "name": "LAO",
+      "zip_bytes": 5987986,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2019
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 18,
+          "years": [
+            2019
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 148,
+          "years": [
+            2019
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "LBN": {
+      "name": "Lebanon",
+      "zip_bytes": 4740919,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2015,
+            2017,
+            2021,
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 33,
+          "years": [
+            2015,
+            2017,
+            2021,
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 78,
+          "years": [
+            2015,
+            2021,
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "LBR": {
+      "name": "Liberia",
+      "zip_bytes": 1460977,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2019
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 15,
+          "years": [
+            2019
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 136,
+          "years": [
+            2019
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "LBY": {
+      "name": "Libya",
+      "zip_bytes": 5131458,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 44,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "LCA": {
+      "name": "Saint Lucia",
+      "zip_bytes": 5533101,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2019
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 10,
+          "years": [
+            2019
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 547,
+          "years": [
+            2019
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "LIE": {
+      "name": "Liechtenstein",
+      "zip_bytes": 524542,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 22,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "LKA": {
+      "name": "Sri Lanka",
+      "zip_bytes": 17671706,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 9,
+          "years": [
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 25,
+          "years": [
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "LSO": {
+      "name": "Lesotho",
+      "zip_bytes": 3172531,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2019
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 10,
+          "years": [
+            2019
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 78,
+          "years": [
+            2019
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "LTU": {
+      "name": "Lithuania",
+      "zip_bytes": 12693895,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2020
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 10,
+          "years": [
+            2020
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 60,
+          "years": [
+            2020
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "LUX": {
+      "name": "Luxembourg",
+      "zip_bytes": 1795245,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2023,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 24,
+          "years": [
+            2023,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 200,
+          "years": [
+            2023,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "LVA": {
+      "name": "the Republic of Latvia",
+      "zip_bytes": 7780217,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 14,
+          "years": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2016,
+            2017,
+            2018,
+            2020,
+            2021,
+            2022,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 70,
+          "years": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2016,
+            2017,
+            2018,
+            2020,
+            2021,
+            2022,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 1282,
+          "years": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2016,
+            2017,
+            2018,
+            2020,
+            2021,
+            2022,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MAF": {
+      "name": "Saint Martin (French part)",
+      "zip_bytes": 16655,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "1": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MAR": {
+      "name": "Morocco",
+      "zip_bytes": 3517159,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2017
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 12,
+          "years": [
+            2017
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 75,
+          "years": [
+            2017
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MCO": {
+      "name": "Monaco",
+      "zip_bytes": 108217,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 36,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MDA": {
+      "name": "Republic of Moldova",
+      "zip_bytes": 6610383,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 37,
+          "years": [
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 899,
+          "years": [
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MDG": {
+      "name": "MDG",
+      "zip_bytes": 16881023,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2018
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 24,
+          "years": [
+            2018
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 120,
+          "years": [
+            2018
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MDV": {
+      "name": "Maldives",
+      "zip_bytes": 620680,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 21,
+          "years": [
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 21,
+          "years": [
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MEX": {
+      "name": "Mexico",
+      "zip_bytes": 311677663,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2020,
+            2021,
+            2022,
+            2023
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 128,
+          "years": [
+            2020,
+            2021,
+            2022,
+            2023
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 9890,
+          "years": [
+            2020,
+            2021,
+            2022,
+            2023
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MHL": {
+      "name": "Marshall Islands",
+      "zip_bytes": 1667718,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 23,
+          "years": [
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 152,
+          "years": [
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MKD": {
+      "name": "Macedonia",
+      "zip_bytes": 1276947,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 166,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 336,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MLI": {
+      "name": "Mali",
+      "zip_bytes": 2593538,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2019,
+            2021,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 39,
+          "years": [
+            2019,
+            2021,
+            2025
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 263,
+          "years": [
+            2019,
+            2021,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MLT": {
+      "name": "Malta",
+      "zip_bytes": 792189,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2023
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2023
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 68,
+          "years": [
+            2023
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MMR": {
+      "name": "Myanmar",
+      "zip_bytes": 9176524,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 18,
+          "years": [
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 80,
+          "years": [
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MNE": {
+      "name": "Montenegro",
+      "zip_bytes": 621577,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 42,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MNG": {
+      "name": "Mongolia",
+      "zip_bytes": 5230476,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2020
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 22,
+          "years": [
+            2020
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 339,
+          "years": [
+            2020
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MNP": {
+      "name": "Northern Mariana Islands",
+      "zip_bytes": 9806809,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2014,
+            2016,
+            2018,
+            2020,
+            2022,
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 24,
+          "years": [
+            2014,
+            2016,
+            2018,
+            2020,
+            2022,
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 24,
+          "years": [
+            2014,
+            2016,
+            2018,
+            2020,
+            2022,
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MOZ": {
+      "name": "MOZ",
+      "zip_bytes": 14571585,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 11,
+          "years": [
+            2025
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 161,
+          "years": [
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MRT": {
+      "name": "Mauritania",
+      "zip_bytes": 2371217,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2015,
+            2020,
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 41,
+          "years": [
+            2015,
+            2020,
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 165,
+          "years": [
+            2015,
+            2020,
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MSR": {
+      "name": "Montserrat",
+      "zip_bytes": 73556,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MTQ": {
+      "name": "Martinique",
+      "zip_bytes": 6809922,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2025,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 8,
+          "years": [
+            2025,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 68,
+          "years": [
+            2025,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MUS": {
+      "name": "Mauritius",
+      "zip_bytes": 1699634,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2020
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 12,
+          "years": [
+            2020
+          ]
+        },
+        "2": {
+          "status": "zero_rows_file",
+          "rows": 0,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MWI": {
+      "name": "Malawi",
+      "zip_bytes": 12176306,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2023
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2023
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 32,
+          "years": [
+            2023
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MYS": {
+      "name": "Malaysia",
+      "zip_bytes": 6114124,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2023
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 16,
+          "years": [
+            2023
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 160,
+          "years": [
+            2023
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "MYT": {
+      "name": "Mayotte",
+      "zip_bytes": 297744,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 34,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "NAM": {
+      "name": "NAM",
+      "zip_bytes": 3846302,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2020
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 14,
+          "years": [
+            2020
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 107,
+          "years": [
+            2020
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "NCL": {
+      "name": "New Caledonia",
+      "zip_bytes": 9697131,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 33,
+          "years": [
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "NER": {
+      "name": "Niger",
+      "zip_bytes": 978270,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2022,
+            2023
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 15,
+          "years": [
+            2022,
+            2023
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 130,
+          "years": [
+            2022,
+            2023
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "NGA": {
+      "name": "Nigeria",
+      "zip_bytes": 13396188,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2017,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 74,
+          "years": [
+            2017,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 1548,
+          "years": [
+            2017,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "NIC": {
+      "name": "Nicaragua",
+      "zip_bytes": 11900268,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2023
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 17,
+          "years": [
+            2023
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 153,
+          "years": [
+            2023
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "NIU": {
+      "name": "Niue",
+      "zip_bytes": 94567,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 56,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "NLD": {
+      "name": "Kingdom of the Netherlands",
+      "zip_bytes": 248530345,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 23,
+          "years": [
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 276,
+          "years": [
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 9146,
+          "years": [
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "NOR": {
+      "name": "Norway",
+      "zip_bytes": 974089186,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 34,
+          "years": [
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 644,
+          "years": [
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 14786,
+          "years": [
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "NPL": {
+      "name": "NEPAL",
+      "zip_bytes": 823324,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2019
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 7,
+          "years": [
+            2019
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 77,
+          "years": [
+            2019
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "NRU": {
+      "name": "Nauru",
+      "zip_bytes": 285763,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 28,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "NZL": {
+      "name": "New Zealand",
+      "zip_bytes": 171049206,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2010,
+            2013,
+            2018,
+            2023,
+            2025,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 102,
+          "years": [
+            2010,
+            2013,
+            2018,
+            2023,
+            2025,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 414,
+          "years": [
+            2010,
+            2013,
+            2018,
+            2023,
+            2025,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "OMN": {
+      "name": "Oman",
+      "zip_bytes": 6874920,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2010,
+            2020,
+            2021
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 30,
+          "years": [
+            2010,
+            2020,
+            2021
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 110,
+          "years": [
+            2020,
+            2021
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "PAK": {
+      "name": "Pakistan",
+      "zip_bytes": 5015358,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2019,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 14,
+          "years": [
+            2019,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 286,
+          "years": [
+            2019,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "PAN": {
+      "name": "The Republic of Panama",
+      "zip_bytes": 3567262,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2021
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 13,
+          "years": [
+            2021
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 76,
+          "years": [
+            2021
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "PCN": {
+      "name": "Pitcairn Islands",
+      "zip_bytes": 41999,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "PER": {
+      "name": "PER",
+      "zip_bytes": 16020377,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2020
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 25,
+          "years": [
+            2020
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 196,
+          "years": [
+            2020
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "PHL": {
+      "name": "The Philippines",
+      "zip_bytes": 897359376,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2020,
+            2023
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 34,
+          "years": [
+            2020,
+            2023
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 174,
+          "years": [
+            2020,
+            2023
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "PLW": {
+      "name": "Palau",
+      "zip_bytes": 1115078,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 32,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 308,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "PNG": {
+      "name": "PNG",
+      "zip_bytes": 10258992,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2019
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 22,
+          "years": [
+            2019
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 87,
+          "years": [
+            2019
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "POL": {
+      "name": "Poland",
+      "zip_bytes": 38454345,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 16,
+          "years": [
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 380,
+          "years": [
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "PRI": {
+      "name": "Puerto Rico",
+      "zip_bytes": 59037235,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 15,
+          "years": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 15,
+          "years": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 1170,
+          "years": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "PRK": {
+      "name": "PRK",
+      "zip_bytes": 2018070,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2019
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 11,
+          "years": [
+            2019
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 179,
+          "years": [
+            2019
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "PRT": {
+      "name": "Portugal",
+      "zip_bytes": 30552940,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 13,
+          "years": [
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 260,
+          "years": [
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 4004,
+          "years": [
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "PRY": {
+      "name": "Paraguay",
+      "zip_bytes": 19146870,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 18,
+          "years": [
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 263,
+          "years": [
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "PSE": {
+      "name": "Palestina",
+      "zip_bytes": 264903,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 32,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "PYF": {
+      "name": "French Polynesia",
+      "zip_bytes": 12989553,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 48,
+          "years": [
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "QAT": {
+      "name": "Qatar",
+      "zip_bytes": 9393226,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2015,
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 16,
+          "years": [
+            2015,
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 170,
+          "years": [
+            2015,
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "REU": {
+      "name": "Reunion",
+      "zip_bytes": 469684,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 8,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 48,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ROU": {
+      "name": "Romania",
+      "zip_bytes": 478637171,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2014,
+            2015,
+            2016,
+            2018,
+            2020,
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 252,
+          "years": [
+            2014,
+            2015,
+            2016,
+            2018,
+            2020,
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 19116,
+          "years": [
+            2014,
+            2015,
+            2016,
+            2018,
+            2020,
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "RUS": {
+      "name": "Russia",
+      "zip_bytes": 80112017,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 166,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 4890,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "RWA": {
+      "name": "Rwanda",
+      "zip_bytes": 4142796,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2006
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 5,
+          "years": [
+            2006
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 30,
+          "years": [
+            2006
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SAU": {
+      "name": "Saudi Arabia",
+      "zip_bytes": 9757050,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2017,
+            2021
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 26,
+          "years": [
+            2017,
+            2021
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 147,
+          "years": [
+            2021
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SDN": {
+      "name": "SDN",
+      "zip_bytes": 1851361,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2020
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 19,
+          "years": [
+            2020
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 189,
+          "years": [
+            2020
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SEN": {
+      "name": "Senegal",
+      "zip_bytes": 6025707,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2019,
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 28,
+          "years": [
+            2019,
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 91,
+          "years": [
+            2019,
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SGP": {
+      "name": "Singapore",
+      "zip_bytes": 942309,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 10,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 220,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SGS": {
+      "name": "South Georgia and the South Sandwich Islands",
+      "zip_bytes": 2677268,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "1": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SHN": {
+      "name": "Saint Helena",
+      "zip_bytes": 964660,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 20,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SJM": {
+      "name": "Svalbard and Jan Mayen",
+      "zip_bytes": 1736277,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 8,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SLB": {
+      "name": "Solomon Islands",
+      "zip_bytes": 8041988,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2018
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 10,
+          "years": [
+            2018
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 50,
+          "years": [
+            2018
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SLE": {
+      "name": "Sierra Leone",
+      "zip_bytes": 2295678,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2016,
+            2023
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 9,
+          "years": [
+            2016,
+            2023
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 30,
+          "years": [
+            2016,
+            2023
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SLV": {
+      "name": "El Salvador",
+      "zip_bytes": 990959,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2024
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 14,
+          "years": [
+            2024
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 48,
+          "years": [
+            2024
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SMR": {
+      "name": "San Marino",
+      "zip_bytes": 235002,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 18,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SOM": {
+      "name": "SOM",
+      "zip_bytes": 5925091,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2014,
+            2023,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 54,
+          "years": [
+            2014,
+            2023,
+            2025
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 222,
+          "years": [
+            2014,
+            2023,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SPM": {
+      "name": "Saint Pierre and Miquelon",
+      "zip_bytes": 66884,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 8,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SRB": {
+      "name": "Serbia",
+      "zip_bytes": 2909301,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 50,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 322,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SSD": {
+      "name": "South Sudan",
+      "zip_bytes": 3927662,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2008,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 21,
+          "years": [
+            2008,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 158,
+          "years": [
+            2008,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "STP": {
+      "name": "Sao Tome and Principe",
+      "zip_bytes": 150528,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 7,
+          "years": [
+            2026
+          ]
+        },
+        "2": {
+          "status": "zero_rows_file",
+          "rows": 0,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SUR": {
+      "name": "Suriname",
+      "zip_bytes": 568832,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2017
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 10,
+          "years": [
+            2017
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 62,
+          "years": [
+            2017
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SVK": {
+      "name": "Slovakia",
+      "zip_bytes": 8014619,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 8,
+          "years": [
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 79,
+          "years": [
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SVN": {
+      "name": "Slovenia",
+      "zip_bytes": 10603213,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 12,
+          "years": [
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 212,
+          "years": [
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SWE": {
+      "name": "Sweden",
+      "zip_bytes": 39190625,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2018,
+            2025,
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 63,
+          "years": [
+            2018,
+            2025,
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 870,
+          "years": [
+            2018,
+            2025,
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SWZ": {
+      "name": "Swaziland",
+      "zip_bytes": 2572226,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2021
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2021
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 55,
+          "years": [
+            2021
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SXM": {
+      "name": "Sint Maarten (Dutch part)",
+      "zip_bytes": 14168,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "1": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SYC": {
+      "name": "Seychelles",
+      "zip_bytes": 16370126,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2010
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2010
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 8,
+          "years": [
+            2010
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "SYR": {
+      "name": "Syria",
+      "zip_bytes": 4920596,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2017,
+            2020,
+            2021
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 42,
+          "years": [
+            2017,
+            2020,
+            2021
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 185,
+          "years": [
+            2017,
+            2020,
+            2021
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "TCA": {
+      "name": "Turks and Caicos Islands",
+      "zip_bytes": 374835,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 12,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "TCD": {
+      "name": "Chad",
+      "zip_bytes": 1307519,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2017,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 46,
+          "years": [
+            2017,
+            2025
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 140,
+          "years": [
+            2017,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "TGO": {
+      "name": "Togo",
+      "zip_bytes": 1877380,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2019,
+            2021
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 10,
+          "years": [
+            2019,
+            2021
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 77,
+          "years": [
+            2019,
+            2021
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "THA": {
+      "name": "Thailand",
+      "zip_bytes": 95413167,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2019
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 77,
+          "years": [
+            2019
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 928,
+          "years": [
+            2019
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "TJK": {
+      "name": "Tajikistan",
+      "zip_bytes": 914843,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2017
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2017
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 58,
+          "years": [
+            2017
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "TKL": {
+      "name": "Tokelau",
+      "zip_bytes": 110833,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "TKM": {
+      "name": "TKM",
+      "zip_bytes": 780469,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2007,
+            2009
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 12,
+          "years": [
+            2007,
+            2009
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 58,
+          "years": [
+            2009
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "TLS": {
+      "name": "Timor-Leste",
+      "zip_bytes": 2871772,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2020
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 13,
+          "years": [
+            2020
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 65,
+          "years": [
+            2020
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "TON": {
+      "name": "Tonga",
+      "zip_bytes": 3619985,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 11,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 23,
+          "years": [
+            2018
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "TTO": {
+      "name": "TTO",
+      "zip_bytes": 338885,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2017
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 15,
+          "years": [
+            2017
+          ]
+        },
+        "2": {
+          "status": "zero_rows_file",
+          "rows": 0,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "TUN": {
+      "name": "Tunisia",
+      "zip_bytes": 4336250,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 48,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 536,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "TUR": {
+      "name": "Turkey",
+      "zip_bytes": 39492055,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2020,
+            2021
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 162,
+          "years": [
+            2020,
+            2021
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 1946,
+          "years": [
+            2020,
+            2021
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "TUV": {
+      "name": "Tuvalu",
+      "zip_bytes": 286638,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 18,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 136,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "TWN": {
+      "name": "中国台湾地区",
+      "zip_bytes": 2109922,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 14,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 44,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "TZA": {
+      "name": "Tanzania",
+      "zip_bytes": 13228040,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2018
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 31,
+          "years": [
+            2018
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 170,
+          "years": [
+            2018
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "UGA": {
+      "name": "Uganda",
+      "zip_bytes": 16915416,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2020
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 19,
+          "years": [
+            2018,
+            2020
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 257,
+          "years": [
+            2018,
+            2020
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "UKR": {
+      "name": "Ukraine",
+      "zip_bytes": 10766395,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 55,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 1258,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "UMI": {
+      "name": "United States Minor Outlying Islands",
+      "zip_bytes": 74482,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 4,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 36,
+          "years": [
+            2000,
+            2010,
+            2020,
+            2025
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "URY": {
+      "name": "Uruguay",
+      "zip_bytes": 3623739,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2020
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 19,
+          "years": [
+            2020
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 124,
+          "years": [
+            2020
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "USA": {
+      "name": "United States",
+      "zip_bytes": 2406168190,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 16,
+          "years": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 896,
+          "years": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 51742,
+          "years": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "UZB": {
+      "name": "UZB",
+      "zip_bytes": 3301228,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2017,
+            2018,
+            2020
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 42,
+          "years": [
+            2017,
+            2018,
+            2020
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 322,
+          "years": [
+            2018,
+            2020
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "VAT": {
+      "name": "Vatican City",
+      "zip_bytes": 37316,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "VCT": {
+      "name": "Saint Vincent and the Grenadines",
+      "zip_bytes": 220717,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2017
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2017
+          ]
+        },
+        "2": {
+          "status": "zero_rows_file",
+          "rows": 0,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "VEN": {
+      "name": "VEN",
+      "zip_bytes": 10007293,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2021
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 25,
+          "years": [
+            2021
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 336,
+          "years": [
+            2021
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "VGB": {
+      "name": "British Virgin Islands",
+      "zip_bytes": 179597,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 10,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "VIR": {
+      "name": "Virgin Islands, U.S.",
+      "zip_bytes": 347487,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 40,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "VNM": {
+      "name": "VNM",
+      "zip_bytes": 17835707,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2020,
+            2025
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 98,
+          "years": [
+            2020,
+            2025
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 708,
+          "years": [
+            2020
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "VUT": {
+      "name": "Vanuatu",
+      "zip_bytes": 3026123,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2018
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 6,
+          "years": [
+            2018
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 66,
+          "years": [
+            2018
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "WLF": {
+      "name": "Wallis and Futuna",
+      "zip_bytes": 129974,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2026
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2026
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2026
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "WSM": {
+      "name": "Samoa",
+      "zip_bytes": 900469,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 22,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 86,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "XKX": {
+      "name": "XKO",
+      "zip_bytes": 518938,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 14,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 60,
+          "years": [
+            2018,
+            2022
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "YEM": {
+      "name": "Yemen",
+      "zip_bytes": 10084328,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 3,
+          "years": [
+            2017,
+            2019,
+            2021
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 66,
+          "years": [
+            2017,
+            2019,
+            2021
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 670,
+          "years": [
+            2019,
+            2021
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ZAF": {
+      "name": "South Africa",
+      "zip_bytes": 50105984,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 2,
+          "years": [
+            2018,
+            2020
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 18,
+          "years": [
+            2018,
+            2020
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 426,
+          "years": [
+            2018,
+            2020
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ZMB": {
+      "name": "Zambia",
+      "zip_bytes": 14804631,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2023
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 10,
+          "years": [
+            2023
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 116,
+          "years": [
+            2023
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    },
+    "ZWE": {
+      "name": "Zimbabwe",
+      "zip_bytes": 7867979,
+      "levels": {
+        "0": {
+          "status": "features",
+          "rows": 1,
+          "years": [
+            2018
+          ]
+        },
+        "1": {
+          "status": "features",
+          "rows": 10,
+          "years": [
+            2018
+          ]
+        },
+        "2": {
+          "status": "features",
+          "rows": 91,
+          "years": [
+            2018
+          ]
+        },
+        "3": {
+          "status": "no_file",
+          "rows": null,
+          "years": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1517 @@
+iso3,level,src_id,src_name,src_license,rows
+ABW,ADM0,SRC-ABW-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+AFG,ADM0,SRC-AFG-codab-2025,OCHA COD-AB Afghanistan（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,1
+AFG,ADM0,SRC-AFG-gbOpen-2007,geoBoundaries gbOpen AFG ADM1（vintage 2007）,Public Domain,1
+AFG,ADM0,SRC-AFG-gbOpen-2014,geoBoundaries gbOpen AFG ADM2（vintage 2014）,Public Domain,1
+AFG,ADM1,SRC-AFG-codab-2025,OCHA COD-AB Afghanistan（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,34
+AFG,ADM1,SRC-AFG-gbOpen-2007,geoBoundaries gbOpen AFG ADM1（vintage 2007）,Public Domain,34
+AFG,ADM1,SRC-AFG-gbOpen-2014,geoBoundaries gbOpen AFG ADM2（vintage 2014）,Public Domain,34
+AFG,ADM2,SRC-AFG-codab-2025,OCHA COD-AB Afghanistan（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,401
+AFG,ADM2,SRC-AFG-gbOpen-2014,geoBoundaries gbOpen AFG ADM2（vintage 2014）,Public Domain,398
+AGO,ADM0,SRC-AGO-OCHA-CODAB-2018,OCHA Angola COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,1
+AGO,ADM1,SRC-AGO-OCHA-CODAB-2018,OCHA Angola COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,18
+AGO,ADM2,SRC-AGO-OCHA-CODAB-2018,OCHA Angola COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,161
+AIA,ADM0,SRC-AIA-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+AIA,ADM1,SRC-AIA-GADM,GADM（替代源）,GADM 学术/非商业限制,18
+ALB,ADM0,SRC-ALB-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+ALB,ADM1,SRC-ALB-GADM,GADM（替代源）,GADM 学术/非商业限制,24
+ALB,ADM2,SRC-ALB-GADM,GADM（替代源）,GADM 学术/非商业限制,74
+AND,ADM0,SRC-AND-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+AND,ADM1,SRC-AND-GADM,GADM（替代源）,GADM 学术/非商业限制,14
+ARE,ADM0,SRC-ARE-codab-2023,OCHA COD-AB United Arab Emirates（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,1
+ARE,ADM0,SRC-ARE-gbOpen-2017,geoBoundaries gbOpen ARE ADM1（vintage 2017）,Open Data Commons Open Database License 1.0,1
+ARE,ADM1,SRC-ARE-codab-2023,OCHA COD-AB United Arab Emirates（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,7
+ARE,ADM1,SRC-ARE-gbOpen-2017,geoBoundaries gbOpen ARE ADM1（vintage 2017）,Open Data Commons Open Database License 1.0,7
+ARE,ADM2,,,,0
+ARG,ADM0,SRC-ARG-OCHA-CODAB-2017,OCHA COD-AB Argentina（UNHCR (2017) / OCHA COD-AB）,CC BY 3.0 IGO（OCHA Common Operational Datasets）,1
+ARG,ADM0,SRC-ARG-OFFICIAL-2025,IGN《Capas SIG》官方 GeoServer WFS（ign:provincia / ign:departamento）,IGN 开放数据（阿根廷国家地理院，署名）,1
+ARG,ADM1,SRC-ARG-OCHA-CODAB-2017,OCHA COD-AB Argentina（UNHCR (2017) / OCHA COD-AB）,CC BY 3.0 IGO（OCHA Common Operational Datasets）,24
+ARG,ADM1,SRC-ARG-OFFICIAL-2025,IGN《Capas SIG》官方 GeoServer WFS（ign:provincia / ign:departamento）,IGN 开放数据（阿根廷国家地理院，署名）,24
+ARG,ADM2,SRC-ARG-OCHA-CODAB-2017,OCHA COD-AB Argentina（UNHCR (2017) / OCHA COD-AB）,CC BY 3.0 IGO（OCHA Common Operational Datasets）,526
+ARG,ADM2,SRC-ARG-OFFICIAL-2025,IGN《Capas SIG》官方 GeoServer WFS（ign:provincia / ign:departamento）,IGN 开放数据（阿根廷国家地理院，署名）,529
+ARM,ADM0,SRC-ARM-GADM,GADM（替代源）,GADM 学术/非商业限制,1
+ARM,ADM1,SRC-ARM-GADM,GADM（替代源）,GADM 学术/非商业限制,11
+ARM,ADM2,SRC-ARM-ADM2,"geoBoundaries gbOpen (Government of Armenia, OCHA ROCCA)",Creative Commons Attribution 3.0 Intergovernmental Organisat,156
+ASM,ADM0,SRC-ASM-TIGER,US Census TIGER/Line（American Samoa county / county subdivision）,US Census Bureau 公共领域（Public Domain）,6
+ASM,ADM1,SRC-ASM-TIGER,US Census TIGER/Line（American Samoa county / county subdivision）,US Census Bureau 公共领域（Public Domain）,30
+ASM,ADM2,SRC-ASM-TIGER,US Census TIGER/Line（American Samoa county / county subdivision）,US Census Bureau 公共领域（Public Domain）,96
+ATA,ADM0,SRC-ATA-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+ATF,ADM0,SRC-ATF-GADM41,GADM 4.1（法属南方和南极领地，独立单元）,GADM 学术/非商业限制（仅内部版）,4
+ATF,ADM1,SRC-ATF-GADM41,GADM 4.1（法属南方和南极领地，独立单元）,GADM 学术/非商业限制（仅内部版）,16
+ATG,ADM0,SRC-ATG-CODAB-2019,OCHA COD-AB ATG（2019 版）,OCHA COD-AB（CC BY-IGO）,1
+ATG,ADM1,SRC-ATG-CODAB-2019,OCHA COD-AB ATG（2019 版）,OCHA COD-AB（CC BY-IGO）,8
+ATG,ADM2,,,,0
+AUS,ADM0,SRC-AUS-ABS-ASGS-2011,ABS ASGS LGA 2011（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,1
+AUS,ADM0,SRC-AUS-ABS-ASGS-2016,ABS ASGS LGA 2016（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,1
+AUS,ADM0,SRC-AUS-ABS-ASGS-2021,ABS ASGS LGA 2021（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,1
+AUS,ADM0,SRC-AUS-ABS-ASGS-2022,ABS ASGS LGA 2022（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,1
+AUS,ADM0,SRC-AUS-ABS-ASGS-2023,ABS ASGS LGA 2023（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,1
+AUS,ADM0,SRC-AUS-ABS-ASGS-2024,ABS ASGS LGA 2024（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,1
+AUS,ADM0,SRC-AUS-ABS-ASGS-2025,ABS ASGS LGA 2025（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,1
+AUS,ADM1,SRC-AUS-ABS-ASGS-2011,ABS ASGS LGA 2011（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,7
+AUS,ADM1,SRC-AUS-ABS-ASGS-2016,ABS ASGS LGA 2016（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,9
+AUS,ADM1,SRC-AUS-ABS-ASGS-2021,ABS ASGS LGA 2021（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,9
+AUS,ADM1,SRC-AUS-ABS-ASGS-2022,ABS ASGS LGA 2022（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,9
+AUS,ADM1,SRC-AUS-ABS-ASGS-2023,ABS ASGS LGA 2023（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,9
+AUS,ADM1,SRC-AUS-ABS-ASGS-2024,ABS ASGS LGA 2024（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,9
+AUS,ADM1,SRC-AUS-ABS-ASGS-2025,ABS ASGS LGA 2025（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,9
+AUS,ADM2,SRC-AUS-ABS-ASGS-2011,ABS ASGS LGA 2011（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,559
+AUS,ADM2,SRC-AUS-ABS-ASGS-2016,ABS ASGS LGA 2016（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,545
+AUS,ADM2,SRC-AUS-ABS-ASGS-2021,ABS ASGS LGA 2021（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,547
+AUS,ADM2,SRC-AUS-ABS-ASGS-2022,ABS ASGS LGA 2022（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,547
+AUS,ADM2,SRC-AUS-ABS-ASGS-2023,ABS ASGS LGA 2023（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,547
+AUS,ADM2,SRC-AUS-ABS-ASGS-2024,ABS ASGS LGA 2024（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,547
+AUS,ADM2,SRC-AUS-ABS-ASGS-2025,ABS ASGS LGA 2025（澳大利亚统计局官方数字边界）,CC BY 4.0（ABS）,548
+AUT,ADM0,SRC-AUT-STAT-GEM,Statistik Austria OGD – Gemeindegrenzen (OGDEXT_GEM_1 / GEMNR),Statistik Austria Open Government Data (CC BY 4.0),16
+AUT,ADM1,SRC-AUT-STAT-GEM,Statistik Austria OGD – Gemeindegrenzen (OGDEXT_GEM_1 / GEMNR),Statistik Austria Open Government Data (CC BY 4.0),144
+AUT,ADM2,SRC-AUT-STAT-GEM,Statistik Austria OGD – Gemeindegrenzen (OGDEXT_GEM_1 / GEMNR),Statistik Austria Open Government Data (CC BY 4.0),34923
+AZE,ADM0,SRC-AZE-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+AZE,ADM1,SRC-AZE-GADM,GADM（替代源）,GADM 学术/非商业限制,20
+AZE,ADM2,SRC-AZE-GADM,GADM（替代源）,GADM 学术/非商业限制,158
+BDI,ADM0,SRC-BDI-AUX-2006,Burundi Admin boundaries,cc-by（via HDX）,1
+BDI,ADM0,SRC-BDI-OCHA-CODAB-2026,OCHA Burundi COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,1
+BDI,ADM1,SRC-BDI-AUX-2006,Burundi Admin boundaries,cc-by（via HDX）,18
+BDI,ADM1,SRC-BDI-OCHA-CODAB-2026,OCHA Burundi COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,5
+BDI,ADM2,SRC-BDI-AUX-2006,Burundi Admin boundaries,cc-by（via HDX）,119
+BDI,ADM2,SRC-BDI-OCHA-CODAB-2026,OCHA Burundi COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,42
+BEL,ADM0,SRC-BEL-STATBEL-NIS5,Statbel Administrative units – statistical sectors (NIS5),Statbel Open Data (CC BY 4.0),9
+BEL,ADM1,SRC-BEL-STATBEL-NIS5,Statbel Administrative units – statistical sectors (NIS5),Statbel Open Data (CC BY 4.0),27
+BEL,ADM2,SRC-BEL-STATBEL-NIS5,Statbel Administrative units – statistical sectors (NIS5),Statbel Open Data (CC BY 4.0),5205
+BEN,ADM0,SRC-BEN-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+BEN,ADM1,SRC-BEN-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,12
+BEN,ADM2,SRC-BEN-OCHA-CODAB-2019-08-16,Benin - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),77
+BES,ADM0,SRC-BES-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+BES,ADM1,SRC-BES-GADM,GADM（替代源）,GADM 学术/非商业限制,6
+BFA,ADM0,SRC-BFA-OCHA-CODAB-2025-08-01,Burkina Faso - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),1
+BFA,ADM0,SRC-BFA-OCHA-CODAB-HIST-v01,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,1
+BFA,ADM0,SRC-BFA-OCHA-CODAB-HIST-v02,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,1
+BFA,ADM1,SRC-BFA-OCHA-CODAB-2025-08-01,Burkina Faso - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),17
+BFA,ADM1,SRC-BFA-OCHA-CODAB-HIST-v01,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,13
+BFA,ADM1,SRC-BFA-OCHA-CODAB-HIST-v02,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,13
+BFA,ADM2,SRC-BFA-OCHA-CODAB-2025-08-01,Burkina Faso - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),47
+BFA,ADM2,SRC-BFA-OCHA-CODAB-HIST-v01,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,45
+BFA,ADM2,SRC-BFA-OCHA-CODAB-HIST-v02,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,45
+BGD,ADM0,SRC-BGD-OCHA-CODAB-2023,OCHA COD-AB Bangladesh v03（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,1
+BGD,ADM1,SRC-BGD-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,8
+BGD,ADM2,SRC-BGD-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,64
+BGR,ADM0,SRC-BGR-GADM41-REPLACED,GADM 4.1 (precision upgrade from Eurostat GISCO),GADM 学术/非商业限制（仅内部版）,4
+BGR,ADM1,SRC-BGR-GADM41-REPLACED,GADM 4.1 (precision upgrade from Eurostat GISCO),GADM 学术/非商业限制（仅内部版）,112
+BGR,ADM2,SRC-BGR-EUROSTAT-LAU-2021,Eurostat GISCO LAU 2021（保加利亚 obshtina，上游 АГКК/НСИ）,Eurostat GISCO（CC BY 4.0，上游 АГКК）,265
+BGR,ADM2,SRC-BGR-EUROSTAT-LAU-2022,Eurostat GISCO LAU 2022（保加利亚 obshtina，上游 АГКК/НСИ）,Eurostat GISCO（CC BY 4.0，上游 АГКК）,265
+BGR,ADM2,SRC-BGR-EUROSTAT-LAU-2023,Eurostat GISCO LAU 2023（保加利亚 obshtina，上游 АГКК/НСИ）,Eurostat GISCO（CC BY 4.0，上游 АГКК）,265
+BGR,ADM2,SRC-BGR-EUROSTAT-LAU-2024,Eurostat GISCO LAU 2024（保加利亚 obshtina，上游 АГКК/НСИ）,Eurostat GISCO（CC BY 4.0，上游 АГКК）,265
+BHR,ADM0,SRC-BHR-codab-2005,OCHA/GAUL Bahrain ADM0-ADM1 (GAUL 2005),CC BY-IGO（OCHA/HDX 人道主义数据许可）,1
+BHR,ADM0,SRC-BHR-gbOpen-2017,geoBoundaries gbOpen BHR ADM1（vintage 2017）,Open Data Commons Open Database License 1.0,1
+BHR,ADM1,SRC-BHR-codab-2005,OCHA/GAUL Bahrain ADM0-ADM1 (GAUL 2005),CC BY-IGO（OCHA/HDX 人道主义数据许可）,12
+BHR,ADM1,SRC-BHR-gbOpen-2017,geoBoundaries gbOpen BHR ADM1（vintage 2017）,Open Data Commons Open Database License 1.0,4
+BHR,ADM2,,,,0
+BHS,ADM0,SRC-BHS-CODAB-2009,OCHA COD-AB BHS（2009 版）,OCHA COD-AB（CC BY-IGO）,1
+BHS,ADM1,SRC-BHS-CODAB-2009,OCHA COD-AB BHS（2009 版）,OCHA COD-AB（CC BY-IGO）,29
+BHS,ADM2,SRC-BHS-CODAB-2009,OCHA COD-AB BHS（2009 版）,OCHA COD-AB（CC BY-IGO）,33
+BIH,ADM0,SRC-BIH-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+BIH,ADM1,SRC-BIH-GADM,GADM（替代源）,GADM 学术/非商业限制,6
+BIH,ADM2,SRC-BIH-GADM,GADM（替代源）,GADM 学术/非商业限制,36
+BLM,ADM0,SRC-BLM-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+BLM,ADM1,SRC-BLM-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+BLM,ADM2,SRC-BLM-GADM,GADM（替代源）,GADM 学术/非商业限制,42
+BLR,ADM0,SRC-BLR-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+BLR,ADM1,SRC-BLR-GADM,GADM（替代源）,GADM 学术/非商业限制,13
+BLR,ADM2,SRC-BLR-GADM,GADM（替代源）,GADM 学术/非商业限制,236
+BLZ,ADM0,SRC-BLZ-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+BLZ,ADM1,SRC-BLZ-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,6
+BLZ,ADM2,SRC-BLZ-CODAB-2021,OCHA COD-AB BLZ（2021 版）,OCHA COD-AB（CC BY-IGO）,31
+BMU,ADM0,SRC-BMU-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+BMU,ADM1,SRC-BMU-GADM,GADM（替代源）,GADM 学术/非商业限制,22
+BOL,ADM0,SRC-BOL-CODAB-2024,OCHA COD-AB BOL（2024 版）,OCHA COD-AB（CC BY-IGO）,1
+BOL,ADM1,SRC-BOL-CODAB-2024,OCHA COD-AB BOL（2024 版）,OCHA COD-AB（CC BY-IGO）,9
+BOL,ADM2,SRC-BOL-CODAB-2024,OCHA COD-AB BOL（2024 版）,OCHA COD-AB（CC BY-IGO）,112
+BRA,ADM0,SRC-BRA-IBGE-2000,IBGE Malha Municipal 2000（官方直采）,IBGE 开放数据（署名）,1
+BRA,ADM0,SRC-BRA-IBGE-2001,IBGE Malha Municipal 2001（官方直采）,IBGE 开放数据（署名）,1
+BRA,ADM0,SRC-BRA-IBGE-2005,IBGE Malha Municipal 2005（官方直采）,IBGE 开放数据（署名）,1
+BRA,ADM0,SRC-BRA-IBGE-2007,IBGE Malha Municipal 2007（官方直采）,IBGE 开放数据（署名）,1
+BRA,ADM0,SRC-BRA-IBGE-2010,IBGE Malha Municipal 2010（官方直采）,IBGE 开放数据（署名）,1
+BRA,ADM0,SRC-BRA-IBGE-2013,IBGE Malha Municipal 2013（官方直采）,IBGE 开放数据（署名）,1
+BRA,ADM0,SRC-BRA-IBGE-2014,IBGE Malha Municipal 2014（官方直采）,IBGE 开放数据（署名）,1
+BRA,ADM0,SRC-BRA-IBGE-2015,IBGE Malha Municipal 2015（官方直采）,IBGE 开放数据（署名）,1
+BRA,ADM0,SRC-BRA-IBGE-2016,IBGE Malha Municipal 2016（官方直采）,IBGE 开放数据（署名）,1
+BRA,ADM0,SRC-BRA-IBGE-2017,IBGE Malha Municipal 2017（官方直采）,IBGE 开放数据（署名）,1
+BRA,ADM0,SRC-BRA-IBGE-2018,IBGE Malha Municipal 2018（官方直采）,IBGE 开放数据（署名）,1
+BRA,ADM0,SRC-BRA-IBGE-2019,IBGE Malha Municipal 2019（官方直采）,IBGE 开放数据（署名）,1
+BRA,ADM0,SRC-BRA-IBGE-2020,IBGE Malha Municipal 2020（官方直采）,IBGE 开放数据（署名）,1
+BRA,ADM0,SRC-BRA-IBGE-2021,IBGE Malha Municipal 2021（官方直采）,IBGE 开放数据（署名）,1
+BRA,ADM0,SRC-BRA-IBGE-2022,IBGE Malha Municipal 2022（官方直采）,IBGE 开放数据（署名）,1
+BRA,ADM0,SRC-BRA-IBGE-2023,IBGE Malha Municipal 2023（官方直采）,IBGE 开放数据（署名）,1
+BRA,ADM0,SRC-BRA-IBGE-2024,IBGE Malha Municipal 2024（官方直采）,IBGE 开放数据（署名）,1
+BRA,ADM0,SRC-BRA-IBGE-2025,IBGE Malha Municipal 2025（官方直采）,IBGE 开放数据（署名）,1
+BRA,ADM1,SRC-BRA-IBGE-2000,IBGE Malha Municipal 2000（官方直采）,IBGE 开放数据（署名）,27
+BRA,ADM1,SRC-BRA-IBGE-2001,IBGE Malha Municipal 2001（官方直采）,IBGE 开放数据（署名）,27
+BRA,ADM1,SRC-BRA-IBGE-2005,IBGE Malha Municipal 2005（官方直采）,IBGE 开放数据（署名）,27
+BRA,ADM1,SRC-BRA-IBGE-2007,IBGE Malha Municipal 2007（官方直采）,IBGE 开放数据（署名）,27
+BRA,ADM1,SRC-BRA-IBGE-2010,IBGE Malha Municipal 2010（官方直采）,IBGE 开放数据（署名）,27
+BRA,ADM1,SRC-BRA-IBGE-2013,IBGE Malha Municipal 2013（官方直采）,IBGE 开放数据（署名）,27
+BRA,ADM1,SRC-BRA-IBGE-2014,IBGE Malha Municipal 2014（官方直采）,IBGE 开放数据（署名）,27
+BRA,ADM1,SRC-BRA-IBGE-2015,IBGE Malha Municipal 2015（官方直采）,IBGE 开放数据（署名）,27
+BRA,ADM1,SRC-BRA-IBGE-2016,IBGE Malha Municipal 2016（官方直采）,IBGE 开放数据（署名）,27
+BRA,ADM1,SRC-BRA-IBGE-2017,IBGE Malha Municipal 2017（官方直采）,IBGE 开放数据（署名）,27
+BRA,ADM1,SRC-BRA-IBGE-2018,IBGE Malha Municipal 2018（官方直采）,IBGE 开放数据（署名）,27
+BRA,ADM1,SRC-BRA-IBGE-2019,IBGE Malha Municipal 2019（官方直采）,IBGE 开放数据（署名）,27
+BRA,ADM1,SRC-BRA-IBGE-2020,IBGE Malha Municipal 2020（官方直采）,IBGE 开放数据（署名）,27
+BRA,ADM1,SRC-BRA-IBGE-2021,IBGE Malha Municipal 2021（官方直采）,IBGE 开放数据（署名）,27
+BRA,ADM1,SRC-BRA-IBGE-2022,IBGE Malha Municipal 2022（官方直采）,IBGE 开放数据（署名）,27
+BRA,ADM1,SRC-BRA-IBGE-2023,IBGE Malha Municipal 2023（官方直采）,IBGE 开放数据（署名）,27
+BRA,ADM1,SRC-BRA-IBGE-2024,IBGE Malha Municipal 2024（官方直采）,IBGE 开放数据（署名）,27
+BRA,ADM1,SRC-BRA-IBGE-2025,IBGE Malha Municipal 2025（官方直采）,IBGE 开放数据（署名）,27
+BRA,ADM2,SRC-BRA-IBGE-2000,IBGE Malha Municipal 2000（官方直采）,IBGE 开放数据（署名）,5509
+BRA,ADM2,SRC-BRA-IBGE-2001,IBGE Malha Municipal 2001（官方直采）,IBGE 开放数据（署名）,5563
+BRA,ADM2,SRC-BRA-IBGE-2005,IBGE Malha Municipal 2005（官方直采）,IBGE 开放数据（署名）,5564
+BRA,ADM2,SRC-BRA-IBGE-2007,IBGE Malha Municipal 2007（官方直采）,IBGE 开放数据（署名）,5566
+BRA,ADM2,SRC-BRA-IBGE-2010,IBGE Malha Municipal 2010（官方直采）,IBGE 开放数据（署名）,5567
+BRA,ADM2,SRC-BRA-IBGE-2013,IBGE Malha Municipal 2013（官方直采）,IBGE 开放数据（署名）,5572
+BRA,ADM2,SRC-BRA-IBGE-2014,IBGE Malha Municipal 2014（官方直采）,IBGE 开放数据（署名）,5572
+BRA,ADM2,SRC-BRA-IBGE-2015,IBGE Malha Municipal 2015（官方直采）,IBGE 开放数据（署名）,5572
+BRA,ADM2,SRC-BRA-IBGE-2016,IBGE Malha Municipal 2016（官方直采）,IBGE 开放数据（署名）,5572
+BRA,ADM2,SRC-BRA-IBGE-2017,IBGE Malha Municipal 2017（官方直采）,IBGE 开放数据（署名）,5572
+BRA,ADM2,SRC-BRA-IBGE-2018,IBGE Malha Municipal 2018（官方直采）,IBGE 开放数据（署名）,5572
+BRA,ADM2,SRC-BRA-IBGE-2019,IBGE Malha Municipal 2019（官方直采）,IBGE 开放数据（署名）,5572
+BRA,ADM2,SRC-BRA-IBGE-2020,IBGE Malha Municipal 2020（官方直采）,IBGE 开放数据（署名）,5570
+BRA,ADM2,SRC-BRA-IBGE-2021,IBGE Malha Municipal 2021（官方直采）,IBGE 开放数据（署名）,5572
+BRA,ADM2,SRC-BRA-IBGE-2022,IBGE Malha Municipal 2022（官方直采）,IBGE 开放数据（署名）,5572
+BRA,ADM2,SRC-BRA-IBGE-2023,IBGE Malha Municipal 2023（官方直采）,IBGE 开放数据（署名）,5572
+BRA,ADM2,SRC-BRA-IBGE-2024,IBGE Malha Municipal 2024（官方直采）,IBGE 开放数据（署名）,5573
+BRA,ADM2,SRC-BRA-IBGE-2025,IBGE Malha Municipal 2025（官方直采）,IBGE 开放数据（署名）,5573
+BRB,ADM0,SRC-BRB-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries gbOpen),GADM 学术/非商业限制（仅内部版）,1
+BRB,ADM1,GADM41-BRB-ADM1,GADM v4.1（替代源）,GADM license（学术用途）,11
+BRB,ADM2,,,,0
+BRN,ADM0,SRC-BRN-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+BRN,ADM1,SRC-BRN-GADM,GADM（替代源）,GADM 学术/非商业限制,8
+BRN,ADM2,SRC-BRN-GADM,GADM（替代源）,GADM 学术/非商业限制,71
+BTN,ADM0,SRC-BTN-OCHA-CODAB-2020,OCHA COD-AB Bhutan v01（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,1
+BTN,ADM1,SRC-BTN-OCHA-CODAB-2020,OCHA COD-AB Bhutan v01（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,20
+BTN,ADM2,SRC-BTN-OCHA-CODAB-2020,OCHA COD-AB Bhutan v01（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,205
+BVT,ADM0,SRC-BVT-GADM41,GADM 4.1（布韦岛，独立单元）,GADM 学术/非商业限制（仅内部版）,4
+BWA,ADM0,SRC-BWA-OCHA-CODAB-2011,OCHA Botswana COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,1
+BWA,ADM1,SRC-BWA-OCHA-CODAB-2011,OCHA Botswana COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,17
+BWA,ADM2,SRC-BWA-OCHA-CODAB-2011,OCHA Botswana COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,28
+CAF,ADM0,SRC-CAF-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,2
+CAF,ADM1,SRC-CAF-OCHA-CODAB-2024-05-30,Central African Republic - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),20
+CAF,ADM1,SRC-CAF-OCHA-CODAB-HIST-v01,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,17
+CAF,ADM2,SRC-CAF-OCHA-CODAB-2024-05-30,Central African Republic - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),85
+CAF,ADM2,SRC-CAF-OCHA-CODAB-HIST-v01,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,72
+CAN,ADM0,SRC-CAN-STATCAN,Statistics Canada Boundary Files,StatCan Open Licence,4
+CAN,ADM1,SRC-CAN-STATCAN,Statistics Canada Boundary Files（普查年）,StatCan Open Licence,52
+CAN,ADM2,SRC-CAN-STATCAN,Statistics Canada Boundary Files（普查年）,StatCan Open Licence,1167
+CHE,ADM0,SRC-CHE-SWISSTOPO-SB3D-2016,swisstopo swissBOUNDARIES3D 2016-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),1
+CHE,ADM0,SRC-CHE-SWISSTOPO-SB3D-2017,swisstopo swissBOUNDARIES3D 2017-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),1
+CHE,ADM0,SRC-CHE-SWISSTOPO-SB3D-2018,swisstopo swissBOUNDARIES3D 2018-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),1
+CHE,ADM0,SRC-CHE-SWISSTOPO-SB3D-2019,swisstopo swissBOUNDARIES3D 2019-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),1
+CHE,ADM0,SRC-CHE-SWISSTOPO-SB3D-2020,swisstopo swissBOUNDARIES3D 2020-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),1
+CHE,ADM0,SRC-CHE-SWISSTOPO-SB3D-2021,swisstopo swissBOUNDARIES3D 2021-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),1
+CHE,ADM0,SRC-CHE-SWISSTOPO-SB3D-2022,swisstopo swissBOUNDARIES3D 2022-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),1
+CHE,ADM0,SRC-CHE-SWISSTOPO-SB3D-2023,swisstopo swissBOUNDARIES3D 2023-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),1
+CHE,ADM0,SRC-CHE-SWISSTOPO-SB3D-2024,swisstopo swissBOUNDARIES3D 2024-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),1
+CHE,ADM0,SRC-CHE-SWISSTOPO-SB3D-2025,swisstopo swissBOUNDARIES3D 2025-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),1
+CHE,ADM0,SRC-CHE-SWISSTOPO-SB3D-2026,swisstopo swissBOUNDARIES3D 2026-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),1
+CHE,ADM1,SRC-CHE-SWISSTOPO-SB3D-2016,swisstopo swissBOUNDARIES3D 2016-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),26
+CHE,ADM1,SRC-CHE-SWISSTOPO-SB3D-2017,swisstopo swissBOUNDARIES3D 2017-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),26
+CHE,ADM1,SRC-CHE-SWISSTOPO-SB3D-2018,swisstopo swissBOUNDARIES3D 2018-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),26
+CHE,ADM1,SRC-CHE-SWISSTOPO-SB3D-2019,swisstopo swissBOUNDARIES3D 2019-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),26
+CHE,ADM1,SRC-CHE-SWISSTOPO-SB3D-2020,swisstopo swissBOUNDARIES3D 2020-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),26
+CHE,ADM1,SRC-CHE-SWISSTOPO-SB3D-2021,swisstopo swissBOUNDARIES3D 2021-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),26
+CHE,ADM1,SRC-CHE-SWISSTOPO-SB3D-2022,swisstopo swissBOUNDARIES3D 2022-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),26
+CHE,ADM1,SRC-CHE-SWISSTOPO-SB3D-2023,swisstopo swissBOUNDARIES3D 2023-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),26
+CHE,ADM1,SRC-CHE-SWISSTOPO-SB3D-2024,swisstopo swissBOUNDARIES3D 2024-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),26
+CHE,ADM1,SRC-CHE-SWISSTOPO-SB3D-2025,swisstopo swissBOUNDARIES3D 2025-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),26
+CHE,ADM1,SRC-CHE-SWISSTOPO-SB3D-2026,swisstopo swissBOUNDARIES3D 2026-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),26
+CHE,ADM2,SRC-CHE-SWISSTOPO-SB3D-2016,swisstopo swissBOUNDARIES3D 2016-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),2312
+CHE,ADM2,SRC-CHE-SWISSTOPO-SB3D-2017,swisstopo swissBOUNDARIES3D 2017-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),2272
+CHE,ADM2,SRC-CHE-SWISSTOPO-SB3D-2018,swisstopo swissBOUNDARIES3D 2018-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),2239
+CHE,ADM2,SRC-CHE-SWISSTOPO-SB3D-2019,swisstopo swissBOUNDARIES3D 2019-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),2229
+CHE,ADM2,SRC-CHE-SWISSTOPO-SB3D-2020,swisstopo swissBOUNDARIES3D 2020-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),2219
+CHE,ADM2,SRC-CHE-SWISSTOPO-SB3D-2021,swisstopo swissBOUNDARIES3D 2021-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),2189
+CHE,ADM2,SRC-CHE-SWISSTOPO-SB3D-2022,swisstopo swissBOUNDARIES3D 2022-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),2161
+CHE,ADM2,SRC-CHE-SWISSTOPO-SB3D-2023,swisstopo swissBOUNDARIES3D 2023-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),2149
+CHE,ADM2,SRC-CHE-SWISSTOPO-SB3D-2024,swisstopo swissBOUNDARIES3D 2024-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),2144
+CHE,ADM2,SRC-CHE-SWISSTOPO-SB3D-2025,swisstopo swissBOUNDARIES3D 2025-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),2134
+CHE,ADM2,SRC-CHE-SWISSTOPO-SB3D-2026,swisstopo swissBOUNDARIES3D 2026-01（瑞士联邦地形局官方市镇边界）,swisstopo Open Data (OGD – 开放数据，署名),2123
+CHL,ADM0,SRC-CHL-OCHA-CODAB-2021,OCHA COD-AB Chile（SUBDERE-IGM-DIFROL-INE / OCHA COD-AB）,CC BY 3.0 IGO（OCHA Common Operational Datasets）,1
+CHL,ADM0,SRC-CHL-OFFICIAL-2022,ODEPA / IDE MINAGRI《División político-administrativa de referencia de Chile》2022,IDE MINAGRI / ODEPA 开放数据（署名）,1
+CHL,ADM0,SRC-CHL-OFFICIAL-2023,IDE Chile《División Política Administrativa 2023》（SUBDERE + IGM + DIFROL + INE）,IDE Chile 开放数据（署名；SUBDERE/IGM/DIFROL/INE 联合成果）,1
+CHL,ADM1,SRC-CHL-OCHA-CODAB-2021,OCHA COD-AB Chile（SUBDERE-IGM-DIFROL-INE / OCHA COD-AB）,CC BY 3.0 IGO（OCHA Common Operational Datasets）,16
+CHL,ADM1,SRC-CHL-OFFICIAL-2022,ODEPA / IDE MINAGRI《División político-administrativa de referencia de Chile》2022,IDE MINAGRI / ODEPA 开放数据（署名）,16
+CHL,ADM1,SRC-CHL-OFFICIAL-2023,IDE Chile《División Política Administrativa 2023》（SUBDERE + IGM + DIFROL + INE）,IDE Chile 开放数据（署名；SUBDERE/IGM/DIFROL/INE 联合成果）,16
+CHL,ADM2,SRC-CHL-OCHA-CODAB-2021,OCHA COD-AB Chile（SUBDERE-IGM-DIFROL-INE / OCHA COD-AB）,CC BY 3.0 IGO（OCHA Common Operational Datasets）,345
+CHL,ADM2,SRC-CHL-OFFICIAL-2022,ODEPA / IDE MINAGRI《División político-administrativa de referencia de Chile》2022,IDE MINAGRI / ODEPA 开放数据（署名）,343
+CHL,ADM2,SRC-CHL-OFFICIAL-2023,IDE Chile《División Política Administrativa 2023》（SUBDERE + IGM + DIFROL + INE）,IDE Chile 开放数据（署名；SUBDERE/IGM/DIFROL/INE 联合成果）,345
+CHN,ADM0,SRC-CHN-CTAMAP,"CTAmap v2.1 (Cheng et al., 2000–2026 官方民政部沿革重建)",CC BY 4.0,27
+CHN,ADM1,SRC-CHN-CTAMAP,"CTAmap v2.1 (Cheng et al., 2000–2026 官方民政部沿革重建)",CC BY 4.0,918
+CHN,ADM2,SRC-CHN-CTAMAP,"CTAmap v2.1 (Cheng et al., 2000–2026 官方民政部沿革重建)",CC BY 4.0,9945
+CHN,ADM3,SRC-CHN-CTAMAP,"CTAmap v2.1 (Cheng et al., 2000–2026 官方民政部沿革重建)",CC BY 4.0,77319
+CIV,ADM0,SRC-CIV-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+CIV,ADM1,SRC-CIV-OCHA-CODAB-2018-07-06,Côte d'Ivoire - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),33
+CIV,ADM2,SRC-CIV-OCHA-CODAB-2018-07-06,Côte d'Ivoire - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),108
+CMR,ADM0,SRC-CMR-OCHA-CODAB-2019-01-04,Cameroon - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),1
+CMR,ADM1,SRC-CMR-OCHA-CODAB-2019-01-04,Cameroon - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),10
+CMR,ADM2,SRC-CMR-OCHA-CODAB-2019-01-04,Cameroon - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),58
+COD,ADM0,SRC-COD-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+COD,ADM1,SRC-COD-GADM,GADM（替代源）,GADM 学术/非商业限制,52
+COD,ADM2,SRC-COD-GADM,GADM（替代源）,GADM 学术/非商业限制,480
+COG,ADM0,SRC-COG-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+COG,ADM1,SRC-COG-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,12
+COG,ADM2,SRC-COG-OCHA-CODAB-2019-06-17,Congo - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),89
+COK,ADM0,SRC-COK-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+COK,ADM1,SRC-COK-GADM,GADM（替代源）,GADM 学术/非商业限制,11
+COL,ADM0,SRC-COL-DANE-2018,DANE MGN 2018（Esri 哥伦比亚 DatosAbiertos 镜像，ags.esri.co）,DANE 开放数据（Ley 1712 de 2014 透明与公共信息获取）,1
+COL,ADM0,SRC-COL-DANE-2024,DANE MGN 2024（UPRA 官方托管层，servicios.arcgis.com 镜像）,DANE 开放数据（Ley 1712 de 2014 透明与公共信息获取）,1
+COL,ADM0,SRC-COL-DANE-2025,DANE Marco Geoestadístico Nacional 2025（CDGE 官方 ArcGIS Online 组织直采）,DANE 开放数据（Ley 1712 de 2014 透明与公共信息获取）,1
+COL,ADM1,SRC-COL-DANE-2018,DANE MGN 2018（Esri 哥伦比亚 DatosAbiertos 镜像，ags.esri.co）,DANE 开放数据（Ley 1712 de 2014 透明与公共信息获取）,33
+COL,ADM1,SRC-COL-DANE-2024,DANE MGN 2024（UPRA 官方托管层，servicios.arcgis.com 镜像）,DANE 开放数据（Ley 1712 de 2014 透明与公共信息获取）,33
+COL,ADM1,SRC-COL-DANE-2025,DANE Marco Geoestadístico Nacional 2025（CDGE 官方 ArcGIS Online 组织直采）,DANE 开放数据（Ley 1712 de 2014 透明与公共信息获取）,33
+COL,ADM2,SRC-COL-DANE-2018,DANE MGN 2018（Esri 哥伦比亚 DatosAbiertos 镜像，ags.esri.co）,DANE 开放数据（Ley 1712 de 2014 透明与公共信息获取）,1121
+COL,ADM2,SRC-COL-DANE-2024,DANE MGN 2024（UPRA 官方托管层，servicios.arcgis.com 镜像）,DANE 开放数据（Ley 1712 de 2014 透明与公共信息获取）,1121
+COL,ADM2,SRC-COL-DANE-2025,DANE Marco Geoestadístico Nacional 2025（CDGE 官方 ArcGIS Online 组织直采）,DANE 开放数据（Ley 1712 de 2014 透明与公共信息获取）,1122
+COM,ADM0,SRC-COM-OCHA-CODAB-2019,OCHA Comoros COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,1
+COM,ADM1,SRC-COM-OCHA-CODAB-2019,OCHA Comoros COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,3
+COM,ADM2,SRC-COM-OCHA-CODAB-2019,OCHA Comoros COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,17
+CPV,ADM0,SRC-CPV-OCHA-CODAB-2024-06-07,Cabo Verde - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),1
+CPV,ADM1,SRC-CPV-OCHA-CODAB-2024-06-07,Cabo Verde - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),22
+CPV,ADM2,SRC-CPV-OCHA-CODAB-2024-06-07,Cabo Verde - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),32
+CRI,ADM0,SRC-CRI-OCHA-CODAB-2024,OCHA COD-AB Costa Rica（INEC Costa Rica / OCHA COD-AB）,CC BY 3.0 IGO（OCHA Common Operational Datasets）,1
+CRI,ADM1,SRC-CRI-OCHA-CODAB-2024,OCHA COD-AB Costa Rica（INEC Costa Rica / OCHA COD-AB）,CC BY 3.0 IGO（OCHA Common Operational Datasets）,7
+CRI,ADM2,SRC-CRI-OCHA-CODAB-2024,OCHA COD-AB Costa Rica（INEC Costa Rica / OCHA COD-AB）,CC BY 3.0 IGO（OCHA Common Operational Datasets）,84
+CUB,ADM0,SRC-CUB-CODAB-2023,OCHA COD-AB CUB（2023 版）,OCHA COD-AB（CC BY-IGO）,1
+CUB,ADM1,SRC-CUB-CODAB-2023,OCHA COD-AB CUB（2023 版）,OCHA COD-AB（CC BY-IGO）,16
+CUB,ADM2,SRC-CUB-CODAB-2023,OCHA COD-AB CUB（2023 版）,OCHA COD-AB（CC BY-IGO）,168
+CUW,ADM0,SRC-CUW-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+CYM,ADM0,SRC-CYM-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+CYM,ADM1,SRC-CYM-GADM,GADM（替代源）,GADM 学术/非商业限制,13
+CYP,ADM0,SRC-CYP-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+CYP,ADM1,SRC-CYP-GADM,GADM（替代源）,GADM 学术/非商业限制,10
+CYP,ADM1,SRC-CYP-GADM41-XAD-FOLDED,GADM 4.1（英属基地区，按国际默认并入塞浦路斯）,GADM 学术/非商业限制（仅内部版）,2
+CYP,ADM1,SRC-CYP-GADM41-ZNC-FOLDED,GADM 4.1（北塞浦路斯，按国际默认并入塞浦路斯）,GADM 学术/非商业限制（仅内部版）,5
+CYP,ADM2,SRC-CYP-ADM2,"geoBoundaries gbOpen (Wikipedia, Cyprus Department of Land Registry and Geometry)",Creative Commons Attribution-ShareAlike 3.0 Unported,2440
+CZE,ADM0,SRC-CZE-CUZK-20260925,ČÚZK RÚIAN 行政单元 (INSPIRE AdministrativeUnit GML),CC BY 4.0,1
+CZE,ADM1,SRC-CZE-CUZK-20260925,ČÚZK RÚIAN 行政单元 (INSPIRE AdministrativeUnit GML),CC BY 4.0,14
+CZE,ADM2,SRC-CZE-CUZK-20260925,ČÚZK RÚIAN 行政单元 (INSPIRE AdministrativeUnit GML),CC BY 4.0,77
+DEU,ADM0,SRC-DEU-BKG-VG250,"BKG VG250 Verwaltungsgebiete (Ebenen), Kreisebene",GeoBasis-DE / BKG – Datenlizenz Deutschland Namensnennung 2.0,19
+DEU,ADM1,SRC-DEU-BKG-VG250,"BKG VG250 Verwaltungsgebiete (Ebenen), Kreisebene",GeoBasis-DE / BKG – Datenlizenz Deutschland Namensnennung 2.0,304
+DEU,ADM2,SRC-DEU-BKG-VG250,"BKG VG250 Verwaltungsgebiete (Ebenen), Kreisebene",GeoBasis-DE / BKG – Datenlizenz Deutschland Namensnennung 2.0,7849
+DJI,ADM0,SRC-DJI-OCHA-CODAB-2022,OCHA Djibouti COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,1
+DJI,ADM1,SRC-DJI-OCHA-CODAB-2022,OCHA Djibouti COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,6
+DJI,ADM2,SRC-DJI-OCHA-CODAB-2022,OCHA Djibouti COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,20
+DMA,ADM0,SRC-DMA-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries gbOpen),GADM 学术/非商业限制（仅内部版）,1
+DMA,ADM1,GADM41-DMA-ADM1,GADM v4.1（替代源）,GADM license（学术用途）,10
+DMA,ADM2,,,,0
+DNK,ADM0,SRC-DNK-SDFI-DAGI-2026,SDFI DAGI (Danmarks Administrative Geografiske Inddeling) 开放 API,丹麦官方开放数据（CC BY 4.0）,1
+DNK,ADM1,SRC-DNK-SDFI-DAGI-2026,SDFI DAGI (Danmarks Administrative Geografiske Inddeling) 开放 API,丹麦官方开放数据（CC BY 4.0）,5
+DNK,ADM2,SRC-DNK-SDFI-DAGI-2026,SDFI DAGI (Danmarks Administrative Geografiske Inddeling) 开放 API,丹麦官方开放数据（CC BY 4.0）,99
+DOM,ADM0,SRC-DOM-CODAB-2021,OCHA COD-AB DOM（2021 版）,OCHA COD-AB（CC BY-IGO）,1
+DOM,ADM1,SRC-DOM-CODAB-2021,OCHA COD-AB DOM（2021 版）,OCHA COD-AB（CC BY-IGO）,32
+DOM,ADM2,SRC-DOM-CODAB-2021,OCHA COD-AB DOM（2021 版）,OCHA COD-AB（CC BY-IGO）,155
+DZA,ADM0,SRC-DZA-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+DZA,ADM1,SRC-DZA-GADM,GADM（替代源）,GADM 学术/非商业限制,96
+DZA,ADM2,SRC-DZA-GADM,GADM（替代源）,GADM 学术/非商业限制,3008
+ECU,ADM0,SRC-ECU-OCHA-CODAB-2024,OCHA COD-AB Ecuador（INEC-IGM (DPA 2024) / OCHA COD-AB）,CC BY 3.0 IGO（OCHA Common Operational Datasets）,1
+ECU,ADM1,SRC-ECU-OCHA-CODAB-2024,OCHA COD-AB Ecuador（INEC-IGM (DPA 2024) / OCHA COD-AB）,CC BY 3.0 IGO（OCHA Common Operational Datasets）,24
+ECU,ADM2,SRC-ECU-OCHA-CODAB-2024,OCHA COD-AB Ecuador（INEC-IGM (DPA 2024) / OCHA COD-AB）,CC BY 3.0 IGO（OCHA Common Operational Datasets）,221
+EGY,ADM0,SRC-EGY-CAPMAS-2017,CAPMAS markaz 边界（OCHA ROMENA / HDX，gbHumanitarian 2017）,CC BY 3.0 IGO (OCHA ROMENA),1
+EGY,ADM0,SRC-EGY-CAPMAS-2020,CAPMAS markaz 边界（OCHA ROMENA，gbOpen 2020）,CC BY 3.0 IGO (OCHA ROMENA),1
+EGY,ADM1,SRC-EGY-CAPMAS-2017,CAPMAS markaz 边界（OCHA ROMENA / HDX，gbHumanitarian 2017）,CC BY 3.0 IGO (OCHA ROMENA),27
+EGY,ADM1,SRC-EGY-CAPMAS-2020,CAPMAS markaz 边界（OCHA ROMENA，gbOpen 2020）,CC BY 3.0 IGO (OCHA ROMENA),27
+EGY,ADM2,SRC-EGY-CAPMAS-2017,CAPMAS markaz 边界（OCHA ROMENA / HDX，gbHumanitarian 2017）,CC BY 3.0 IGO (OCHA ROMENA),365
+EGY,ADM2,SRC-EGY-CAPMAS-2020,CAPMAS markaz 边界（OCHA ROMENA，gbOpen 2020）,CC BY 3.0 IGO (OCHA ROMENA),365
+ERI,ADM0,SRC-ERI-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+ERI,ADM1,SRC-ERI-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,6
+ERI,ADM2,SRC-ERI-OCHA-CODAB-2020,OCHA Eritrea COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,58
+ESH,ADM0,SRC-ESH-GADM41,GADM 4.1（西撒哈拉独立单元，ADM0/ADM1）,GADM 学术/非商业限制（仅内部版）,4
+ESH,ADM1,SRC-ESH-GADM41,GADM 4.1（西撒哈拉独立单元，ADM0/ADM1）,GADM 学术/非商业限制（仅内部版）,16
+ESH,ADM2,SRC-MAR-OSM-2017-ESHCLIP,摩洛哥南部省份（OSM 经 geoBoundaries gbOpen 2017）按 GADM 4.1 西撒哈拉边界裁切,ODbL 1.0 (OpenStreetMap),28
+ESP,ADM0,SRC-ESP-IGN-INE,IGN BDDAE / INE Padrón（西班牙国家地理院与国家统计局，经 Esri España 镜像）,IGN/INE 开放数据（署名）；Esri España 分发,6
+ESP,ADM1,SRC-ESP-IGN-INE,IGN BDDAE / INE Padrón（西班牙国家地理院与国家统计局，经 Esri España 镜像）,IGN/INE 开放数据（署名）；Esri España 分发,114
+ESP,ADM2,SRC-ESP-IGN-INE,IGN BDDAE / INE Padrón（西班牙国家地理院与国家统计局，经 Esri España 镜像）,IGN/INE 开放数据（署名）；Esri España 分发,312
+EST,ADM0,SRC-EST-MAAAMET-1994,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-1997,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-1999,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2000,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2001,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2002,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2003,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2004,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2005,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2006,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2007,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2008,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2009,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2010,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2011,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2012,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2013,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2014,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2015,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2016,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2017,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2018,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2019,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2020,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2021,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2022,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2023,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2024,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2025,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM0,SRC-EST-MAAAMET-2026,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,1
+EST,ADM1,SRC-EST-MAAAMET-1994,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-1997,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-1999,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2000,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2001,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2002,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2003,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2004,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2005,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2006,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2007,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2008,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2009,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2010,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2011,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2012,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2013,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2014,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2015,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2016,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2017,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2018,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2019,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2020,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2021,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2022,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2023,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2024,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2025,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM1,SRC-EST-MAAAMET-2026,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,15
+EST,ADM2,SRC-EST-MAAAMET-1994,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,247
+EST,ADM2,SRC-EST-MAAAMET-1997,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,253
+EST,ADM2,SRC-EST-MAAAMET-1999,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,246
+EST,ADM2,SRC-EST-MAAAMET-2000,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,247
+EST,ADM2,SRC-EST-MAAAMET-2001,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,247
+EST,ADM2,SRC-EST-MAAAMET-2002,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,247
+EST,ADM2,SRC-EST-MAAAMET-2003,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,241
+EST,ADM2,SRC-EST-MAAAMET-2004,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,241
+EST,ADM2,SRC-EST-MAAAMET-2005,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,227
+EST,ADM2,SRC-EST-MAAAMET-2006,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,227
+EST,ADM2,SRC-EST-MAAAMET-2007,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,227
+EST,ADM2,SRC-EST-MAAAMET-2008,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,227
+EST,ADM2,SRC-EST-MAAAMET-2009,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,227
+EST,ADM2,SRC-EST-MAAAMET-2010,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,226
+EST,ADM2,SRC-EST-MAAAMET-2011,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,226
+EST,ADM2,SRC-EST-MAAAMET-2012,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,226
+EST,ADM2,SRC-EST-MAAAMET-2013,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,215
+EST,ADM2,SRC-EST-MAAAMET-2014,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,215
+EST,ADM2,SRC-EST-MAAAMET-2015,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,213
+EST,ADM2,SRC-EST-MAAAMET-2016,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,213
+EST,ADM2,SRC-EST-MAAAMET-2017,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,213
+EST,ADM2,SRC-EST-MAAAMET-2018,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,79
+EST,ADM2,SRC-EST-MAAAMET-2019,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,79
+EST,ADM2,SRC-EST-MAAAMET-2020,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,79
+EST,ADM2,SRC-EST-MAAAMET-2021,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,79
+EST,ADM2,SRC-EST-MAAAMET-2022,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,79
+EST,ADM2,SRC-EST-MAAAMET-2023,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,79
+EST,ADM2,SRC-EST-MAAAMET-2024,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,79
+EST,ADM2,SRC-EST-MAAAMET-2025,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,79
+EST,ADM2,SRC-EST-MAAAMET-2026,Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划,Maa-amet avaandmed（开放数据）,78
+ETH,ADM0,SRC-ETH-HDX-ethiopia-subnational-boundaries-and-tabular-data-2021,"Ethiopia Subnational Population and Housing Data Tables with Administrative Boundaries, Based on National Census and Surveys（HDX: ethiopia-subnational-boundaries-and-tabular-data）",cc-by（via HDX）,1
+ETH,ADM0,SRC-ETH-OCHA-CODAB-2025,OCHA Ethiopia COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,1
+ETH,ADM1,SRC-ETH-HDX-ethiopia-subnational-boundaries-and-tabular-data-2021,"Ethiopia Subnational Population and Housing Data Tables with Administrative Boundaries, Based on National Census and Surveys（HDX: ethiopia-subnational-boundaries-and-tabular-data）",cc-by（via HDX）,13
+ETH,ADM1,SRC-ETH-OCHA-CODAB-2025,OCHA Ethiopia COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,15
+ETH,ADM2,SRC-ETH-HDX-ethiopia-subnational-boundaries-and-tabular-data-2021,"Ethiopia Subnational Population and Housing Data Tables with Administrative Boundaries, Based on National Census and Surveys（HDX: ethiopia-subnational-boundaries-and-tabular-data）",cc-by（via HDX）,104
+ETH,ADM2,SRC-ETH-OCHA-CODAB-2025,OCHA Ethiopia COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,107
+FIN,ADM0,SRC-FIN-STATFI-WFS-2013,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,1
+FIN,ADM0,SRC-FIN-STATFI-WFS-2014,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,1
+FIN,ADM0,SRC-FIN-STATFI-WFS-2015,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,1
+FIN,ADM0,SRC-FIN-STATFI-WFS-2016,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,1
+FIN,ADM0,SRC-FIN-STATFI-WFS-2017,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,1
+FIN,ADM0,SRC-FIN-STATFI-WFS-2018,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,1
+FIN,ADM0,SRC-FIN-STATFI-WFS-2019,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,1
+FIN,ADM0,SRC-FIN-STATFI-WFS-2020,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,1
+FIN,ADM0,SRC-FIN-STATFI-WFS-2021,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,1
+FIN,ADM0,SRC-FIN-STATFI-WFS-2022,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,1
+FIN,ADM0,SRC-FIN-STATFI-WFS-2023,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,1
+FIN,ADM0,SRC-FIN-STATFI-WFS-2024,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,1
+FIN,ADM0,SRC-FIN-STATFI-WFS-2025,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,1
+FIN,ADM0,SRC-FIN-STATFI-WFS-2026,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,1
+FIN,ADM1,SRC-FIN-STATFI-WFS-2013,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,19
+FIN,ADM1,SRC-FIN-STATFI-WFS-2014,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,19
+FIN,ADM1,SRC-FIN-STATFI-WFS-2015,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,19
+FIN,ADM1,SRC-FIN-STATFI-WFS-2016,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,19
+FIN,ADM1,SRC-FIN-STATFI-WFS-2017,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,19
+FIN,ADM1,SRC-FIN-STATFI-WFS-2018,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,19
+FIN,ADM1,SRC-FIN-STATFI-WFS-2019,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,19
+FIN,ADM1,SRC-FIN-STATFI-WFS-2020,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,19
+FIN,ADM1,SRC-FIN-STATFI-WFS-2021,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,19
+FIN,ADM1,SRC-FIN-STATFI-WFS-2022,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,19
+FIN,ADM1,SRC-FIN-STATFI-WFS-2023,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,19
+FIN,ADM1,SRC-FIN-STATFI-WFS-2024,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,19
+FIN,ADM1,SRC-FIN-STATFI-WFS-2025,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,19
+FIN,ADM1,SRC-FIN-STATFI-WFS-2026,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,19
+FIN,ADM2,SRC-FIN-STATFI-WFS-2013,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,320
+FIN,ADM2,SRC-FIN-STATFI-WFS-2014,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,320
+FIN,ADM2,SRC-FIN-STATFI-WFS-2015,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,317
+FIN,ADM2,SRC-FIN-STATFI-WFS-2016,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,313
+FIN,ADM2,SRC-FIN-STATFI-WFS-2017,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,311
+FIN,ADM2,SRC-FIN-STATFI-WFS-2018,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,311
+FIN,ADM2,SRC-FIN-STATFI-WFS-2019,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,311
+FIN,ADM2,SRC-FIN-STATFI-WFS-2020,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,310
+FIN,ADM2,SRC-FIN-STATFI-WFS-2021,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,309
+FIN,ADM2,SRC-FIN-STATFI-WFS-2022,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,309
+FIN,ADM2,SRC-FIN-STATFI-WFS-2023,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,309
+FIN,ADM2,SRC-FIN-STATFI-WFS-2024,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,309
+FIN,ADM2,SRC-FIN-STATFI-WFS-2025,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,308
+FIN,ADM2,SRC-FIN-STATFI-WFS-2026,Tilastokeskus tilastointialueet (kunta1000k / maakunta1000k) WFS,Statistics Finland 开放数据（CC BY 4.0）,308
+FJI,ADM0,SRC-FJI-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+FJI,ADM1,SRC-FJI-GADM,GADM（替代源）,GADM 学术/非商业限制,10
+FJI,ADM2,SRC-FJI-GADM,GADM（替代源）,GADM 学术/非商业限制,30
+FLK,ADM0,SRC-FLK-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+FRA,ADM0,SRC-FRA-IGN-AE-COG-2017,IGN ADMIN EXPRESS COG 2017（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),1
+FRA,ADM0,SRC-FRA-IGN-AE-COG-2018,IGN ADMIN EXPRESS COG 2018（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),1
+FRA,ADM0,SRC-FRA-IGN-AE-COG-2019,IGN ADMIN EXPRESS COG 2019（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),1
+FRA,ADM0,SRC-FRA-IGN-AE-COG-2020,IGN ADMIN EXPRESS COG 2020（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),1
+FRA,ADM0,SRC-FRA-IGN-AE-COG-2021,IGN ADMIN EXPRESS COG 2021（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),1
+FRA,ADM0,SRC-FRA-IGN-AE-COG-2022,IGN ADMIN EXPRESS COG 2022（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),1
+FRA,ADM0,SRC-FRA-IGN-AE-COG-2023,IGN ADMIN EXPRESS COG 2023（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),1
+FRA,ADM0,SRC-FRA-IGN-AE-COG-2024,IGN ADMIN EXPRESS COG 2024（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),1
+FRA,ADM0,SRC-FRA-IGN-AE-COG-2025,IGN ADMIN EXPRESS COG 2025（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),1
+FRA,ADM0,SRC-FRA-IGN-AE-COG-2026,IGN ADMIN EXPRESS COG 2026（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),1
+FRA,ADM1,SRC-FRA-IGN-AE-COG-2017,IGN ADMIN EXPRESS COG 2017（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),18
+FRA,ADM1,SRC-FRA-IGN-AE-COG-2018,IGN ADMIN EXPRESS COG 2018（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),18
+FRA,ADM1,SRC-FRA-IGN-AE-COG-2019,IGN ADMIN EXPRESS COG 2019（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),18
+FRA,ADM1,SRC-FRA-IGN-AE-COG-2020,IGN ADMIN EXPRESS COG 2020（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),18
+FRA,ADM1,SRC-FRA-IGN-AE-COG-2021,IGN ADMIN EXPRESS COG 2021（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),18
+FRA,ADM1,SRC-FRA-IGN-AE-COG-2022,IGN ADMIN EXPRESS COG 2022（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),18
+FRA,ADM1,SRC-FRA-IGN-AE-COG-2023,IGN ADMIN EXPRESS COG 2023（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),18
+FRA,ADM1,SRC-FRA-IGN-AE-COG-2024,IGN ADMIN EXPRESS COG 2024（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),18
+FRA,ADM1,SRC-FRA-IGN-AE-COG-2025,IGN ADMIN EXPRESS COG 2025（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),18
+FRA,ADM1,SRC-FRA-IGN-AE-COG-2026,IGN ADMIN EXPRESS COG 2026（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),18
+FRA,ADM2,SRC-FRA-IGN-AE-COG-2017,IGN ADMIN EXPRESS COG 2017（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),101
+FRA,ADM2,SRC-FRA-IGN-AE-COG-2018,IGN ADMIN EXPRESS COG 2018（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),101
+FRA,ADM2,SRC-FRA-IGN-AE-COG-2019,IGN ADMIN EXPRESS COG 2019（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),101
+FRA,ADM2,SRC-FRA-IGN-AE-COG-2020,IGN ADMIN EXPRESS COG 2020（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),101
+FRA,ADM2,SRC-FRA-IGN-AE-COG-2021,IGN ADMIN EXPRESS COG 2021（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),101
+FRA,ADM2,SRC-FRA-IGN-AE-COG-2022,IGN ADMIN EXPRESS COG 2022（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),101
+FRA,ADM2,SRC-FRA-IGN-AE-COG-2023,IGN ADMIN EXPRESS COG 2023（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),101
+FRA,ADM2,SRC-FRA-IGN-AE-COG-2024,IGN ADMIN EXPRESS COG 2024（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),101
+FRA,ADM2,SRC-FRA-IGN-AE-COG-2025,IGN ADMIN EXPRESS COG 2025（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),101
+FRA,ADM2,SRC-FRA-IGN-AE-COG-2026,IGN ADMIN EXPRESS COG 2026（法国国家地理信息局官方行政边界，1 月 1 日状态）,Licence Ouverte 2.0 / Etalab (IGN),101
+FRO,ADM0,SRC-FRO-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+FRO,ADM1,SRC-FRO-GADM,GADM（替代源）,GADM 学术/非商业限制,12
+FRO,ADM2,SRC-FRO-GADM,GADM（替代源）,GADM 学术/非商业限制,60
+FSM,ADM0,SRC-FSM-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+FSM,ADM1,SRC-FSM-GADM,GADM（替代源）,GADM 学术/非商业限制,8
+FSM,ADM2,SRC-FSM-GADM,GADM（替代源）,GADM 学术/非商业限制,74
+GAB,ADM0,SRC-GAB-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+GAB,ADM1,SRC-GAB-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,9
+GAB,ADM2,SRC-GAB-OCHA-CODAB-2026-06-01,Gabon - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),48
+GBR,ADM0,SRC-GBR-ONS,ONS Open Geography Portal — Local Authority Districts（英国国家统计局地理门户）,Open Government Licence v3.0,18
+GBR,ADM1,SRC-GBR-ONS,ONS Open Geography Portal — Local Authority Districts（英国国家统计局地理门户）,Open Government Licence v3.0,64
+GBR,ADM2,SRC-GBR-ONS,ONS Open Geography Portal — Local Authority Districts（英国国家统计局地理门户）,Open Government Licence v3.0,6803
+GEO,ADM0,SRC-GEO-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+GEO,ADM1,SRC-GEO-GADM,GADM（替代源）,GADM 学术/非商业限制,24
+GEO,ADM2,SRC-GEO-GADM,GADM（替代源）,GADM 学术/非商业限制,138
+GGY,ADM0,SRC-GGY-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+GGY,ADM1,SRC-GGY-GADM,GADM（替代源）,GADM 学术/非商业限制,27
+GHA,ADM0,SRC-GHA-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+GHA,ADM1,SRC-GHA-GADM,GADM（替代源）,GADM 学术/非商业限制,26
+GHA,ADM2,SRC-GHA-GADM,GADM（替代源）,GADM 学术/非商业限制,397
+GIB,ADM0,SRC-GIB-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+GIN,ADM0,SRC-GIN-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+GIN,ADM1,SRC-GIN-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,8
+GIN,ADM2,SRC-GIN-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,34
+GLP,ADM0,SRC-GLP-IGN-2025,IGN ADMIN-EXPRESS 4-0（GLP 2025）,Licence Ouverte 2.0 / Etalab（法国 IGN）,1
+GLP,ADM0,SRC-GLP-IGN-2026,IGN ADMIN-EXPRESS 4-0（GLP 2026）,Licence Ouverte 2.0 / Etalab（法国 IGN）,1
+GLP,ADM1,SRC-GLP-IGN-2025,IGN ADMIN-EXPRESS 4-0（GLP 2025）,Licence Ouverte 2.0 / Etalab（法国 IGN）,2
+GLP,ADM1,SRC-GLP-IGN-2026,IGN ADMIN-EXPRESS 4-0（GLP 2026）,Licence Ouverte 2.0 / Etalab（法国 IGN）,2
+GLP,ADM2,SRC-GLP-IGN-2025,IGN ADMIN-EXPRESS 4-0（GLP 2025）,Licence Ouverte 2.0 / Etalab（法国 IGN）,32
+GLP,ADM2,SRC-GLP-IGN-2026,IGN ADMIN-EXPRESS 4-0（GLP 2026）,Licence Ouverte 2.0 / Etalab（法国 IGN）,32
+GMB,ADM0,SRC-GMB-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+GMB,ADM1,SRC-GMB-OCHA-CODAB-2022-09-01,Gambia - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),8
+GMB,ADM2,SRC-GMB-OCHA-CODAB-2022-09-01,Gambia - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),49
+GNB,ADM0,SRC-GNB-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+GNB,ADM1,SRC-GNB-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,9
+GNB,ADM2,SRC-GNB-OCHA-CODAB-2021-06-09,Guinea-Bissau - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),39
+GNQ,ADM0,SRC-GNQ-OCHA-CODAB-2021-07-15,Equatorial Guinea - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),1
+GNQ,ADM1,SRC-GNQ-OCHA-CODAB-2021-07-15,Equatorial Guinea - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),7
+GNQ,ADM2,SRC-GNQ-OCHA-CODAB-2021-07-15,Equatorial Guinea - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),32
+GRC,ADM0,SRC-GRC-YPEN-KALLIKRATIS,希腊环境与能源部（ΥΠΕΝ）GeoServer floods_rev1：Kallikratis 行政区划（Περιφέρειες / Περιφερειακές Ενότητες）,希腊政府公开地图服务（许可未明示；按公开政府数据引用）,1
+GRC,ADM1,SRC-GRC-YPEN-KALLIKRATIS,希腊环境与能源部（ΥΠΕΝ）GeoServer floods_rev1：Kallikratis 行政区划（Περιφέρειες / Περιφερειακές Ενότητες）,希腊政府公开地图服务（许可未明示；按公开政府数据引用）,14
+GRC,ADM2,SRC-GRC-YPEN-KALLIKRATIS,希腊环境与能源部（ΥΠΕΝ）GeoServer floods_rev1：Kallikratis 行政区划（Περιφέρειες / Περιφερειακές Ενότητες）,希腊政府公开地图服务（许可未明示；按公开政府数据引用）,75
+GRD,ADM0,SRC-GRD-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries gbOpen),GADM 学术/非商业限制（仅内部版）,1
+GRD,ADM1,SRC-GRD-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries gbOpen),GADM 学术/非商业限制（仅内部版）,7
+GRD,ADM2,,,,0
+GRL,ADM0,SRC-GRL-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+GRL,ADM1,SRC-GRL-GADM,GADM（替代源）,GADM 学术/非商业限制,10
+GTM,ADM0,SRC-GTM-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+GTM,ADM1,SRC-GTM-OCHA-CODAB-2019,OCHA COD-AB Guatemala（INE Guatemala / OCHA COD-AB）,CC BY 3.0 IGO（OCHA Common Operational Datasets）,22
+GTM,ADM2,SRC-GTM-OCHA-CODAB-2019,OCHA COD-AB Guatemala（INE Guatemala / OCHA COD-AB）,CC BY 3.0 IGO（OCHA Common Operational Datasets）,342
+GUF,ADM0,SRC-GUF-IGN-2025,IGN ADMIN-EXPRESS 4-0（GUF 2025）,Licence Ouverte 2.0 / Etalab（法国 IGN）,1
+GUF,ADM0,SRC-GUF-IGN-2026,IGN ADMIN-EXPRESS 4-0（GUF 2026）,Licence Ouverte 2.0 / Etalab（法国 IGN）,1
+GUF,ADM1,SRC-GUF-IGN-2025,IGN ADMIN-EXPRESS 4-0（GUF 2025）,Licence Ouverte 2.0 / Etalab（法国 IGN）,3
+GUF,ADM1,SRC-GUF-IGN-2026,IGN ADMIN-EXPRESS 4-0（GUF 2026）,Licence Ouverte 2.0 / Etalab（法国 IGN）,3
+GUF,ADM2,SRC-GUF-IGN-2025,IGN ADMIN-EXPRESS 4-0（GUF 2025）,Licence Ouverte 2.0 / Etalab（法国 IGN）,22
+GUF,ADM2,SRC-GUF-IGN-2026,IGN ADMIN-EXPRESS 4-0（GUF 2026）,Licence Ouverte 2.0 / Etalab（法国 IGN）,22
+GUM,ADM0,SRC-GUM-TIGER,US Census TIGER/Line（Guam county subdivisions）,US Census Bureau 公共领域（Public Domain）,6
+GUM,ADM1,SRC-GUM-TIGER,US Census TIGER/Line（Guam county subdivisions）,US Census Bureau 公共领域（Public Domain）,114
+GUM,ADM2,SRC-GUM-TIGER,US Census TIGER/Line（Guam county subdivisions）,US Census Bureau 公共领域（Public Domain）,114
+GUY,ADM0,SRC-GUY-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+GUY,ADM1,SRC-GUY-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,10
+GUY,ADM2,SRC-GUY-CODAB-2021,OCHA COD-AB GUY（2021 版）,OCHA COD-AB（CC BY-IGO）,27
+HMD,ADM0,SRC-HMD-AAD-GA-AMBIS,Australian Antarctic Division / Geoscience Australia（AMBIS 海岸线）,CC-BY 3.0 Australia,4
+HND,ADM0,SRC-HND-OCHA-CODAB-2016,OCHA COD-AB Honduras（INE Honduras / OCHA COD-AB）,CC BY 3.0 IGO（OCHA Common Operational Datasets）,1
+HND,ADM1,SRC-HND-OCHA-CODAB-2016,OCHA COD-AB Honduras（INE Honduras / OCHA COD-AB）,CC BY 3.0 IGO（OCHA Common Operational Datasets）,18
+HND,ADM2,SRC-HND-OCHA-CODAB-2016,OCHA COD-AB Honduras（INE Honduras / OCHA COD-AB）,CC BY 3.0 IGO（OCHA Common Operational Datasets）,298
+HRV,ADM0,SRC-HRV-GADM41-REPLACED,GADM 4.1 (precision upgrade from Eurostat GISCO),GADM 学术/非商业限制（仅内部版）,4
+HRV,ADM1,SRC-HRV-GADM41-REPLACED,GADM 4.1 (precision upgrade from Eurostat GISCO),GADM 学术/非商业限制（仅内部版）,84
+HRV,ADM2,SRC-HRV-EUROSTAT-LAU-2021,Eurostat GISCO LAU 2021（克罗地亚 općina/grad，上游 DGU/DZS）,Eurostat GISCO（CC BY 4.0，上游 DGU）,556
+HRV,ADM2,SRC-HRV-EUROSTAT-LAU-2022,Eurostat GISCO LAU 2022（克罗地亚 općina/grad，上游 DGU/DZS）,Eurostat GISCO（CC BY 4.0，上游 DGU）,556
+HRV,ADM2,SRC-HRV-EUROSTAT-LAU-2023,Eurostat GISCO LAU 2023（克罗地亚 općina/grad，上游 DGU/DZS）,Eurostat GISCO（CC BY 4.0，上游 DGU）,556
+HRV,ADM2,SRC-HRV-EUROSTAT-LAU-2024,Eurostat GISCO LAU 2024（克罗地亚 općina/grad，上游 DGU/DZS）,Eurostat GISCO（CC BY 4.0，上游 DGU）,556
+HTI,ADM0,SRC-HTI-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+HTI,ADM1,SRC-HTI-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,10
+HTI,ADM2,SRC-HTI-CODAB-2026,OCHA COD-AB HTI（2026 版）,OCHA COD-AB（CC BY-IGO）,140
+HUN,ADM0,SRC-HUN-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+HUN,ADM1,SRC-HUN-GADM,GADM（替代源）,GADM 学术/非商业限制,40
+HUN,ADM2,SRC-HUN-GADM,GADM（替代源）,GADM 学术/非商业限制,336
+IDN,ADM0,SRC-IDN-BIG-2023,BIG Ina-GeoPortal 行政区划 Kabupaten/Kota（edisi September 2023，官方直采）,印度尼西亚政府开放数据（BIG 地理空间信息服务）,1
+IDN,ADM0,SRC-IDN-BIG-2026,BIG Ina-GeoPortal 全国行政区划 Kabupaten/Kota（edisi Juni 2026，官方直采）,印度尼西亚政府开放数据（BIG 地理空间信息服务）,1
+IDN,ADM0,SRC-IDN-BPS-2020,BPS 行政区划边界（OCHA COD-AB: idn_admbnda_adm2_bps_20200401，上游=印度尼西亚中央统计局 BPS）,CC BY 3.0 IGO（OCHA COD/FOD Registry）,1
+IDN,ADM1,SRC-IDN-BIG-2023,BIG Ina-GeoPortal 行政区划 Kabupaten/Kota（edisi September 2023，官方直采）,印度尼西亚政府开放数据（BIG 地理空间信息服务）,38
+IDN,ADM1,SRC-IDN-BIG-2026,BIG Ina-GeoPortal 全国行政区划 Kabupaten/Kota（edisi Juni 2026，官方直采）,印度尼西亚政府开放数据（BIG 地理空间信息服务）,35
+IDN,ADM1,SRC-IDN-BPS-2020,BPS 行政区划边界（OCHA COD-AB: idn_admbnda_adm2_bps_20200401，上游=印度尼西亚中央统计局 BPS）,CC BY 3.0 IGO（OCHA COD/FOD Registry）,34
+IDN,ADM2,SRC-IDN-BIG-2023,BIG Ina-GeoPortal 行政区划 Kabupaten/Kota（edisi September 2023，官方直采）,印度尼西亚政府开放数据（BIG 地理空间信息服务）,514
+IDN,ADM2,SRC-IDN-BIG-2026,BIG Ina-GeoPortal 全国行政区划 Kabupaten/Kota（edisi Juni 2026，官方直采）,印度尼西亚政府开放数据（BIG 地理空间信息服务）,474
+IDN,ADM2,SRC-IDN-BPS-2020,BPS 行政区划边界（OCHA COD-AB: idn_admbnda_adm2_bps_20200401，上游=印度尼西亚中央统计局 BPS）,CC BY 3.0 IGO（OCHA COD/FOD Registry）,522
+IMN,ADM0,SRC-IMN-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+IMN,ADM1,SRC-IMN-GADM,GADM（替代源）,GADM 学术/非商业限制,27
+IMN,ADM2,SRC-IMN-GADM,GADM（替代源）,GADM 学术/非商业限制,24
+IND,ADM0,SRC-IND-NIC-ADMIN2019,NIC Bharat Maps 行政边界 admin2019 District/State（印度国家信息中心）,印度政府开放数据（NIC Bharat Maps）,1
+IND,ADM0,SRC-IND-NIC-ADMIN2024,NIC Bharat Maps 行政边界 admin2024 District/State（印度国家信息中心）,印度政府开放数据（NIC Bharat Maps）,1
+IND,ADM1,SRC-IND-NIC-ADMIN2019,NIC Bharat Maps 行政边界 admin2019 District/State（印度国家信息中心）,印度政府开放数据（NIC Bharat Maps）,36
+IND,ADM1,SRC-IND-NIC-ADMIN2024,NIC Bharat Maps 行政边界 admin2024 District/State（印度国家信息中心）,印度政府开放数据（NIC Bharat Maps）,36
+IND,ADM2,SRC-IND-NIC-ADMIN2019,NIC Bharat Maps 行政边界 admin2019 District/State（印度国家信息中心）,印度政府开放数据（NIC Bharat Maps）,767
+IND,ADM2,SRC-IND-NIC-ADMIN2024,NIC Bharat Maps 行政边界 admin2024 District/State（印度国家信息中心）,印度政府开放数据（NIC Bharat Maps）,779
+IOT,ADM0,SRC-IOT-GADM41,GADM 4.1（英属印度洋领地，独立单元）,GADM 学术/非商业限制（仅内部版）,4
+IRL,ADM0,SRC-IRL-OSI-NSB-2015,Tailte Éireann / OSi 国家法定边界（Administrative Areas / Local Authorities，2015 版）,Tailte Éireann / OSi Open Data (CC BY 4.0),1
+IRL,ADM0,SRC-IRL-OSI-NSB-2019,Tailte Éireann / OSi 国家法定边界（Administrative Areas / Local Authorities，2019 版）,Tailte Éireann / OSi Open Data (CC BY 4.0),1
+IRL,ADM0,SRC-IRL-OSI-NSB-2024,Tailte Éireann / OSi 国家法定边界（Administrative Areas / Local Authorities，2024 版）,Tailte Éireann / OSi Open Data (CC BY 4.0),1
+IRL,ADM0,SRC-IRL-OSI-NSB-2026,Tailte Éireann / OSi 国家法定边界（Administrative Areas / Local Authorities，2026 版）,Tailte Éireann / OSi Open Data (CC BY 4.0),1
+IRL,ADM1,SRC-IRL-OSI-NSB-2015,Tailte Éireann / OSi 国家法定边界（Administrative Areas / Local Authorities，2015 版）,Tailte Éireann / OSi Open Data (CC BY 4.0),4
+IRL,ADM1,SRC-IRL-OSI-NSB-2019,Tailte Éireann / OSi 国家法定边界（Administrative Areas / Local Authorities，2019 版）,Tailte Éireann / OSi Open Data (CC BY 4.0),4
+IRL,ADM1,SRC-IRL-OSI-NSB-2024,Tailte Éireann / OSi 国家法定边界（Administrative Areas / Local Authorities，2024 版）,Tailte Éireann / OSi Open Data (CC BY 4.0),4
+IRL,ADM1,SRC-IRL-OSI-NSB-2026,Tailte Éireann / OSi 国家法定边界（Administrative Areas / Local Authorities，2026 版）,Tailte Éireann / OSi Open Data (CC BY 4.0),4
+IRL,ADM2,SRC-IRL-OSI-NSB-2015,Tailte Éireann / OSi 国家法定边界（Administrative Areas / Local Authorities，2015 版）,Tailte Éireann / OSi Open Data (CC BY 4.0),31
+IRL,ADM2,SRC-IRL-OSI-NSB-2019,Tailte Éireann / OSi 国家法定边界（Administrative Areas / Local Authorities，2019 版）,Tailte Éireann / OSi Open Data (CC BY 4.0),31
+IRL,ADM2,SRC-IRL-OSI-NSB-2024,Tailte Éireann / OSi 国家法定边界（Administrative Areas / Local Authorities，2024 版）,Tailte Éireann / OSi Open Data (CC BY 4.0),31
+IRL,ADM2,SRC-IRL-OSI-NSB-2026,Tailte Éireann / OSi 国家法定边界（Administrative Areas / Local Authorities，2026 版）,Tailte Éireann / OSi Open Data (CC BY 4.0),31
+IRN,ADM0,SRC-IRN-codab-2019,OCHA COD-AB Iran (Islamic Republic of)（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,1
+IRN,ADM0,SRC-IRN-gbOpen-2017,geoBoundaries gbOpen IRN ADM2（vintage 2017）,Open Data Commons Open Database License 1.0,1
+IRN,ADM1,SRC-IRN-codab-2019,OCHA COD-AB Iran (Islamic Republic of)（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,31
+IRN,ADM1,SRC-IRN-gbOpen-2017,geoBoundaries gbOpen IRN ADM2（vintage 2017）,Open Data Commons Open Database License 1.0,31
+IRN,ADM2,SRC-IRN-codab-2019,OCHA COD-AB Iran (Islamic Republic of)（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,429
+IRN,ADM2,SRC-IRN-gbOpen-2017,geoBoundaries gbOpen IRN ADM2（vintage 2017）,Open Data Commons Open Database License 1.0,430
+IRQ,ADM0,SRC-IRQ-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,5
+IRQ,ADM1,SRC-IRQ-codab-2014,OCHA Iraq ADM1 (2014-10-27),CC BY-IGO（OCHA/HDX 人道主义数据许可）,18
+IRQ,ADM1,SRC-IRQ-codab-2015,OCHA Iraq ADM2 (2015-10-23),CC BY-IGO（OCHA/HDX 人道主义数据许可）,18
+IRQ,ADM1,SRC-IRQ-codab-2019,OCHA COD-AB Iraq（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,18
+IRQ,ADM1,SRC-IRQ-gbOpen-2021,geoBoundaries gbOpen IRQ ADM2（vintage 2021）,Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO),18
+IRQ,ADM1,SRC-IRQ-gbOpen-2022,geoBoundaries gbOpen IRQ ADM1（vintage 2022）,CC0 1.0 Universal (CC0 1.0) Public Domain Dedication,18
+IRQ,ADM2,SRC-IRQ-codab-2015,OCHA Iraq ADM2 (2015-10-23),CC BY-IGO（OCHA/HDX 人道主义数据许可）,109
+IRQ,ADM2,SRC-IRQ-codab-2019,OCHA COD-AB Iraq（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,101
+IRQ,ADM2,SRC-IRQ-gbOpen-2021,geoBoundaries gbOpen IRQ ADM2（vintage 2021）,Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO),101
+ISL,ADM0,SRC-ISL-LMI-WFS-2000,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2001,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2002,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2003,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2004,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2005,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2006,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2007,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2008,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2009,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2010,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2011,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2012,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2013,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2014,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2015,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2016,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2017,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2018,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2019,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2020,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2021,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2022,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2023,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2024,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2025,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM0,SRC-ISL-LMI-WFS-2026,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,1
+ISL,ADM1,SRC-ISL-LMI-WFS-2000,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2001,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2002,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2003,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2004,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2005,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2006,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2007,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2008,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2009,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2010,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2011,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2012,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2013,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2014,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2015,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2016,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2017,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2018,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2019,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2020,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2021,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2022,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2023,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2024,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2025,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM1,SRC-ISL-LMI-WFS-2026,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,8
+ISL,ADM2,SRC-ISL-LMI-WFS-2000,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,125
+ISL,ADM2,SRC-ISL-LMI-WFS-2001,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,123
+ISL,ADM2,SRC-ISL-LMI-WFS-2002,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,106
+ISL,ADM2,SRC-ISL-LMI-WFS-2003,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,105
+ISL,ADM2,SRC-ISL-LMI-WFS-2004,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,99
+ISL,ADM2,SRC-ISL-LMI-WFS-2005,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,93
+ISL,ADM2,SRC-ISL-LMI-WFS-2006,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,80
+ISL,ADM2,SRC-ISL-LMI-WFS-2007,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,80
+ISL,ADM2,SRC-ISL-LMI-WFS-2008,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,79
+ISL,ADM2,SRC-ISL-LMI-WFS-2009,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,78
+ISL,ADM2,SRC-ISL-LMI-WFS-2010,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,77
+ISL,ADM2,SRC-ISL-LMI-WFS-2011,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,77
+ISL,ADM2,SRC-ISL-LMI-WFS-2012,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,76
+ISL,ADM2,SRC-ISL-LMI-WFS-2013,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,75
+ISL,ADM2,SRC-ISL-LMI-WFS-2014,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,75
+ISL,ADM2,SRC-ISL-LMI-WFS-2015,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,75
+ISL,ADM2,SRC-ISL-LMI-WFS-2016,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,75
+ISL,ADM2,SRC-ISL-LMI-WFS-2017,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,75
+ISL,ADM2,SRC-ISL-LMI-WFS-2018,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,73
+ISL,ADM2,SRC-ISL-LMI-WFS-2019,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,73
+ISL,ADM2,SRC-ISL-LMI-WFS-2020,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,70
+ISL,ADM2,SRC-ISL-LMI-WFS-2021,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,70
+ISL,ADM2,SRC-ISL-LMI-WFS-2022,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,65
+ISL,ADM2,SRC-ISL-LMI-WFS-2023,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,64
+ISL,ADM2,SRC-ISL-LMI-WFS-2024,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,62
+ISL,ADM2,SRC-ISL-LMI-WFS-2025,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,62
+ISL,ADM2,SRC-ISL-LMI-WFS-2026,Landmælingar Íslands (LMI) sveitarfélagaskipting tímalína (GeoServer WFS),LMÍ 开放数据（CC BY 4.0）,61
+ISR,ADM0,SRC-ISR-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries gbOpen),GADM 学术/非商业限制（仅内部版）,1
+ISR,ADM1,SRC-ISR-GBWM-2021,以色列区/分区（geoBoundaries gbOpen 2021，Wikimedia 源）,CC BY 4.0,6
+ISR,ADM2,SRC-ISR-GBWM-2021,以色列区/分区（geoBoundaries gbOpen 2021，Wikimedia 源）,CC BY 4.0,15
+ITA,ADM0,SRC-ITA-ISTAT,ISTAT Confini delle unità amministrative a fini statistici（意大利国家统计局官方边界）,ISTAT 开放数据（署名）,27
+ITA,ADM1,SRC-ITA-ISTAT,ISTAT Confini delle unità amministrative a fini statistici（意大利国家统计局官方边界）,ISTAT 开放数据（署名）,540
+ITA,ADM2,SRC-ITA-ISTAT,ISTAT Confini delle unità amministrative a fini statistici（意大利国家统计局官方边界）,ISTAT 开放数据（署名）,2881
+JAM,ADM0,SRC-JAM-CODAB-2024,OCHA COD-AB JAM（2024 版）,OCHA COD-AB（CC BY-IGO）,1
+JAM,ADM1,SRC-JAM-CODAB-2024,OCHA COD-AB JAM（2024 版）,OCHA COD-AB（CC BY-IGO）,14
+JAM,ADM2,SRC-JAM-CODAB-2024,OCHA COD-AB JAM（2024 版）,OCHA COD-AB（CC BY-IGO）,131
+JEY,ADM0,SRC-JEY-GADM41,GADM 4.1（泽西岛，独立单元）,GADM 学术/非商业限制（仅内部版）,4
+JEY,ADM1,SRC-JEY-GADM41,GADM 4.1（泽西岛，独立单元）,GADM 学术/非商业限制（仅内部版）,48
+JOR,ADM0,SRC-JOR-gbOpen-2006,geoBoundaries gbOpen JOR ADM2（vintage 2006）,Public Domain,1
+JOR,ADM1,SRC-JOR-gbOpen-2006,geoBoundaries gbOpen JOR ADM2（vintage 2006）,Public Domain,12
+JOR,ADM2,SRC-JOR-gbOpen-2006,geoBoundaries gbOpen JOR ADM2（vintage 2006）,Public Domain,52
+JPN,ADM0,SRC-JPN-N03-2000,MLIT 国土数値情報 行政区域データ N03 2000年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2005,MLIT 国土数値情報 行政区域データ N03 2005年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2006,MLIT 国土数値情報 行政区域データ N03 2006年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2007,MLIT 国土数値情報 行政区域データ N03 2007年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2008,MLIT 国土数値情報 行政区域データ N03 2008年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2009,MLIT 国土数値情報 行政区域データ N03 2009年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2010,MLIT 国土数値情報 行政区域データ N03 2010年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2011,MLIT 国土数値情報 行政区域データ N03 2011年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2012,MLIT 国土数値情報 行政区域データ N03 2012年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2013,MLIT 国土数値情報 行政区域データ N03 2013年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2014,MLIT 国土数値情報 行政区域データ N03 2014年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2015,MLIT 国土数値情報 行政区域データ N03 2015年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2016,MLIT 国土数値情報 行政区域データ N03 2016年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2017,MLIT 国土数値情報 行政区域データ N03 2017年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2018,MLIT 国土数値情報 行政区域データ N03 2018年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2019,MLIT 国土数値情報 行政区域データ N03 2019年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2020,MLIT 国土数値情報 行政区域データ N03 2020年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2021,MLIT 国土数値情報 行政区域データ N03 2021年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2022,MLIT 国土数値情報 行政区域データ N03 2022年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2023,MLIT 国土数値情報 行政区域データ N03 2023年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2024,MLIT 国土数値情報 行政区域データ N03 2024年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM0,SRC-JPN-N03-2025,MLIT 国土数値情報 行政区域データ N03 2025年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1
+JPN,ADM1,SRC-JPN-N03-2000,MLIT 国土数値情報 行政区域データ N03 2000年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2005,MLIT 国土数値情報 行政区域データ N03 2005年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2006,MLIT 国土数値情報 行政区域データ N03 2006年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2007,MLIT 国土数値情報 行政区域データ N03 2007年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2008,MLIT 国土数値情報 行政区域データ N03 2008年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2009,MLIT 国土数値情報 行政区域データ N03 2009年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2010,MLIT 国土数値情報 行政区域データ N03 2010年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2011,MLIT 国土数値情報 行政区域データ N03 2011年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2012,MLIT 国土数値情報 行政区域データ N03 2012年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2013,MLIT 国土数値情報 行政区域データ N03 2013年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2014,MLIT 国土数値情報 行政区域データ N03 2014年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2015,MLIT 国土数値情報 行政区域データ N03 2015年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2016,MLIT 国土数値情報 行政区域データ N03 2016年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2017,MLIT 国土数値情報 行政区域データ N03 2017年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2018,MLIT 国土数値情報 行政区域データ N03 2018年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2019,MLIT 国土数値情報 行政区域データ N03 2019年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2020,MLIT 国土数値情報 行政区域データ N03 2020年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2021,MLIT 国土数値情報 行政区域データ N03 2021年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2022,MLIT 国土数値情報 行政区域データ N03 2022年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2023,MLIT 国土数値情報 行政区域データ N03 2023年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2024,MLIT 国土数値情報 行政区域データ N03 2024年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM1,SRC-JPN-N03-2025,MLIT 国土数値情報 行政区域データ N03 2025年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,47
+JPN,ADM2,SRC-JPN-N03-2000,MLIT 国土数値情報 行政区域データ N03 2000年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,3371
+JPN,ADM2,SRC-JPN-N03-2005,MLIT 国土数値情報 行政区域データ N03 2005年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,2202
+JPN,ADM2,SRC-JPN-N03-2006,MLIT 国土数値情報 行政区域データ N03 2006年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1976
+JPN,ADM2,SRC-JPN-N03-2007,MLIT 国土数値情報 行政区域データ N03 2007年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1969
+JPN,ADM2,SRC-JPN-N03-2008,MLIT 国土数値情報 行政区域データ N03 2008年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1950
+JPN,ADM2,SRC-JPN-N03-2009,MLIT 国土数値情報 行政区域データ N03 2009年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1903
+JPN,ADM2,SRC-JPN-N03-2010,MLIT 国土数値情報 行政区域データ N03 2010年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1904
+JPN,ADM2,SRC-JPN-N03-2011,MLIT 国土数値情報 行政区域データ N03 2011年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1893
+JPN,ADM2,SRC-JPN-N03-2012,MLIT 国土数値情報 行政区域データ N03 2012年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1900
+JPN,ADM2,SRC-JPN-N03-2013,MLIT 国土数値情報 行政区域データ N03 2013年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1900
+JPN,ADM2,SRC-JPN-N03-2014,MLIT 国土数値情報 行政区域データ N03 2014年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1900
+JPN,ADM2,SRC-JPN-N03-2015,MLIT 国土数値情報 行政区域データ N03 2015年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1902
+JPN,ADM2,SRC-JPN-N03-2016,MLIT 国土数値情報 行政区域データ N03 2016年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1902
+JPN,ADM2,SRC-JPN-N03-2017,MLIT 国土数値情報 行政区域データ N03 2017年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1902
+JPN,ADM2,SRC-JPN-N03-2018,MLIT 国土数値情報 行政区域データ N03 2018年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1902
+JPN,ADM2,SRC-JPN-N03-2019,MLIT 国土数値情報 行政区域データ N03 2019年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1902
+JPN,ADM2,SRC-JPN-N03-2020,MLIT 国土数値情報 行政区域データ N03 2020年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1902
+JPN,ADM2,SRC-JPN-N03-2021,MLIT 国土数値情報 行政区域データ N03 2021年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1902
+JPN,ADM2,SRC-JPN-N03-2022,MLIT 国土数値情報 行政区域データ N03 2022年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1902
+JPN,ADM2,SRC-JPN-N03-2023,MLIT 国土数値情報 行政区域データ N03 2023年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1917
+JPN,ADM2,SRC-JPN-N03-2024,MLIT 国土数値情報 行政区域データ N03 2024年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1905
+JPN,ADM2,SRC-JPN-N03-2025,MLIT 国土数値情報 行政区域データ N03 2025年版（官方直采）,国土数値情報ダウンロードサービス利用約款（政府標準利用規約 第2.0版準拠 / CC BY 4.0 互換）,1905
+KAZ,ADM0,SRC-KAZ-codab-2023,OCHA/UNHCR Kazakhstan ADM0-ADM2 (UNHCR 2023),CC BY-IGO（OCHA/HDX 人道主义数据许可）,1
+KAZ,ADM0,SRC-KAZ-gbHumanitarian-2019,geoBoundaries gbHumanitarian KAZ ADM2（vintage 2019）,Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO),1
+KAZ,ADM0,SRC-KAZ-gbOpen-2017,geoBoundaries gbOpen KAZ ADM2（vintage 2017）,Open Data Commons Open Database License 1.0,1
+KAZ,ADM1,SRC-KAZ-codab-2023,OCHA/UNHCR Kazakhstan ADM0-ADM2 (UNHCR 2023),CC BY-IGO（OCHA/HDX 人道主义数据许可）,20
+KAZ,ADM1,SRC-KAZ-gbHumanitarian-2019,geoBoundaries gbHumanitarian KAZ ADM2（vintage 2019）,Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO),17
+KAZ,ADM1,SRC-KAZ-gbOpen-2017,geoBoundaries gbOpen KAZ ADM2（vintage 2017）,Open Data Commons Open Database License 1.0,16
+KAZ,ADM2,SRC-KAZ-codab-2023,OCHA/UNHCR Kazakhstan ADM0-ADM2 (UNHCR 2023),CC BY-IGO（OCHA/HDX 人道主义数据许可）,218
+KAZ,ADM2,SRC-KAZ-gbHumanitarian-2019,geoBoundaries gbHumanitarian KAZ ADM2（vintage 2019）,Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO),212
+KAZ,ADM2,SRC-KAZ-gbOpen-2017,geoBoundaries gbOpen KAZ ADM2（vintage 2017）,Open Data Commons Open Database License 1.0,174
+KEN,ADM0,SRC-KEN-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries (humanitarian)),GADM 学术/非商业限制（仅内部版）,2
+KEN,ADM1,SRC-KEN-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries (humanitarian)),GADM 学术/非商业限制（仅内部版）,94
+KEN,ADM2,SRC-KEN-IEBC-2018,IEBC 县/副县边界（OCHA ROSEA / HDX，gbHumanitarian 2018）,CC BY 3.0 IGO (OCHA ROSEA),290
+KEN,ADM2,SRC-KEN-IEBC-2020,IEBC 副县边界（OCHA ROSEA）+ RCMRD 县界（gbOpen 2020）,CC BY 3.0 IGO (OCHA ROSEA),290
+KGZ,ADM0,SRC-KGZ-codab-2018,OCHA COD-AB Kyrgyzstan（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,1
+KGZ,ADM0,SRC-KGZ-gbHumanitarian-2021,geoBoundaries gbHumanitarian KGZ ADM2（vintage 2021）,Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO),1
+KGZ,ADM0,SRC-KGZ-gbOpen-2010,geoBoundaries gbOpen KGZ ADM2（vintage 2010）,Creative Commons Attribution-ShareAlike 3.0 Unported,1
+KGZ,ADM0,SRC-KGZ-gbOpen-2017,geoBoundaries gbOpen KGZ ADM1（vintage 2017）,Open Data Commons Open Database License 1.0,1
+KGZ,ADM1,SRC-KGZ-codab-2018,OCHA COD-AB Kyrgyzstan（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,7
+KGZ,ADM1,SRC-KGZ-gbHumanitarian-2021,geoBoundaries gbHumanitarian KGZ ADM2（vintage 2021）,Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO),7
+KGZ,ADM1,SRC-KGZ-gbOpen-2010,geoBoundaries gbOpen KGZ ADM2（vintage 2010）,Creative Commons Attribution-ShareAlike 3.0 Unported,7
+KGZ,ADM1,SRC-KGZ-gbOpen-2017,geoBoundaries gbOpen KGZ ADM1（vintage 2017）,Open Data Commons Open Database License 1.0,7
+KGZ,ADM2,SRC-KGZ-codab-2018,OCHA COD-AB Kyrgyzstan（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,53
+KGZ,ADM2,SRC-KGZ-gbHumanitarian-2021,geoBoundaries gbHumanitarian KGZ ADM2（vintage 2021）,Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO),40
+KGZ,ADM2,SRC-KGZ-gbOpen-2010,geoBoundaries gbOpen KGZ ADM2（vintage 2010）,Creative Commons Attribution-ShareAlike 3.0 Unported,41
+KHM,ADM0,SRC-KHM-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+KHM,ADM1,SRC-KHM-GADM,GADM（替代源）,GADM 学术/非商业限制,50
+KHM,ADM2,SRC-KHM-GADM,GADM（替代源）,GADM 学术/非商业限制,380
+KIR,ADM0,SRC-KIR-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+KIR,ADM1,SRC-KIR-OCHA-CODAB-2020,OCHA COD-AB Kiribati 2020（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,3
+KIR,ADM2,SRC-KIR-OCHA-CODAB-2020,OCHA COD-AB Kiribati 2020（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,36
+KNA,ADM0,SRC-KNA-GBOPEN-2021,geoBoundaries gbOpen KNA（2021 版）,Creative Commons Attribution 4.0 (CC BY 4.0),1
+KNA,ADM1,SRC-KNA-GBOPEN-2021,geoBoundaries gbOpen KNA（2021 版）,Creative Commons Attribution 4.0 (CC BY 4.0),14
+KNA,ADM2,,,,0
+KOR,ADM0,SRC-KOR-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+KOR,ADM1,SRC-KOR-GADM,GADM（替代源）,GADM 学术/非商业限制,34
+KOR,ADM2,SRC-KOR-GADM,GADM（替代源）,GADM 学术/非商业限制,458
+KWT,ADM0,SRC-KWT-codab-2022,OCHA COD-AB Kuwait（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,1
+KWT,ADM0,SRC-KWT-gbOpen-2011,geoBoundaries gbOpen KWT ADM2（vintage 2011）,Open Data Commons Open Database License 1.0,1
+KWT,ADM0,SRC-KWT-gbOpen-2017,geoBoundaries gbOpen KWT ADM1（vintage 2017）,Open Data Commons Open Database License 1.0,1
+KWT,ADM1,SRC-KWT-codab-2022,OCHA COD-AB Kuwait（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,6
+KWT,ADM1,SRC-KWT-gbOpen-2011,geoBoundaries gbOpen KWT ADM2（vintage 2011）,Open Data Commons Open Database License 1.0,6
+KWT,ADM1,SRC-KWT-gbOpen-2017,geoBoundaries gbOpen KWT ADM1（vintage 2017）,Open Data Commons Open Database License 1.0,6
+KWT,ADM2,SRC-KWT-gbOpen-2011,geoBoundaries gbOpen KWT ADM2（vintage 2011）,Open Data Commons Open Database License 1.0,137
+LAO,ADM0,SRC-LAO-OCHA-CODAB-2019,OCHA COD-AB Lao PDR v01（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,1
+LAO,ADM1,SRC-LAO-OCHA-CODAB-2019,OCHA COD-AB Lao PDR v01（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,18
+LAO,ADM2,SRC-LAO-OCHA-CODAB-2019,OCHA COD-AB Lao PDR v01（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,148
+LBN,ADM0,SRC-LBN-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries gbOpen),GADM 学术/非商业限制（仅内部版）,4
+LBN,ADM1,SRC-LBN-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries gbOpen),GADM 学术/非商业限制（仅内部版）,24
+LBN,ADM1,SRC-LBN-gbOpen-2017,geoBoundaries gbOpen LBN ADM1（vintage 2017）,Public Domain,9
+LBN,ADM2,SRC-LBN-codab-2024,OCHA COD-AB Lebanon（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,26
+LBN,ADM2,SRC-LBN-gbHumanitarian-2015,geoBoundaries gbHumanitarian LBN ADM2（vintage 2015）,Public Domain,26
+LBN,ADM2,SRC-LBN-gbOpen-2021,geoBoundaries gbOpen LBN ADM2（vintage 2021）,Public Domain,26
+LBR,ADM0,SRC-LBR-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+LBR,ADM1,SRC-LBR-OCHA-CODAB-2019-11-04,Liberia - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),15
+LBR,ADM2,SRC-LBR-OCHA-CODAB-2019-11-04,Liberia - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),136
+LBY,ADM0,SRC-LBY-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+LBY,ADM1,SRC-LBY-GADM,GADM（替代源）,GADM 学术/非商业限制,44
+LCA,ADM0,SRC-LCA-CODAB-2019,OCHA COD-AB LCA（2019 版）,OCHA COD-AB（CC BY-IGO）,1
+LCA,ADM1,SRC-LCA-CODAB-2019,OCHA COD-AB LCA（2019 版）,OCHA COD-AB（CC BY-IGO）,10
+LCA,ADM2,SRC-LCA-CODAB-2019,OCHA COD-AB LCA（2019 版）,OCHA COD-AB（CC BY-IGO）,547
+LIE,ADM0,SRC-LIE-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+LIE,ADM1,SRC-LIE-GADM,GADM（替代源）,GADM 学术/非商业限制,22
+LKA,ADM0,SRC-LKA-SURVEY-CODAB-2022,斯里兰卡调查部区界（COD cod-ab-lka slsd 2022-08-16）,CC BY 3.0 IGO（OCHA COD，源机构：Survey Department of Sri Lanka）,1
+LKA,ADM1,SRC-LKA-SURVEY-CODAB-2022,斯里兰卡调查部区界（COD cod-ab-lka slsd 2022-08-16）,CC BY 3.0 IGO（OCHA COD，源机构：Survey Department of Sri Lanka）,9
+LKA,ADM2,SRC-LKA-SURVEY-CODAB-2022,斯里兰卡调查部区界（COD cod-ab-lka slsd 2022-08-16）,CC BY 3.0 IGO（OCHA COD，源机构：Survey Department of Sri Lanka）,25
+LSO,ADM0,SRC-LSO-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+LSO,ADM1,SRC-LSO-OCHA-CODAB-2019,OCHA Lesotho COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,10
+LSO,ADM2,SRC-LSO-OCHA-CODAB-2019,OCHA Lesotho COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,78
+LTU,ADM0,SRC-LTU-HNIT-2020,Lietuvos Respublikos savivaldybės（HNIT-Baltic 基于 geoportal.lt 官方数据的成果）,Lithuania open data (geoportal.lt),1
+LTU,ADM1,SRC-LTU-HNIT-2020,Lietuvos Respublikos savivaldybės（HNIT-Baltic 基于 geoportal.lt 官方数据的成果）,Lithuania open data (geoportal.lt),10
+LTU,ADM2,SRC-LTU-HNIT-2020,Lietuvos Respublikos savivaldybės（HNIT-Baltic 基于 geoportal.lt 官方数据的成果）,Lithuania open data (geoportal.lt),60
+LUX,ADM0,SRC-LUX-ACT-2023,Administration du cadastre et de la topographie (ACT) / STATEC，data.public.lu 官方开放数据,CC0 / 卢森堡开放数据,1
+LUX,ADM0,SRC-LUX-ACT-2026,Administration du cadastre et de la topographie (ACT) / STATEC，data.public.lu 官方开放数据,CC0 / 卢森堡开放数据,1
+LUX,ADM1,SRC-LUX-ACT-2023,Administration du cadastre et de la topographie (ACT) / STATEC，data.public.lu 官方开放数据,CC0 / 卢森堡开放数据,12
+LUX,ADM1,SRC-LUX-ACT-2026,Administration du cadastre et de la topographie (ACT) / STATEC，data.public.lu 官方开放数据,CC0 / 卢森堡开放数据,12
+LUX,ADM2,SRC-LUX-ACT-2023,Administration du cadastre et de la topographie (ACT) / STATEC，data.public.lu 官方开放数据,CC0 / 卢森堡开放数据,100
+LUX,ADM2,SRC-LUX-ACT-2026,Administration du cadastre et de la topographie (ACT) / STATEC，data.public.lu 官方开放数据,CC0 / 卢森堡开放数据,100
+LVA,ADM0,SRC-LVA-LGIA-2010,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,1
+LVA,ADM0,SRC-LVA-LGIA-2011,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,1
+LVA,ADM0,SRC-LVA-LGIA-2012,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,1
+LVA,ADM0,SRC-LVA-LGIA-2013,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,1
+LVA,ADM0,SRC-LVA-LGIA-2014,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,1
+LVA,ADM0,SRC-LVA-LGIA-2016,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,1
+LVA,ADM0,SRC-LVA-LGIA-2017,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,1
+LVA,ADM0,SRC-LVA-LGIA-2018,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,1
+LVA,ADM0,SRC-LVA-LGIA-2020,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,1
+LVA,ADM0,SRC-LVA-LGIA-2021,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,1
+LVA,ADM0,SRC-LVA-LGIA-2022,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,1
+LVA,ADM0,SRC-LVA-LGIA-2024,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,1
+LVA,ADM0,SRC-LVA-LGIA-2025,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,1
+LVA,ADM0,SRC-LVA-LGIA-2026,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,1
+LVA,ADM1,SRC-LVA-LGIA-2010,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,5
+LVA,ADM1,SRC-LVA-LGIA-2011,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,5
+LVA,ADM1,SRC-LVA-LGIA-2012,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,5
+LVA,ADM1,SRC-LVA-LGIA-2013,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,5
+LVA,ADM1,SRC-LVA-LGIA-2014,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,5
+LVA,ADM1,SRC-LVA-LGIA-2016,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,5
+LVA,ADM1,SRC-LVA-LGIA-2017,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,5
+LVA,ADM1,SRC-LVA-LGIA-2018,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,5
+LVA,ADM1,SRC-LVA-LGIA-2020,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,5
+LVA,ADM1,SRC-LVA-LGIA-2021,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,5
+LVA,ADM1,SRC-LVA-LGIA-2022,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,5
+LVA,ADM1,SRC-LVA-LGIA-2024,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,5
+LVA,ADM1,SRC-LVA-LGIA-2025,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,5
+LVA,ADM1,SRC-LVA-LGIA-2026,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,5
+LVA,ADM2,SRC-LVA-LGIA-2010,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,118
+LVA,ADM2,SRC-LVA-LGIA-2011,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,118
+LVA,ADM2,SRC-LVA-LGIA-2012,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,119
+LVA,ADM2,SRC-LVA-LGIA-2013,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,119
+LVA,ADM2,SRC-LVA-LGIA-2014,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,119
+LVA,ADM2,SRC-LVA-LGIA-2016,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,119
+LVA,ADM2,SRC-LVA-LGIA-2017,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,119
+LVA,ADM2,SRC-LVA-LGIA-2018,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,119
+LVA,ADM2,SRC-LVA-LGIA-2020,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,119
+LVA,ADM2,SRC-LVA-LGIA-2021,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,43
+LVA,ADM2,SRC-LVA-LGIA-2022,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,43
+LVA,ADM2,SRC-LVA-LGIA-2024,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,43
+LVA,ADM2,SRC-LVA-LGIA-2025,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,42
+LVA,ADM2,SRC-LVA-LGIA-2026,LĢIA/CSB Ģeneralizētas teritoriālo vienību robežas 1:1.2M（官方直采）,Latvijas atvērto datu portāls（开放数据）,42
+MAF,ADM0,SRC-MAF-GADM41,GADM 4.1（圣马丁（法属），独立单元）,GADM 学术/非商业限制（仅内部版）,4
+MAR,ADM0,SRC-MAR-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries gbOpen),GADM 学术/非商业限制（仅内部版）,1
+MAR,ADM1,SRC-MAR-OSM-2017,摩洛哥大区/省界（OSM 经 geoBoundaries gbOpen 2017）,ODbL 1.0 (OpenStreetMap),12
+MAR,ADM2,SRC-MAR-OSM-2017,摩洛哥大区/省界（OSM 经 geoBoundaries gbOpen 2017）,ODbL 1.0 (OpenStreetMap),75
+MCO,ADM0,SRC-MCO-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+MCO,ADM1,SRC-MCO-ADM1,"geoBoundaries gbOpen (OpenStreetMap, Wambacher)",Open Data Commons Open Database License 1.0,4
+MCO,ADM2,SRC-MCO-ADM2,"geoBoundaries gbOpen (OpenStreetMap, Wambacher)",Open Data Commons Open Database License 1.0,36
+MDA,ADM0,SRC-MDA-NBS-2024,Biroul Naţional de Statistică al Republicii Moldova（gis.statistica.md，2024 人口普查）,摩尔多瓦官方统计开放数据,1
+MDA,ADM1,SRC-MDA-GADM41-ADM1,GADM 4.1,,2
+MDA,ADM1,SRC-MDA-NBS-2024,Biroul Naţional de Statistică al Republicii Moldova（gis.statistica.md，2024 人口普查）,摩尔多瓦官方统计开放数据,35
+MDA,ADM2,SRC-MDA-GADM41-ADM1,GADM 4.1,,2
+MDA,ADM2,SRC-MDA-NBS-2024,Biroul Naţional de Statistică al Republicii Moldova（gis.statistica.md，2024 人口普查）,摩尔多瓦官方统计开放数据,897
+MDG,ADM0,SRC-MDG-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+MDG,ADM1,SRC-MDG-OCHA-CODAB-2018,OCHA Madagascar COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,24
+MDG,ADM2,SRC-MDG-OCHA-CODAB-2018,OCHA Madagascar COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,120
+MDV,ADM0,SRC-MDV-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+MDV,ADM1,SRC-MDV-OCHA-CODAB-2024,OCHA COD-AB Maldives v02（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,21
+MDV,ADM2,SRC-MDV-OCHA-CODAB-2024,OCHA COD-AB Maldives v02（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,21
+MEX,ADM0,SRC-MEX-INEGI-2020,"INEGI Marco Geoestadístico, Censo de Población y Vivienda 2020（官方直采）",INEGI Términos de Libre Uso de la Información,1
+MEX,ADM0,SRC-MEX-INEGI-2021,"INEGI Marco Geoestadístico, diciembre 2021（官方直采）",INEGI Términos de Libre Uso de la Información,1
+MEX,ADM0,SRC-MEX-INEGI-2022,"INEGI Marco Geoestadístico, diciembre 2022（官方直采）",INEGI Términos de Libre Uso de la Información,1
+MEX,ADM0,SRC-MEX-INEGI-2023,"INEGI Marco Geoestadístico, diciembre 2023（官方直采）",INEGI Términos de Libre Uso de la Información,1
+MEX,ADM1,SRC-MEX-INEGI-2020,"INEGI Marco Geoestadístico, Censo de Población y Vivienda 2020（官方直采）",INEGI Términos de Libre Uso de la Información,32
+MEX,ADM1,SRC-MEX-INEGI-2021,"INEGI Marco Geoestadístico, diciembre 2021（官方直采）",INEGI Términos de Libre Uso de la Información,32
+MEX,ADM1,SRC-MEX-INEGI-2022,"INEGI Marco Geoestadístico, diciembre 2022（官方直采）",INEGI Términos de Libre Uso de la Información,32
+MEX,ADM1,SRC-MEX-INEGI-2023,"INEGI Marco Geoestadístico, diciembre 2023（官方直采）",INEGI Términos de Libre Uso de la Información,32
+MEX,ADM2,SRC-MEX-INEGI-2020,"INEGI Marco Geoestadístico, Censo de Población y Vivienda 2020（官方直采）",INEGI Términos de Libre Uso de la Información,2469
+MEX,ADM2,SRC-MEX-INEGI-2021,"INEGI Marco Geoestadístico, diciembre 2021（官方直采）",INEGI Términos de Libre Uso de la Información,2471
+MEX,ADM2,SRC-MEX-INEGI-2022,"INEGI Marco Geoestadístico, diciembre 2022（官方直采）",INEGI Términos de Libre Uso de la Información,2475
+MEX,ADM2,SRC-MEX-INEGI-2023,"INEGI Marco Geoestadístico, diciembre 2023（官方直采）",INEGI Términos de Libre Uso de la Información,2475
+MHL,ADM0,SRC-MHL-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+MHL,ADM1,SRC-MHL-GADM,GADM（替代源）,GADM 学术/非商业限制,23
+MHL,ADM2,SRC-MHL-OCHA-CODAB-2024,OCHA COD-AB Marshall Islands 2024（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,152
+MKD,ADM0,SRC-MKD-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+MKD,ADM1,SRC-MKD-GADM,GADM（替代源）,GADM 学术/非商业限制,166
+MKD,ADM2,SRC-MKD-ADM2,"geoBoundaries gbOpen (EuroGeographics, Regional IM Working Group - Europe)",Creative Commons Attribution 4.0 International (CC BY 4.0),336
+MLI,ADM0,SRC-MLI-OCHA-CODAB-2025-09-04,Mali - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),1
+MLI,ADM0,SRC-MLI-OCHA-CODAB-HIST-v01,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,1
+MLI,ADM0,SRC-MLI-OCHA-CODAB-HIST-v02,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,1
+MLI,ADM1,SRC-MLI-OCHA-CODAB-2025-09-04,Mali - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),20
+MLI,ADM1,SRC-MLI-OCHA-CODAB-HIST-v01,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,9
+MLI,ADM1,SRC-MLI-OCHA-CODAB-HIST-v02,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,10
+MLI,ADM2,SRC-MLI-OCHA-CODAB-2025-09-04,Mali - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),160
+MLI,ADM2,SRC-MLI-OCHA-CODAB-HIST-v01,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,50
+MLI,ADM2,SRC-MLI-OCHA-CODAB-HIST-v02,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,53
+MLT,ADM0,SRC-MLT-GOVMT-2023,"Government of Malta（gov.mt, LAU2 地方议会层）/ NSO 口径",Maltese Government open data,1
+MLT,ADM1,SRC-MLT-GOVMT-2023,"Government of Malta（gov.mt, LAU2 地方议会层）/ NSO 口径",Maltese Government open data,6
+MLT,ADM2,SRC-MLT-GOVMT-2023,"Government of Malta（gov.mt, LAU2 地方议会层）/ NSO 口径",Maltese Government open data,68
+MMR,ADM0,SRC-MMR-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+MMR,ADM1,SRC-MMR-OCHA-CODAB-2024,OCHA COD-AB Myanmar v01（MIMU/UN 支持）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,18
+MMR,ADM2,SRC-MMR-OCHA-CODAB-2024,OCHA COD-AB Myanmar v01（MIMU/UN 支持）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,80
+MNE,ADM0,SRC-MNE-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+MNE,ADM1,SRC-MNE-GADM,GADM（替代源）,GADM 学术/非商业限制,42
+MNG,ADM0,SRC-MNG-NSO-CODAB-2020,蒙古 soum 边界（COD cod-ab-mng，源：NSO Mongolia 2020-10-19）,CC BY 3.0 IGO（OCHA COD，源机构：National Statistics Office of Mongolia）,1
+MNG,ADM1,SRC-MNG-NSO-CODAB-2020,蒙古 soum 边界（COD cod-ab-mng，源：NSO Mongolia 2020-10-19）,CC BY 3.0 IGO（OCHA COD，源机构：National Statistics Office of Mongolia）,22
+MNG,ADM2,SRC-MNG-NSO-CODAB-2020,蒙古 soum 边界（COD cod-ab-mng，源：NSO Mongolia 2020-10-19）,CC BY 3.0 IGO（OCHA COD，源机构：National Statistics Office of Mongolia）,339
+MNP,ADM0,SRC-MNP-TIGER,US Census TIGER/Line（Northern Mariana Islands county）,US Census Bureau 公共领域（Public Domain）,6
+MNP,ADM1,SRC-MNP-TIGER,US Census TIGER/Line（Northern Mariana Islands county）,US Census Bureau 公共领域（Public Domain）,24
+MNP,ADM2,SRC-MNP-TIGER,US Census TIGER/Line（Northern Mariana Islands county）,US Census Bureau 公共领域（Public Domain）,24
+MOZ,ADM0,SRC-MOZ-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+MOZ,ADM1,SRC-MOZ-OCHA-CODAB-2025,OCHA Mozambique COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,11
+MOZ,ADM2,SRC-MOZ-OCHA-CODAB-2025,OCHA Mozambique COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,161
+MRT,ADM0,SRC-MRT-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,3
+MRT,ADM1,SRC-MRT-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,26
+MRT,ADM1,SRC-MRT-OCHA-CODAB-2024-03-27,Mauritania - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),15
+MRT,ADM2,SRC-MRT-OCHA-CODAB-2024-03-27,Mauritania - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),63
+MRT,ADM2,SRC-MRT-OCHA-CODAB-HIST-v01,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,45
+MRT,ADM2,SRC-MRT-OCHA-CODAB-HIST-v02,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,57
+MSR,ADM0,SRC-MSR-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+MSR,ADM1,SRC-MSR-GADM,GADM（替代源）,GADM 学术/非商业限制,6
+MTQ,ADM0,SRC-MTQ-IGN-2025,IGN ADMIN-EXPRESS 4-0（MTQ 2025）,Licence Ouverte 2.0 / Etalab（法国 IGN）,1
+MTQ,ADM0,SRC-MTQ-IGN-2026,IGN ADMIN-EXPRESS 4-0（MTQ 2026）,Licence Ouverte 2.0 / Etalab（法国 IGN）,1
+MTQ,ADM1,SRC-MTQ-IGN-2025,IGN ADMIN-EXPRESS 4-0（MTQ 2025）,Licence Ouverte 2.0 / Etalab（法国 IGN）,4
+MTQ,ADM1,SRC-MTQ-IGN-2026,IGN ADMIN-EXPRESS 4-0（MTQ 2026）,Licence Ouverte 2.0 / Etalab（法国 IGN）,4
+MTQ,ADM2,SRC-MTQ-IGN-2025,IGN ADMIN-EXPRESS 4-0（MTQ 2025）,Licence Ouverte 2.0 / Etalab（法国 IGN）,34
+MTQ,ADM2,SRC-MTQ-IGN-2026,IGN ADMIN-EXPRESS 4-0（MTQ 2026）,Licence Ouverte 2.0 / Etalab（法国 IGN）,34
+MUS,ADM0,SRC-MUS-OCHA-CODAB-2020,OCHA Mauritius COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,1
+MUS,ADM1,SRC-MUS-OCHA-CODAB-2020,OCHA Mauritius COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,12
+MUS,ADM2,,,,0
+MWI,ADM0,SRC-MWI-OCHA-CODAB-2023,OCHA Malawi COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,1
+MWI,ADM1,SRC-MWI-OCHA-CODAB-2023,OCHA Malawi COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,3
+MWI,ADM2,SRC-MWI-OCHA-CODAB-2023,OCHA Malawi COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,32
+MYS,ADM0,SRC-MYS-DATAGOVMY-2023,马来西亚政府开放数据 data.gov.my 行政区划边界 admin_2_district（DOSM 行政区划）,马来西亚政府开放数据（data.gov.my，CC BY 4.0）,1
+MYS,ADM1,SRC-MYS-DATAGOVMY-2023,马来西亚政府开放数据 data.gov.my 行政区划边界 admin_2_district（DOSM 行政区划）,马来西亚政府开放数据（data.gov.my，CC BY 4.0）,16
+MYS,ADM2,SRC-MYS-DATAGOVMY-2023,马来西亚政府开放数据 data.gov.my 行政区划边界 admin_2_district（DOSM 行政区划）,马来西亚政府开放数据（data.gov.my，CC BY 4.0）,160
+MYT,ADM0,SRC-MYT-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+MYT,ADM1,SRC-MYT-GADM,GADM（替代源）,GADM 学术/非商业限制,34
+NAM,ADM0,SRC-NAM-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+NAM,ADM1,SRC-NAM-OCHA-CODAB-2020,OCHA Namibia COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,14
+NAM,ADM2,SRC-NAM-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,107
+NCL,ADM0,SRC-NCL-API-DECOUPAGE,API Découpage administratif（法国政府 geo.api.gouv.fr，DINUM/IGN 数据）,Licence Ouverte 2.0（Etalab）,1
+NCL,ADM1,SRC-NCL-API-DECOUPAGE,API Découpage administratif（法国政府 geo.api.gouv.fr，DINUM/IGN 数据）,Licence Ouverte 2.0（Etalab）,1
+NCL,ADM2,SRC-NCL-API-DECOUPAGE,API Découpage administratif（法国政府 geo.api.gouv.fr，DINUM/IGN 数据）,Licence Ouverte 2.0（Etalab）,33
+NER,ADM0,SRC-NER-OCHA-CODAB-2023-07-20,Niger - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),1
+NER,ADM0,SRC-NER-OCHA-CODAB-HIST-v01,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,1
+NER,ADM1,SRC-NER-OCHA-CODAB-2023-07-20,Niger - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),8
+NER,ADM1,SRC-NER-OCHA-CODAB-HIST-v01,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,7
+NER,ADM2,SRC-NER-OCHA-CODAB-2023-07-20,Niger - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),67
+NER,ADM2,SRC-NER-OCHA-CODAB-HIST-v01,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,63
+NGA,ADM0,SRC-NGA-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries (humanitarian)),GADM 学术/非商业限制（仅内部版）,2
+NGA,ADM1,SRC-NGA-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries (humanitarian)),GADM 学术/非商业限制（仅内部版）,74
+NGA,ADM2,SRC-NGA-GRID3-2022,GRID3 NGA 州/LGA 边界（gbOpen 2022）,CC BY 4.0 (GRID3),774
+NGA,ADM2,SRC-NGA-OSGOF-2017,OSGOF 州/LGA 边界（OCHA / HDX，gbHumanitarian 2017）,CC BY 3.0 IGO (OCHA),774
+NIC,ADM0,SRC-NIC-CODAB-2023,OCHA COD-AB NIC（2023 版）,OCHA COD-AB（CC BY-IGO）,1
+NIC,ADM1,SRC-NIC-CODAB-2023,OCHA COD-AB NIC（2023 版）,OCHA COD-AB（CC BY-IGO）,17
+NIC,ADM2,SRC-NIC-CODAB-2023,OCHA COD-AB NIC（2023 版）,OCHA COD-AB（CC BY-IGO）,153
+NIU,ADM0,SRC-NIU-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+NIU,ADM1,SRC-NIU-ADM1,geoBoundaries gbOpen (Pacific Data Hub),Creative Commons Attribution 4.0 International (CC BY 4.0),56
+NLD,ADM0,SRC-NLD-CBS-WBK,"CBS Wijk- en Buurtkaart, gemeente-laag (GM_CODE)",CBS Open Data (CC BY 4.0),23
+NLD,ADM1,SRC-NLD-CBS-WBK,"CBS Wijk- en Buurtkaart, gemeente-laag (GM_CODE)",CBS Open Data (CC BY 4.0),276
+NLD,ADM2,SRC-NLD-CBS-WBK,"CBS Wijk- en Buurtkaart, gemeente-laag (GM_CODE)",CBS Open Data (CC BY 4.0),9146
+NOR,ADM0,SRC-NOR-SSB-GDB-1986,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-1987,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-1988,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-1989,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-1990,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-1991,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-1992,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-1993,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-1994,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-1995,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-1996,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-1997,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-1998,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-1999,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2000,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2001,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2002,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2003,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2004,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2005,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2006,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2007,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2008,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2009,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2010,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2011,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2012,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2013,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2014,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2015,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2016,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2017,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2018,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM0,SRC-NOR-SSB-GDB-2019,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,1
+NOR,ADM1,SRC-NOR-SSB-GDB-1986,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-1987,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-1988,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-1989,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-1990,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-1991,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-1992,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-1993,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-1994,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-1995,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-1996,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-1997,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-1998,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-1999,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-2000,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-2001,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-2002,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-2003,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-2004,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-2005,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-2006,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-2007,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-2008,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-2009,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-2010,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-2011,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-2012,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-2013,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-2014,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-2015,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-2016,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-2017,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,19
+NOR,ADM1,SRC-NOR-SSB-GDB-2018,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,18
+NOR,ADM1,SRC-NOR-SSB-GDB-2019,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,18
+NOR,ADM2,SRC-NOR-SSB-GDB-1986,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,454
+NOR,ADM2,SRC-NOR-SSB-GDB-1987,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,454
+NOR,ADM2,SRC-NOR-SSB-GDB-1988,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,448
+NOR,ADM2,SRC-NOR-SSB-GDB-1989,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,448
+NOR,ADM2,SRC-NOR-SSB-GDB-1990,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,448
+NOR,ADM2,SRC-NOR-SSB-GDB-1991,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,448
+NOR,ADM2,SRC-NOR-SSB-GDB-1992,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,439
+NOR,ADM2,SRC-NOR-SSB-GDB-1993,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,439
+NOR,ADM2,SRC-NOR-SSB-GDB-1994,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,435
+NOR,ADM2,SRC-NOR-SSB-GDB-1995,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,435
+NOR,ADM2,SRC-NOR-SSB-GDB-1996,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,435
+NOR,ADM2,SRC-NOR-SSB-GDB-1997,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,435
+NOR,ADM2,SRC-NOR-SSB-GDB-1998,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,435
+NOR,ADM2,SRC-NOR-SSB-GDB-1999,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,435
+NOR,ADM2,SRC-NOR-SSB-GDB-2000,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,435
+NOR,ADM2,SRC-NOR-SSB-GDB-2001,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,435
+NOR,ADM2,SRC-NOR-SSB-GDB-2002,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,434
+NOR,ADM2,SRC-NOR-SSB-GDB-2003,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,434
+NOR,ADM2,SRC-NOR-SSB-GDB-2004,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,434
+NOR,ADM2,SRC-NOR-SSB-GDB-2005,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,433
+NOR,ADM2,SRC-NOR-SSB-GDB-2006,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,431
+NOR,ADM2,SRC-NOR-SSB-GDB-2007,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,431
+NOR,ADM2,SRC-NOR-SSB-GDB-2008,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,430
+NOR,ADM2,SRC-NOR-SSB-GDB-2009,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,430
+NOR,ADM2,SRC-NOR-SSB-GDB-2010,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,430
+NOR,ADM2,SRC-NOR-SSB-GDB-2011,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,430
+NOR,ADM2,SRC-NOR-SSB-GDB-2012,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,429
+NOR,ADM2,SRC-NOR-SSB-GDB-2013,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,428
+NOR,ADM2,SRC-NOR-SSB-GDB-2014,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,428
+NOR,ADM2,SRC-NOR-SSB-GDB-2015,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,428
+NOR,ADM2,SRC-NOR-SSB-GDB-2016,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,428
+NOR,ADM2,SRC-NOR-SSB-GDB-2017,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,426
+NOR,ADM2,SRC-NOR-SSB-GDB-2018,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,422
+NOR,ADM2,SRC-NOR-SSB-GDB-2019,Statistisk sentralbyrå (SSB) Historisk kommstruktur forbedret,SSB 开放数据（CC BY 4.0）,422
+NPL,ADM0,SRC-NPL-CBS-2019,尼泊尔 77 县边界（npl_bnd_political_admin2，源：尼泊尔政府）,CC BY 3.0 IGO（联合国/尼泊尔政府）,1
+NPL,ADM1,SRC-NPL-CBS-2019,尼泊尔 77 县边界（npl_bnd_political_admin2，源：尼泊尔政府）,CC BY 3.0 IGO（联合国/尼泊尔政府）,7
+NPL,ADM2,SRC-NPL-CBS-2019,尼泊尔 77 县边界（npl_bnd_political_admin2，源：尼泊尔政府）,CC BY 3.0 IGO（联合国/尼泊尔政府）,77
+NRU,ADM0,SRC-NRU-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+NRU,ADM1,SRC-NRU-GADM,GADM（替代源）,GADM 学术/非商业限制,28
+NZL,ADM0,SRC-NZL-STATSNZ-TA-2010,Stats NZ Territorial Authority 2010（官方边界）,CC BY 4.0（Stats NZ）,1
+NZL,ADM0,SRC-NZL-STATSNZ-TA-2013,Stats NZ Territorial Authority 2013（官方边界）,CC BY 4.0（Stats NZ）,1
+NZL,ADM0,SRC-NZL-STATSNZ-TA-2018,Stats NZ Territorial Authority 2018（官方边界）,CC BY 4.0（Stats NZ）,1
+NZL,ADM0,SRC-NZL-STATSNZ-TA-2023,Stats NZ Territorial Authority 2023（官方边界）,CC BY 4.0（Stats NZ）,1
+NZL,ADM0,SRC-NZL-STATSNZ-TA-2025,Stats NZ Territorial Authority 2025（官方边界）,CC BY 4.0（Stats NZ）,1
+NZL,ADM0,SRC-NZL-STATSNZ-TA-2026,Stats NZ Territorial Authority 2026（官方边界）,CC BY 4.0（Stats NZ）,1
+NZL,ADM1,SRC-NZL-STATSNZ-TA-2010,Stats NZ Territorial Authority 2010（官方边界）,CC BY 4.0（Stats NZ）,17
+NZL,ADM1,SRC-NZL-STATSNZ-TA-2013,Stats NZ Territorial Authority 2013（官方边界）,CC BY 4.0（Stats NZ）,17
+NZL,ADM1,SRC-NZL-STATSNZ-TA-2018,Stats NZ Territorial Authority 2018（官方边界）,CC BY 4.0（Stats NZ）,17
+NZL,ADM1,SRC-NZL-STATSNZ-TA-2023,Stats NZ Territorial Authority 2023（官方边界）,CC BY 4.0（Stats NZ）,17
+NZL,ADM1,SRC-NZL-STATSNZ-TA-2025,Stats NZ Territorial Authority 2025（官方边界）,CC BY 4.0（Stats NZ）,17
+NZL,ADM1,SRC-NZL-STATSNZ-TA-2026,Stats NZ Territorial Authority 2026（官方边界）,CC BY 4.0（Stats NZ）,17
+NZL,ADM2,SRC-NZL-STATSNZ-TA-2010,Stats NZ Territorial Authority 2010（官方边界）,CC BY 4.0（Stats NZ）,74
+NZL,ADM2,SRC-NZL-STATSNZ-TA-2013,Stats NZ Territorial Authority 2013（官方边界）,CC BY 4.0（Stats NZ）,68
+NZL,ADM2,SRC-NZL-STATSNZ-TA-2018,Stats NZ Territorial Authority 2018（官方边界）,CC BY 4.0（Stats NZ）,68
+NZL,ADM2,SRC-NZL-STATSNZ-TA-2023,Stats NZ Territorial Authority 2023（官方边界）,CC BY 4.0（Stats NZ）,68
+NZL,ADM2,SRC-NZL-STATSNZ-TA-2025,Stats NZ Territorial Authority 2025（官方边界）,CC BY 4.0（Stats NZ）,68
+NZL,ADM2,SRC-NZL-STATSNZ-TA-2026,Stats NZ Territorial Authority 2026（官方边界）,CC BY 4.0（Stats NZ）,68
+OMN,ADM0,SRC-OMN-codab-2021,OCHA COD-AB Oman（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,1
+OMN,ADM0,SRC-OMN-gbOpen-2010,geoBoundaries gbOpen OMN ADM1（vintage 2010）,Open Data Commons Open Database License 1.0,1
+OMN,ADM0,SRC-OMN-gbOpen-2020,geoBoundaries gbOpen OMN ADM2（vintage 2020）,Other - Direct Permission,1
+OMN,ADM1,SRC-OMN-codab-2021,OCHA COD-AB Oman（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,11
+OMN,ADM1,SRC-OMN-gbOpen-2010,geoBoundaries gbOpen OMN ADM1（vintage 2010）,Open Data Commons Open Database License 1.0,7
+OMN,ADM1,SRC-OMN-gbOpen-2020,geoBoundaries gbOpen OMN ADM2（vintage 2020）,Other - Direct Permission,12
+OMN,ADM2,SRC-OMN-codab-2021,OCHA COD-AB Oman（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,49
+OMN,ADM2,SRC-OMN-gbOpen-2020,geoBoundaries gbOpen OMN ADM2（vintage 2020）,Other - Direct Permission,61
+PAK,ADM0,SRC-PAK-codab-2022,OCHA COD-AB Pakistan（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,1
+PAK,ADM0,SRC-PAK-gbOpen-2019,geoBoundaries gbOpen PAK ADM2（vintage 2019）,Public Domain,1
+PAK,ADM1,SRC-PAK-codab-2022,OCHA COD-AB Pakistan（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,7
+PAK,ADM1,SRC-PAK-gbOpen-2019,geoBoundaries gbOpen PAK ADM2（vintage 2019）,Public Domain,7
+PAK,ADM2,SRC-PAK-codab-2022,OCHA COD-AB Pakistan（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,160
+PAK,ADM2,SRC-PAK-gbOpen-2019,geoBoundaries gbOpen PAK ADM2（vintage 2019）,Public Domain,126
+PAN,ADM0,SRC-PAN-CODAB-2021,OCHA COD-AB PAN（2021 版）,OCHA COD-AB（CC BY-IGO）,1
+PAN,ADM1,SRC-PAN-CODAB-2021,OCHA COD-AB PAN（2021 版）,OCHA COD-AB（CC BY-IGO）,13
+PAN,ADM2,SRC-PAN-CODAB-2021,OCHA COD-AB PAN（2021 版）,OCHA COD-AB（CC BY-IGO）,76
+PCN,ADM0,SRC-PCN-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+PER,ADM0,SRC-PER-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+PER,ADM1,SRC-PER-OCHA-CODAB-2020,OCHA COD-AB Peru（INEI / OCHA COD-AB）,CC BY 3.0 IGO（OCHA Common Operational Datasets）,25
+PER,ADM2,SRC-PER-OCHA-CODAB-2020,OCHA COD-AB Peru（INEI / OCHA COD-AB）,CC BY 3.0 IGO（OCHA Common Operational Datasets）,196
+PHL,ADM0,SRC-PHL-CODAB-2020,菲律宾行政区划边界（OCHA COD-AB，上游=NAMRIA + PSA）,CC BY 3.0 IGO（OCHA COD/FOD Registry）,1
+PHL,ADM0,SRC-PHL-CODAB-20231106,菲律宾行政区划边界（OCHA COD-AB: phl_admbnda_adm2_psa_namria_20231106，上游=NAMRIA + PSA）,CC BY 3.0 IGO（OCHA COD/FOD Registry）,1
+PHL,ADM1,SRC-PHL-CODAB-2020,菲律宾行政区划边界（OCHA COD-AB，上游=NAMRIA + PSA）,CC BY 3.0 IGO（OCHA COD/FOD Registry）,17
+PHL,ADM1,SRC-PHL-CODAB-20231106,菲律宾行政区划边界（OCHA COD-AB: phl_admbnda_adm2_psa_namria_20231106，上游=NAMRIA + PSA）,CC BY 3.0 IGO（OCHA COD/FOD Registry）,17
+PHL,ADM2,SRC-PHL-CODAB-2020,菲律宾行政区划边界（OCHA COD-AB，上游=NAMRIA + PSA）,CC BY 3.0 IGO（OCHA COD/FOD Registry）,86
+PHL,ADM2,SRC-PHL-CODAB-20231106,菲律宾行政区划边界（OCHA COD-AB: phl_admbnda_adm2_psa_namria_20231106，上游=NAMRIA + PSA）,CC BY 3.0 IGO（OCHA COD/FOD Registry）,88
+PLW,ADM0,SRC-PLW-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+PLW,ADM1,SRC-PLW-GADM,GADM（替代源）,GADM 学术/非商业限制,32
+PLW,ADM2,SRC-PLW-ADM2,"geoBoundaries gbOpen (Pacific Data Hub, SPC Statistics for Development Division (SDD))",Creative Commons Attribution 4.0 (CC BY 4.0),308
+PNG,ADM0,SRC-PNG-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+PNG,ADM1,SRC-PNG-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,22
+PNG,ADM2,SRC-PNG-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,87
+POL,ADM0,SRC-POL-GUGiK-202608,GUGiK PRG 国家边界登记册 (Państwowy Rejestr Granic),CC BY 4.0,1
+POL,ADM1,SRC-POL-GUGiK-202608,GUGiK PRG 国家边界登记册 (Państwowy Rejestr Granic),CC BY 4.0,16
+POL,ADM2,SRC-POL-GUGiK-202608,GUGiK PRG 国家边界登记册 (Państwowy Rejestr Granic),CC BY 4.0,380
+PRI,ADM0,SRC-PRI-TIGER-2011,US Census TIGER/Line County 2011（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM0,SRC-PRI-TIGER-2012,US Census TIGER/Line County 2012（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM0,SRC-PRI-TIGER-2013,US Census TIGER/Line County 2013（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM0,SRC-PRI-TIGER-2014,US Census TIGER/Line County 2014（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM0,SRC-PRI-TIGER-2015,US Census TIGER/Line County 2015（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM0,SRC-PRI-TIGER-2016,US Census TIGER/Line County 2016（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM0,SRC-PRI-TIGER-2017,US Census TIGER/Line County 2017（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM0,SRC-PRI-TIGER-2018,US Census TIGER/Line County 2018（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM0,SRC-PRI-TIGER-2019,US Census TIGER/Line County 2019（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM0,SRC-PRI-TIGER-2020,US Census TIGER/Line County 2020（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM0,SRC-PRI-TIGER-2021,US Census TIGER/Line County 2021（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM0,SRC-PRI-TIGER-2022,US Census TIGER/Line County 2022（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM0,SRC-PRI-TIGER-2023,US Census TIGER/Line County 2023（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM0,SRC-PRI-TIGER-2024,US Census TIGER/Line County 2024（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM0,SRC-PRI-TIGER-2025,US Census TIGER/Line County 2025（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM1,SRC-PRI-TIGER-2011,US Census TIGER/Line County 2011（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM1,SRC-PRI-TIGER-2012,US Census TIGER/Line County 2012（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM1,SRC-PRI-TIGER-2013,US Census TIGER/Line County 2013（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM1,SRC-PRI-TIGER-2014,US Census TIGER/Line County 2014（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM1,SRC-PRI-TIGER-2015,US Census TIGER/Line County 2015（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM1,SRC-PRI-TIGER-2016,US Census TIGER/Line County 2016（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM1,SRC-PRI-TIGER-2017,US Census TIGER/Line County 2017（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM1,SRC-PRI-TIGER-2018,US Census TIGER/Line County 2018（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM1,SRC-PRI-TIGER-2019,US Census TIGER/Line County 2019（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM1,SRC-PRI-TIGER-2020,US Census TIGER/Line County 2020（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM1,SRC-PRI-TIGER-2021,US Census TIGER/Line County 2021（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM1,SRC-PRI-TIGER-2022,US Census TIGER/Line County 2022（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM1,SRC-PRI-TIGER-2023,US Census TIGER/Line County 2023（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM1,SRC-PRI-TIGER-2024,US Census TIGER/Line County 2024（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM1,SRC-PRI-TIGER-2025,US Census TIGER/Line County 2025（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,1
+PRI,ADM2,SRC-PRI-TIGER-2011,US Census TIGER/Line County 2011（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,78
+PRI,ADM2,SRC-PRI-TIGER-2012,US Census TIGER/Line County 2012（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,78
+PRI,ADM2,SRC-PRI-TIGER-2013,US Census TIGER/Line County 2013（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,78
+PRI,ADM2,SRC-PRI-TIGER-2014,US Census TIGER/Line County 2014（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,78
+PRI,ADM2,SRC-PRI-TIGER-2015,US Census TIGER/Line County 2015（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,78
+PRI,ADM2,SRC-PRI-TIGER-2016,US Census TIGER/Line County 2016（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,78
+PRI,ADM2,SRC-PRI-TIGER-2017,US Census TIGER/Line County 2017（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,78
+PRI,ADM2,SRC-PRI-TIGER-2018,US Census TIGER/Line County 2018（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,78
+PRI,ADM2,SRC-PRI-TIGER-2019,US Census TIGER/Line County 2019（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,78
+PRI,ADM2,SRC-PRI-TIGER-2020,US Census TIGER/Line County 2020（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,78
+PRI,ADM2,SRC-PRI-TIGER-2021,US Census TIGER/Line County 2021（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,78
+PRI,ADM2,SRC-PRI-TIGER-2022,US Census TIGER/Line County 2022（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,78
+PRI,ADM2,SRC-PRI-TIGER-2023,US Census TIGER/Line County 2023（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,78
+PRI,ADM2,SRC-PRI-TIGER-2024,US Census TIGER/Line County 2024（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,78
+PRI,ADM2,SRC-PRI-TIGER-2025,US Census TIGER/Line County 2025（Puerto Rico municipio）,US Census Bureau 公共领域（Public Domain）,78
+PRK,ADM0,SRC-PRK-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+PRK,ADM1,SRC-PRK-OCHA-CODAB-2019,OCHA COD-AB DPRK v01（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,11
+PRK,ADM2,SRC-PRK-OCHA-CODAB-2019,OCHA COD-AB DPRK v01（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,179
+PRT,ADM0,SRC-PRT-DGT-CAOP,DGT Carta Administrativa Oficial de Portugal（葡萄牙国土总局官方行政底图，经 Esri Portugal 镜像）,DGT CAOP 开放数据（署名）；Esri Portugal 分发,13
+PRT,ADM1,SRC-PRT-DGT-CAOP,DGT Carta Administrativa Oficial de Portugal（葡萄牙国土总局官方行政底图，经 Esri Portugal 镜像）,DGT CAOP 开放数据（署名）；Esri Portugal 分发,260
+PRT,ADM2,SRC-PRT-DGT-CAOP,DGT Carta Administrativa Oficial de Portugal（葡萄牙国土总局官方行政底图，经 Esri Portugal 镜像）,DGT CAOP 开放数据（署名）；Esri Portugal 分发,4004
+PRY,ADM0,SRC-PRY-CODAB-2026,OCHA COD-AB PRY（2026 版）,OCHA COD-AB（CC BY-IGO）,1
+PRY,ADM1,SRC-PRY-CODAB-2026,OCHA COD-AB PRY（2026 版）,OCHA COD-AB（CC BY-IGO）,18
+PRY,ADM2,SRC-PRY-CODAB-2026,OCHA COD-AB PRY（2026 版）,OCHA COD-AB（CC BY-IGO）,263
+PSE,ADM0,SRC-PSE-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+PSE,ADM1,SRC-PSE-GADM,GADM（替代源）,GADM 学术/非商业限制,4
+PSE,ADM2,SRC-PSE-GADM,GADM（替代源）,GADM 学术/非商业限制,32
+PYF,ADM0,SRC-PYF-API-DECOUPAGE,API Découpage administratif（法国政府 geo.api.gouv.fr）,Licence Ouverte 2.0（Etalab）,1
+PYF,ADM1,SRC-PYF-API-DECOUPAGE,API Découpage administratif（法国政府 geo.api.gouv.fr）,Licence Ouverte 2.0（Etalab）,1
+PYF,ADM2,SRC-PYF-API-DECOUPAGE,API Découpage administratif（法国政府 geo.api.gouv.fr）,Licence Ouverte 2.0（Etalab）,48
+QAT,ADM0,SRC-QAT-codab-2024,OCHA COD-AB Qatar（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,1
+QAT,ADM0,SRC-QAT-gbOpen-2015,geoBoundaries gbOpen QAT ADM2（vintage 2015）,Creative Commons Attribution 4.0 International (CC BY 4.0),1
+QAT,ADM1,SRC-QAT-codab-2024,OCHA COD-AB Qatar（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,8
+QAT,ADM1,SRC-QAT-gbOpen-2015,geoBoundaries gbOpen QAT ADM2（vintage 2015）,Creative Commons Attribution 4.0 International (CC BY 4.0),8
+QAT,ADM2,SRC-QAT-codab-2024,OCHA COD-AB Qatar（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,91
+QAT,ADM2,SRC-QAT-gbOpen-2015,geoBoundaries gbOpen QAT ADM2（vintage 2015）,Creative Commons Attribution 4.0 International (CC BY 4.0),79
+REU,ADM0,SRC-REU-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+REU,ADM1,SRC-REU-GADM,GADM（替代源）,GADM 学术/非商业限制,8
+REU,ADM2,SRC-REU-GADM,GADM（替代源）,GADM 学术/非商业限制,48
+ROU,ADM0,SRC-ROU-ANCPI-20140306,ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) 2014-03-06,Creative Commons Attribution 4.0 / OGL-ROU-1.0,1
+ROU,ADM0,SRC-ROU-ANCPI-20150608,ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) 2015-06-08,Creative Commons Attribution 4.0 / OGL-ROU-1.0,1
+ROU,ADM0,SRC-ROU-ANCPI-20160707,ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) 2016-07-07,Creative Commons Attribution 4.0 / OGL-ROU-1.0,1
+ROU,ADM0,SRC-ROU-ANCPI-20180608,ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) 2018-06-08,Creative Commons Attribution 4.0 / OGL-ROU-1.0,1
+ROU,ADM0,SRC-ROU-ANCPI-20200727,ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) 2020-07-27,Creative Commons Attribution 4.0 / OGL-ROU-1.0,1
+ROU,ADM0,SRC-ROU-ANCPI-20240307,ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) 2024-03-07,Creative Commons Attribution 4.0 / OGL-ROU-1.0,1
+ROU,ADM1,SRC-ROU-ANCPI-20140306,ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) 2014-03-06,Creative Commons Attribution 4.0 / OGL-ROU-1.0,42
+ROU,ADM1,SRC-ROU-ANCPI-20150608,ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) 2015-06-08,Creative Commons Attribution 4.0 / OGL-ROU-1.0,42
+ROU,ADM1,SRC-ROU-ANCPI-20160707,ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) 2016-07-07,Creative Commons Attribution 4.0 / OGL-ROU-1.0,42
+ROU,ADM1,SRC-ROU-ANCPI-20180608,ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) 2018-06-08,Creative Commons Attribution 4.0 / OGL-ROU-1.0,42
+ROU,ADM1,SRC-ROU-ANCPI-20200727,ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) 2020-07-27,Creative Commons Attribution 4.0 / OGL-ROU-1.0,42
+ROU,ADM1,SRC-ROU-ANCPI-20240307,ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) 2024-03-07,Creative Commons Attribution 4.0 / OGL-ROU-1.0,42
+ROU,ADM2,SRC-ROU-ANCPI-20140306,ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) 2014-03-06,Creative Commons Attribution 4.0 / OGL-ROU-1.0,3186
+ROU,ADM2,SRC-ROU-ANCPI-20150608,ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) 2015-06-08,Creative Commons Attribution 4.0 / OGL-ROU-1.0,3186
+ROU,ADM2,SRC-ROU-ANCPI-20160707,ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) 2016-07-07,Creative Commons Attribution 4.0 / OGL-ROU-1.0,3186
+ROU,ADM2,SRC-ROU-ANCPI-20180608,ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) 2018-06-08,Creative Commons Attribution 4.0 / OGL-ROU-1.0,3186
+ROU,ADM2,SRC-ROU-ANCPI-20200727,ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) 2020-07-27,Creative Commons Attribution 4.0 / OGL-ROU-1.0,3186
+ROU,ADM2,SRC-ROU-ANCPI-20240307,ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) 2024-03-07,Creative Commons Attribution 4.0 / OGL-ROU-1.0,3186
+RUS,ADM0,SRC-RUS-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+RUS,ADM1,SRC-RUS-GADM,GADM（替代源）,GADM 学术/非商业限制,166
+RUS,ADM2,SRC-RUS-GADM,GADM（替代源）,GADM 学术/非商业限制,4890
+RWA,ADM0,SRC-RWA-OCHA-CODAB-2006,OCHA Rwanda COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,1
+RWA,ADM1,SRC-RWA-OCHA-CODAB-2006,OCHA Rwanda COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,5
+RWA,ADM2,SRC-RWA-OCHA-CODAB-2006,OCHA Rwanda COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,30
+SAU,ADM0,SRC-SAU-codab-2021,OCHA COD-AB Saudi Arabia（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,1
+SAU,ADM0,SRC-SAU-gbOpen-2017,geoBoundaries gbOpen SAU ADM1（vintage 2017）,Open Data Commons Open Database License 1.0,1
+SAU,ADM1,SRC-SAU-gbOpen-2017,geoBoundaries gbOpen SAU ADM1（vintage 2017）,Open Data Commons Open Database License 1.0,13
+SAU,ADM1,SRC-SAU-gbOpen-2021,geoBoundaries gbOpen SAU ADM2（vintage 2021）,Creative Commons Attribution-ShareAlike 2.0,13
+SAU,ADM2,SRC-SAU-gbOpen-2021,geoBoundaries gbOpen SAU ADM2（vintage 2021）,Creative Commons Attribution-ShareAlike 2.0,147
+SDN,ADM0,SRC-SDN-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+SDN,ADM1,SRC-SDN-OCHA-CODAB-2020,OCHA Sudan COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,19
+SDN,ADM2,SRC-SDN-OCHA-CODAB-2020,OCHA Sudan COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,189
+SEN,ADM0,SRC-SEN-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,2
+SEN,ADM1,SRC-SEN-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,28
+SEN,ADM2,SRC-SEN-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,45
+SEN,ADM2,SRC-SEN-OCHA-CODAB-2024-05-20,Senegal - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),46
+SGP,ADM0,SRC-SGP-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+SGP,ADM1,SRC-SGP-GADM,GADM（替代源）,GADM 学术/非商业限制,10
+SGP,ADM2,SRC-SGP-ADM2,"geoBoundaries gbOpen (geoBoundaries, Urban Redevelopment Authority)",Singapore Open Data License Version 1.0,220
+SGS,ADM0,SRC-SGS-GADM41,GADM 4.1,GADM,4
+SHN,ADM0,SRC-SHN-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+SHN,ADM1,SRC-SHN-GADM,GADM（替代源）,GADM 学术/非商业限制,6
+SHN,ADM2,SRC-SHN-GADM,GADM（替代源）,GADM 学术/非商业限制,20
+SJM,ADM0,SRC-SJM-GADM41,GADM 4.1（斯瓦尔巴和扬马延，独立单元）,GADM 学术/非商业限制（仅内部版）,4
+SJM,ADM1,SRC-SJM-GADM41,GADM 4.1（斯瓦尔巴和扬马延，独立单元）,GADM 学术/非商业限制（仅内部版）,8
+SLB,ADM0,SRC-SLB-OCHA-CODAB-2018,OCHA COD-AB Solomon Islands（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,1
+SLB,ADM1,SRC-SLB-OCHA-CODAB-2018,OCHA COD-AB Solomon Islands（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,10
+SLB,ADM2,SRC-SLB-OCHA-CODAB-2018,OCHA COD-AB Solomon Islands（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,50
+SLE,ADM0,SRC-SLE-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,2
+SLE,ADM1,SRC-SLE-OCHA-CODAB-2023-12-15,Sierra Leone - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),5
+SLE,ADM1,SRC-SLE-OCHA-CODAB-HIST-v01,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,4
+SLE,ADM2,SRC-SLE-OCHA-CODAB-2023-12-15,Sierra Leone - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),16
+SLE,ADM2,SRC-SLE-OCHA-CODAB-HIST-v01,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,14
+SLV,ADM0,SRC-SLV-CODAB-2024,OCHA COD-AB SLV（2024 版）,OCHA COD-AB（CC BY-IGO）,1
+SLV,ADM1,SRC-SLV-CODAB-2024,OCHA COD-AB SLV（2024 版）,OCHA COD-AB（CC BY-IGO）,14
+SLV,ADM2,SRC-SLV-CODAB-2024,OCHA COD-AB SLV（2024 版）,OCHA COD-AB（CC BY-IGO）,48
+SMR,ADM0,SRC-SMR-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+SMR,ADM1,SRC-SMR-GADM,GADM（替代源）,GADM 学术/非商业限制,18
+SOM,ADM0,SRC-SOM-GADM41-REPLACED,GADM 4.1 (precision upgrade from Somalia Subnational Population Data Tables with Administrati),GADM 学术/非商业限制（仅内部版）,3
+SOM,ADM1,SRC-SOM-GADM41-REPLACED,GADM 4.1 (precision upgrade from Somalia Subnational Population Data Tables with Administrati),GADM 学术/非商业限制（仅内部版）,54
+SOM,ADM2,SRC-SOM-GADM41-REPLACED,GADM 4.1 (precision upgrade from Somalia Subnational Population Data Tables with Administrati),GADM 学术/非商业限制（仅内部版）,222
+SPM,ADM0,SRC-SPM-GADM41,GADM 4.1（圣皮埃尔和密克隆，独立单元）,GADM 学术/非商业限制（仅内部版）,4
+SPM,ADM1,SRC-SPM-GADM41,GADM 4.1（圣皮埃尔和密克隆，独立单元）,GADM 学术/非商业限制（仅内部版）,8
+SRB,ADM0,SRC-SRB-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+SRB,ADM1,SRC-SRB-GADM,GADM（替代源）,GADM 学术/非商业限制,50
+SRB,ADM2,SRC-SRB-GADM,GADM（替代源）,GADM 学术/非商业限制,322
+SSD,ADM0,SRC-SSD-HDX-south-sudan-subnational-boundaries-and-tabular-data-2008,"South Sudan Subnational Population Data Tables with Administrative Boundaries, Based on National Census and Surveys（HDX: south-sudan-subnational-boundaries-and-tabular-data）",cc-by（via HDX）,1
+SSD,ADM0,SRC-SSD-OCHA-CODAB-2022,OCHA South Sudan COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,1
+SSD,ADM1,SRC-SSD-HDX-south-sudan-subnational-boundaries-and-tabular-data-2008,"South Sudan Subnational Population Data Tables with Administrative Boundaries, Based on National Census and Surveys（HDX: south-sudan-subnational-boundaries-and-tabular-data）",cc-by（via HDX）,10
+SSD,ADM1,SRC-SSD-OCHA-CODAB-2022,OCHA South Sudan COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,11
+SSD,ADM2,SRC-SSD-HDX-south-sudan-subnational-boundaries-and-tabular-data-2008,"South Sudan Subnational Population Data Tables with Administrative Boundaries, Based on National Census and Surveys（HDX: south-sudan-subnational-boundaries-and-tabular-data）",cc-by（via HDX）,79
+SSD,ADM2,SRC-SSD-OCHA-CODAB-2022,OCHA South Sudan COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,79
+STP,ADM0,SRC-STP-OCHA-CODAB-2026-06-01,Sao Tome and Principe - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),1
+STP,ADM1,SRC-STP-OCHA-CODAB-2026-06-01,Sao Tome and Principe - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),7
+STP,ADM2,,,,0
+SUR,ADM0,SRC-SUR-CODAB-2017,OCHA COD-AB SUR（2017 版）,OCHA COD-AB（CC BY-IGO）,1
+SUR,ADM1,SRC-SUR-CODAB-2017,OCHA COD-AB SUR（2017 版）,OCHA COD-AB（CC BY-IGO）,10
+SUR,ADM2,SRC-SUR-CODAB-2017,OCHA COD-AB SUR（2017 版）,OCHA COD-AB（CC BY-IGO）,62
+SVK,ADM0,SRC-SVK-UGKK-202608,ÚGKK SR ZBGIS 行政边界 (ArcGIS FeatureServer),Slovak 开放数据（国家测绘局 ZBGIS 公开服务）,1
+SVK,ADM1,SRC-SVK-UGKK-202608,ÚGKK SR ZBGIS 行政边界 (ArcGIS FeatureServer),Slovak 开放数据（国家测绘局 ZBGIS 公开服务）,8
+SVK,ADM2,SRC-SVK-UGKK-202608,ÚGKK SR ZBGIS 行政边界 (ArcGIS FeatureServer),Slovak 开放数据（国家测绘局 ZBGIS 公开服务）,79
+SVN,ADM0,SRC-SVN-GURS-RPE-AU,GURS INSPIRE Administrative Units WFS（Register prostorskih enot，2026 现状）,CC BY 4.0（GURS 公开数据）,1
+SVN,ADM1,SRC-SVN-GURS-RPE-AU,GURS INSPIRE Administrative Units WFS（Register prostorskih enot，2026 现状）,CC BY 4.0（GURS 公开数据）,12
+SVN,ADM2,SRC-SVN-GURS-RPE-AU,GURS INSPIRE Administrative Units WFS（Register prostorskih enot，2026 现状）,CC BY 4.0（GURS 公开数据）,212
+SWE,ADM0,SRC-SWE-SCB-GEO-2018,Statistiska centralbyrån (SCB) Digitala gränser / DeSO 开放数据,SCB 开放数据 CC0,1
+SWE,ADM0,SRC-SWE-SCB-GEO-2025,Statistiska centralbyrån (SCB) Digitala gränser / DeSO 开放数据,SCB 开放数据 CC0,1
+SWE,ADM0,SRC-SWE-SCB-GEO-2026,Statistiska centralbyrån (SCB) Digitala gränser / DeSO 开放数据,SCB 开放数据 CC0,1
+SWE,ADM1,SRC-SWE-SCB-GEO-2018,Statistiska centralbyrån (SCB) Digitala gränser / DeSO 开放数据,SCB 开放数据 CC0,21
+SWE,ADM1,SRC-SWE-SCB-GEO-2025,Statistiska centralbyrån (SCB) Digitala gränser / DeSO 开放数据,SCB 开放数据 CC0,21
+SWE,ADM1,SRC-SWE-SCB-GEO-2026,Statistiska centralbyrån (SCB) Digitala gränser / DeSO 开放数据,SCB 开放数据 CC0,21
+SWE,ADM2,SRC-SWE-SCB-GEO-2018,Statistiska centralbyrån (SCB) Digitala gränser / DeSO 开放数据,SCB 开放数据 CC0,290
+SWE,ADM2,SRC-SWE-SCB-GEO-2025,Statistiska centralbyrån (SCB) Digitala gränser / DeSO 开放数据,SCB 开放数据 CC0,290
+SWE,ADM2,SRC-SWE-SCB-GEO-2026,Statistiska centralbyrån (SCB) Digitala gränser / DeSO 开放数据,SCB 开放数据 CC0,290
+SWZ,ADM0,SRC-SWZ-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+SWZ,ADM1,SRC-SWZ-OCHA-CODAB-2021,OCHA Eswatini COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,4
+SWZ,ADM2,SRC-SWZ-OCHA-CODAB-2021,OCHA Eswatini COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,55
+SXM,ADM0,SRC-SXM-GADM41,GADM 4.1（圣马丁（荷属），独立单元）,GADM 学术/非商业限制（仅内部版）,4
+SYC,ADM0,SRC-SYC-OCHA-CODAB-2010,OCHA Seychelles COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,1
+SYC,ADM1,SRC-SYC-OCHA-CODAB-2010,OCHA Seychelles COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,4
+SYC,ADM2,SRC-SYC-OCHA-CODAB-2010,OCHA Seychelles COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,8
+SYR,ADM0,SRC-SYR-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries gbOpen),GADM 学术/非商业限制（仅内部版）,3
+SYR,ADM1,SRC-SYR-codab-2020,OCHA COD-AB Syrian Arab Republic（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,14
+SYR,ADM1,SRC-SYR-gbHumanitarian-2021,geoBoundaries gbHumanitarian SYR ADM2（vintage 2021）,Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO),14
+SYR,ADM1,SRC-SYR-gbOpen-2017,geoBoundaries gbOpen SYR ADM2（vintage 2017）,Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO),14
+SYR,ADM2,SRC-SYR-codab-2020,OCHA COD-AB Syrian Arab Republic（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,62
+SYR,ADM2,SRC-SYR-gbHumanitarian-2021,geoBoundaries gbHumanitarian SYR ADM2（vintage 2021）,Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO),62
+SYR,ADM2,SRC-SYR-gbOpen-2017,geoBoundaries gbOpen SYR ADM2（vintage 2017）,Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO),61
+TCA,ADM0,SRC-TCA-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+TCA,ADM1,SRC-TCA-GADM,GADM（替代源）,GADM 学术/非商业限制,12
+TCD,ADM0,SRC-TCD-OCHA-CODAB-2025-02-12,Chad - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),1
+TCD,ADM0,SRC-TCD-OCHA-CODEM-2017-06-15,Chad - Subnational Edge-matched Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),1
+TCD,ADM1,SRC-TCD-OCHA-CODAB-2025-02-12,Chad - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),23
+TCD,ADM1,SRC-TCD-OCHA-CODEM-2017-06-15,Chad - Subnational Edge-matched Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),23
+TCD,ADM2,SRC-TCD-OCHA-CODAB-2025-02-12,Chad - Subnational Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),70
+TCD,ADM2,SRC-TCD-OCHA-CODEM-2017-06-15,Chad - Subnational Edge-matched Administrative Boundaries（OCHA/HDX）,Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO),70
+TGO,ADM0,SRC-TGO-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,2
+TGO,ADM1,SRC-TGO-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,10
+TGO,ADM2,SRC-TGO-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,40
+TGO,ADM2,SRC-TGO-OCHA-CODAB-HIST-v01,Global - Subnational Administrative Boundaries (Historic)（OCHA/HDX）,CC BY-IGO,37
+THA,ADM0,SRC-THA-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+THA,ADM1,SRC-THA-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,77
+THA,ADM2,SRC-THA-CODAB-2019,泰国行政区划边界（OCHA COD-AB: tha_admbnda_adm2_rtsd_20190221，上游=Royal Thai Survey Department）,CC BY 3.0 IGO（OCHA COD/FOD Registry）,928
+TJK,ADM0,SRC-TJK-gbOpen-2017,geoBoundaries gbOpen TJK ADM2（vintage 2017）,Open Data Commons Open Database License 1.0,1
+TJK,ADM1,SRC-TJK-gbOpen-2017,geoBoundaries gbOpen TJK ADM2（vintage 2017）,Open Data Commons Open Database License 1.0,4
+TJK,ADM2,SRC-TJK-gbOpen-2017,geoBoundaries gbOpen TJK ADM2（vintage 2017）,Open Data Commons Open Database License 1.0,58
+TKL,ADM0,SRC-TKL-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+TKL,ADM1,SRC-TKL-GADM,GADM（替代源）,GADM 学术/非商业限制,6
+TKM,ADM0,SRC-TKM-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries gbOpen),GADM 学术/非商业限制（仅内部版）,2
+TKM,ADM1,SRC-TKM-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries gbOpen),GADM 学术/非商业限制（仅内部版）,12
+TKM,ADM2,SRC-TKM-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries gbOpen),GADM 学术/非商业限制（仅内部版）,58
+TLS,ADM0,SRC-TLS-OCHA-CODAB-2020,OCHA COD-AB Timor-Leste v01（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,1
+TLS,ADM1,SRC-TLS-OCHA-CODAB-2020,OCHA COD-AB Timor-Leste v01（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,13
+TLS,ADM2,SRC-TLS-OCHA-CODAB-2020,OCHA COD-AB Timor-Leste v01（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,65
+TON,ADM0,SRC-TON-OCHA-CODAB-2018,OCHA COD-AB Tonga polbnda 2018（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,1
+TON,ADM0,SRC-TON-OCHA-CODAB-2022,OCHA COD-AB Tonga admbnda 2022 v2（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,1
+TON,ADM1,SRC-TON-OCHA-CODAB-2018,OCHA COD-AB Tonga polbnda 2018（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,5
+TON,ADM1,SRC-TON-OCHA-CODAB-2022,OCHA COD-AB Tonga admbnda 2022 v2（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,6
+TON,ADM2,SRC-TON-OCHA-CODAB-2018,OCHA COD-AB Tonga polbnda 2018（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,23
+TTO,ADM0,SRC-TTO-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries gbOpen),GADM 学术/非商业限制（仅内部版）,1
+TTO,ADM1,SRC-TTO-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries gbOpen),GADM 学术/非商业限制（仅内部版）,15
+TTO,ADM2,,,,0
+TUN,ADM0,SRC-TUN-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+TUN,ADM1,SRC-TUN-GADM,GADM（替代源）,GADM 学术/非商业限制,48
+TUN,ADM2,SRC-TUN-GADM,GADM（替代源）,GADM 学术/非商业限制,536
+TUR,ADM0,SRC-TUR-HGK-2020,HGM 省/县界（OCHA / HDX，gbHumanitarian 2020，官方 pcode）,Other - Humanitarian (OCHA),1
+TUR,ADM0,SRC-TUR-OSM-2021,土耳其省/县界（OSM 经 geoBoundaries gbOpen 2021）,ODbL 1.0 (OpenStreetMap),1
+TUR,ADM1,SRC-TUR-HGK-2020,HGM 省/县界（OCHA / HDX，gbHumanitarian 2020，官方 pcode）,Other - Humanitarian (OCHA),81
+TUR,ADM1,SRC-TUR-OSM-2021,土耳其省/县界（OSM 经 geoBoundaries gbOpen 2021）,ODbL 1.0 (OpenStreetMap),81
+TUR,ADM2,SRC-TUR-HGK-2020,HGM 省/县界（OCHA / HDX，gbHumanitarian 2020，官方 pcode）,Other - Humanitarian (OCHA),973
+TUR,ADM2,SRC-TUR-OSM-2021,土耳其省/县界（OSM 经 geoBoundaries gbOpen 2021）,ODbL 1.0 (OpenStreetMap),973
+TUV,ADM0,SRC-TUV-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+TUV,ADM1,SRC-TUV-GADM,GADM（替代源）,GADM 学术/非商业限制,18
+TUV,ADM2,SRC-TUV-ADM2,geoBoundaries gbOpen (Pacific Data Hub),Creative Commons Attribution 4.0 International (CC BY 4.0),136
+TWN,ADM0,SRC-TWN-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+TWN,ADM1,SRC-TWN-GADM,GADM（替代源）,GADM 学术/非商业限制,14
+TWN,ADM2,SRC-TWN-GADM,GADM（替代源）,GADM 学术/非商业限制,44
+TZA,ADM0,SRC-TZA-AUX-2018,United Republic of Tanzania - Subnational Administrative Boundaries,cc-by-igo（via HDX）,1
+TZA,ADM1,SRC-TZA-AUX-2018,United Republic of Tanzania - Subnational Administrative Boundaries,cc-by-igo（via HDX）,31
+TZA,ADM2,SRC-TZA-AUX-2018,United Republic of Tanzania - Subnational Administrative Boundaries,cc-by-igo（via HDX）,170
+UGA,ADM0,SRC-UGA-HDX-uganda-administrative-boundaries-as-of-17-08-2018-2018,Uganda administrative boundaries（HDX: uganda-administrative-boundaries-as-of-17-08-2018）,other-pd-nr（via HDX）,1
+UGA,ADM0,SRC-UGA-OCHA-CODAB-2020,OCHA Uganda COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,1
+UGA,ADM1,SRC-UGA-HDX-uganda-administrative-boundaries-as-of-17-08-2018-2018,Uganda administrative boundaries（HDX: uganda-administrative-boundaries-as-of-17-08-2018）,other-pd-nr（via HDX）,15
+UGA,ADM1,SRC-UGA-OCHA-CODAB-2020,OCHA Uganda COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,4
+UGA,ADM2,SRC-UGA-HDX-uganda-administrative-boundaries-as-of-17-08-2018-2018,Uganda administrative boundaries（HDX: uganda-administrative-boundaries-as-of-17-08-2018）,other-pd-nr（via HDX）,122
+UGA,ADM2,SRC-UGA-OCHA-CODAB-2020,OCHA Uganda COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,135
+UKR,ADM0,SRC-UKR-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+UKR,ADM1,SRC-UKR-GADM,GADM（替代源）,GADM 学术/非商业限制,55
+UKR,ADM2,SRC-UKR-GADM,GADM（替代源）,GADM 学术/非商业限制,1258
+UMI,ADM0,SRC-UMI-GADM41,GADM 4.1（美国本土外小岛屿，独立单元）,GADM 学术/非商业限制（仅内部版）,4
+UMI,ADM1,SRC-UMI-GADM41,GADM 4.1（美国本土外小岛屿，独立单元）,GADM 学术/非商业限制（仅内部版）,36
+URY,ADM0,SRC-URY-CODAB-2020,OCHA COD-AB URY（2020 版）,OCHA COD-AB（CC BY-IGO）,1
+URY,ADM1,SRC-URY-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,19
+URY,ADM2,SRC-URY-CODAB-2020,OCHA COD-AB URY（2020 版）,OCHA COD-AB（CC BY-IGO）,124
+USA,ADM0,SRC-USA-TIGER-2010,US Census Bureau TIGER/Line 2010（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,1
+USA,ADM0,SRC-USA-TIGER-2011,US Census Bureau TIGER/Line 2011（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,1
+USA,ADM0,SRC-USA-TIGER-2012,US Census Bureau TIGER/Line 2012（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,1
+USA,ADM0,SRC-USA-TIGER-2013,US Census Bureau TIGER/Line 2013（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,1
+USA,ADM0,SRC-USA-TIGER-2014,US Census Bureau TIGER/Line 2014（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,1
+USA,ADM0,SRC-USA-TIGER-2015,US Census Bureau TIGER/Line 2015（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,1
+USA,ADM0,SRC-USA-TIGER-2016,US Census Bureau TIGER/Line 2016（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,1
+USA,ADM0,SRC-USA-TIGER-2017,US Census Bureau TIGER/Line 2017（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,1
+USA,ADM0,SRC-USA-TIGER-2018,US Census Bureau TIGER/Line 2018（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,1
+USA,ADM0,SRC-USA-TIGER-2019,US Census Bureau TIGER/Line 2019（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,1
+USA,ADM0,SRC-USA-TIGER-2020,US Census Bureau TIGER/Line 2020（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,1
+USA,ADM0,SRC-USA-TIGER-2021,US Census Bureau TIGER/Line 2021（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,1
+USA,ADM0,SRC-USA-TIGER-2022,US Census Bureau TIGER/Line 2022（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,1
+USA,ADM0,SRC-USA-TIGER-2023,US Census Bureau TIGER/Line 2023（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,1
+USA,ADM0,SRC-USA-TIGER-2024,US Census Bureau TIGER/Line 2024（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,1
+USA,ADM0,SRC-USA-TIGER-2025,US Census Bureau TIGER/Line 2025（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,1
+USA,ADM1,SRC-USA-TIGER-2010,US Census Bureau TIGER/Line 2010（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,56
+USA,ADM1,SRC-USA-TIGER-2011,US Census Bureau TIGER/Line 2011（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,56
+USA,ADM1,SRC-USA-TIGER-2012,US Census Bureau TIGER/Line 2012（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,56
+USA,ADM1,SRC-USA-TIGER-2013,US Census Bureau TIGER/Line 2013（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,56
+USA,ADM1,SRC-USA-TIGER-2014,US Census Bureau TIGER/Line 2014（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,56
+USA,ADM1,SRC-USA-TIGER-2015,US Census Bureau TIGER/Line 2015（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,56
+USA,ADM1,SRC-USA-TIGER-2016,US Census Bureau TIGER/Line 2016（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,56
+USA,ADM1,SRC-USA-TIGER-2017,US Census Bureau TIGER/Line 2017（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,56
+USA,ADM1,SRC-USA-TIGER-2018,US Census Bureau TIGER/Line 2018（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,56
+USA,ADM1,SRC-USA-TIGER-2019,US Census Bureau TIGER/Line 2019（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,56
+USA,ADM1,SRC-USA-TIGER-2020,US Census Bureau TIGER/Line 2020（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,56
+USA,ADM1,SRC-USA-TIGER-2021,US Census Bureau TIGER/Line 2021（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,56
+USA,ADM1,SRC-USA-TIGER-2022,US Census Bureau TIGER/Line 2022（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,56
+USA,ADM1,SRC-USA-TIGER-2023,US Census Bureau TIGER/Line 2023（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,56
+USA,ADM1,SRC-USA-TIGER-2024,US Census Bureau TIGER/Line 2024（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,56
+USA,ADM1,SRC-USA-TIGER-2025,US Census Bureau TIGER/Line 2025（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,56
+USA,ADM2,SRC-USA-TIGER-2010,US Census Bureau TIGER/Line 2010（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,3234
+USA,ADM2,SRC-USA-TIGER-2011,US Census Bureau TIGER/Line 2011（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,3234
+USA,ADM2,SRC-USA-TIGER-2012,US Census Bureau TIGER/Line 2012（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,3234
+USA,ADM2,SRC-USA-TIGER-2013,US Census Bureau TIGER/Line 2013（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,3234
+USA,ADM2,SRC-USA-TIGER-2014,US Census Bureau TIGER/Line 2014（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,3233
+USA,ADM2,SRC-USA-TIGER-2015,US Census Bureau TIGER/Line 2015（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,3233
+USA,ADM2,SRC-USA-TIGER-2016,US Census Bureau TIGER/Line 2016（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,3233
+USA,ADM2,SRC-USA-TIGER-2017,US Census Bureau TIGER/Line 2017（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,3233
+USA,ADM2,SRC-USA-TIGER-2018,US Census Bureau TIGER/Line 2018（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,3233
+USA,ADM2,SRC-USA-TIGER-2019,US Census Bureau TIGER/Line 2019（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,3233
+USA,ADM2,SRC-USA-TIGER-2020,US Census Bureau TIGER/Line 2020（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,3234
+USA,ADM2,SRC-USA-TIGER-2021,US Census Bureau TIGER/Line 2021（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,3234
+USA,ADM2,SRC-USA-TIGER-2022,US Census Bureau TIGER/Line 2022（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,3235
+USA,ADM2,SRC-USA-TIGER-2023,US Census Bureau TIGER/Line 2023（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,3235
+USA,ADM2,SRC-USA-TIGER-2024,US Census Bureau TIGER/Line 2024（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,3235
+USA,ADM2,SRC-USA-TIGER-2025,US Census Bureau TIGER/Line 2025（官方直采）,US Census Bureau 公开数据（美国联邦政府作品，公共领域）,3235
+UZB,ADM0,SRC-UZB-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries gbOpen),GADM 学术/非商业限制（仅内部版）,3
+UZB,ADM1,SRC-UZB-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries gbOpen),GADM 学术/非商业限制（仅内部版）,42
+UZB,ADM2,SRC-UZB-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,322
+VAT,ADM0,SRC-VAT-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+VCT,ADM0,SRC-VCT-GBOPEN-2017,geoBoundaries gbOpen VCT（2017 版）,Creative Commons Attribution 4.0 (CC BY 4.0),1
+VCT,ADM1,SRC-VCT-GBOPEN-2017,geoBoundaries gbOpen VCT（2017 版）,Creative Commons Attribution 4.0 (CC BY 4.0),6
+VCT,ADM2,,,,0
+VEN,ADM0,SRC-VEN-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,1
+VEN,ADM1,SRC-VEN-CODAB-2026,OCHA COD-AB VEN（2026 版）,OCHA COD-AB（CC BY-IGO）,25
+VEN,ADM2,SRC-VEN-CODAB-2026,OCHA COD-AB VEN（2026 版）,OCHA COD-AB（CC BY-IGO）,336
+VGB,ADM0,SRC-VGB-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+VGB,ADM1,SRC-VGB-GADM,GADM（替代源）,GADM 学术/非商业限制,10
+VIR,ADM0,SRC-VIR-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+VIR,ADM1,SRC-VIR-GADM,GADM（替代源）,GADM 学术/非商业限制,6
+VIR,ADM2,SRC-VIR-GADM,GADM（替代源）,GADM 学术/非商业限制,40
+VNM,ADM0,SRC-VNM-GADM41-REPLACED,GADM 4.1 (precision upgrade from COD-AB (OCHA)),GADM 学术/非商业限制（仅内部版）,2
+VNM,ADM1,SRC-VNM-CODAB-2020,越南行政区划边界（OCHA COD-AB，上游=OCHA ROAP + 越南政府）,CC BY 3.0 IGO（OCHA COD/FOD Registry）,64
+VNM,ADM1,SRC-VNM-DERIVED-2025,越南 34 个省级行政单位（由 2020 年 COD-AB 省级几何按 Nghị quyết 202/2025/QH15 合并清单并集派生）,CC BY 3.0 IGO（OCHA COD/FOD Registry）+ 派生,34
+VNM,ADM2,SRC-VNM-CODAB-2020,越南行政区划边界（OCHA COD-AB，上游=OCHA ROAP + 越南政府）,CC BY 3.0 IGO（OCHA COD/FOD Registry）,708
+VUT,ADM0,SRC-VUT-OCHA-CODAB-2018,OCHA COD-AB Vanuatu v01（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,1
+VUT,ADM1,SRC-VUT-OCHA-CODAB-2018,OCHA COD-AB Vanuatu v01（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,6
+VUT,ADM2,SRC-VUT-OCHA-CODAB-2018,OCHA COD-AB Vanuatu v01（经 HDX）,OCHA COD-AB 公开人道数据（HDX；UN 机构汇编，署名）,66
+WLF,ADM0,SRC-WLF-API-DECOUPAGE,API Découpage administratif（法国政府 geo.api.gouv.fr）,Licence Ouverte 2.0（Etalab）,1
+WLF,ADM1,SRC-WLF-API-DECOUPAGE,API Découpage administratif（法国政府 geo.api.gouv.fr）,Licence Ouverte 2.0（Etalab）,3
+WLF,ADM2,SRC-WLF-API-DECOUPAGE,API Découpage administratif（法国政府 geo.api.gouv.fr）,Licence Ouverte 2.0（Etalab）,3
+WSM,ADM0,SRC-WSM-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+WSM,ADM1,SRC-WSM-GADM,GADM（替代源）,GADM 学术/非商业限制,22
+WSM,ADM2,SRC-WSM-GADM,GADM（替代源）,GADM 学术/非商业限制,86
+XKX,ADM0,SRC-XKX-GADM,GADM（替代源）,GADM 学术/非商业限制,2
+XKX,ADM1,SRC-XKX-GADM,GADM（替代源）,GADM 学术/非商业限制,14
+XKX,ADM2,SRC-XKX-GADM,GADM（替代源）,GADM 学术/非商业限制,60
+YEM,ADM0,SRC-YEM-GADM41-REPLACED,GADM 4.1 (precision upgrade from geoBoundaries gbOpen),GADM 学术/非商业限制（仅内部版）,3
+YEM,ADM1,SRC-YEM-codab-2019,OCHA COD-AB Yemen（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,22
+YEM,ADM1,SRC-YEM-gbOpen-2017,geoBoundaries gbOpen YEM ADM1（vintage 2017）,Open Data Commons Open Database License 1.0,22
+YEM,ADM1,SRC-YEM-gbOpen-2021,geoBoundaries gbOpen YEM ADM2（vintage 2021）,Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO),22
+YEM,ADM2,SRC-YEM-codab-2019,OCHA COD-AB Yemen（现行版）,CC BY-IGO（OCHA/HDX 人道主义数据许可）,335
+YEM,ADM2,SRC-YEM-gbOpen-2021,geoBoundaries gbOpen YEM ADM2（vintage 2021）,Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO),335
+ZAF,ADM0,SRC-ZAF-MDB-2018,MDB 市政边界（OCHA ROSEA / HDX，gbHumanitarian 2018）,CC BY 3.0 IGO (OCHA ROSEA),1
+ZAF,ADM0,SRC-ZAF-MDB-2020,MDB 市政边界（OCHA ROSEA，gbOpen 2020）,CC BY 3.0 IGO (OCHA ROSEA),1
+ZAF,ADM1,SRC-ZAF-MDB-2018,MDB 市政边界（OCHA ROSEA / HDX，gbHumanitarian 2018）,CC BY 3.0 IGO (OCHA ROSEA),9
+ZAF,ADM1,SRC-ZAF-MDB-2020,MDB 市政边界（OCHA ROSEA，gbOpen 2020）,CC BY 3.0 IGO (OCHA ROSEA),9
+ZAF,ADM2,SRC-ZAF-MDB-2018,MDB 市政边界（OCHA ROSEA / HDX，gbHumanitarian 2018）,CC BY 3.0 IGO (OCHA ROSEA),213
+ZAF,ADM2,SRC-ZAF-MDB-2020,MDB 市政边界（OCHA ROSEA，gbOpen 2020）,CC BY 3.0 IGO (OCHA ROSEA),213
+ZMB,ADM0,SRC-ZMB-OCHA-CODAB-2023,OCHA Zambia COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,1
+ZMB,ADM1,SRC-ZMB-OCHA-CODAB-2023,OCHA Zambia COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,10
+ZMB,ADM2,SRC-ZMB-OCHA-CODAB-2023,OCHA Zambia COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,116
+ZWE,ADM0,SRC-ZWE-OCHA-CODAB-2018,OCHA Zimbabwe COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,1
+ZWE,ADM1,SRC-ZWE-OCHA-CODAB-2018,OCHA Zimbabwe COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,10
+ZWE,ADM2,SRC-ZWE-OCHA-CODAB-2018,OCHA Zimbabwe COD-AB（Common Operational Dataset – Administrative Boundaries）,cc-by-igo（OCHA FIS/ITOS）,91
