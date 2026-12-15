@@ -25,6 +25,7 @@ const ROOT_FILES = new Set([
   'robots.txt', 'sitemap.xml', 'favicon.ico', 'favicon.svg', 'CITATION.cff', 'LICENSE',
 ]);
 const ROOT_MD = new Set(['README.md', 'DATA_RIGHTS.md', 'THIRD_PARTY_NOTICES.md']);
+const VENDOR_FILES = new Set(['assets/vendor/sqljs/LICENSE']);
 const OPEN_DATA_EXTS = new Set(['.csv', '.json', '.md', '.parquet']);
 const ASSET_EXTS = new Set([
   '.js', '.css', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.ico',
@@ -63,7 +64,10 @@ function publicFile(urlPath, inData) {
     return null;
   }
   if (first === 'assets') {
-    if (!ASSET_EXTS.has(extname(parts[parts.length - 1]).toLowerCase())) return null;
+    const last = parts[parts.length - 1];
+    const rel = parts.join('/');
+    if (last.toLowerCase().endsWith('.bak')) return null;
+    if (!ASSET_EXTS.has(extname(last).toLowerCase()) && !VENDOR_FILES.has(rel)) return null;
     return resolve(root, ...parts);
   }
   if (first === 'docs') {
@@ -86,7 +90,9 @@ http.createServer((req, res) => {
     if (!file || (file !== base && !file.startsWith(base + sep))) { res.writeHead(404); res.end('Not found'); return; }
     if (!existsSync(file) && !extname(file)) file += '.html';
     const stat = statSync(file); if (!stat.isFile()) throw new Error('Not a file');
-    res.writeHead(200, { 'Content-Type': types[extname(file).toLowerCase()] || 'application/octet-stream', 'Content-Length': stat.size });
+    const ext = extname(file).toLowerCase();
+    const ctype = ext === '' ? 'text/plain; charset=utf-8' : (types[ext] || 'application/octet-stream');
+    res.writeHead(200, { 'Content-Type': ctype, 'Content-Length': stat.size });
     if (req.method === 'HEAD') res.end(); else createReadStream(file).pipe(res);
   } catch { res.writeHead(404); res.end('Not found'); }
 }).listen(port, '127.0.0.1', () => console.log(`Preview http://127.0.0.1:${port} — site HTML, data root: ${data}, no Range (GeoJSON fallback)`));

@@ -1952,6 +1952,30 @@ class StaticAndCliTests(BaseServerTest):
             "/docs/" + quote("制图标准与边界政策.md"),
         ):
             self.assertEqual(self.get(public_path).status, 200, public_path)
+
+        # Exact public whitelist files behind dotted/extensionless names, the
+        # vendored sql.js licence linked from THIRD_PARTY_NOTICES.md, and the
+        # normal /about -> about.html fallback: GET/HEAD byte and length checks.
+        for path, rel in (
+            ("/LICENSE", "LICENSE"),
+            ("/THIRD_PARTY_NOTICES.md", "THIRD_PARTY_NOTICES.md"),
+            ("/assets/vendor/sqljs/LICENSE", "assets/vendor/sqljs/LICENSE"),
+            ("/about", "about.html"),
+        ):
+            expected = (SITE_ROOT / rel).read_bytes()
+            got = self.get(path)
+            self.assertEqual(got.status, 200, path)
+            self.assertEqual(got.body, expected, path)
+            self.assertEqual(got.headers["content-length"], str(len(expected)), path)
+            head = self.head(path)
+            self.assertEqual(head.status, 200, path)
+            self.assertEqual(head.body, b"", path)
+            self.assertEqual(head.headers["content-length"], str(len(expected)), path)
+            if rel.endswith("LICENSE"):
+                self.assertIn("text/plain", got.headers["content-type"], path)
+        notices = self.get("/THIRD_PARTY_NOTICES.md").body.decode("utf-8")
+        self.assertIn("[assets/vendor/sqljs/LICENSE](assets/vendor/sqljs/LICENSE)", notices)
+
         self.assertEqual(self.get("/nonexistent-page.html").status, 404)
         self.assertEqual(self.get("/assets/js/does-not-exist.js").status, 404)
 
@@ -1962,8 +1986,9 @@ class StaticAndCliTests(BaseServerTest):
             "/scripts/preview_site.mjs", "/deploy/README.md",
             "/open-data/recompute_open_data.py", "/scripts/build_country_coverage.py",
             "/assets/js/map.js.bak", "/assets/js/pmtiles_notes.md",
-            "/docs/SITE_DIAGNOSIS.md", "/docs/FEEDBACK_SETUP.md",
-            "/docs/cartographic_standard_frontend_notes.md",
+            "/assets/vendor/sqljs/LICENSE.bak", "/assets/vendor/sqljs/NOTICE",
+            "/assets/vendor/sqljs/README", "/docs/SITE_DIAGNOSIS.md",
+            "/docs/FEEDBACK_SETUP.md", "/docs/cartographic_standard_frontend_notes.md",
             "/data/secret.txt", "/data/manifest.csv.bak",
         ]
         for path in private_paths:
@@ -1991,6 +2016,66 @@ class StaticAndCliTests(BaseServerTest):
         self.assertEqual(self.get("/data/global/2025/not-a-release.txt").status, 404)
         self.assertEqual(self.get("/open-data/example/sample.parquet").status, 404)
         self.assertEqual(self.get("/data/web/global_adm0_2025.geojson").status, 200)
+
+        # Same GET/HEAD contract for the Node read-only preview (skip only when
+        # Node is not installed in the test environment).
+        node = shutil.which("node")
+        if node:
+            preview = SITE_ROOT / "scripts" / "preview_site.mjs"
+            with socket.socket() as probe_sock:
+                probe_sock.bind(("127.0.0.1", 0))
+                node_port = probe_sock.getsockname()[1]
+            env = os.environ.copy()
+            env["PORT"] = str(node_port)
+            env["GTAMAP_DATA_ROOT"] = str(self.data_root)
+            proc = subprocess.Popen(
+                [node, str(preview)], cwd=str(SITE_ROOT), env=env,
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+            try:
+                deadline = time.time() + 10
+                while True:
+                    try:
+                        if self.raw_call("GET", "/", port=node_port).status == 200:
+                            break
+                    except OSError:
+                        pass
+                    if time.time() > deadline:
+                        self.fail("Node preview did not start")
+                    time.sleep(0.05)
+                for path, rel in (
+                    ("/LICENSE", "LICENSE"),
+                    ("/THIRD_PARTY_NOTICES.md", "THIRD_PARTY_NOTICES.md"),
+                    ("/assets/vendor/sqljs/LICENSE", "assets/vendor/sqljs/LICENSE"),
+                    ("/about", "about.html"),
+                ):
+                    expected = (SITE_ROOT / rel).read_bytes()
+                    got = self.raw_call("GET", path, port=node_port)
+                    self.assertEqual(got.status, 200, "node " + path)
+                    self.assertEqual(got.body, expected, "node " + path)
+                    self.assertEqual(got.headers["content-length"], str(len(expected)), "node " + path)
+                    head = self.raw_call("HEAD", path, port=node_port)
+                    self.assertEqual(head.status, 200, "node " + path)
+                    self.assertEqual(head.body, b"", "node " + path)
+                    self.assertEqual(head.headers["content-length"], str(len(expected)), "node " + path)
+                    if rel.endswith("LICENSE"):
+                        self.assertIn("text/plain", got.headers["content-type"], "node " + path)
+                for path in (
+                    "/community/server.py",
+                    "/assets/vendor/sqljs/LICENSE.bak",
+                    "/assets/vendor/sqljs/README",
+                ):
+                    self.assertEqual(
+                        self.raw_call("GET", path, port=node_port).status, 404,
+                        "node " + path,
+                    )
+            finally:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait(timeout=5)
 
         post_static = self.post("/data/stats.json", {})
         self.assertEqual(post_static.status, 405)

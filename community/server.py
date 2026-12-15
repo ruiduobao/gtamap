@@ -117,6 +117,11 @@ ROOT_PUBLIC_FILES = frozenset({
 ROOT_PUBLIC_MD = frozenset({
     "README.md", "DATA_RIGHTS.md", "THIRD_PARTY_NOTICES.md",
 })
+# Exact vendored licence files linked from THIRD_PARTY_NOTICES.md; no other
+# extensionless asset is public.
+VENDORED_PUBLIC_FILES = frozenset({
+    "assets/vendor/sqljs/LICENSE",
+})
 OPEN_DATA_EXTS = frozenset({".csv", ".json", ".md", ".parquet"})
 ASSET_EXTS = frozenset({
     ".js", ".css", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif",
@@ -2036,12 +2041,12 @@ class Service:
         # Site public files
         if len(parts) == 1:
             name = parts[0]
-            if name.endswith(".html"):
+            if name in ROOT_PUBLIC_FILES or name in ROOT_PUBLIC_MD:
+                candidate = self.site_root / name
+            elif name.endswith(".html"):
                 candidate = self.site_root / name
             elif "." not in name:
                 candidate = self.site_root / (name + ".html")
-            elif name in ROOT_PUBLIC_FILES or name in ROOT_PUBLIC_MD:
-                candidate = self.site_root / name
             else:
                 return None
         elif parts[0] == "open-data":
@@ -2056,7 +2061,10 @@ class Service:
                 return None
             name = parts[-1]
             ext = Path(name).suffix.lower()
-            if ext not in ASSET_EXTS or name.lower().endswith(".bak"):
+            rel = "/".join(parts)
+            if name.lower().endswith(".bak"):
+                return None
+            if ext not in ASSET_EXTS and rel not in VENDORED_PUBLIC_FILES:
                 return None
             candidate = self.site_root.joinpath(*parts)
         elif parts[0] == "docs":
@@ -2630,6 +2638,8 @@ class CommunityHandler(BaseHTTPRequestHandler):
             return
         size = int(stat.st_size)
         ctype = CONTENT_TYPES.get(file_path.suffix.lower())
+        if not ctype and file_path.name == "LICENSE":
+            ctype = "text/plain; charset=utf-8"
         if not ctype:
             ctype = mimetypes.guess_type(str(file_path))[0] or "application/octet-stream"
 
