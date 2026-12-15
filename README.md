@@ -51,12 +51,13 @@ python -I community/server.py --host 127.0.0.1 --port 8765 --data-root ./data --
 
 ### 2. 下载 Web 图层（仅完整发行查询需要）
 
-轻量模式无需执行本节；只在需要地图 Web 图层或完整发行查询时执行。数据目录显式传入（下例 `./data`，可换其他数据根路径），共 16 项（15 个 GeoJSON 加 1 个 `web/events_summary.json`，合计 226,925,264 B）。命令在仓库根目录用 bash/Git Bash 运行（Windows 可存为临时 `.py`）：从 `open-data/v1.1-assets.csv` 取实际 whole-object SHA-256（`sha256_evidence=local_whole_object`）与字节数；已有文件即使大小相同也流式重算 SHA-256，不一致会重新下载。下载与校验按 1 MiB 流式读写，先写目标同目录临时文件，核对 `Content-Length`、字节数和 SHA-256 后 `os.replace` 原子替换；错误/中断不留下半成品或覆盖成坏文件，可重复运行：
+轻量模式无需执行本节；只在需要地图 Web 图层或完整发行查询时执行。数据目录显式传入（下例 `./data`，可换其他数据根路径），共 16 项（15 个 GeoJSON 加 1 个 `web/events_summary.json`，合计 226,925,264 B）。命令在仓库根目录用 bash/Git Bash 运行（Windows 可存为临时 `.py`）：从 `open-data/v1.1-assets.csv` 取实际 whole-object SHA-256（`sha256_evidence=local_whole_object`）与字节数；已有文件即使大小相同也流式重算 SHA-256，不一致会重新下载。下载与校验按 1 MiB 流式读写，先写目标同目录临时文件，核对 `Content-Length`、字节数和 SHA-256 后 `os.replace` 原子替换；错误/中断不留下半成品或覆盖成坏文件，可重复运行。下载器用 `User-Agent` 声明项目名称和版本。已有完整 v1.1 数据的用户可以直接用 `GTAMAP_DATA_ROOT` 或 `--data-root` 指向本地数据根：
 
 ```bash
 python -I - ./data <<'PY'
 import csv, hashlib, os, pathlib, sys, tempfile, urllib.request
 
+AGENT = "GTAmap-v1.1-web-downloader/1.0 (+https://gtamapdata.org/)"
 root = pathlib.Path(sys.argv[1]).resolve()
 with open("open-data/v1.1-assets.csv", encoding="utf-8", newline="") as fh:
     assets = [
@@ -86,7 +87,8 @@ for r in assets:
     tmp = pathlib.Path(tmp_name)
     try:
         h, n = hashlib.sha256(), 0
-        with urllib.request.urlopen(r["canonical_url"], timeout=300) as resp, tmp.open("wb") as out:
+        req = urllib.request.Request(r["canonical_url"], headers={"User-Agent": AGENT})
+        with urllib.request.urlopen(req, timeout=300) as resp, tmp.open("wb") as out:
             cl = resp.headers.get("Content-Length")
             if cl is not None and int(cl) != want_n:
                 raise RuntimeError(f"Content-Length mismatch: {rel}")
