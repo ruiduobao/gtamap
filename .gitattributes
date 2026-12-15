@@ -1,0 +1,45 @@
+# Cross-platform text defaults for source code and documentation.
+* text=auto
+*.py text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Exact checksum-pinned release metadata/originals: never convert line endings.
+data/stats.json -text
+data/index.json -text
+data/manifest.csv -text
+data/country_manifest.csv -text
+data/country_zip_contents.json -text
+data/events_summary.csv -text
+assets/country-coverage.json -text
+open-data/** -text
+
+# Binary and geometry containers.
+*.pmtiles binary
+*.mbtiles binary
+*.zip binary
+*.7z binary
+*.parquet binary
+*.gpkg binary
+*.shp binary
+*.shx binary
+*.dbf binary
+*.tif binary
+*.tiff binary
+*.wasm binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary

@@ -1,0 +1,37 @@
+# Local/runtime files and downloaded research payloads
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+.wrangler/
+.cache/
+tmp/
+temp/
+logs/
+*.log
+*.sqlite3
+*.sqlite3-*
+*.bak
+
+# The repository keeps only lightweight public v1.1 metadata and checksum files.
+# Downloaded web layers, map tiles and country packages stay local.
+data/*
+!data/stats.json
+!data/index.json
+!data/manifest.csv
+!data/country_manifest.csv
+!data/country_zip_contents.json
+!data/events_summary.csv
+
+# Public open-data index/terms files contributed alongside the site.
+!open-data/
+!open-data/**
+
+# Never commit local credentials or environment files.
+.env
+.env.*
+*.key
+*.pem
+credentials*
