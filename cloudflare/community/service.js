@@ -34,7 +34,7 @@ const QUALITIES = new Set(["preview", "full", "community"]);
 const UNIT_COLUMNS = "year, level, unit_id, version, action, name, iso3, source_url, comment, username, user_id, geometry_json, geometry_quality, geometry_sha256, created_at";
 const UNIT_READ_COLUMNS = "year, level, unit_id, version, action, name, iso3, source_url, comment, username, user_id, geometry_quality, (geometry_json IS NOT NULL) AS has_geometry, created_at";
 const REVISION_COLUMNS = "id, year, level, unit_id, version, parent_version, action, name, iso3, source_url, comment, username, user_id, geometry_json, geometry_sha256, geometry_quality, geometry_changed, created_at";
-const RECENT_COLUMNS = "u.year, u.level, u.unit_id, u.version, u.action, u.name, u.iso3, u.username, u.source_url, u.comment, u.geometry_quality, (u.geometry_json IS NOT NULL) AS has_geometry";
+const RECENT_COLUMNS = "u.year, u.level, u.unit_id, u.version, u.action, u.name, u.iso3, u.username, u.source_url, u.comment, u.geometry_quality, (u.geometry_json IS NOT NULL) AS has_geometry, r.created_at AS created_at";
 const LIST_COLUMNS = "year, level, unit_id, version, action, name, iso3, username, comment, geometry_quality, (geometry_json IS NOT NULL) AS has_geometry";
 
 function envFlag(env, names) {

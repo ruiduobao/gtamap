@@ -118,6 +118,10 @@ test("recent returns source_url for the latest revision only; history returns ev
   // /history lists every version with its own source_url and geometry flag.
   const hist = await h.api("GET", `/history?year=2025&level=1&id=${uid}`);
   assert.equal(hist.status, 200, hist.text);
+  const histLatest = hist.json.items.find((x) => x.version === r.version);
+  assert.ok(histLatest, "latest recent item should match its history revision");
+  assert.match(r.created_at, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+  assert.equal(r.created_at, histLatest.created_at);
   assert.deepEqual(hist.json.items.map((x) => x.version), [3, 2, 1]);
   assert.deepEqual(hist.json.items.map((x) => x.source_url), [
     "https://example.org/source/v3",
