@@ -92,6 +92,12 @@ write('llms.txt', `# GTAmap
 - [Source terms index](open-data/v1.1-source-terms.csv): per-source field and licence counts.
 - [Rights-clear US Census subset](open-data/us-census/README.md): 12 verbatim TIGER/Line members with manifest and reuse notes.
 
+## Agent and API
+- [API guide for agents](${site}/api.md): discovery, read routes, versioning, geometry rules, cookie auth, safe write workflow and a runnable Python example.
+- [OpenAPI description](${site}/openapi.json): machine-readable API definition (maintained separately).
+- Public reads (no account): \`GET /api/community/status\`, \`/context\`, \`/units\`, \`/unit\`, \`/history\`, \`/recent\` on the site origin. Start with \`status\` for live availability and the level x year matrix. These anonymous GET routes allow CORS \`*\` and expose their \`Link\` headers for \`/openapi.json\` (service-desc) and \`/api.md\` (service-doc); \`/me\` and POST routes are not CORS-enabled. The public JSON/CSV discovery assets above also allow anonymous CORS \`*\`.
+- Programmatic writes use the same origin: \`POST /api/community/register\` or \`/login\` establishes an HttpOnly session cookie; \`POST /api/community/changes\` requires a same-origin \`Origin\` (or \`Referer\`), the session cookie and an \`expected_version\`; the optional \`Idempotency-Key\` enables safe retries. Use only an isolated demo or local test with a real account supplied from environment variables; never embed credentials. Actual business writes require explicit user authorization. CHN/TWN are always read-only.
+
 ## Documentation and citation
 - [Quick start](${site}/docs/en/getting-started)
 - [Fields and formats](${site}/docs/en/data-format)
@@ -105,7 +111,7 @@ write('llms.txt', `# GTAmap
 ## Data interpretation
 Country time-series files are GeoParquet. Coordinate reference system: EPSG:4326. Global anchor years: 2000, 2010, 2020, 2025. ADM2 web snapshots: 2025. Match units with unit_id, not names alone; record snapshot_year, level and provenance. Country and global source conventions may differ. Confidence is expressed by conf_grade A–D. Event dates with OSM provenance are mapping dates, not automatically legal effective dates.
 
-There is no confirmed GTAmap DOI yet. Use the release v1.1 citation with the project URL. https://zenodo.org/ is only the repository homepage, not a GTAmap dataset record. This static catalog is not a query API. No account is required for public downloads. Bulk files support HTTP Range.
+There is no confirmed GTAmap DOI yet. Use the release v1.1 citation with the project URL. https://zenodo.org/ is only the repository homepage, not a GTAmap dataset record. This static catalog is not the community query API; use /api/community/* (see /api.md and /openapi.json for details). No account is required for public downloads. Bulk files support HTTP Range.
 `);
 const context = { window: {}, document: undefined };
 vm.createContext(context);
@@ -160,6 +166,8 @@ for (const page of pages) {
   document.querySelector('meta[property="og:url"]').content = url;
   document.querySelectorAll('[data-discovery-meta]').forEach(n => n.remove());
   const alternate = document.createElement('link'); alternate.rel = 'alternate'; alternate.type = 'application/ld+json'; alternate.href = 'dataset.json'; alternate.setAttribute('data-discovery-meta',''); document.head.appendChild(alternate);
+  const serviceDesc = document.createElement('link'); serviceDesc.rel = 'service-desc'; serviceDesc.type = 'application/json'; serviceDesc.href = 'openapi.json'; serviceDesc.setAttribute('data-discovery-meta',''); document.head.appendChild(serviceDesc);
+  const serviceDoc = document.createElement('link'); serviceDoc.rel = 'service-doc'; serviceDoc.type = 'text/markdown'; serviceDoc.href = 'api.md'; serviceDoc.setAttribute('data-discovery-meta',''); document.head.appendChild(serviceDoc);
   const metadata = document.createElement('script'); metadata.type = 'application/ld+json'; metadata.setAttribute('data-discovery-meta','');
   metadata.textContent = JSON.stringify(page === 'index' || page === 'download' ? { ...dataset, distribution: dataset.distribution.filter(d => /global_adm[01]_2025|countries\/AFG/.test(d.name)) } : { '@context': 'https://schema.org', '@type': 'WebPage', url, name: document.title, isPartOf: { '@type': 'WebSite', name: 'GTAmap', url: site + '/' }, about: { '@id': site + '/#dataset' } }); document.head.appendChild(metadata);
   if (page === 'docs') {

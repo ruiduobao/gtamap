@@ -1,7 +1,7 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Link: </dataset.json>; rel="describedby"; type="application/ld+json", </llms.txt>; rel="alternate"; type="text/plain"
+  Link: </dataset.json>; rel="describedby"; type="application/ld+json", </llms.txt>; rel="alternate"; type="text/plain", </openapi.json>; rel="service-desc"; type="application/json", </api.md>; rel="service-doc"; type="text/markdown"
 
 /assets/vendor/sqljs/sql-wasm.wasm
   Content-Type: application/wasm
@@ -19,6 +19,69 @@
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/openapi.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/api.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/open-data/v1.1-assets.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/v1.1-country-packages.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/v1.1-release-members.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/v1.1-source-terms.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/data/stats.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/data/index.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/data/manifest.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/data/country_manifest.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/data/country_zip_contents.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/data/events_summary.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/data/all_events.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/data/pmtiles/index.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/data/web/events_summary.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
 
 /citation.bib
   Content-Disposition: attachment; filename="gtamap-v1.1.bib"

@@ -36,6 +36,7 @@
   - `docs/**` 的 72 个 HTML 静态文档与 8 个 Markdown（含 `制图标准与边界政策.md`）；
   - `open-data/` 的公开清单（`v1.1-assets.csv`、`v1.1-country-packages.csv`、`v1.1-release-members.csv`、`v1.1-source-terms.csv` 及 `us-census/README.md`、`MANIFEST.csv`；`open-data/us-census` 的 40 MB 研究数据包不进入 Pages，避免突破 25 MiB 单文件限制）；
   - 根级 `data/` 六个轻量元数据（`stats.json`、`index.json`、`manifest.csv`、`country_manifest.csv`、`country_zip_contents.json`、`events_summary.csv`）。
+  - 根级 API 发现文件 `openapi.json` 与 `api.md` 在存在时纳入静态白名单（旧发行缺失二者仍可通过校验）；`_headers` 为其设置 `application/json` / `text/markdown`、匿名 CORS，并在既有 `Link` 头加入 `rel="service-desc"` / `rel="service-doc"`。
 - `scripts/`、`community/`、`cloudflare/`、`functions/` 在源码树内不进入 `dist/`；SQLite、`.sql`、`.env`、`.key`、`.pem`、`credentials*`、`.bak`、`.map`、日志/临时目录由校验器拒绝。
 - 传入 `-DataSourceRoot` 时只复制正式数据根中已有且必要的小文件：
   - 六个元数据必须与 Git 跟踪副本逐字节一致（校验 SHA-256）；

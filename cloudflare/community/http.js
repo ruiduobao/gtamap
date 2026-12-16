@@ -5,6 +5,11 @@ import { MAX_REQUEST_BYTES, JSON_MAX_DEPTH } from "./constants.js";
 import { ApiError } from "./errors.js";
 
 const DIGITS_RE = /^[0-9]+$/;
+export const SERVICE_DISCOVERY_LINK = '</openapi.json>; rel="service-desc"; type="application/json", </api.md>; rel="service-doc"; type="text/markdown"';
+export const PUBLIC_CORS_HEADERS = Object.freeze({
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Expose-Headers": "Link",
+});
 
 export class QueryParams {
   constructor(searchParams) {
@@ -349,6 +354,7 @@ export function jsonResponse(payload, status = 200, options = {}) {
       headers.set(k, String(v));
     }
   }
+  headers.set("Link", SERVICE_DISCOVERY_LINK);
   const payloadObj = payload === undefined ? {} : payload;
   const text = JSON.stringify(payloadObj);
   if (options.head) {
@@ -358,7 +364,7 @@ export function jsonResponse(payload, status = 200, options = {}) {
   return new Response(text, { status, headers });
 }
 
-export function apiErrorResponse(err, method = "GET") {
+export function apiErrorResponse(err, method = "GET", options = {}) {
   const headers = new Headers();
   headers.set("Content-Type", "application/json; charset=utf-8");
   headers.set("Cache-Control", "no-store");
@@ -370,10 +376,25 @@ export function apiErrorResponse(err, method = "GET") {
       headers.set(k, String(v));
     }
   }
+  if (options.cors) {
+    for (const [k, v] of Object.entries(PUBLIC_CORS_HEADERS)) headers.set(k, v);
+  }
+  headers.set("Link", SERVICE_DISCOVERY_LINK);
   const text = JSON.stringify(err.payload());
   if (method === "HEAD") {
     headers.set("Content-Length", String(new TextEncoder().encode(text).length));
     return new Response(null, { status: err.status, headers });
   }
   return new Response(text, { status: err.status, headers });
+}
+
+export function preflightResponse() {
+  const headers = new Headers();
+  headers.set("Access-Control-Allow-Origin", "*");
+  headers.set("Access-Control-Allow-Methods", "GET");
+  headers.set("Access-Control-Allow-Headers", "Accept, Content-Type");
+  headers.set("Cache-Control", "no-store");
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Vary", "Origin, Access-Control-Request-Method, Access-Control-Request-Headers");
+  return new Response(null, { status: 204, headers });
 }

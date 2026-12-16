@@ -1,0 +1,3458 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "GTAmap Public Data & Community API",
+    "version": "1.1",
+    "description": "Contract for the GTAmap public static v1.1 discovery files and the /api/community shared-boundary overlay API. All read endpoints (status, health, context, units, unit, history, recent) and static discovery files are anonymous; /api/community/me returns {username: string|null} and is not CORS-enabled.\n\nAccounts and writes: POST /api/community/register and /api/community/login require JSON username/password and a same-origin check (Origin or Referer matching this origin, and Sec-Fetch-Site same-origin/none when present); on success (HTTP 200) they return {username} and issue the rdb_community_session cookie (opaque token; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800; Secure on HTTPS). No pre-existing session is required. POST /api/community/logout accepts an optional session, clears the cookie, and returns {}. Only POST /api/community/changes requires an existing session cookie; anonymous writes return 401 auth_required. All POST routes enforce same-origin (else 403 cross_origin_forbidden), never return CORS headers, and reject cross-origin preflight. Changes require year, level, unit_id, expected_version, name, iso3, source_url, comment and optional geometry; unit_id=null with expected_version=0 creates a new unit and requires a complete GeoJSON Polygon/MultiPolygon, while an existing unit_id may omit geometry to retain current geometry. expected_version is an optimistic lock (mismatch 409 version_conflict); optional Idempotency-Key replays the same canonical body and returns 409 idempotency_key_conflict for a different body. Revisions are immutable and v0 is the published baseline.\n\nPublic reads: the seven GET routes status, health, context, units, unit, history and recent return Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: Link without credentials, including public JSON error responses; OPTIONS GET preflight returns 204. /me and all POST routes never receive CORS headers. Unknown scope availability is discovered from status.matrix rather than assumed. All API responses use Cache-Control: no-store, X-Content-Type-Options: nosniff, Referrer-Policy: no-referrer and Link discovery headers; errors are {error, message}. Limits: JSON body 2 MiB; geometry up to 1,500,000 canonical UTF-8 bytes, 5,000 polygons, 20,000 rings and 300,000 positions. Server URL is relative (/) so the same contract applies to production https://gtamapdata.org and preview/local origins; do not treat preview as production."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Relative deployment root: resolves against both the production origin https://gtamapdata.org and official preview/local origins."
+    }
+  ],
+  "tags": [
+    {
+      "name": "Public data discovery",
+      "description": "Read-only static v1.1 dataset metadata, index, stats and asset verification CSV."
+    },
+    {
+      "name": "Community read",
+      "description": "Anonymous public reads of baseline status, context, units, revisions, history and recent edits."
+    },
+    {
+      "name": "Community account",
+      "description": "Same-origin account/session endpoints; session cookie rdb_community_session."
+    },
+    {
+      "name": "Community write",
+      "description": "Authenticated same-origin create/update revisions with optimistic concurrency and idempotency."
+    }
+  ],
+  "paths": {
+    "/catalog.json": {
+      "get": {
+        "tags": [
+          "Public data discovery"
+        ],
+        "operationId": "getCatalogJson",
+        "summary": "GTAmap v1.1 catalog and verification metadata",
+        "description": "Static read-only JSON at the production site root (not a Functions endpoint). Metadata only; links point to public data downloads, not write endpoints. _headers serves application/json; charset=utf-8 with Access-Control-Allow-Origin: * and Cache-Control: public, max-age=300. No authentication; no request input.",
+        "responses": {
+          "200": {
+            "description": "Catalog document.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dataset.json": {
+      "get": {
+        "tags": [
+          "Public data discovery"
+        ],
+        "operationId": "getDatasetJson",
+        "summary": "GTAmap v1.1 schema.org Dataset JSON-LD",
+        "description": "Static read-only JSON-LD dataset metadata at the production site root. _headers serves application/ld+json; charset=utf-8 with Access-Control-Allow-Origin: * and Cache-Control: public, max-age=300. No authentication; no request input.",
+        "responses": {
+          "200": {
+            "description": "Dataset JSON-LD document.",
+            "content": {
+              "application/ld+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DatasetDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/index.json": {
+      "get": {
+        "tags": [
+          "Public data discovery"
+        ],
+        "operationId": "getDataIndexJson",
+        "summary": "Published data file index",
+        "description": "Static read-only data directory index at /data/index.json: generated timestamp and published file paths/sizes (optional sha256). Public asset; no authentication; no write API.",
+        "responses": {
+          "200": {
+            "description": "Data index document.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataIndexDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/stats.json": {
+      "get": {
+        "tags": [
+          "Public data discovery"
+        ],
+        "operationId": "getDataStatsJson",
+        "summary": "Published dataset summary statistics",
+        "description": "Static read-only summary statistics at /data/stats.json (country counts, anchor years, ADM counts, grade distribution, map file names). Public asset; no authentication; no write API.",
+        "responses": {
+          "200": {
+            "description": "Dataset statistics document.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataStatsDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/open-data/v1.1-assets.csv": {
+      "get": {
+        "tags": [
+          "Public data discovery"
+        ],
+        "operationId": "getV11AssetsCsv",
+        "summary": "GTAmap v1.1 published assets verification CSV",
+        "description": "Static read-only CSV at /open-data/v1.1-assets.csv. Columns in order: asset_id, category, release_path, canonical_url, media_type, level, year, continent, bytes, bytes_evidence, http_status, head_content_length, sha256, sha256_evidence, manifest_bytes, manifest_sha256, availability, verification_status, placeholder_status, in_catalog_json, in_dataset_json, in_index_json, license_notice_url, notes. Public asset; no authentication; no write API.",
+        "responses": {
+          "200": {
+            "description": "CSV table.",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/community/status": {
+      "get": {
+        "tags": [
+          "Community read"
+        ],
+        "operationId": "getCommunityStatus",
+        "summary": "Baseline availability, anchor years/levels, freeze state and storage health",
+        "description": "Anonymous public read. Always HTTP 200 when the function can respond; available=false + unavailable_reason explains baseline unavailability or D1 outage. Responses carry Access-Control-Allow-Origin: * (no credentials) and discovery Link headers; OPTIONS GET preflight is 204. Public JSON success and error responses on this route include Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: Link (no credentials).",
+        "responses": {
+          "200": {
+            "description": "Status payload; inspect available, baseline_available, community.storage_available, frozen and matrix.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityStatus"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "405": {
+            "description": "405 method_not_allowed. The route exists but the HTTP method is not allowed; Allow header is GET, POST, or GET, POST depending on route. HEAD on any API endpoint returns 405; OPTIONS returns 204 only for public-read GET CORS preflight (status/health/context/units/unit/history/recent), otherwise 405. Body is ErrorResponse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/community/health": {
+      "get": {
+        "tags": [
+          "Community read"
+        ],
+        "operationId": "getCommunityHealth",
+        "summary": "Lightweight readiness health for baseline and D1 storage",
+        "description": "Anonymous public read. Returns 200 when both baseline availability and D1 schema are healthy, otherwise 503 with ok=false; the JSON body shape is the same. Public CORS (* without credentials) on both 200 and 503; OPTIONS GET preflight is 204. Errors after route matching may carry a CORS header only for this public read route. Public JSON success and error responses on this route include Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: Link (no credentials).",
+        "responses": {
+          "200": {
+            "description": "Healthy: ok=true.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "503": {
+            "description": "Degraded: ok=false; baseline.error and/or storage.error reports baseline_unavailable/baseline_error or storage_unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "405": {
+            "description": "405 method_not_allowed. The route exists but the HTTP method is not allowed; Allow header is GET, POST, or GET, POST depending on route. HEAD on any API endpoint returns 405; OPTIONS returns 204 only for public-read GET CORS preflight (status/health/context/units/unit/history/recent), otherwise 405. Body is ErrorResponse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/community/context": {
+      "get": {
+        "tags": [
+          "Community read"
+        ],
+        "operationId": "getCommunityContext",
+        "summary": "Simplified global ADM0 context outline for a year",
+        "description": "Anonymous public read (CORS *). Reads baseline context only; does not require D1. level is implicitly 0. Errors: 400 invalid_year/invalid_query/level_unavailable; 503 baseline_unavailable/baseline_error. Public JSON success and error responses on this route include Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: Link (no credentials).",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/YearRequired"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Context FeatureCollection (simplified ADM0 outlines).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeoJsonFeatureCollection"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "400": {
+            "description": "400 invalid_year, invalid_query, or level_unavailable; ErrorResponse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "405": {
+            "description": "405 method_not_allowed. The route exists but the HTTP method is not allowed; Allow header is GET, POST, or GET, POST depending on route. HEAD on any API endpoint returns 405; OPTIONS returns 204 only for public-read GET CORS preflight (status/health/context/units/unit/history/recent), otherwise 405. Body is ErrorResponse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "503": {
+            "description": "503 baseline_unavailable or baseline_error when baseline assets cannot be read.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/community/units": {
+      "get": {
+        "tags": [
+          "Community read"
+        ],
+        "operationId": "listCommunityUnits",
+        "summary": "Search/list merged baseline units and community overlays for a scope",
+        "description": "Anonymous public read (CORS *). Query q is matched with Unicode/case/accent folding by the baseline adapter; service preserves baseline hits and matches effective community names (renamed overlays and community-created units). Results are merged with community D1 overlay rows for the exact (year,level) scope; no geometry is read. Errors: 400 invalid_year/invalid_level/invalid_query/invalid_limit/level_unavailable; 503 baseline_unavailable/baseline_error/storage_unavailable. Public JSON success and error responses on this route include Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: Link (no credentials).",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/YearRequired"
+          },
+          {
+            "$ref": "#/components/parameters/LevelRequired"
+          },
+          {
+            "$ref": "#/components/parameters/QueryOptional"
+          },
+          {
+            "$ref": "#/components/parameters/UnitLimit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Merged unit summaries.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitsResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "400": {
+            "description": "400 invalid_year, invalid_level, invalid_query, invalid_limit, or level_unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "405": {
+            "description": "405 method_not_allowed. The route exists but the HTTP method is not allowed; Allow header is GET, POST, or GET, POST depending on route. HEAD on any API endpoint returns 405; OPTIONS returns 204 only for public-read GET CORS preflight (status/health/context/units/unit/history/recent), otherwise 405. Body is ErrorResponse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "503": {
+            "description": "503 baseline_unavailable, baseline_error, or storage_unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/community/unit": {
+      "get": {
+        "tags": [
+          "Community read"
+        ],
+        "operationId": "getCommunityUnit",
+        "summary": "Read a unit at current version or an immutable revision (including v0)",
+        "description": "Anonymous public read (CORS *). Omit version for current version; version=0 reads official baseline v0 if the id exists in baseline (otherwise 404 version_not_found). Feature properties carry canonical identity/quality and revision provenance; has_baseline=true iff the id exists in the published baseline even when geometry is community-replaced or an old revision is requested. Baseline asset read failure returns 503 instead of false identity. History reads at most one geometry-bearing revision for the requested version. Errors: 400 invalid_year/invalid_level/invalid_query/invalid_unit_id/invalid_version/level_unavailable; 404 unit_not_found/version_not_found; 409 ambiguous_unit_id; 500 revision_corrupt; 503 baseline_unavailable/baseline_error/baseline_geometry_missing/storage_unavailable. Public JSON success and error responses on this route include Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: Link (no credentials).",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/YearRequired"
+          },
+          {
+            "$ref": "#/components/parameters/LevelRequired"
+          },
+          {
+            "$ref": "#/components/parameters/UnitIdRequired"
+          },
+          {
+            "$ref": "#/components/parameters/VersionOptional"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Unit/version payload.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "400": {
+            "description": "400 invalid_year, invalid_level, invalid_query, invalid_unit_id, invalid_version, or level_unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "404": {
+            "description": "404 unit_not_found or version_not_found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "409": {
+            "description": "409 ambiguous_unit_id: baseline id maps to multiple features.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AmbiguousUnitIdError"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "405": {
+            "description": "405 method_not_allowed. The route exists but the HTTP method is not allowed; Allow header is GET, POST, or GET, POST depending on route. HEAD on any API endpoint returns 405; OPTIONS returns 204 only for public-read GET CORS preflight (status/health/context/units/unit/history/recent), otherwise 405. Body is ErrorResponse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "500": {
+            "description": "500 revision_corrupt (stored geometry unreadable) or internal_error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "503": {
+            "description": "503 baseline_unavailable, baseline_error, baseline_geometry_missing, or storage_unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/community/history": {
+      "get": {
+        "tags": [
+          "Community read"
+        ],
+        "operationId": "getCommunityHistory",
+        "summary": "Immutable revision history for one unit (newest first)",
+        "description": "Anonymous public read (CORS *). Returns one metadata item per revision, newest first, each with its own source_url, username, action and geometry_changed/quality metadata; geometry payloads are omitted. All versions remain visible to any reader. Errors: 400 invalid_year/invalid_level/invalid_query/invalid_unit_id/level_unavailable; 404 unit_not_found; 409 ambiguous_unit_id; 503 baseline_unavailable/baseline_error/storage_unavailable. Public JSON success and error responses on this route include Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: Link (no credentials).",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/YearRequired"
+          },
+          {
+            "$ref": "#/components/parameters/LevelRequired"
+          },
+          {
+            "$ref": "#/components/parameters/UnitIdRequired"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Revision metadata list, newest first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "400": {
+            "description": "400 invalid_year, invalid_level, invalid_query, invalid_unit_id, or level_unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "404": {
+            "description": "404 unit_not_found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "409": {
+            "description": "409 ambiguous_unit_id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AmbiguousUnitIdError"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "405": {
+            "description": "405 method_not_allowed. The route exists but the HTTP method is not allowed; Allow header is GET, POST, or GET, POST depending on route. HEAD on any API endpoint returns 405; OPTIONS returns 204 only for public-read GET CORS preflight (status/health/context/units/unit/history/recent), otherwise 405. Body is ErrorResponse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "503": {
+            "description": "503 baseline_unavailable, baseline_error, or storage_unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/community/recent": {
+      "get": {
+        "tags": [
+          "Community read"
+        ],
+        "operationId": "getCommunityRecent",
+        "summary": "Latest revision per unit (recent edits), with source_url",
+        "description": "Anonymous public read (CORS *). Contract is one latest revision per unit (joins units latest version to that revision); older revisions are available from /history. Includes source_url/comment/username/action/quality for provenance. year/level filters are optional; if both are supplied scope availability is enforced. Errors: 400 invalid_year/invalid_level/invalid_limit/level_unavailable; 503 storage_unavailable. Public JSON success and error responses on this route include Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: Link (no credentials).",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RecentYearOptional"
+          },
+          {
+            "$ref": "#/components/parameters/RecentLevelOptional"
+          },
+          {
+            "$ref": "#/components/parameters/RecentLimit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Recent latest-revision rows.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecentResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "400": {
+            "description": "400 invalid_year, invalid_level, invalid_limit, or level_unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "405": {
+            "description": "405 method_not_allowed. The route exists but the HTTP method is not allowed; Allow header is GET, POST, or GET, POST depending on route. HEAD on any API endpoint returns 405; OPTIONS returns 204 only for public-read GET CORS preflight (status/health/context/units/unit/history/recent), otherwise 405. Body is ErrorResponse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          },
+          "503": {
+            "description": "503 storage_unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/PublicCorsAllowOrigin"
+              },
+              "Access-Control-Expose-Headers": {
+                "$ref": "#/components/headers/PublicCorsExposeHeaders"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/community/me": {
+      "get": {
+        "tags": [
+          "Community account"
+        ],
+        "operationId": "getCommunityMe",
+        "summary": "Current session username (or null)",
+        "description": "Optional session cookie. Always 200 with username=null when cookie is absent/invalid/expired, or username=string when valid. Not CORS-enabled (never returns Access-Control-Allow-Origin); same-origin reading only. 503 storage_unavailable if a session cookie is presented but D1 is unavailable.",
+        "security": [
+          {},
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current session username or null.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponse"
+                }
+              }
+            }
+          },
+          "405": {
+            "$ref": "#/components/responses/MethodNotAllowed"
+          },
+          "503": {
+            "description": "503 storage_unavailable when a cookie is present but storage cannot be read.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/community/register": {
+      "post": {
+        "tags": [
+          "Community account"
+        ],
+        "operationId": "registerCommunityAccount",
+        "summary": "Create a new account and issue a same-origin session cookie",
+        "description": "Anonymous registration, but a same-origin write: origin/referer must match this origin and Sec-Fetch-Site (if present) must be same-origin/none; no CORS headers are returned and cross-origin preflight is rejected 403. Creates an account and session atomically; returns username and Set-Cookie: rdb_community_session=<opaque token>; Path=/; HttpOnly; SameSite=Lax; Max-Age=604800; Secure on HTTPS. No credentials in this document; user-supplied credentials only. Errors: 400 invalid_json/missing_field/unknown_field/invalid_username/invalid_password/invalid_request; 403 cross_origin_forbidden/invalid_host; 409 username_taken (case-insensitive uniqueness); 413 payload_too_large; 415 unsupported_media_type; 503 storage_unavailable; 500 internal_error.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CredentialsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Account created; response username plus Set-Cookie session token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsernameResponse"
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "$ref": "#/components/headers/SetSessionCookie"
+              }
+            }
+          },
+          "400": {
+            "description": "400 invalid_json, missing_field, unknown_field, invalid_username, invalid_password, invalid_request, or invalid_host.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403 cross_origin_forbidden (same-origin write required) or invalid_host.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "405": {
+            "$ref": "#/components/responses/MethodNotAllowed"
+          },
+          "409": {
+            "description": "409 username_taken (case-insensitive).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "500": {
+            "description": "500 internal_error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "503 storage_unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/community/login": {
+      "post": {
+        "tags": [
+          "Community account"
+        ],
+        "operationId": "loginCommunityAccount",
+        "summary": "Verify credentials and issue a same-origin session cookie",
+        "description": "Same-origin write (Origin/Referer must match current origin; Sec-Fetch-Site same-origin/none; no CORS on this route). Invalid username and wrong password both return the same 401 invalid_credentials shape. Successful login returns username and Set-Cookie with the same attributes as register; multiple sessions are independent; logout revokes only the presented session. Errors: 400 invalid_json/missing_field/unknown_field/invalid_username/invalid_password/invalid_request; 401 invalid_credentials; 403 cross_origin_forbidden/invalid_host; 413 payload_too_large; 415 unsupported_media_type; 503 storage_unavailable.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CredentialsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authenticated; response username plus Set-Cookie session token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsernameResponse"
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "$ref": "#/components/headers/SetSessionCookie"
+              }
+            }
+          },
+          "400": {
+            "description": "400 invalid_json, missing_field, unknown_field, invalid_username, invalid_password, or invalid_request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401 invalid_credentials (unknown username or wrong password; identical payload).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403 cross_origin_forbidden or invalid_host.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "405": {
+            "$ref": "#/components/responses/MethodNotAllowed"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "503": {
+            "description": "503 storage_unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/community/logout": {
+      "post": {
+        "tags": [
+          "Community account"
+        ],
+        "operationId": "logoutCommunityAccount",
+        "summary": "Revoke the presented session (idempotent) and clear the cookie",
+        "description": "Same-origin write; optional session cookie. Deletes only the presented session token and always returns {} with Set-Cookie clearing rdb_community_session (Max-Age=0). Idempotent: missing/invalid/expired cookie still returns 200. Request body is optional empty JSON object {} (Content-Type application/json); unknown fields 400 unknown_field. No CORS; cross-origin 403. Errors: 400 invalid_json/unknown_field; 403 cross_origin_forbidden/invalid_host; 413 payload_too_large; 415 unsupported_media_type; 503 storage_unavailable.",
+        "security": [
+          {},
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LogoutRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Empty object; cookie cleared.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogoutResponse"
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "$ref": "#/components/headers/SetClearedSessionCookie"
+              }
+            }
+          },
+          "400": {
+            "description": "400 invalid_json, unknown_field, or invalid_request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403 cross_origin_forbidden or invalid_host.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "405": {
+            "$ref": "#/components/responses/MethodNotAllowed"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "503": {
+            "description": "503 storage_unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/community/changes": {
+      "post": {
+        "tags": [
+          "Community write"
+        ],
+        "operationId": "submitCommunityChange",
+        "summary": "Create or update a community unit revision with optimistic concurrency and idempotency",
+        "description": "Authenticated, same-origin WRITE. Requires a valid session cookie (rdb_community_session) obtained from register/login; anonymous writes are rejected 401 auth_required. Origin (or Referer) must equal this origin; if Sec-Fetch-Site is present it must be same-origin or none; otherwise 403 cross_origin_forbidden. No CORS headers; cross-origin preflight is rejected. Content-Type must be application/json; strict JSON object (duplicate keys/NaN/Infinity rejected), max 2 MiB. Attribution comes only from the session; unknown fields including username are rejected. Optimistic concurrency: expected_version must match current server version or 409 version_conflict (payload documented); concurrent commits are serialized by an atomic D1 batch with revision unique keys and parent-version guards, so exactly one writer wins and none lose updates. Idempotency-Key header optional (see parameter): same key + same canonical body replays stored {unit_id,version} without another revision; same key + different body 409 idempotency_key_conflict. Writes create immutable revisions (v0 baseline is never modified; history is append-only). Metadata-only update omits geometry and retains current geometry/quality; including geometry replaces the full shape with quality=community and only Polygon/MultiPolygon are valid. Protected targets: CHN/TWN (and operator extras) 403 frozen_jurisdiction; protected non-polygonal baseline geometry 403 protected_geometry; global freeze 403 service_frozen; operator frozen unit 403 frozen_unit; ambiguous baseline id 409 ambiguous_unit_id; missing target 404 unit_not_found; validation errors 400 (invalid_year, invalid_level, invalid_unit_id, invalid_expected_version, invalid_name, invalid_iso3, invalid_source_url, invalid_comment, invalid_geometry, geometry_required, geometry_too_large, missing_field, unknown_field, invalid_json, invalid_idempotency_key). Response 200 {unit_id,version}. Errors also: 413 payload_too_large; 415 unsupported_media_type; 500 internal_error/idempotency_corrupt/unit_id_generation_failed; 503 storage_unavailable/baseline_unavailable/baseline_error/baseline_geometry_missing.",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKeyHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Revision written or idempotent replay returned; unit_id and new immutable version.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400 validation errors: missing_field, unknown_field, invalid_year, invalid_level, invalid_unit_id, invalid_expected_version, invalid_name, invalid_iso3, invalid_source_url, invalid_comment, invalid_geometry, geometry_required, geometry_too_large, invalid_json, invalid_idempotency_key, invalid_request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401 auth_required: no valid session cookie (anonymous cannot write).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403 cross_origin_forbidden, frozen_jurisdiction (CHN/TWN/extra protected ISO3), protected_geometry, frozen_unit, service_frozen, or invalid_host.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404 unit_not_found for an update of a missing baseline/community id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "409 version_conflict, idempotency_key_conflict, ambiguous_unit_id, or unit_id_conflict. See VersionConflictError for exact version_conflict fields. No partial write occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeConflictError"
+                }
+              }
+            }
+          },
+          "405": {
+            "$ref": "#/components/responses/MethodNotAllowed"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "500": {
+            "description": "500 internal_error, idempotency_corrupt, or unit_id_generation_failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "503 storage_unavailable, baseline_unavailable, baseline_error, or baseline_geometry_missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "description": "Public error envelope used by all /api/community endpoints: {\"error\":\"<code>\",\"message\":\"<human text>\", ...extra fields for some errors such as 409 version_conflict}. Error codes are stable identifiers; message text is informational.",
+        "required": [
+          "error",
+          "message"
+        ],
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Stable machine-readable error code."
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable explanation; do not parse."
+          }
+        },
+        "additionalProperties": true
+      },
+      "VersionConflictError": {
+        "type": "object",
+        "description": "409 version_conflict: expected_version did not match the current version. No change was written. Reload GET /api/community/unit and retry with the latest version. Concurrent writes use optimistic locking in one atomic D1 batch; exactly one writer can advance a version.",
+        "required": [
+          "error",
+          "message",
+          "unit_id",
+          "year",
+          "level",
+          "expected_version",
+          "current_version",
+          "current"
+        ],
+        "properties": {
+          "error": {
+            "const": "version_conflict"
+          },
+          "message": {
+            "type": "string"
+          },
+          "unit_id": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer"
+          },
+          "level": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "current_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "current": {
+            "type": "object",
+            "description": "Summary of the current server state that caused the conflict.",
+            "required": [
+              "version",
+              "name",
+              "iso3",
+              "username",
+              "source_url",
+              "comment",
+              "created_at"
+            ],
+            "properties": {
+              "version": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "iso3": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "username": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "source_url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "comment": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "created_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "IdempotencyKeyConflictError": {
+        "type": "object",
+        "description": "409 idempotency_key_conflict: the same Idempotency-Key was already used by this authenticated user with a different request payload. No change was written.",
+        "required": [
+          "error",
+          "message"
+        ],
+        "properties": {
+          "error": {
+            "const": "idempotency_key_conflict"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "AmbiguousUnitIdError": {
+        "type": "object",
+        "description": "409 ambiguous_unit_id: this unit_id resolves to multiple features in the published baseline and cannot be read or edited as a single unit.",
+        "required": [
+          "error",
+          "message"
+        ],
+        "properties": {
+          "error": {
+            "const": "ambiguous_unit_id"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "UnitIdConflictError": {
+        "type": "object",
+        "description": "409 unit_id_conflict: a generated community unit_id collided during creation; retry the request.",
+        "required": [
+          "error",
+          "message"
+        ],
+        "properties": {
+          "error": {
+            "const": "unit_id_conflict"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "ChangeConflictError": {
+        "description": "409 conflict variants for POST /api/community/changes: version_conflict (optimistic lock), idempotency_key_conflict (key reused with a different payload), ambiguous_unit_id (official baseline id is ambiguous), or unit_id_conflict (rare generated-id collision).",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/VersionConflictError"
+          },
+          {
+            "$ref": "#/components/schemas/IdempotencyKeyConflictError"
+          },
+          {
+            "$ref": "#/components/schemas/AmbiguousUnitIdError"
+          },
+          {
+            "$ref": "#/components/schemas/UnitIdConflictError"
+          }
+        ]
+      },
+      "HealthResponse": {
+        "type": "object",
+        "description": "Storage/API health independent of the baseline UI. HTTP 200 when ok=true; HTTP 503 with the same body shape when baseline or D1 storage is unavailable.",
+        "required": [
+          "ok",
+          "time",
+          "baseline",
+          "storage",
+          "schema_version"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "time": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+            "description": "UTC timestamp with second precision."
+          },
+          "baseline": {
+            "type": "object",
+            "required": [
+              "available",
+              "error"
+            ],
+            "properties": {
+              "available": {
+                "type": "boolean"
+              },
+              "error": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Error code when unavailable (for example baseline_unavailable), otherwise null."
+              }
+            },
+            "additionalProperties": false
+          },
+          "storage": {
+            "type": "object",
+            "required": [
+              "binding",
+              "available",
+              "error"
+            ],
+            "properties": {
+              "binding": {
+                "const": "COMMUNITY_DB"
+              },
+              "available": {
+                "type": "boolean"
+              },
+              "error": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "storage_unavailable or null."
+              }
+            },
+            "additionalProperties": false
+          },
+          "schema_version": {
+            "const": "1"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AvailabilityCell": {
+        "type": "object",
+        "description": "One level/year availability cell from the published baseline. Unpublished combinations have available=false and a reason.",
+        "required": [
+          "available"
+        ],
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "complete": {
+            "type": "boolean"
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expected_files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "split_by_continent": {
+            "type": "boolean"
+          },
+          "missing_parts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "missing_files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "region": {
+                  "type": "string"
+                },
+                "present": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "AvailabilityMatrix": {
+        "type": "object",
+        "description": "Nested availability map: level key ('0','1','2' as JSON object keys) -> year key ('2000'...'2025') -> AvailabilityCell (or boolean in adapters). Service sanitises local filesystem paths from public metadata.",
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AvailabilityCell"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          }
+        }
+      },
+      "CommunityStatus": {
+        "type": "object",
+        "description": "Public read-only status snapshot. Anonymous; CORS '*' (without credentials) is returned for this route. available = baseline_available && community.storage_available; when D1 is down status still returns HTTP 200 with available=false and an explicit unavailable_reason.",
+        "required": [
+          "available",
+          "baseline_available",
+          "years",
+          "levels",
+          "view",
+          "matrix",
+          "frozen",
+          "community"
+        ],
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "baseline_available": {
+            "type": "boolean"
+          },
+          "years": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 1
+          },
+          "levels": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            },
+            "minItems": 1
+          },
+          "view": {
+            "const": "CN_standard"
+          },
+          "matrix": {
+            "$ref": "#/components/schemas/AvailabilityMatrix"
+          },
+          "frozen": {
+            "type": "boolean",
+            "description": "True when writes are globally frozen (meta or environment flag)."
+          },
+          "unavailable_reason": {
+            "type": "string",
+            "description": "Present when baseline or community storage is unavailable."
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "generated": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "geometry_quality": {
+            "type": "string",
+            "enum": [
+              "preview",
+              "full",
+              "community",
+              "unavailable"
+            ]
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "community": {
+            "type": "object",
+            "required": [
+              "storage",
+              "binding",
+              "storage_available",
+              "writable"
+            ],
+            "properties": {
+              "storage": {
+                "const": "d1"
+              },
+              "binding": {
+                "const": "COMMUNITY_DB"
+              },
+              "storage_available": {
+                "type": "boolean"
+              },
+              "writable": {
+                "type": "boolean",
+                "description": "True only when baseline and storage are available and the service is not frozen."
+              }
+            },
+            "additionalProperties": false
+          },
+          "storage_error": {
+            "const": "storage_unavailable",
+            "description": "Present when D1 storage is unavailable."
+          }
+        },
+        "additionalProperties": true
+      },
+      "GeoJsonGeometry": {
+        "type": "object",
+        "description": "GeoJSON geometry object. Published baseline features may use any GeoJSON geometry type (for example Polygon, MultiPolygon, GeometryCollection, Point, LineString); community edits and replacements accept only Polygon or MultiPolygon.",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "Point",
+              "MultiPoint",
+              "LineString",
+              "MultiLineString",
+              "Polygon",
+              "MultiPolygon",
+              "GeometryCollection"
+            ]
+          },
+          "coordinates": {
+            "type": "array",
+            "description": "Geometry coordinates; shape depends on type."
+          },
+          "geometries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GeoJsonGeometry"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "GeoJsonFeature": {
+        "type": "object",
+        "required": [
+          "type",
+          "properties",
+          "geometry"
+        ],
+        "properties": {
+          "type": {
+            "const": "Feature"
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "geometry": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GeoJsonGeometry"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "bbox": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4
+          }
+        },
+        "additionalProperties": true
+      },
+      "GeoJsonFeatureCollection": {
+        "type": "object",
+        "description": "GeoJSON FeatureCollection returned by GET /api/community/context: simplified global ADM0 context outline(s) for the requested year; features carry unit_id/name/iso3/level/snapshot_year/geometry_quality in properties.",
+        "required": [
+          "type",
+          "features"
+        ],
+        "properties": {
+          "type": {
+            "const": "FeatureCollection"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GeoJsonFeature"
+            }
+          },
+          "bbox": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4
+          }
+        },
+        "additionalProperties": true
+      },
+      "UnitFeatureProperties": {
+        "type": "object",
+        "description": "Feature properties. Always includes the canonical identity/quality fields. Baseline-derived shape attributes (area_*, conf_*, src_*, geometry_* such as geometry_simplified/geometry_simplification) are stripped when geometry_quality='community'; v0 and baseline-quality metadata revisions retain baseline properties. Revision provenance fields (source_url, comment, username, community_version, updated_at) are added for revision-target responses.",
+        "required": [
+          "unit_id",
+          "name",
+          "iso3",
+          "snapshot_year",
+          "level",
+          "geometry_quality",
+          "geometry_source"
+        ],
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "iso3": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "snapshot_year": {
+            "type": "integer"
+          },
+          "level": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "geometry_quality": {
+            "type": "string",
+            "enum": [
+              "preview",
+              "full",
+              "community"
+            ]
+          },
+          "geometry_source": {
+            "type": "string",
+            "enum": [
+              "baseline",
+              "community"
+            ]
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "community_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "updated_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+          }
+        },
+        "additionalProperties": true
+      },
+      "UnitFeature": {
+        "type": "object",
+        "required": [
+          "type",
+          "properties",
+          "geometry"
+        ],
+        "properties": {
+          "type": {
+            "const": "Feature"
+          },
+          "properties": {
+            "$ref": "#/components/schemas/UnitFeatureProperties"
+          },
+          "geometry": {
+            "$ref": "#/components/schemas/GeoJsonGeometry"
+          },
+          "id": {
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "bbox": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4
+          }
+        },
+        "additionalProperties": true
+      },
+      "UnitSummary": {
+        "type": "object",
+        "description": "One merged baseline/community unit row in a /units list. If baseline search returned the same id twice it is marked ambiguous=true and editable=false. origin='community' means a community overlay row exists/created; version is 0 for untouched baseline records.",
+        "required": [
+          "unit_id",
+          "name",
+          "iso3",
+          "version",
+          "snapshot_year",
+          "level",
+          "geometry_quality",
+          "origin",
+          "editable"
+        ],
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "iso3": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "snapshot_year": {
+            "type": "integer"
+          },
+          "level": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "geometry_quality": {
+            "type": "string",
+            "enum": [
+              "preview",
+              "full",
+              "community"
+            ]
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "baseline",
+              "community"
+            ]
+          },
+          "editable": {
+            "type": "boolean"
+          },
+          "editable_reason": {
+            "type": "string",
+            "enum": [
+              "service_frozen",
+              "frozen_jurisdiction",
+              "frozen_unit",
+              "ambiguous_unit_id",
+              "protected_geometry",
+              "not_editable"
+            ]
+          },
+          "ambiguous": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      },
+      "UnitsResponse": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UnitSummary"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "UnitResponse": {
+        "type": "object",
+        "description": "Full unit/version read including geometry and provenance. Anonymous; public CORS. has_baseline=true iff the current (year,level,unit_id) exists in the published baseline (even when community geometry is stored or an older revision is requested); pure community-created ids are false. A baseline asset read failure returns 503 rather than fabricating false identity.",
+        "required": [
+          "feature",
+          "version",
+          "current_version",
+          "is_latest",
+          "geometry_quality",
+          "geometry_source",
+          "editable",
+          "editable_reason",
+          "frozen",
+          "has_baseline",
+          "unit_id",
+          "year",
+          "level",
+          "username",
+          "source_url",
+          "comment",
+          "created_at"
+        ],
+        "properties": {
+          "feature": {
+            "$ref": "#/components/schemas/UnitFeature"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "current_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "is_latest": {
+            "type": "boolean"
+          },
+          "geometry_quality": {
+            "type": "string",
+            "enum": [
+              "preview",
+              "full",
+              "community"
+            ]
+          },
+          "geometry_source": {
+            "type": "string",
+            "enum": [
+              "baseline",
+              "community"
+            ]
+          },
+          "editable": {
+            "type": "boolean"
+          },
+          "editable_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "service_frozen",
+              "frozen_jurisdiction",
+              "frozen_unit",
+              "ambiguous_unit_id",
+              "protected_geometry",
+              "not_editable"
+            ]
+          },
+          "frozen": {
+            "type": "boolean"
+          },
+          "has_baseline": {
+            "type": "boolean"
+          },
+          "unit_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$"
+          },
+          "year": {
+            "type": "integer"
+          },
+          "level": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "comment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+          }
+        },
+        "additionalProperties": true
+      },
+      "HistoryChangePair": {
+        "type": "object",
+        "required": [
+          "before",
+          "after"
+        ],
+        "properties": {
+          "before": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "after": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HistoryGeometryChange": {
+        "type": "object",
+        "required": [
+          "changed",
+          "before_quality",
+          "after_quality"
+        ],
+        "properties": {
+          "changed": {
+            "const": true
+          },
+          "before_quality": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "preview",
+              "full",
+              "community"
+            ]
+          },
+          "after_quality": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "preview",
+              "full",
+              "community"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "HistoryItem": {
+        "type": "object",
+        "description": "One immutable revision snapshot metadata item (newest first in /history). Geometry payloads and hashes are not inlined as geometry; geometry_sha256 is present only when that revision changed geometry.",
+        "required": [
+          "version",
+          "parent_version",
+          "username",
+          "name",
+          "iso3",
+          "source_url",
+          "comment",
+          "created_at",
+          "action",
+          "geometry_changed",
+          "geometry_quality",
+          "geometry_sha256",
+          "changes"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "parent_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "username": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "iso3": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "create",
+              "update"
+            ]
+          },
+          "geometry_changed": {
+            "type": "boolean"
+          },
+          "geometry_quality": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "preview",
+              "full",
+              "community"
+            ]
+          },
+          "geometry_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "changes": {
+            "type": "object",
+            "description": "Only changed aspects are present. geometry is present only when geometry_changed=true.",
+            "properties": {
+              "name": {
+                "$ref": "#/components/schemas/HistoryChangePair"
+              },
+              "iso3": {
+                "$ref": "#/components/schemas/HistoryChangePair"
+              },
+              "geometry": {
+                "$ref": "#/components/schemas/HistoryGeometryChange"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": true
+      },
+      "HistoryResponse": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HistoryItem"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecentItem": {
+        "type": "object",
+        "description": "One row per unit at its latest version (the contract joins units version to the matching revision); older revisions are only in /history. Includes source_url and comment so clients can display provenance without another request.",
+        "required": [
+          "unit_id",
+          "year",
+          "level",
+          "name",
+          "iso3",
+          "version",
+          "username",
+          "created_at",
+          "action",
+          "source_url",
+          "geometry_quality",
+          "comment",
+          "editable"
+        ],
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$"
+          },
+          "year": {
+            "type": "integer"
+          },
+          "level": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "iso3": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "username": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "create",
+              "update"
+            ]
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "geometry_quality": {
+            "type": "string",
+            "enum": [
+              "preview",
+              "full",
+              "community"
+            ]
+          },
+          "comment": {
+            "type": "string"
+          },
+          "editable": {
+            "type": "boolean"
+          },
+          "editable_reason": {
+            "type": "string",
+            "enum": [
+              "service_frozen",
+              "frozen_jurisdiction",
+              "frozen_unit",
+              "ambiguous_unit_id",
+              "protected_geometry",
+              "not_editable"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "RecentResponse": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecentItem"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "MeResponse": {
+        "type": "object",
+        "description": "Current session identity. Anonymous or invalid/expired/missing cookie returns username=null with HTTP 200. This endpoint is not CORS-enabled and never sets a cookie.",
+        "required": [
+          "username"
+        ],
+        "properties": {
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "CredentialsRequest": {
+        "type": "object",
+        "description": "Account credentials for registration/login. No credentials are embedded in this document; use an account you are authorized to create/use. Fields are strict (unknown keys rejected). Password is hashed with PBKDF2-HMAC-SHA256 (100,000 iterations, random 16-byte salt) in Web Crypto; the server stores only the hash; session tokens are stored only as SHA-256 hashes.",
+        "required": [
+          "username",
+          "password"
+        ],
+        "properties": {
+          "username": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{2,31}$",
+            "minLength": 3,
+            "maxLength": 32,
+            "description": "3-32 characters: letters, digits, '_', '.', '-', starting with a letter or digit; trimmed; uniqueness is case-insensitive."
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "8-128 Unicode code points, not blank; at most 512 UTF-8 bytes."
+          }
+        },
+        "additionalProperties": false
+      },
+      "UsernameResponse": {
+        "type": "object",
+        "required": [
+          "username"
+        ],
+        "properties": {
+          "username": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LogoutRequest": {
+        "type": "object",
+        "description": "Optional body: an empty JSON object {} (or an empty body with Content-Type: application/json). Any key is rejected with 400 unknown_field.",
+        "maxProperties": 0,
+        "additionalProperties": false
+      },
+      "LogoutResponse": {
+        "type": "object",
+        "maxProperties": 0,
+        "additionalProperties": false
+      },
+      "Position": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "longitude"
+          },
+          {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "latitude"
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "GeoJSON position [longitude, latitude]. Must be two finite JSON numbers (not booleans/strings); longitude in [-180,180], latitude in [-90,90]."
+      },
+      "LinearRing": {
+        "type": "array",
+        "minItems": 4,
+        "items": {
+          "$ref": "#/components/schemas/Position"
+        },
+        "description": "Closed linear ring: first and last positions must be equal; at least 4 positions. Counts toward global ring/position limits."
+      },
+      "PolygonCoordinates": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "$ref": "#/components/schemas/LinearRing"
+        },
+        "description": "Polygon coordinates: [exterior_ring, hole_ring...]; at least one ring. Holes must be strictly inside the shell, may not touch/cross/nest each other; every ring must have positive area and no self-intersection."
+      },
+      "MultiPolygonCoordinates": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 5000,
+        "items": {
+          "$ref": "#/components/schemas/PolygonCoordinates"
+        },
+        "description": "MultiPolygon coordinates: array of polygons (max 5000). Interiors of different polygons must be disjoint; boundaries may touch only at single points, not cross or overlap along edges."
+      },
+      "PolygonGeometry": {
+        "type": "object",
+        "required": [
+          "type",
+          "coordinates"
+        ],
+        "properties": {
+          "type": {
+            "const": "Polygon"
+          },
+          "coordinates": {
+            "$ref": "#/components/schemas/PolygonCoordinates"
+          }
+        },
+        "additionalProperties": true
+      },
+      "MultiPolygonGeometry": {
+        "type": "object",
+        "required": [
+          "type",
+          "coordinates"
+        ],
+        "properties": {
+          "type": {
+            "const": "MultiPolygon"
+          },
+          "coordinates": {
+            "$ref": "#/components/schemas/MultiPolygonCoordinates"
+          }
+        },
+        "additionalProperties": true
+      },
+      "CommunityGeometry": {
+        "description": "Community geometry input: GeoJSON Polygon or MultiPolygon only. Validated in the Worker with no geometry library: structural limits max 5000 polygons, 20000 rings, 300000 coordinate positions; canonical compact JSON UTF-8 size <= 1,500,000 bytes (below the D1 2 MiB row limit); request body <= 2 MiB. Additional geometric validity: positive outer area, non-self-intersecting rings, closed rings, holes strictly inside shell and disjoint, MultiPolygon interiors disjoint. Extra object keys at geometry top level are ignored in canonical storage. Only Polygon/MultiPolygon are accepted; Point/LineString/GeometryCollection are read-only baseline shapes.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/PolygonGeometry"
+          },
+          {
+            "$ref": "#/components/schemas/MultiPolygonGeometry"
+          }
+        ]
+      },
+      "ChangeResponse": {
+        "type": "object",
+        "description": "Successful create/update result. version is the newly written immutable revision version (expected_version + 1; version 1 for a new unit). HTTP 200 is used for both create and update (not 201).",
+        "required": [
+          "unit_id",
+          "version"
+        ],
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "ChangeRequest": {
+        "type": "object",
+        "description": "Strict JSON change request. Create: unit_id=null, expected_version=0, geometry REQUIRED. Update: unit_id of an existing (baseline or community) unit, expected_version=current version, geometry optional (omit for metadata-only update: retains current geometry/quality; include to replace the full shape with quality='community'). name/iso3/source_url/comment are always required and must be non-empty provenance. Unknown fields (including username) are rejected 400 unknown_field; attribution comes only from the session cookie. CHN/TWN target/current ISO3 and non-Polygon/MultiPolygon baseline geometries are protected (403). Timestamps are UTC second precision.",
+        "required": [
+          "year",
+          "level",
+          "unit_id",
+          "expected_version",
+          "name",
+          "iso3",
+          "source_url",
+          "comment"
+        ],
+        "properties": {
+          "year": {
+            "type": "integer",
+            "minimum": 1800,
+            "maximum": 2200,
+            "description": "Published anchor year returned by GET /api/community/status.years; v1.1 currently publishes 2000, 2010, 2020, 2025. Missing/unpublished years are rejected 400 invalid_year."
+          },
+          "level": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "description": "ADM level: 0 country, 1 ADM1, 2 ADM2. Must be available for the year (else 400 level_unavailable)."
+          },
+          "unit_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$",
+            "description": "Existing unit_id (baseline or community) to update, or null to create a new community unit. Required key; missing is 400 missing_field."
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Optimistic concurrency guard. Must equal current unit version (0 for baseline v0 or any create). Create requires exactly 0 (else 400 invalid_expected_version). A mismatch is 409 version_conflict with no write; concurrent writers race atomically and one wins."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Trimmed and NFC-normalized; must not contain control characters."
+          },
+          "iso3": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "Exactly 3 uppercase ASCII letters. Current or target ISO3 in the protected frozen set (always CHN, TWN plus operator extras) is 403 frozen_jurisdiction."
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri",
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "http:// or https:// URL without whitespace/control characters; current draft stores full provenance per revision."
+          },
+          "comment": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Trimmed NFC; no control characters except tab/newline/CR."
+          },
+          "geometry": {
+            "$ref": "#/components/schemas/CommunityGeometry"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "unit_id"
+              ],
+              "properties": {
+                "unit_id": {
+                  "type": "null"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "geometry"
+              ],
+              "properties": {
+                "expected_version": {
+                  "const": 0
+                }
+              }
+            }
+          }
+        ],
+        "additionalProperties": false
+      },
+      "CatalogFile": {
+        "type": "object",
+        "required": [
+          "path",
+          "bytes",
+          "url",
+          "media_type",
+          "geometry"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "geometry": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "CatalogStats": {
+        "type": "object",
+        "required": [
+          "version",
+          "generated",
+          "anchors",
+          "country_zips",
+          "countries",
+          "regions",
+          "size_gb",
+          "timeseries_rows",
+          "global_geoparquet_files",
+          "global_geoparquet_bytes",
+          "global_geoparquet_gb",
+          "levels",
+          "adm2_units_2025",
+          "grade_dist",
+          "events_total",
+          "event_datasets",
+          "map_files",
+          "files"
+        ],
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "generated": {
+            "type": "string"
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "country_zips": {
+            "type": "integer"
+          },
+          "countries": {
+            "type": "integer"
+          },
+          "regions": {
+            "type": "integer"
+          },
+          "regions_note": {
+            "type": "string"
+          },
+          "size_gb": {
+            "type": "number"
+          },
+          "timeseries_rows": {
+            "type": "integer"
+          },
+          "global_geoparquet_files": {
+            "type": "integer"
+          },
+          "global_geoparquet_bytes": {
+            "type": "integer"
+          },
+          "global_geoparquet_gb": {
+            "type": "number"
+          },
+          "levels": {
+            "type": "object",
+            "required": [
+              "adm0",
+              "adm1",
+              "adm2"
+            ],
+            "properties": {
+              "adm0": {
+                "type": "integer"
+              },
+              "adm1": {
+                "type": "integer"
+              },
+              "adm2": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": true
+          },
+          "adm2_units_2025": {
+            "type": "integer"
+          },
+          "grade_dist": {
+            "type": "object",
+            "required": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "properties": {
+              "A": {
+                "type": "integer"
+              },
+              "B": {
+                "type": "integer"
+              },
+              "C": {
+                "type": "integer"
+              },
+              "D": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": true
+          },
+          "events_total": {
+            "type": "integer"
+          },
+          "event_datasets": {
+            "type": "integer"
+          },
+          "map_files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "files": {
+            "type": "integer"
+          },
+          "adm2_not_current_carried_back_units_2025": {
+            "type": "integer"
+          },
+          "adm2_official_actual_units_2025": {
+            "type": "integer"
+          },
+          "geometry_count_note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "CatalogDocument": {
+        "type": "object",
+        "description": "Static site-root catalog.json for GTAmap v1.1. File entries point to the public data download host (data.gtamapdata.org), not to a write API; the published file set is discovered from files[] rather than assumed.",
+        "required": [
+          "schema_version",
+          "version",
+          "updated",
+          "base_url",
+          "dataset_url",
+          "stats",
+          "geometry_crs",
+          "doi",
+          "citation",
+          "source_terms",
+          "license_note",
+          "checksum_manifest",
+          "checksum_scope",
+          "country_manifest",
+          "verification_tables",
+          "files"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string"
+          },
+          "base_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "dataset_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/CatalogStats"
+          },
+          "geometry_crs": {
+            "type": "string"
+          },
+          "doi": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "citation": {
+            "type": "string"
+          },
+          "source_terms": {
+            "type": "string",
+            "format": "uri"
+          },
+          "license_note": {
+            "type": "string"
+          },
+          "checksum_manifest": {
+            "type": "string",
+            "format": "uri"
+          },
+          "checksum_scope": {
+            "type": "string"
+          },
+          "country_manifest": {
+            "type": "string",
+            "format": "uri"
+          },
+          "verification_tables": {
+            "type": "object",
+            "required": [
+              "country_packages",
+              "release_members",
+              "assets",
+              "source_terms",
+              "us_census_readme"
+            ],
+            "properties": {
+              "country_packages": {
+                "type": "string"
+              },
+              "release_members": {
+                "type": "string"
+              },
+              "assets": {
+                "type": "string"
+              },
+              "source_terms": {
+                "type": "string"
+              },
+              "us_census_readme": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogFile"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "DatasetDistributionItem": {
+        "type": "object",
+        "required": [
+          "@type",
+          "name",
+          "contentUrl",
+          "encodingFormat",
+          "contentSize"
+        ],
+        "properties": {
+          "@type": {
+            "const": "DataDownload"
+          },
+          "name": {
+            "type": "string"
+          },
+          "contentUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "encodingFormat": {
+            "type": "string"
+          },
+          "contentSize": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "DatasetDocument": {
+        "type": "object",
+        "description": "Static site-root dataset.json: schema.org Dataset JSON-LD metadata with distribution entries. It describes published data; it is not a write API.",
+        "required": [
+          "@context",
+          "@type",
+          "@id",
+          "name",
+          "description",
+          "url",
+          "version",
+          "datePublished",
+          "dateModified",
+          "temporalCoverage",
+          "creator",
+          "keywords",
+          "spatialCoverage",
+          "inLanguage",
+          "license",
+          "conditionsOfAccess",
+          "citation",
+          "distribution"
+        ],
+        "properties": {
+          "@context": {
+            "const": "https://schema.org"
+          },
+          "@type": {
+            "const": "Dataset"
+          },
+          "@id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "version": {
+            "type": "string"
+          },
+          "datePublished": {
+            "type": "string"
+          },
+          "dateModified": {
+            "type": "string"
+          },
+          "temporalCoverage": {
+            "type": "string"
+          },
+          "creator": {
+            "type": "object",
+            "required": [
+              "@type",
+              "name",
+              "url"
+            ],
+            "properties": {
+              "@type": {
+                "const": "Organization"
+              },
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "additionalProperties": true
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "spatialCoverage": {
+            "type": "object",
+            "required": [
+              "@type",
+              "name"
+            ],
+            "properties": {
+              "@type": {
+                "const": "Place"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          },
+          "inLanguage": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "license": {
+            "type": "string",
+            "format": "uri"
+          },
+          "conditionsOfAccess": {
+            "type": "string"
+          },
+          "citation": {
+            "type": "string"
+          },
+          "distribution": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DatasetDistributionItem"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "DataIndexFile": {
+        "type": "object",
+        "required": [
+          "path",
+          "bytes"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "description": "SHA-256 hex digest for this published data file. The literal string \"nan\" is a published v1.1 index placeholder meaning no digest is available; it is a sentinel, not a checksum, and must never be treated as a valid digest. Verify downloads with the release checksum manifest and verification tables instead.",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "string",
+                "const": "nan"
+              }
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "DataIndexDocument": {
+        "type": "object",
+        "description": "Static data/index.json: generated timestamp plus published data file path/size entries; optional sha256, where the published sentinel \"nan\" means no digest is available and is not a checksum.",
+        "required": [
+          "generated",
+          "files"
+        ],
+        "properties": {
+          "generated": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DataIndexFile"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "DataStatsDocument": {
+        "type": "object",
+        "description": "Static data/stats.json summary statistics for the published dataset. Read-only; no credentials.",
+        "required": [
+          "version",
+          "generated",
+          "anchors",
+          "country_zips",
+          "countries",
+          "regions",
+          "regions_note",
+          "size_gb",
+          "timeseries_rows",
+          "global_geoparquet_files",
+          "global_geoparquet_bytes",
+          "global_geoparquet_gb",
+          "levels",
+          "adm2_units_2025",
+          "adm2_official",
+          "grade_dist",
+          "events_total",
+          "event_datasets",
+          "map_files",
+          "files"
+        ],
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "generated": {
+            "type": "string"
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "country_zips": {
+            "type": "integer"
+          },
+          "countries": {
+            "type": "integer"
+          },
+          "regions": {
+            "type": "integer"
+          },
+          "regions_note": {
+            "type": "string"
+          },
+          "size_gb": {
+            "type": "number"
+          },
+          "timeseries_rows": {
+            "type": "integer"
+          },
+          "global_geoparquet_files": {
+            "type": "integer"
+          },
+          "global_geoparquet_bytes": {
+            "type": "integer"
+          },
+          "global_geoparquet_gb": {
+            "type": "number"
+          },
+          "levels": {
+            "type": "object",
+            "required": [
+              "adm0",
+              "adm1",
+              "adm2"
+            ],
+            "properties": {
+              "adm0": {
+                "type": "integer"
+              },
+              "adm1": {
+                "type": "integer"
+              },
+              "adm2": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": true
+          },
+          "adm2_units_2025": {
+            "type": "integer"
+          },
+          "adm2_official": {
+            "type": "integer"
+          },
+          "grade_dist": {
+            "type": "object",
+            "required": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "properties": {
+              "A": {
+                "type": "integer"
+              },
+              "B": {
+                "type": "integer"
+              },
+              "C": {
+                "type": "integer"
+              },
+              "D": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": true
+          },
+          "events_total": {
+            "type": "integer"
+          },
+          "event_datasets": {
+            "type": "integer"
+          },
+          "map_files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "files": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "parameters": {
+      "YearRequired": {
+        "name": "year",
+        "in": "query",
+        "required": true,
+        "description": "Published anchor year from GET /api/community/status years (v1.1 currently 2000, 2010, 2020, 2025). Duplicate/missing/non-integer values fail 400 invalid_year (or invalid_query for some query fields); unpublished combinations fail level_unavailable.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1800,
+          "maximum": 2200
+        }
+      },
+      "LevelRequired": {
+        "name": "level",
+        "in": "query",
+        "required": true,
+        "description": "ADM level 0 (country), 1 (ADM1), 2 (ADM2). Availability is enforced by the baseline matrix.",
+        "schema": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "UnitIdRequired": {
+        "name": "id",
+        "in": "query",
+        "required": true,
+        "description": "unit_id returned by /units or stored in a community row.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$"
+        }
+      },
+      "VersionOptional": {
+        "name": "version",
+        "in": "query",
+        "required": false,
+        "description": "Revision to read. Omit for current version; 0 requests official baseline v0 (404 version_not_found if the id is community-only); integer >=0.",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "QueryOptional": {
+        "name": "q",
+        "in": "query",
+        "required": false,
+        "description": "Search text (trimmed, max 100 chars). Baseline search does Unicode/case/accent folding across name, iso3, unit_id; service merge matches effective community names (renames) and pure community-created rows with the same folding. Duplicate q is rejected 400 invalid_query.",
+        "schema": {
+          "type": "string",
+          "maxLength": 100,
+          "default": ""
+        }
+      },
+      "UnitLimit": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "description": "Maximum merged items to return (default 100).",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "default": 100
+        }
+      },
+      "RecentYearOptional": {
+        "name": "year",
+        "in": "query",
+        "required": false,
+        "description": "Filter recent edits by published anchor year. If supplied alone it must be a published anchor year.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1800,
+          "maximum": 2200
+        }
+      },
+      "RecentLevelOptional": {
+        "name": "level",
+        "in": "query",
+        "required": false,
+        "description": "Filter recent edits by ADM level; when combined with year it must also be available for that year.",
+        "schema": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "RecentLimit": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "description": "Maximum latest revisions to return (default 20).",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 20
+        }
+      },
+      "IdempotencyKeyHeader": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": false,
+        "description": "Optional idempotency key. 1-128 ASCII characters, starting with letter/digit then [A-Za-z0-9_.:-]. Scoped to the authenticated user. The first successful write with a key stores {unit_id, version}; replaying the same canonical JSON body with the same key returns the stored 200 response without creating another revision (even after later versions). Same key with a different body returns 409 idempotency_key_conflict. Invalid format returns 400 invalid_idempotency_key. Stored atomically in the same D1 batch as the revision. Omitting the header gives no replay guarantee.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "responses": {
+      "MethodNotAllowed": {
+        "description": "405 method_not_allowed. The route exists but the HTTP method is not allowed; Allow header is GET, POST, or GET, POST depending on route. HEAD on any API endpoint returns 405; OPTIONS returns 204 only for public-read GET CORS preflight (status/health/context/units/unit/history/recent), otherwise 405. Body is ErrorResponse.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "PayloadTooLarge": {
+        "description": "413 payload_too_large: request body exceeds 2 MiB (MAX_REQUEST_BYTES=2097152), enforced while streaming without buffering the whole body.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "UnsupportedMediaType": {
+        "description": "415 unsupported_media_type: Content-Type must be application/json.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "headers": {
+      "PublicCorsAllowOrigin": {
+        "description": "Implemented on all seven public-read GET routes (success and public JSON error responses): Access-Control-Allow-Origin: * without Allow-Credentials.",
+        "schema": {
+          "type": "string",
+          "const": "*"
+        }
+      },
+      "PublicCorsExposeHeaders": {
+        "description": "Implemented on all seven public-read GET routes (success and public JSON error responses): Access-Control-Expose-Headers: Link so cross-origin clients can read the Link discovery header.",
+        "schema": {
+          "type": "string",
+          "const": "Link"
+        }
+      },
+      "SetSessionCookie": {
+        "description": "Set-Cookie on successful register/login: `rdb_community_session=<opaque random token>; Path=/; HttpOnly; SameSite=Lax; Max-Age=604800` plus `; Secure` on HTTPS. The token is never returned in JSON; only its SHA-256 hash is stored server-side.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "SetClearedSessionCookie": {
+        "description": "Set-Cookie on logout: clears `rdb_community_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0` plus `; Secure` on HTTPS.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "securitySchemes": {
+      "cookieAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "rdb_community_session",
+        "description": "Browser session cookie issued by POST /api/community/register or /api/community/login. Opaque random token; server stores only its SHA-256 hash; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800 (7 days); Secure on HTTPS. Same-origin only; not a cross-origin credential; write routes and /me never return CORS headers. Never embed credentials in URLs or documents."
+      }
+    }
+  }
+}

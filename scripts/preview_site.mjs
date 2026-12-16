@@ -21,10 +21,10 @@ const types = {
   '.pmtiles': 'application/octet-stream', '.parquet': 'application/octet-stream',
 };
 const ROOT_FILES = new Set([
-  'catalog.json', 'dataset.json', 'citation.bib', 'citation.ris', 'llms.txt',
+  'catalog.json', 'dataset.json', 'openapi.json', 'citation.bib', 'citation.ris', 'llms.txt',
   'robots.txt', 'sitemap.xml', 'favicon.ico', 'favicon.svg', 'CITATION.cff', 'LICENSE',
 ]);
-const ROOT_MD = new Set(['README.md', 'DATA_RIGHTS.md', 'THIRD_PARTY_NOTICES.md']);
+const ROOT_MD = new Set(['README.md', 'DATA_RIGHTS.md', 'THIRD_PARTY_NOTICES.md', 'api.md']);
 const VENDOR_FILES = new Set(['assets/vendor/sqljs/LICENSE']);
 const OPEN_DATA_EXTS = new Set(['.csv', '.json', '.md', '.parquet']);
 const ASSET_EXTS = new Set([

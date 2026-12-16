@@ -21,6 +21,7 @@ MAX_FILES = 20000
 HASH_CHUNK = 1 << 20
 EXPECTED_BASELINE_VERSION = "v1.1"
 EXPECTED_BASELINE_URL = "/data/community-baseline/v1.1/"
+API_DISCOVERY_FILES = ("openapi.json", "api.md")
 
 FORBIDDEN_COMPONENTS = {
     ".git",
@@ -328,6 +329,79 @@ def matches_sha_manifest(files: dict[str, Path], manifest_path: Path, label: str
             fail(f"{label} SHA256 mismatch: {rel}")
 
 
+def _header_rule_block(text: str, rule_path: str) -> str:
+    lines = text.splitlines()
+    starts = [
+        index for index, line in enumerate(lines)
+        if line.strip() == rule_path and not line[:1].isspace()
+    ]
+    if len(starts) != 1:
+        fail(f"_headers must contain exactly one rule block for {rule_path}")
+    block: list[str] = []
+    for line in lines[starts[0] + 1:]:
+        if not line.strip() or not line[0].isspace():
+            break
+        block.append(line.strip())
+    return "\n".join(block)
+
+
+def _block_has_header(block: str, expected_line: str) -> bool:
+    return any(line.strip() == expected_line for line in block.splitlines())
+
+
+def validate_headers_and_api_discovery(files: dict[str, Path], info: dict) -> None:
+    listed_api = sorted(str(item) for item in (info.get("api_discovery_files") or []))
+    present_api = sorted(name for name in API_DISCOVERY_FILES if name in files)
+    if listed_api != present_api:
+        fail(
+            "API discovery inventory mismatch release-info: "
+            f"dist={present_api}, release-info={listed_api}"
+        )
+    if not present_api:
+        # Old release trees without both discovery files keep the previous behavior.
+        return
+    if present_api != sorted(API_DISCOVERY_FILES):
+        fail("openapi.json and api.md must be released together")
+
+    openapi = parse_json(files["openapi.json"], "openapi.json")
+    if not isinstance(openapi.get("openapi"), str) or not openapi["openapi"].strip():
+        fail("openapi.json missing openapi version string")
+    if not isinstance(openapi.get("info"), dict):
+        fail("openapi.json missing info object")
+    try:
+        api_md = files["api.md"].read_text(encoding="utf-8")
+    except Exception as exc:
+        fail(f"api.md is not valid UTF-8 text: {exc}")
+    if not api_md.strip():
+        fail("api.md is empty")
+
+    headers_text = files["_headers"].read_text(encoding="utf-8")
+    root_block = _header_rule_block(headers_text, "/*")
+    link_lines = [line for line in root_block.splitlines() if line.lower().startswith("link:")]
+    if len(link_lines) != 1:
+        fail("_headers /* must contain exactly one Link header")
+    link_value = link_lines[0].split(":", 1)[1].strip()
+    link_entries = [entry.strip() for entry in link_value.split(",")]
+    for expected_entry in (
+        '</dataset.json>; rel="describedby"; type="application/ld+json"',
+        '</llms.txt>; rel="alternate"; type="text/plain"',
+        '</openapi.json>; rel="service-desc"; type="application/json"',
+        '</api.md>; rel="service-doc"; type="text/markdown"',
+    ):
+        if expected_entry not in link_entries:
+            fail(f"_headers Link missing exact entry: {expected_entry}")
+
+    for rule_path, ctype_line in (
+        ("/openapi.json", "Content-Type: application/json; charset=utf-8"),
+        ("/api.md", "Content-Type: text/markdown; charset=utf-8"),
+    ):
+        block = _header_rule_block(headers_text, rule_path)
+        if not _block_has_header(block, ctype_line):
+            fail(f"_headers {rule_path} missing exact {ctype_line}")
+        if not _block_has_header(block, "Access-Control-Allow-Origin: *"):
+            fail(f"_headers {rule_path} missing exact Access-Control-Allow-Origin: *")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--release-root", type=Path, required=True)
@@ -424,6 +498,7 @@ def main(argv: list[str] | None = None) -> int:
     actual_headers = sha256_file(files["_headers"])
     if not headers_expected or actual_headers != headers_expected:
         fail("_headers SHA256 mismatch against release-info")
+    validate_headers_and_api_discovery(files, info)
 
     if baseline_included:
         baseline_summary = verify_baseline_tree(dist, info, bool(args.require_baseline_full))

@@ -110,12 +110,12 @@ BASELINE_PIN_FILES = (
 )
 
 ROOT_PUBLIC_FILES = frozenset({
-    "catalog.json", "dataset.json", "citation.bib", "citation.ris",
+    "catalog.json", "dataset.json", "openapi.json", "citation.bib", "citation.ris",
     "llms.txt", "robots.txt", "sitemap.xml", "favicon.ico", "favicon.svg",
     "CITATION.cff", "LICENSE",
 })
 ROOT_PUBLIC_MD = frozenset({
-    "README.md", "DATA_RIGHTS.md", "THIRD_PARTY_NOTICES.md",
+    "README.md", "DATA_RIGHTS.md", "THIRD_PARTY_NOTICES.md", "api.md",
 })
 # Exact vendored licence files linked from THIRD_PARTY_NOTICES.md; no other
 # extensionless asset is public.

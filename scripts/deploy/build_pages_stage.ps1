@@ -166,7 +166,7 @@ if ($gitStatus.ExitCode -eq 0) {
 $sourceDirty = $dirtyLines.Count -gt 0
 
 $rootExact = @{}
-foreach ($name in @('favicon.ico', 'favicon.svg', 'robots.txt', 'sitemap.xml', 'llms.txt', 'dataset.json', 'catalog.json', 'citation.bib', 'citation.ris', 'CITATION.cff', 'LICENSE', 'README.md', 'DATA_RIGHTS.md', 'THIRD_PARTY_NOTICES.md')) {
+foreach ($name in @('favicon.ico', 'favicon.svg', 'robots.txt', 'sitemap.xml', 'llms.txt', 'dataset.json', 'catalog.json', 'openapi.json', 'api.md', 'citation.bib', 'citation.ris', 'CITATION.cff', 'LICENSE', 'README.md', 'DATA_RIGHTS.md', 'THIRD_PARTY_NOTICES.md')) {
     $rootExact[$name] = $true
 }
 $dataMetadataNames = @('stats.json', 'index.json', 'manifest.csv', 'country_manifest.csv', 'country_zip_contents.json', 'events_summary.csv')
@@ -242,11 +242,24 @@ if (-not (Test-Path -LiteralPath $headersSource -PathType Leaf)) {
 Copy-Item -LiteralPath $headersSource -Destination (Join-Path $distRoot '_headers') -Force
 $headersSha = Get-Sha256 (Join-Path $distRoot '_headers')
 
-foreach ($optionalRoot in @('indexnow-key.txt')) {
+$apiDiscoveryNames = @('openapi.json', 'api.md')
+$apiDiscoveryFiles = New-Object System.Collections.Generic.List[string]
+foreach ($optionalRoot in @('indexnow-key.txt') + $apiDiscoveryNames) {
     $srcOptional = Join-Path $SourceRoot $optionalRoot
     if (Test-Path -LiteralPath $srcOptional -PathType Leaf) {
-        if ((Get-Item -LiteralPath $srcOptional).Length -le $limit) {
-            Copy-Item -LiteralPath $srcOptional -Destination (Join-Path $distRoot $optionalRoot) -Force
+        $optionalSize = (Get-Item -LiteralPath $srcOptional).Length
+        if ($optionalSize -gt $limit) {
+            if ($apiDiscoveryNames -contains $optionalRoot) {
+                throw "Public API discovery file exceeds 25 MiB Pages limit: $optionalRoot"
+            }
+            continue
+        }
+        $optionalTarget = Join-Path $distRoot $optionalRoot
+        if (-not (Test-Path -LiteralPath $optionalTarget -PathType Leaf)) {
+            Copy-Item -LiteralPath $srcOptional -Destination $optionalTarget -Force
+        }
+        if ($apiDiscoveryNames -contains $optionalRoot) {
+            $apiDiscoveryFiles.Add($optionalRoot)
         }
     }
 }
@@ -501,6 +514,7 @@ $info = [ordered]@{
     docs_html_count = $docsHtmlCount
     docs_md_count = $docsMdCount
     open_data_manifest_files = @($openDataFiles)
+    api_discovery_files = @($apiDiscoveryFiles)
     root_html_files = @($rootHtmlCopied)
     dist_file_count = $distFiles.Count
     dist_total_bytes = $distBytes
