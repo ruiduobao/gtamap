@@ -765,6 +765,20 @@ body.community-page [hidden] { display: none !important; }
 .cm-recent-item { width: 100%; text-align: left; appearance: none; font-family: inherit; color: var(--text); cursor: pointer; display: block; }
 .cm-recent-item:hover { border-color: var(--brand); background: var(--brand-soft); }
 .cm-history-item.is-current { border-color: var(--brand); }
+.cm-history-public { margin: 0 0 0.4rem; line-height: 1.45; }
+.cm-baseline-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.35rem;
+  padding: 0.34rem 0.48rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
 .cm-history-head, .cm-recent-head { display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem; }
 .cm-history-version, .cm-recent-version {
   appearance: none;
@@ -785,6 +799,8 @@ body.community-page [hidden] { display: none !important; }
 .cm-history-time, .cm-recent-time { color: var(--text-faint); font-size: 0.7rem; margin-left: auto; white-space: nowrap; }
 .cm-history-comment, .cm-recent-comment { color: var(--text); overflow-wrap: anywhere; margin-top: 0.15rem; }
 .cm-history-source { color: var(--link); overflow-wrap: anywhere; word-break: break-all; }
+.cm-recent-row { display: flex; flex-direction: column; gap: 0.18rem; }
+.cm-recent-source { font-size: 0.7rem; margin: 0 0 0.03rem 0.1rem; }
 .cm-history-diff { margin-top: 0.18rem; display: flex; flex-wrap: wrap; gap: 0.2rem 0.4rem; font-size: 0.7rem; color: var(--text-muted); }
 .cm-history-diff code { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text); }
 .cm-history-diff .cm-diff-tag { border: 1px solid var(--border); border-radius: 4px; background: var(--surface-2); padding: 0.04rem 0.25rem; }

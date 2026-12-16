@@ -1,6 +1,6 @@
 # Third-Party Notices / 第三方组件声明
 
-更新日期：2026-12-15（Updated: 2026-12-15）
+更新日期：2026-12-16（Updated: 2026-12-16）
 
 本文件汇总 GTAmap 网站源码中使用的第三方软件、在线服务与生成资源。本站原创代码采用 Apache-2.0（见根目录 [LICENSE](LICENSE)）；第三方组件保留各自许可。数据来源与权利分层见 [DATA_RIGHTS.md](DATA_RIGHTS.md)，不因本文件改变。
 
@@ -16,29 +16,29 @@ This file lists third-party software, online services and generated assets used 
 - 上游 / Upstream: <https://github.com/sql-js/sql.js>
 - 内嵌 SQLite 核心 / Embedded SQLite core: public domain，<https://sqlite.org/copyright.html>
 
-## 运行时从 CDN 加载的库 / Runtime CDN libraries
+### MapLibre GL JS 4.7.1
 
-以下库由浏览器从 unpkg 加载，不随本仓库分发；其许可与版权归各自项目所有。
-
-These libraries are loaded in the browser from unpkg and are not redistributed in this repository.
-
-### MapLibre GL JS
-
-- 引用 / Reference: `map.html`（unpkg 上的 major 4；2026-12-15 解析为 4.7.1 / resolves to 4.7.1）
-- 许可 / Licence: BSD-3-Clause
-- 上游 / Upstream: <https://github.com/maplibre/maplibre-gl-js>
-- 许可原文 / Licence text: <https://github.com/maplibre/maplibre-gl-js/blob/main/LICENSE.txt>
+- 位置 / Location: `assets/vendor/maplibre-gl/maplibre-gl.js`, `assets/vendor/maplibre-gl/maplibre-gl.css`
+- 许可 / Licence: BSD-3-Clause，全文见随附 [assets/vendor/maplibre-gl/LICENSE.txt](assets/vendor/maplibre-gl/LICENSE.txt)
+- 版权 / Copyright: MapLibre contributors
+- 上游 / Upstream: <https://github.com/maplibre/maplibre-gl-js>（固定版本 4.7.1 / pinned 4.7.1）
+- 加载方式 / Loading: `map.html` 从同源 `assets/vendor/maplibre-gl/` 加载；不再从 unpkg 运行时加载
 
 ### PMTiles JS 3.2.0
 
-- 引用 / Reference: `map.html`（`pmtiles@3.2.0`）
-- 许可 / Licence: BSD-3-Clause
-- 上游 / Upstream: <https://github.com/protomaps/PMTiles>
-- 许可原文 / Licence text: <https://github.com/protomaps/PMTiles/blob/main/LICENSE>
+- 位置 / Location: `assets/vendor/pmtiles/pmtiles.js`
+- 许可 / Licence: BSD-3-Clause，全文见随附 [assets/vendor/pmtiles/LICENSE](assets/vendor/pmtiles/LICENSE)
+- 版权 / Copyright: Protomaps LLC
+- 上游 / Upstream: <https://github.com/protomaps/PMTiles>（固定版本 3.2.0 / pinned 3.2.0）
+- 加载方式 / Loading: `map.html` 从同源 `assets/vendor/pmtiles/` 加载；不再从 unpkg 运行时加载
+
+## 运行时从 CDN 加载的库 / Runtime CDN libraries
+
+当前地图页的 MapLibre GL JS 与 PMTiles JS 已随仓库分发（见上节「随库软件 / Vendored software」），地图不再依赖 unpkg 等第三方 CDN。No map library is loaded from a third-party CDN at runtime; the two libraries above are vendored with the repository.
 
 ## 地图底图服务 / Basemap services
 
-地图页使用 Esri World Light Gray Base 与 World Light Gray Reference 在线服务；服务及瓦片不随本仓库分发。官方服务元数据的 `copyrightText` 为：
+地图页将 Esri World Light Gray Base 与 World Light Gray Reference 在线服务作为可选参考底图叠加；服务及瓦片不随本仓库分发，加载失败或被网络阻断时，同源行政边界层与交互仍正常显示。官方服务元数据的 `copyrightText` 为：
 
 `Esri, HERE, Garmin, (c) OpenStreetMap contributors, and the GIS user community`
 

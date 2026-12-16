@@ -25,7 +25,7 @@
     'community.banner.static': 'Static site: no editing backend is connected. Browsing is read-only; changes cannot be saved.',
     'community.banner.offline': 'Cannot reach the editing server. Your draft stays in this tab.',
     'community.banner.unavailable': 'Editing service unavailable — browsing is read-only.',
-    'community.banner.local': 'Showing locally bundled boundaries (read-only).',
+    'community.banner.local': 'Showing published web boundary layer served by this site (read-only).',
     'community.retry': 'Retry',
     'community.level.label': 'Level',
     'community.level.adm0': 'Country / territory (ADM0)',
@@ -39,8 +39,9 @@
     'community.map.aria': 'Administrative boundaries coordinate map',
     'community.map.loading': 'Loading boundaries…',
     'community.map.empty': 'No units for {level} · {year}.',
-    'community.map.error': 'Boundaries unavailable for {level} · {year}.',
+    'community.map.error': 'Boundaries unavailable for {level} · {year}. Try another year or level, or Retry.',
     'community.map.locator': 'Showing countries as a locator; {level} boundaries are not available.',
+    'community.map.locatorStatic': 'Selected level {level} cannot be queried in static mode. Showing same-origin published ADM0 countries as a locator only ({year}).',
     'community.map.selectedNote': 'Backdrop: published ADM0 locator. Outlined shape: this unit at version {version}.',
     'community.map.coords': 'Lon {lon} · Lat {lat}',
     'community.map.zoomIn': 'Zoom in',
@@ -94,6 +95,7 @@
     'community.attr.iso3Invalid': 'ISO3 must be 3 letters (A–Z).',
     'community.geom.title': 'Geometry',
     'community.geom.previewWarning': 'Preview geometry (simplified or clipped) cannot be vertex-edited or saved. Redraw the complete polygon or import an exact boundary.',
+    'community.geom.previewStatic': 'Preview geometry (simplified or clipped) is read-only in static mode: vertex drag, redraw and GeoJSON import require the editing backend. The published original remains v0.',
     'community.geom.editVertices': 'Edit vertices',
     'community.geom.stopVertices': 'Done',
     'community.geom.redraw': 'Redraw from scratch',
@@ -150,6 +152,8 @@
     'community.recent.empty': 'No recorded edits for {level} · {year} yet.',
     'community.recent.error': 'Recent edits unavailable.',
     'community.history.title': 'History & contributors',
+    'community.history.publicNote': 'Community revisions are publicly readable with contributor, date, source and reason.',
+    'community.history.baseline': 'Published original (v0)',
     'community.history.loading': 'Loading history…',
     'community.history.empty': 'No recorded history yet.',
     'community.history.error': 'History unavailable.',
@@ -1182,7 +1186,7 @@
     var feats = featuresForLevel(data, reqLevel);
     var levelsPresent = data.levelsPresent || {};
     var locator = false;
-    if (!feats.length && reqLevel !== 'adm0' && levelsPresent.adm0 && state.backend === 'ok') {
+    if (!feats.length && reqLevel !== 'adm0' && levelsPresent.adm0) {
       // Context may legitimately provide only ADM0; use countries as a locator backdrop.
       feats = featuresForLevel(data, 'adm0');
       locator = true;
@@ -1231,7 +1235,11 @@
       return;
     }
     if (locator && !state.selected && state.mode !== 'draw') {
-      showMapStatus('info', T('community.map.locator', { level: state.levelLabel || LEVEL_TAGS[state.level] || state.level }), false);
+      var locKey = state.backend === 'ok' ? 'community.map.locator' : 'community.map.locatorStatic';
+      showMapStatus('info', T(locKey, {
+        level: state.levelLabel || LEVEL_TAGS[state.level] || state.level,
+        year: state.year
+      }), false);
       return;
     }
     hideMapStatus();
@@ -1788,6 +1796,25 @@
           updateBanner();
           return ingestContext(features, year, 'local', level, { fit: opts.fit !== false, silent: opts.silent });
         }
+        if (level !== 'adm0') {
+          return loadLocalContext(year, 'adm0').then(function (adm0) {
+            if (reqId !== state.context.reqId) return null;
+            if (adm0 && adm0.length) {
+              state.localMode = true;
+              updateBanner();
+              return ingestContext(adm0, year, 'local', 'adm0', { fit: opts.fit !== false, silent: opts.silent });
+            }
+            state.context.loading = false;
+            state.context.data = null;
+            state.viewItems = [];
+            state.locatorMode = false;
+            if (el.context) el.context.innerHTML = '';
+            state.context.error = T('community.map.error', { level: LEVEL_TAGS[level] || level, year: year });
+            renderOverlay();
+            showMapStatus('error', state.context.error, true);
+            return null;
+          });
+        }
         state.context.loading = false;
         state.context.data = null;
         state.viewItems = [];
@@ -1984,6 +2011,7 @@
       unit_id: unitId, iso3: iso3, name: props.name || '',
       version: version, currentVersion: currentVersion,
       viewingOld: viewingOld, frozen: j.frozen === true, serverEditable: serverEditable,
+      hasBaseline: (j.has_baseline === true) ? true : ((j.has_baseline === false) ? false : undefined),
       editableReason: editableReason, restricted: restricted,
       geometry_quality: gq, baseQuality: gq,
       feature: feature, props: props,
@@ -2114,9 +2142,40 @@
       }
       body = '<ul class="cm-history-list">' + lis.join('') + '</ul>';
     }
+    var intro = '';
+    var baselineRow = '';
+    if (state.backend === 'ok') {
+      intro = '<p class="cm-field-hint cm-history-public">' + esc(T('community.history.publicNote')) + '</p>';
+      var hasV0 = false;
+      for (var vi = 0; vi < items.length; vi++) {
+        if (Number(items[vi] && items[vi].version) === 0) { hasV0 = true; break; }
+      }
+      var hasBaseline = false;
+      if (state.selected) {
+        if (state.selected.hasBaseline === true) hasBaseline = true;
+        else if (state.selected.hasBaseline === false) hasBaseline = false;
+        else if (Number(state.selected.version) === 0) hasBaseline = true;
+        else if (items.length) {
+          // Old API without has_baseline: only the oldest revision action is
+          // authoritative (create = community-created, update = baseline unit).
+          var oldest = items[items.length - 1] || {};
+          if (oldest.action === 'update') hasBaseline = true;
+          else if (oldest.action === 'create') hasBaseline = false;
+        }
+      }
+      if (hasBaseline && !hasV0) {
+        var v0Current = state.selected && Number(state.selected.version) === 0;
+        baselineRow = '<div class="cm-baseline-row" id="cm-baseline-row">' +
+          '<button type="button" class="cm-history-version" data-act="view-version" data-version="0" title="' +
+          escAttr(T('community.history.baseline')) + '" aria-label="' + escAttr(T('community.history.baseline')) + '">v0</button>' +
+          '<span class="cm-history-user">' + esc(T('community.history.baseline')) + '</span>' +
+          (v0Current ? '<span class="cm-history-current-tag">' + esc(T('community.history.current')) + '</span>' : '') +
+          '</div>';
+      }
+    }
     return '<details class="cm-details" id="cm-history-details"' + (state.ui.historyOpen ? ' open' : '') + '>' +
       '<summary><span>' + esc(T('community.history.title')) + '</span><span class="cm-badge">' + fmtInt(items.length) + '</span></summary>' +
-      '<div class="cm-details-body" id="cm-history-body">' + body + '</div></details>';
+      '<div class="cm-details-body" id="cm-history-body">' + intro + baselineRow + body + '</div></details>';
   }
   function updateHistorySection() {
     var slot = document.getElementById('cm-history-section');
@@ -2146,13 +2205,18 @@
         if (it.name) title = esc(it.name);
         else if (it.iso3) title = esc(it.iso3);
         else title = esc(uid || '—');
-        lis.push('<li><button type="button" class="cm-recent-item" data-act="recent-open" data-unit-id="' + escAttr(uid) +
+        var srcLink = '';
+        if (isHttpUrl(it.source_url)) {
+          srcLink = '<a class="cm-history-source cm-recent-source" href="' + escAttr(it.source_url) +
+            '" target="_blank" rel="noopener noreferrer">' + esc(T('community.history.source')) + '</a>';
+        }
+        lis.push('<li class="cm-recent-row"><button type="button" class="cm-recent-item" data-act="recent-open" data-unit-id="' + escAttr(uid) +
           '" data-version="' + escAttr(ver) + '">' +
           '<div class="cm-recent-head"><span class="cm-recent-name">' + title + '</span>' +
           (ver !== '' ? '<span class="cm-recent-version">v' + esc(ver) + '</span>' : '') + '</div>' +
           '<div class="cm-recent-meta">' + meta.join('') + '</div>' +
           (it.comment ? '<div class="cm-recent-comment">' + esc(it.comment) + '</div>' : '') +
-          '</button></li>');
+          '</button>' + srcLink + '</li>');
       }
       body = '<ul class="cm-recent-list">' + lis.join('') + '</ul>';
     }
@@ -2253,9 +2317,11 @@
   }
   function renderEmptyPanel() {
     var err = state.actionError ? '<p class="cm-form-error" role="alert">' + esc(state.actionError) + '</p>' : '';
+    var newBlocked = newActionBlockedReason();
     return '<div class="cm-empty"><span class="cm-empty-title">' + esc(T('community.panel.selectTitle')) + '</span>' +
       '<span>' + esc(T('community.panel.selectHint')) + '</span></div>' + err +
-      '<div class="cm-inline-actions"><button type="button" class="btn btn-sm btn-primary" data-act="new-polygon">+ ' +
+      '<div class="cm-inline-actions"><button type="button" class="btn btn-sm btn-primary" data-act="new-polygon"' +
+      (newBlocked ? ' disabled aria-disabled="true" title="' + escAttr(newBlocked) + '"' : '') + '>+ ' +
       esc(T('community.panel.new')) + '</button></div>' + recentSectionHtml();
   }
   function renderUnitPanel() {
@@ -2298,8 +2364,9 @@
     if (state.level !== 'adm0' && state.locatorMode && state.context.data && state.context.data.source === 'api') {
       notes += '<div class="cm-note">' + esc(T('community.map.selectedNote', { version: s.version })) + '</div>';
     }
-    if (structural && s.geometry_quality === 'preview' && !s.viewingOld) {
-      notes += '<div class="cm-note cm-note-warn">' + esc(T('community.geom.previewWarning')) + '</div>';
+    if (s.geometry_quality === 'preview' && !s.viewingOld) {
+      notes += '<div class="cm-note cm-note-warn">' +
+        esc(T(structural ? 'community.geom.previewWarning' : 'community.geom.previewStatic')) + '</div>';
     }
     if (s.remoteGeomWarn && !state.conflict) {
       notes += '<div class="cm-note cm-note-warn">' + esc(T('community.conflict.remoteGeom')) + '</div>';
@@ -2550,6 +2617,21 @@
     el.banner.innerHTML = '<span>' + esc(info.text) + '</span>' +
       (info.retry ? '<button type="button" class="btn btn-sm" data-act="retry-connection">' + esc(T('community.retry')) + '</button>' : '');
   }
+  function newActionBlockedReason() {
+    if (state.backend === 'loading') return T('community.conn.loading');
+    if (state.backend !== 'ok') return bannerTextForBackend();
+    if (!state.available) return T('community.banner.unavailable');
+    if (state.frozen) return T('community.unit.frozen');
+    return '';
+  }
+  function updateNewButton() {
+    if (!el.newBtn) return;
+    var reason = newActionBlockedReason();
+    el.newBtn.disabled = !!reason;
+    el.newBtn.setAttribute('aria-disabled', reason ? 'true' : 'false');
+    if (reason) el.newBtn.setAttribute('title', reason);
+    else el.newBtn.removeAttribute('title');
+  }
   function updateConnectionUI() {
     if (!el.conn || !el.connText) return;
     var st, text;
@@ -2568,6 +2650,7 @@
     }
     el.conn.setAttribute('data-state', st);
     el.connText.textContent = text;
+    updateNewButton();
   }
   function checkStatus() {
     state.backend = 'loading';
@@ -2664,6 +2747,7 @@
     if (lbl) lbl.textContent = T('community.level.label');
     var ylbl = document.getElementById('cm-year-label');
     if (ylbl) ylbl.textContent = T('community.year.label');
+    updateNewButton();
   }
   function resetTransientForScopeChange() {
     state.selected = null;
@@ -3695,6 +3779,8 @@
       s.viewingOld = false;
       s.frozen = j.frozen === true;
       s.serverEditable = j.editable === true && j.frozen !== true;
+      if (j.has_baseline === true) s.hasBaseline = true;
+      else if (j.has_baseline === false) s.hasBaseline = false;
       s.editableReason = j.editable_reason || '';
       s.restricted = isoRestricted(iso3) || !isPolygonal(feature.geometry);
       s.geometry_quality = gq;

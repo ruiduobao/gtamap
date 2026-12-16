@@ -158,6 +158,37 @@
     linear-gradient(var(--bg-alt), var(--bg-alt)) padding-box;
 }
 
+/* MapLibre/WebGL 不可用时的同源 ADM0 SVG 回退边界（可点选） */
+.map-svg-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #dfe6ec;
+}
+.map-svg-fallback[hidden] { display: none; }
+.map-svg { display: block; width: 100%; height: 100%; }
+.map-svg-bg { fill: #dfe6ec; }
+.map-svg-country {
+  fill: #0b6b6b;
+  fill-opacity: 0.55;
+  stroke: #f7fafc;
+  stroke-width: 0.45;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  transition: fill-opacity 0.15s ease;
+}
+.map-svg-country:hover { fill-opacity: 0.78; }
+.map-svg.is-grade .map-svg-country[data-grade="A"] { fill: #2e7d32; fill-opacity: 0.68; }
+.map-svg.is-grade .map-svg-country[data-grade="B"] { fill: #1565c0; fill-opacity: 0.68; }
+.map-svg.is-grade .map-svg-country[data-grade="C"] { fill: #ef6c00; fill-opacity: 0.62; }
+.map-svg.is-grade .map-svg-country[data-grade="D"] { fill: #c62828; fill-opacity: 0.58; }
+.map-svg .map-svg-country.is-selected {
+  fill: #b45309;
+  fill-opacity: 0.9;
+  stroke: #ffffff;
+  stroke-width: 1.2;
+}
+
 /* 显式声明 [hidden]，防止组件自身 display 规则覆盖 UA 默认 */
 .map-panel[hidden], .map-legend[hidden],
 .map-toast[hidden], .map-search-results[hidden] { display: none; }

@@ -1,0 +1,33 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Link: </dataset.json>; rel="describedby"; type="application/ld+json", </llms.txt>; rel="alternate"; type="text/plain"
+
+/assets/vendor/sqljs/sql-wasm.wasm
+  Content-Type: application/wasm
+  Cache-Control: public, max-age=86400
+
+/catalog.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/dataset.json
+  Content-Type: application/ld+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/citation.bib
+  Content-Disposition: attachment; filename="gtamap-v1.1.bib"
+  Content-Type: text/plain; charset=utf-8
+
+/citation.ris
+  Content-Disposition: attachment; filename="gtamap-v1.1.ris"
+  Content-Type: application/x-research-info-systems; charset=utf-8
+
+/CITATION.cff
+  Content-Disposition: attachment; filename="CITATION.cff"
+  Content-Type: text/plain; charset=utf-8

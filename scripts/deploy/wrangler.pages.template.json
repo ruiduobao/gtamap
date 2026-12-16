@@ -1,0 +1,6 @@
+{
+  "name": "__PROJECT_NAME__",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "__COMPATIBILITY_DATE__",
+  "compatibility_flags": []
+}

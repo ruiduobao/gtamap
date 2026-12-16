@@ -1,0 +1,32 @@
+# Explicit allowlist for release files that are not yet Git-tracked (or app modules
+# that must be admitted separately from untracked tests/tools). Paths are relative
+# to the source work tree. Comments and blank lines are ignored.
+#
+# Static same-origin vendor assets (map seam). Once committed, the Git-tracked
+# static allowlist also picks these up; duplicates are harmless.
+assets/vendor/maplibre-gl/LICENSE.txt
+assets/vendor/maplibre-gl/maplibre-gl.css
+assets/vendor/maplibre-gl/maplibre-gl.js
+assets/vendor/pmtiles/LICENSE
+assets/vendor/pmtiles/pmtiles.js
+#
+# Cloudflare Pages Functions production entry and shared backend modules.
+# Static dist policy: tests, source maps, local runtime files and all *.sql are
+# excluded from dist/ and rejected by the static allowlist. One migration SQL
+# is explicitly listed below; it is copied only to the release project root
+# (outside dist/, under cloudflare/community/migrations/), matching
+# migrations_dir in the generated wrangler config, so Wrangler/D1 migration
+# commands can run. Any other .sql entry is rejected.
+functions/api/community/[[path]].js
+cloudflare/community/auth.js
+cloudflare/community/baseline.mjs
+cloudflare/community/constants.js
+cloudflare/community/db.js
+cloudflare/community/errors.js
+cloudflare/community/geometry.js
+cloudflare/community/handler.js
+cloudflare/community/http.js
+cloudflare/community/service.js
+cloudflare/community/util.js
+cloudflare/community/validate.js
+cloudflare/community/migrations/0001_init.sql

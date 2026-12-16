@@ -1,6 +1,6 @@
 /* ==========================================================================
    GTAmap — 地图浏览页脚本 / Map explorer script
-   依赖：MapLibre GL JS v4（CDN）、pmtiles v3.2.0（CDN，可选；见 map.html）
+   依赖：MapLibre GL JS 4.7.1、pmtiles 3.2.0（同源 assets/vendor/，见 map.html；不可用时降级 SVG）
    数据（首选）：data/pmtiles/map/*.pmtiles —— 矢量瓦片（PMTiles v3，z0–z8，HTTP Range 按需读取）
    数据（回退）：data/web/global_adm0_<year>.geojson
                 data/web/global_adm1_<year>.geojson
@@ -28,9 +28,11 @@
   var PMTILES_INDEX_URL = ON_PRODUCTION
     ? R2_DATA_BASE + 'pmtiles/index.json'
     : 'data/pmtiles/index.json';                  // 清单与生产瓦片来自同一版
+  var LOCAL_GEOJSON_BASE = 'data/web/';
+  var R2_GEOJSON_BASE = R2_DATA_BASE + 'web/';
   var GEOJSON_BASE = ON_PRODUCTION
-    ? R2_DATA_BASE + 'web/'
-    : 'data/web/';                                // 生产 GeoJSON 回退走 R2（ADM1 2025 超 Pages 单文件上限）
+    ? R2_GEOJSON_BASE
+    : LOCAL_GEOJSON_BASE;                         // 非 ADM0 的 GeoJSON 回退沿用原路径（生产走 R2）
   var PMTILES_MAXZOOM = 8;                       // 瓦片只到 z8，更高缩放由 MapLibre overzoom
   var VECTOR_LOAD_TIMEOUT_MS = 12000;            // 矢量源加载看门狗（超时即回退）
   var VECTOR_ERROR_GRACE_MS = 2500;              // 收到瓦片错误后加速判定
@@ -114,27 +116,60 @@
       hi: 'आधार मानचित्र उपलब्ध नहीं — स्थानीय ADM0 खोज सक्रिय ({count} देश/क्षेत्र)। नाम ऑन-डिमांड खोजें या {tag} · {year} पर कम्युनिटी संपादक में इकाई विवरण देखें।',
       es: 'Mapa base no disponible — búsqueda local ADM0 activa ({count} países). Busque nombres a pedido o abra el editor comunitario en {tag} · {year} para ver los detalles de las unidades.'
     },
+    'map.msg.svgReady': {
+      en: 'Map rendering unavailable — showing {year} ADM0 boundaries ({count} countries/regions). Search by name or ISO3 and pick a result for details.',
+      zh: '地图渲染不可用 — 已显示 {year} 年 ADM0 边界（共 {count} 个国家/地区）。可按名称或 ISO3 搜索并选择结果查看详情。',
+      ja: '地図を描画できません — {year} 年の ADM0 境界を表示しています（{count} か国/地域）。名前または ISO3 で検索し、結果を選んで詳細を表示してください。',
+      fr: 'Rendu cartographique indisponible — affichage des limites ADM0 de {year} ({count} pays/régions). Recherchez par nom ou ISO3 et choisissez un résultat pour les détails.',
+      ko: '지도를 렌더링할 수 없습니다 — {year} ADM0 경계를 표시합니다({count}개 국가/지역). 이름 또는 ISO3로 검색하고 결과를 선택해 세부 정보를 확인하세요.',
+      pt: 'Renderização do mapa indisponível — exibindo limites ADM0 de {year} ({count} países/regiões). Pesquise por nome ou ISO3 e escolha um resultado para detalhes.',
+      de: 'Kartendarstellung nicht verfügbar — zeigt ADM0-Grenzen von {year} ({count} Länder/Regionen). Nach Name oder ISO3 suchen und ein Ergebnis für Details wählen.',
+      hi: 'मानचित्र प्रदर्शन उपलब्ध नहीं — {year} की ADM0 सीमाएँ दिखाई जा रही हैं ({count} देश/क्षेत्र)। नाम या ISO3 से खोजें और विवरण के लिए परिणाम चुनें।',
+      es: 'No se puede renderizar el mapa — mostrando límites ADM0 de {year} ({count} países/regiones). Busque por nombre o ISO3 y elija un resultado para ver detalles.'
+    },
+    'map.msg.svgHigher': {
+      en: 'Map rendering unavailable — showing {year} ADM0 boundaries ({count} countries/regions). {tag} units: use search or the community editor.',
+      zh: '地图渲染不可用 — 已显示 {year} 年 ADM0 边界（共 {count} 个国家/地区）。{tag} 单元请使用搜索或社区编辑器查看。',
+      ja: '地図を描画できません — {year} 年の ADM0 境界を表示しています（{count} か国/地域）。{tag} ユニットは検索またはコミュニティエディターで確認してください。',
+      fr: 'Rendu cartographique indisponible — affichage des limites ADM0 de {year} ({count} pays/régions). Unités {tag} : utilisez la recherche ou l’éditeur communautaire.',
+      ko: '지도를 렌더링할 수 없습니다 — {year} ADM0 경계를 표시합니다({count}개 국가/지역). {tag} 단위는 검색 또는 커뮤니티 편집기에서 확인하세요.',
+      pt: 'Renderização do mapa indisponível — exibindo limites ADM0 de {year} ({count} países/regiões). Unidades {tag}: use a pesquisa ou o editor comunitário.',
+      de: 'Kartendarstellung nicht verfügbar — zeigt ADM0-Grenzen von {year} ({count} Länder/Regionen). {tag}-Einheiten: Suche oder Community-Editor verwenden.',
+      hi: 'मानचित्र प्रदर्शन उपलब्ध नहीं — {year} की ADM0 सीमाएँ दिखाई जा रही हैं ({count} देश/क्षेत्र)। {tag} इकाइयाँ: खोज या कम्युनिटी संपादक का उपयोग करें।',
+      es: 'No se puede renderizar el mapa — mostrando límites ADM0 de {year} ({count} países/regiones). Unidades {tag}: use la búsqueda o el editor comunitario.'
+    },
+    'map.msg.adm0Fallback': {
+      en: '{tag} unavailable — falling back to {year} ADM0 boundaries ({count} countries/regions). Search {tag} units on demand or open the community editor.',
+      zh: '{tag} 不可用 — 已回退显示 {year} 年 ADM0 边界（共 {count} 个国家/地区）。可按需搜索 {tag} 单元或打开社区编辑器。',
+      ja: '{tag} を利用できません — {year} 年の ADM0 境界へフォールバックしました（{count} か国/地域）。{tag} ユニットはオンデマンド検索またはコミュニティエディターで確認してください。',
+      fr: '{tag} indisponible — repli sur les limites ADM0 de {year} ({count} pays/régions). Recherchez les unités {tag} à la demande ou ouvrez l’éditeur communautaire.',
+      ko: '{tag}을(를) 사용할 수 없습니다 — {year} ADM0 경계로 대체했습니다({count}개 국가/지역). {tag} 단위를 온디맨드로 검색하거나 커뮤니티 편집기를 여세요.',
+      pt: '{tag} indisponível — exibindo limites ADM0 de {year} como alternativa ({count} países/regiões). Pesquise unidades {tag} sob demanda ou abra o editor comunitário.',
+      de: '{tag} nicht verfügbar — Rückfall auf ADM0-Grenzen von {year} ({count} Länder/Regionen). {tag}-Einheiten bei Bedarf suchen oder den Community-Editor öffnen.',
+      hi: '{tag} उपलब्ध नहीं — {year} की ADM0 सीमाओं पर लौटा गया ({count} देश/क्षेत्र)। {tag} इकाइयाँ ऑन-डिमांड खोजें या कम्युनिटी संपादक खोलें।',
+      es: '{tag} no disponible — se muestran límites ADM0 de {year} ({count} países/regiones). Busque unidades {tag} a pedido o abra el editor comunitario.'
+    },
     'map.msg.localLoading': {
-      en: 'Basemap unavailable — loading local search data…',
-      zh: '底图不可用 — 正在加载本地检索数据…',
-      ja: 'ベースマップを利用できません — ローカル検索データを読み込んでいます…',
-      fr: 'Fond de carte indisponible — chargement des données de recherche locales…',
-      ko: '기본 지도를 사용할 수 없습니다 — 로컬 검색 데이터를 불러오는 중…',
-      pt: 'Mapa base indisponível — carregando dados locais de pesquisa…',
-      de: 'Basiskarte nicht verfügbar — lokale Suchdaten werden geladen…',
-      hi: 'आधार मानचित्र उपलब्ध नहीं — स्थानीय खोज डेटा लोड हो रहा है…',
-      es: 'Mapa base no disponible — cargando datos locales de búsqueda…'
+      en: 'Basemap unavailable — loading {year} ADM0 boundaries…',
+      zh: '底图不可用 — 正在加载 {year} 年 ADM0 边界…',
+      ja: 'ベースマップを利用できません — {year} 年の ADM0 境界を読み込んでいます…',
+      fr: 'Fond de carte indisponible — chargement des limites ADM0 de {year}…',
+      ko: '기본 지도를 사용할 수 없습니다 — {year} ADM0 경계를 불러오는 중…',
+      pt: 'Mapa base indisponível — carregando limites ADM0 de {year}…',
+      de: 'Basiskarte nicht verfügbar — ADM0-Grenzen von {year} werden geladen…',
+      hi: 'आधार मानचित्र उपलब्ध नहीं — {year} की ADM0 सीमाएँ लोड हो रही हैं…',
+      es: 'Mapa base no disponible — cargando límites ADM0 de {year}…'
     },
     'map.msg.localFailed': {
-      en: 'Basemap unavailable and local data could not be loaded ({msg}).',
-      zh: '底图不可用，且本地数据加载失败（{msg}）。',
-      ja: 'ベースマップを利用できず、ローカルデータも読み込めませんでした（{msg}）。',
-      fr: 'Fond de carte indisponible et les données locales n’ont pas pu être chargées ({msg}).',
-      ko: '기본 지도를 사용할 수 없고 로컬 데이터도 불러오지 못했습니다({msg}).',
-      pt: 'Mapa base indisponível e não foi possível carregar os dados locais ({msg}).',
-      de: 'Basiskarte nicht verfügbar und lokale Daten konnten nicht geladen werden ({msg}).',
-      hi: 'आधार मानचित्र उपलब्ध नहीं और स्थानीय डेटा लोड नहीं हो सका ({msg})।',
-      es: 'Mapa base no disponible y no se pudieron cargar los datos locales ({msg}).'
+      en: 'Basemap unavailable and {year} ADM0 data could not be loaded ({msg}).',
+      zh: '底图不可用，且 {year} 年 ADM0 数据无法加载（{msg}）。',
+      ja: 'ベースマップを利用できず、{year} 年の ADM0 データも読み込めませんでした（{msg}）。',
+      fr: 'Fond de carte indisponible et les données ADM0 de {year} n’ont pas pu être chargées ({msg}).',
+      ko: '기본 지도를 사용할 수 없고 {year} ADM0 데이터도 불러오지 못했습니다({msg}).',
+      pt: 'Mapa base indisponível e não foi possível carregar os dados ADM0 de {year} ({msg}).',
+      de: 'Basiskarte nicht verfügbar und ADM0-Daten von {year} konnten nicht geladen werden ({msg}).',
+      hi: 'आधार मानचित्र उपलब्ध नहीं और {year} की ADM0 डेटा लोड नहीं हो सकी ({msg})।',
+      es: 'Mapa base no disponible y no se pudieron cargar los datos ADM0 de {year} ({msg}).'
     },
     'map.search.loading': {
       en: 'Searching…', zh: '正在搜索…', ja: '検索中…', fr: 'Recherche…', ko: '검색 중…',
@@ -254,6 +289,8 @@
     mode: 'geojson',     // 'pmtiles' | 'geojson'
     fallbackDone: false, // 已回退过，避免循环
     missingContinents: {}, // PMTiles 下未就绪（缺失）的大洲
+    basemapAdded: false,
+    adm0Fallback: false, // GeoJSON 回退中高一级不可用，正显示同年 ADM0（保留原层级选择）
     vectorUrls: {}       // PMTiles sourceId → 当前 URL（自行记账，判断是否需要 setUrl）
   };
   var fatalKey = '';
@@ -272,6 +309,11 @@
 
   function cacheKey(level, year) {
     return level === 'adm2' ? 'adm2_' + ADM2_ONLY_YEAR : level + '_' + year;
+  }
+
+  /** 实际显示的数据层级：高一级 GeoJSON 不可用而回退同年 ADM0 时仍明确为 ADM0 */
+  function displayedLevel() {
+    return state.adm0Fallback ? 'adm0' : state.level;
   }
 
   /* --------------------------------------------------------------------
@@ -407,29 +449,183 @@
      ---------------------------------------------------------------------- */
   function updateDegradedStatus() {
     if (!state.degraded || state.mapReady) return;
-    var entry = cache[cacheKey(state.level, state.year)];
-    if (entry && entry.fc) {
-      var name = LEVEL_NAMES[state.level];
-      setStatus('error', tr('map.msg.localReady',
-        'Basemap unavailable — local search active: {tag} · {year} · {count} units. Search by name/ISO3 or pick a result for details.',
-        { tag: name.tag, year: state.year, count: fmtInt(entry.count) }), false);
-      return;
-    }
-    var g = gazetteer[state.year] || [];
-    if (g.length) {
+    var g = gazetteer[state.year];
+    if (g && g.length) {
+      renderDegradedSvg(g, state.year);
       if (state.level === 'adm0') {
-        setStatus('error', tr('map.msg.localLocatorReady',
-          'Basemap unavailable — local search active ({count} countries at ADM0). Search a name or ISO3 and pick a result for details.',
-          { count: fmtInt(g.length) }), false);
+        setStatus('error', tr('map.msg.svgReady',
+          'Map rendering unavailable — showing {year} ADM0 boundaries ({count} countries/regions). Search by name or ISO3 and pick a result for details.',
+          { year: state.year, count: fmtInt(g.length) }), false);
       } else {
         var lv = LEVEL_NAMES[state.level];
-        setStatus('error', tr('map.msg.localHigher',
-          'Basemap unavailable — local ADM0 search active ({count} countries). Search names via on-demand lookup or open the community editor at {tag} · {year} for unit details.',
-          { count: fmtInt(g.length), tag: lv.tag, year: state.year }), false);
+        setStatus('error', tr('map.msg.svgHigher',
+          'Map rendering unavailable — showing {year} ADM0 boundaries ({count} countries/regions). {tag} units: use search or the community editor.',
+          { year: state.year, count: fmtInt(g.length), tag: lv.tag }), false);
       }
       return;
     }
-    setStatus('loading', tr('map.msg.localLoading', 'Basemap unavailable — loading local search data…'), false);
+    if (g && !g.length) {
+      clearDegradedSvg();
+      setStatus('error', tr('map.msg.localFailed',
+        'Basemap unavailable and {year} ADM0 data could not be loaded ({msg}).',
+        { year: state.year, msg: gazetteerErrors[state.year] || 'ADM0' }), false);
+      return;
+    }
+    clearDegradedSvg();
+    setStatus('loading', tr('map.msg.localLoading', 'Basemap unavailable — loading {year} ADM0 boundaries…',
+      { year: state.year }), false);
+  }
+
+  /* ----------------------------------------------------------------------
+     ADM0 GeoJSON（本站优先，R2 后备）→ 可点选 SVG 降级渲染（MapLibre/WebGL 不可用时）
+     仅绘制对应年份 ADM0；所有交互与详情面板保持不变。
+     ---------------------------------------------------------------------- */
+  var svgView = { year: null, items: null };
+
+  function svgHost() {
+    var host = document.getElementById('map-svg-fallback');
+    if (!host && el.shell) {
+      host = document.createElement('div');
+      host.id = 'map-svg-fallback';
+      host.className = 'map-svg-fallback';
+      host.hidden = true;
+      el.shell.insertBefore(host, el.map ? el.map.nextSibling : el.shell.firstChild);
+    }
+    return host;
+  }
+
+  function svgRoot() {
+    var host = document.getElementById('map-svg-fallback');
+    return host ? host.querySelector('svg.map-svg') : null;
+  }
+
+  function clearDegradedSvg() {
+    var host = document.getElementById('map-svg-fallback');
+    if (host) { host.innerHTML = ''; host.hidden = true; }
+    if (svgView.year !== null) { svgView.year = null; svgView.items = null; }
+  }
+
+  function svgProject(lon, lat) {
+    var x = (Number(lon) + 180) / 360 * 1000;
+    var y = (90 - Number(lat)) / 180 * 500;
+    return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+  }
+
+  function ringToSvgPath(ring, out) {
+    if (!ring || ring.length < 2) return;
+    var prevLon = null, prevLat = null;
+    for (var i = 0; i < ring.length; i++) {
+      var pt = ring[i];
+      if (!pt || pt.length < 2) continue;
+      var lon = Number(pt[0]), lat = Number(pt[1]);
+      if (!isFinite(lon) || !isFinite(lat)) continue;
+      var xy = svgProject(lon, lat);
+      // 跨 180° 的极点段（如 ATA 环在 (180,-90)↔(-180,-90) 是同一地理点）不应断开重闭，
+      // 否则极区会被斜线切出缺口；沿线框底/顶边相连可保留完整极区与来源样式。
+      var wrapsDateline = prevLon !== null && Math.abs(lon - prevLon) > 180;
+      var atPole = prevLat !== null && Math.abs(prevLat) >= 89.999 && Math.abs(lat) >= 89.999;
+      var cmd = (prevLon === null || (wrapsDateline && !atPole)) ? 'M' : 'L';
+      out.push(cmd + xy[0] + ' ' + xy[1]);
+      prevLon = lon;
+      prevLat = lat;
+    }
+    out.push('Z');
+  }
+
+  function geometryToSvgPath(geom) {
+    if (!geom) return '';
+    var polys = [];
+    if (geom.type === 'Polygon') polys = [geom.coordinates];
+    else if (geom.type === 'MultiPolygon') polys = geom.coordinates || [];
+    else return '';
+    var out = [];
+    for (var i = 0; i < polys.length; i++) {
+      var poly = polys[i];
+      if (!poly) continue;
+      for (var r = 0; r < poly.length; r++) ringToSvgPath(poly[r], out);
+    }
+    return out.join(' ');
+  }
+
+  function renderDegradedSvg(items, year) {
+    var host = svgHost();
+    if (!host || !items || !items.length) return;
+    if (svgView.year === year && svgView.items === items && svgRoot()) return;
+    var parts = [];
+    var label = 'ADM0 · ' + year + ' — GTAmap administrative boundaries';
+    parts.push('<svg class="map-svg' + (state.colorMode === 'grade' ? ' is-grade' : '') +
+      '" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' +
+      escapeHtml(label) + '">');
+    parts.push('<rect class="map-svg-bg" x="0" y="0" width="1000" height="500"></rect>');
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var f = it && it.feature;
+      if (!f || !f.geometry) continue;
+      var d = geometryToSvgPath(f.geometry);
+      if (!d) continue;
+      var p = f.properties || {};
+      var grade = normGrade(p.conf_grade);
+      var attrs = ' data-idx="' + i + '"';
+      if (p.unit_id) attrs += ' data-unit-id="' + escapeHtml(p.unit_id) + '"';
+      if (p.iso3) attrs += ' data-iso3="' + escapeHtml(p.iso3) + '"';
+      if (p.name) attrs += ' data-name="' + escapeHtml(p.name) + '"';
+      if (grade) attrs += ' data-grade="' + grade + '"';
+      parts.push('<path class="map-svg-country" fill-rule="evenodd"' + attrs + ' d="' + d + '"><title>' +
+        escapeHtml(p.name || p.iso3 || '') + '</title></path>');
+    }
+    parts.push('</svg>');
+    host.innerHTML = parts.join('');
+    host.hidden = false;
+    svgView.year = year;
+    svgView.items = items;
+    if (el.shell) el.shell.setAttribute('data-map-state', 'degraded');
+    updateSvgColorMode();
+  }
+
+  function updateSvgColorMode() {
+    var svg = svgRoot();
+    if (svg) svg.classList.toggle('is-grade', state.colorMode === 'grade');
+  }
+
+  function clearSvgSelection() {
+    var svg = svgRoot();
+    if (!svg) return;
+    var prev = svg.querySelectorAll('.map-svg-country.is-selected');
+    for (var i = 0; i < prev.length; i++) prev[i].classList.remove('is-selected');
+  }
+
+  function highlightSvgFeature(feature) {
+    var svg = svgRoot();
+    if (!svg) return;
+    var props = (feature && feature.properties) ? feature.properties : (feature || {});
+    var uid = props.unit_id ? String(props.unit_id) : '';
+    var iso = props.iso3 ? String(props.iso3) : '';
+    var name = props.name ? String(props.name) : '';
+    var paths = svg.querySelectorAll('.map-svg-country');
+    var found = null;
+    for (var i = 0; i < paths.length; i++) {
+      var elp = paths[i];
+      if (uid && elp.getAttribute('data-unit-id') === uid) { found = elp; break; }
+      if (iso && elp.getAttribute('data-iso3') === iso && (!name || elp.getAttribute('data-name') === name)) { found = elp; break; }
+    }
+    clearSvgSelection();
+    if (found) found.classList.add('is-selected');
+  }
+
+  function bindSvgInteractions() {
+    if (!el.shell) return;
+    el.shell.addEventListener('click', function (ev) {
+      if (!state.degraded || state.mapReady || !svgView.items) return;
+      var t = ev.target;
+      while (t && t !== el.shell && !(t.classList && t.classList.contains('map-svg-country'))) t = t.parentNode;
+      if (!t || t === el.shell) return;
+      var idx = Number(t.getAttribute('data-idx'));
+      var it = svgView.items[idx];
+      if (!it || !it.feature) return;
+      clearSvgSelection();
+      t.classList.add('is-selected');
+      showFeaturePanel(it.props || it.feature.properties || {}, 'adm0', svgView.year || state.year, it.feature);
+    });
   }
 
   function enterDegradedMode(reason) {
@@ -443,6 +639,11 @@
     // 降级只加载小体积 ADM0 地名册（~1 MB），不自动下载 ADM1/ADM2 全量 GeoJSON。
     ensureGazetteer(state.year);
     updateDegradedStatus();
+  }
+
+  /** 高一层按需查询：SVG 降级或 WebGL GeoJSON 的 ADM0 兜底均保留按需查询/编辑入口 */
+  function needsOnDemandSearch(level) {
+    return level !== 'adm0' && (state.degraded || state.adm0Fallback);
   }
 
   /* 降级时更高层按需查询轻量后端（失败/静态站点静默回退到 ADM0 地名册与编辑器链接） */
@@ -489,8 +690,14 @@
   /* ======================================================================
      三、GeoJSON 数据加载（回退路径，原逻辑完整保留）
      ====================================================================== */
+  /** ADM0 GeoJSON：始终优先本站 data/web/，R2 仅作后备（搜索与回退共用） */
+  function adm0UrlsFor(year) {
+    var file = 'global_adm0_' + year + '.geojson';
+    return [LOCAL_GEOJSON_BASE + file, R2_GEOJSON_BASE + file];
+  }
+
   function urlsFor(level, year) {
-    if (level === 'adm0') return [GEOJSON_BASE + 'global_adm0_' + year + '.geojson'];
+    if (level === 'adm0') return adm0UrlsFor(year);
     if (level === 'adm1') return [GEOJSON_BASE + 'global_adm1_' + year + '.geojson'];
     return CONTINENTS.map(function (c) {
       return { url: GEOJSON_BASE + 'global_adm2_2025_' + c + '.geojson', continent: c };
@@ -514,13 +721,28 @@
     });
   }
 
+  /** 依次尝试候选 URL，首个成功即返回（本站优先，R2 后备） */
+  function fetchGeoJSONFirst(urls) {
+    var list = Array.isArray(urls) ? urls : [urls];
+    var lastErr = null;
+    function step(i) {
+      if (i >= list.length) return Promise.reject(lastErr || new Error('GeoJSON unavailable'));
+      return fetchGeoJSON(list[i]).catch(function (err) {
+        lastErr = err;
+        return step(i + 1);
+      });
+    }
+    return step(0);
+  }
+
   /**
    * 单文件层（ADM0/ADM1）：fetch 探测，失败延时重试一次，再失败抛错降级。
    */
-  function loadSingle(url, isRetry) {
-    return fetchGeoJSON(url).catch(function (err) {
+  function loadSingle(urls, isRetry) {
+    var list = Array.isArray(urls) ? urls : [urls];
+    return fetchGeoJSONFirst(list).catch(function (err) {
       if (!isRetry) {
-        return delay(RETRY_DELAY_MS).then(function () { return loadSingle(url, true); });
+        return delay(RETRY_DELAY_MS).then(function () { return loadSingle(list, true); });
       }
       throw err;
     });
@@ -555,8 +777,7 @@
 
   function loadLevel(level, year, isRetry) {
     if (level === 'adm2') return loadAdm2(isRetry);
-    var url = urlsFor(level, year)[0];
-    return loadSingle(url, isRetry).then(function (fc) { return { fc: fc, missing: [] }; });
+    return loadSingle(urlsFor(level, year), isRetry).then(function (fc) { return { fc: fc, missing: [] }; });
   }
 
   /** 汇总各级置信度计数（GeoJSON FeatureCollection） */
@@ -589,6 +810,24 @@
   /* ======================================================================
      四、地图初始化
      ====================================================================== */
+  /** 参考底图（Esri）只作可选增强：在 map load 后叠加，失败/被阻断不影响行政层与交互 */
+  function ensureBasemap(map) {
+    if (!map || state.basemapAdded) return;
+    state.basemapAdded = true;
+    try {
+      map.addSource('esri', {
+        type: 'raster',
+        tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}'],
+        tileSize: 256,
+        maxzoom: 16,
+        attribution: '© Esri · HERE · Garmin · © OpenStreetMap contributors · and the GIS user community'
+      });
+      map.addLayer({ id: 'esri', type: 'raster', source: 'esri' });
+    } catch (err) {
+      console.warn('[GTAmap map] Esri 参考底图叠加失败（不影响行政层）:', err);
+    }
+  }
+
   function initMap() {
     if (window.__MAPLIBRE_LOAD_FAILED__ || typeof window.maplibregl === 'undefined') {
       showFatal('map.msg.libFail');
@@ -600,18 +839,9 @@
         container: 'map',
         style: {
           version: 8,
-          sources: {
-            esri: {
-              type: 'raster',
-              tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}'],
-              tileSize: 256,
-              maxzoom: 16,
-              attribution: '© Esri · HERE · Garmin · © OpenStreetMap contributors · and the GIS user community'
-            }
-          },
+          sources: {},
           layers: [
-            { id: 'bg', type: 'background', paint: { 'background-color': '#dfe6ec' } },
-            { id: 'esri', type: 'raster', source: 'esri' }
+            { id: 'bg', type: 'background', paint: { 'background-color': '#dfe6ec' } }
           ]
         },
         center: [30, 28],
@@ -651,10 +881,12 @@
         state.mapReady = true;
         state.degraded = false;
         fatalKey = '';
+        clearDegradedSvg();
         if (el.shell) {
           el.shell.classList.add('has-map');
           el.shell.setAttribute('data-map-state', 'normal');
         }
+        ensureBasemap(map);
         bindMapEvents(map);
         bootstrapData();
       });
@@ -878,8 +1110,9 @@
   /** 层级可见性（PMTiles 下 ADM2 需同时切换 7 组层） */
   function applyVisibility() {
     if (!state.map || !state.mapReady) return;
+    var shown = displayedLevel();
     LEVELS.forEach(function (lvl) {
-      var v = lvl === state.level ? 'visible' : 'none';
+      var v = lvl === shown ? 'visible' : 'none';
       layerIds(lvl).forEach(function (id) {
         try { state.map.setLayoutProperty(id, 'visibility', v); } catch (e) { /* 层未就绪时忽略 */ }
       });
@@ -887,6 +1120,7 @@
   }
 
   function applyColors() {
+    updateSvgColorMode();
     if (!state.map || !state.mapReady) return;
     LEVELS.forEach(function (lvl) {
       fillIds(lvl).forEach(function (id) {
@@ -1074,6 +1308,13 @@
 
     var name = LEVEL_NAMES[level];
     var count = entry.fc.features ? entry.fc.features.length : 0;
+    if (state.adm0Fallback && state.level !== 'adm0') {
+      var reqName = LEVEL_NAMES[state.level];
+      setStatus('error', tr('map.msg.adm0Fallback',
+        '{tag} unavailable — falling back to {year} ADM0 boundaries ({count} countries/regions). Search {tag} units on demand or open the community editor.',
+        { tag: reqName.tag, year: year, count: fmtInt(count) }), false);
+      return;
+    }
     var msg = tr('map.msg.readyFeatures', '{tag} · {year} · {count} features', {
       tag: name.tag, year: year, count: fmtInt(count)
     });
@@ -1085,6 +1326,17 @@
     } else {
       setStatus('ok', msg + ' · ' + tr('map.msg.clickHint', 'click for details'), false);
     }
+  }
+
+  /** GeoJSON 模式切换/失败时清空旧数据源，避免旧年要素按新年被点选 */
+  function clearGeojsonSources() {
+    if (!state.map || !state.mapReady || state.mode !== 'geojson') return;
+    LEVELS.forEach(function (lvl) {
+      try {
+        var src = state.map.getSource('gta-' + lvl);
+        if (src && typeof src.setData === 'function') src.setData(EMPTY_FC);
+      } catch (e) { /* ignore */ }
+    });
   }
 
   /**
@@ -1107,18 +1359,18 @@
 
     var level = state.level, year = state.year;
     var id = ++state.reqId;
-    var key = cacheKey(level, year);
     var name = LEVEL_NAMES[level];
 
+    closePanel();
+    clearGeojsonSources();
     setStatus('loading', tr('map.msg.loadingData',
       'Loading {tag} · {year} (global files are large; the first load may take tens of seconds)…',
       { tag: name.tag, year: year }), false);
 
-    var p;
-    if (cache[key]) {
-      p = Promise.resolve(cache[key]);
-    } else {
-      p = loadLevel(level, year).then(function (entry) {
+    function loadEntry(lvl) {
+      var key = cacheKey(lvl, year);
+      if (cache[key]) return Promise.resolve(cache[key]);
+      return loadLevel(lvl, year).then(function (entry) {
         entry.count = entry.fc.features ? entry.fc.features.length : 0;
         entry.grades = countGrades(entry.fc);
         entry.index = null; // 搜索索引惰性构建
@@ -1127,11 +1379,28 @@
       });
     }
 
-    p.then(function (entry) {
+    // 生产网页层 global_adm1_2025.geojson 约 162 MB：绝不自动整包拉取，直接同年 ADM0 兜底
+    var skipLarge = level === 'adm1' && Number(year) === 2025;
+    var initial = (level !== 'adm0' && skipLarge)
+      ? Promise.resolve(null)
+      : loadEntry(level).catch(function (err) {
+          if (level === 'adm0') throw err;
+          return null; // 更高层不可用 → 交给下方同年 ADM0 兜底
+        });
+
+    initial.then(function (entry) {
+      if (entry) return { entry: entry, level: level };
+      return loadEntry('adm0').then(function (adm0Entry) {
+        return { entry: adm0Entry, level: 'adm0' };
+      });
+    }).then(function (result) {
       if (id !== state.reqId) return; // 期间用户已切换，丢弃
-      applyDataset(level, year, entry);
+      // 保持 state.level 为原选择层级（按需查询/编辑入口仍指向它），图层与状态明确显示 ADM0 兜底
+      state.adm0Fallback = result.level !== level;
+      applyDataset(result.level, year, result.entry);
     }).catch(function (err) {
       if (id !== state.reqId) return;
+      state.adm0Fallback = false;
       var msg = (err && err.message) ? err.message : String(err);
       setStatus('error', tr('map.msg.dataUnavailable',
         'Data not available ({msg}). Please try again later.', { msg: msg }), true);
@@ -1150,7 +1419,7 @@
       updateLegend({ grades: countGradesOfFeatures(renderedFeatures(state.level)), approx: true });
       return;
     }
-    updateLegend(cache[cacheKey(state.level, state.year)]);
+    updateLegend(cache[cacheKey(displayedLevel(), state.year)]);
   }
 
   function updateLegend(entry) {
@@ -1253,7 +1522,7 @@
 
   function queryVisible(point) {
     if (!state.map || !state.mapReady) return [];
-    var layers = fillIds(state.level).filter(function (id) { return !!state.map.getLayer(id); });
+    var layers = fillIds(displayedLevel()).filter(function (id) { return !!state.map.getLayer(id); });
     if (!layers.length) return [];
     try {
       return state.map.queryRenderedFeatures(point, { layers: layers });
@@ -1279,7 +1548,7 @@
   /* ======================================================================
      十一、点击查询 + 高亮
      ====================================================================== */
-  function currentEntry() { return cache[cacheKey(state.level, state.year)]; }
+  function currentEntry() { return cache[cacheKey(displayedLevel(), state.year)]; }
 
   function findFeatureByUnitId(entry, unitId) {
     if (!entry || !entry.fc || !unitId) return null;
@@ -1378,6 +1647,7 @@
   }
 
   function clearHighlight() {
+    clearSvgSelection();
     if (!state.map || !state.mapReady) return;
     try {
       var src = state.map.getSource('gta-highlight');
@@ -1386,6 +1656,7 @@
   }
 
   function setHighlight(feature) {
+    if (feature) highlightSvgFeature(feature);
     if (!state.map || !state.mapReady || !feature) return;
     try {
       var src = state.map.getSource('gta-highlight');
@@ -1448,7 +1719,7 @@
     }
 
     if (props.parent_unit_id) {
-      var names = getParentNames(currentEntry(), cacheKey(state.level, state.year));
+      var names = getParentNames(currentEntry(), cacheKey(displayedLevel(), state.year));
       var pn = names[props.parent_unit_id];
       row(tr('map.row.parent', 'Parent unit'), pn ? escapeHtml(pn) : '<span class="mono">' + escapeHtml(props.parent_unit_id) + '</span>');
     }
@@ -1520,7 +1791,7 @@
 
     var hit = feats[0];
     var props = hit.properties || {};
-    var level = state.level;
+    var level = displayedLevel();
     var year = level === 'adm2' ? ADM2_ONLY_YEAR : state.year;
 
     // queryRenderedFeatures 返回的是瓦片裁剪几何；优先用完整要素做高亮
@@ -1577,12 +1848,13 @@
          拉取失败则退化为「当前已渲染要素」搜索，不影响页面其它功能）------------- */
   var gazetteer = {};
   var gazetteerPending = {};
+  var gazetteerErrors = {};
 
   function ensureGazetteer(year) {
     if (gazetteer[year]) return Promise.resolve(gazetteer[year]);
     if (gazetteerPending[year]) return gazetteerPending[year];
-    var url = GEOJSON_BASE + 'global_adm0_' + year + '.geojson';
-    gazetteerPending[year] = fetchGeoJSON(url).then(function (fc) {
+    var urls = adm0UrlsFor(year);
+    gazetteerPending[year] = fetchGeoJSONFirst(urls).then(function (fc) {
       var idx = [];
       (fc.features || []).forEach(function (f) {
         var p = (f && f.properties) || {};
@@ -1603,6 +1875,7 @@
       return idx;
     }).catch(function (err) {
       console.warn('[GTAmap map] 搜索底册不可用（不影响地图）:', err);
+      gazetteerErrors[year] = (err && err.message) ? err.message : String(err || '');
       gazetteer[year] = [];
       gazetteerPending[year] = null;
       if (state.degraded && !state.mapReady) updateDegradedStatus();
@@ -1735,7 +2008,7 @@
         if (!q) { renderSearchResults([], ''); return; }
         var reqLevel = state.level, reqYear = state.year;
         ensureGazetteer(state.year); // 始终独立加载本地 ADM0 搜索底册（不依赖 WebGL/瓦片）
-        if (state.degraded && reqLevel !== 'adm0') {
+        if (needsOnDemandSearch(reqLevel)) {
           requestCommunitySearch(reqLevel, reqYear, q).then(function () {
             if (el.search && el.search.value.trim() === q && state.level === reqLevel && state.year === reqYear) {
               renderSearchResults(searchAll(q), q);
@@ -1759,7 +2032,7 @@
         var q = el.search.value.trim();
         if (!q) return;
         var pending = ensureGazetteer(state.year);
-        if (state.degraded && state.level !== 'adm0') {
+        if (needsOnDemandSearch(state.level)) {
           pending = Promise.all([pending, requestCommunitySearch(state.level, state.year, q)]);
         }
         pending.then(function () {
@@ -1807,6 +2080,7 @@
     }
     state.level = level;
     state.year = year;
+    state.adm0Fallback = false;
     syncButtons();
     updateCommunityEntry();
     ensureGazetteer(state.year);
@@ -1870,6 +2144,7 @@
     }
     bindToolbar();
     bindSearch();
+    bindSvgInteractions();
     syncButtons();
     if (el.shell) el.shell.setAttribute('data-map-state', 'initializing');
     // 本地 ADM0 搜索底册独立于 WebGL/MapLibre/外部瓦片先启动

@@ -221,15 +221,15 @@
       'Servicio de edición no disponible: la navegación es de solo lectura.'
     ],
     'community.banner.local': [
-      'Showing locally bundled boundaries (read-only).',
-      '正在显示本地内置边界（只读）。',
-      'ローカルに同梱された境界を表示中（読み取り専用）。',
-      'Affichage des limites intégrées localement (lecture seule).',
-      '로컬에 포함된 경계를 표시 중(읽기 전용).',
-      'Exibindo limites incorporados localmente (somente leitura).',
-      'Lokal gebündelte Grenzen werden angezeigt (schreibgeschützt).',
-      'स्थानीय रूप से बंडल की गई सीमाएँ दिखाई जा रही हैं (केवल पढ़ने योग्य)।',
-      'Mostrando límites incluidos localmente (solo lectura).'
+      'Showing published web boundary layer served by this site (read-only).',
+      '正在显示本站提供的已发布网页边界图层（只读）。',
+      'このサイトが提供する公開ウェブ境界レイヤーを表示中（読み取り専用）。',
+      'Affichage de la couche de limites web publiée servie par ce site (lecture seule).',
+      '이 사이트에서 제공하는 게시된 웹 경계 레이어를 표시 중(읽기 전용).',
+      'Exibindo a camada de limites web publicada servida por este site (somente leitura).',
+      'Anzeige der von dieser Website bereitgestellten veröffentlichten Web-Grenzschicht (schreibgeschützt).',
+      'इस साइट द्वारा उपलब्ध प्रकाशित वेब सीमा परत दिखाई जा रही है (केवल पढ़ने योग्य)।',
+      'Mostrando la capa de límites web publicada servida por este sitio (solo lectura).'
     ],
     'community.retry': [
       'Retry',
@@ -400,6 +400,17 @@
       'देशों को स्थान-सूचक के रूप में दिखाया जा रहा है; {level} सीमाएँ उपलब्ध नहीं हैं।',
       'Mostrando países como referencia; los límites de {level} no están disponibles.'
     ],
+    'community.map.locatorStatic': [
+      'Selected level {level} cannot be queried in static mode. Showing same-origin published ADM0 countries as a locator only ({year}).',
+      '静态模式下无法查询所选层级 {level}。当前仅将同源已发布的 ADM0 国家作为定位底图显示（{year}）。',
+      '静的モードでは選択したレベル {level} を検索できません。同じオリジンの公開 ADM0 国をロケーターとしてのみ表示しています（{year}）。',
+      'Le niveau sélectionné {level} ne peut pas être interrogé en mode statique. Affichage uniquement des pays ADM0 publiés de même origine comme repères ({year}).',
+      '정적 모드에서는 선택한 수준 {level}을(를) 조회할 수 없습니다. 동일 출처의 게시된 ADM0 국가를 위치 안내로만 표시합니다({year}).',
+      'O nível selecionado {level} não pode ser consultado no modo estático. Exibindo apenas países ADM0 publicados de mesma origem como referência ({year}).',
+      'Die ausgewählte Ebene {level} kann im statischen Modus nicht abgefragt werden. Es werden nur veröffentlichte ADM0-Länder derselben Herkunft als Orientierung angezeigt ({year}).',
+      'स्थिर मोड में चयनित स्तर {level} की खोज नहीं की जा सकती। केवल समान-मूल के प्रकाशित ADM0 देशों को स्थान-सूचक के रूप में दिखाया जा रहा है ({year})।',
+      'El nivel seleccionado {level} no se puede consultar en modo estático. Solo se muestran los países ADM0 publicados del mismo origen como referencia ({year}).'
+    ],
     'community.map.selectedNote': [
       'Backdrop: published ADM0 locator. Outlined shape: this unit at version {version}.',
       '背景：已发布的 ADM0 定位底图。轮廓：此单元在版本 {version} 的形状。',
@@ -434,15 +445,15 @@
       'No hay unidades para {level} · {year}.'
     ],
     'community.map.error': [
-      'Boundaries unavailable for {level} · {year}.',
-      '{level} · {year} 的边界不可用。',
-      '{level} · {year} の境界を利用できません。',
-      'Limites indisponibles pour {level} · {year}.',
-      '{level} · {year}의 경계를 사용할 수 없습니다.',
-      'Limites indisponíveis para {level} · {year}.',
-      'Grenzen für {level} · {year} nicht verfügbar.',
-      '{level} · {year} की सीमाएँ उपलब्ध नहीं हैं।',
-      'Límites no disponibles para {level} · {year}.'
+      'Boundaries unavailable for {level} · {year}. Try another year or level, or Retry.',
+      '{level} · {year} 的边界不可用。请尝试其他年份或层级，或重试。',
+      '{level} · {year} の境界を利用できません。別の年やレベルを試すか、再試行してください。',
+      'Limites indisponibles pour {level} · {year}. Essayez une autre année ou un autre niveau, ou réessayez.',
+      '{level} · {year}의 경계를 사용할 수 없습니다. 다른 연도나 수준을 선택하거나 다시 시도하세요.',
+      'Limites indisponíveis para {level} · {year}. Tente outro ano ou nível, ou tente novamente.',
+      'Grenzen für {level} · {year} nicht verfügbar. Versuchen Sie ein anderes Jahr oder eine andere Ebene, oder wiederholen Sie.',
+      '{level} · {year} की सीमाएँ उपलब्ध नहीं हैं। दूसरा वर्ष या स्तर आज़माएँ, या पुनः प्रयास करें।',
+      'Límites no disponibles para {level} · {year}. Prueba otro año o nivel, o reintenta.'
     ],
     'community.map.coords': [
       'Lon {lon} · Lat {lat}',
@@ -1022,6 +1033,17 @@
       'Vorschaugeometrie (vereinfacht oder zugeschnitten) kann nicht über Eckpunkte bearbeitet oder gespeichert werden. Zeichnen Sie das vollständige Polygon neu oder importieren Sie eine exakte Grenze.',
       'पूर्वावलोकन ज्यामिति (सरलीकृत या क्लिप की गई) को शीर्ष-संपादित या सहेजा नहीं जा सकता। पूरा बहुभुज दोबारा बनाएँ या सटीक सीमा आयात करें।',
       'La geometría de vista previa (simplificada o recortada) no se puede editar por vértices ni guardar. Vuelve a dibujar el polígono completo o importa un límite exacto.'
+    ],
+    'community.geom.previewStatic': [
+      'Preview geometry (simplified or clipped) is read-only in static mode: vertex drag, redraw and GeoJSON import require the editing backend. The published original remains v0.',
+      '预览几何（简化或裁剪）在静态模式下为只读：拖动顶点、重绘与导入 GeoJSON 需要编辑后端。发布原件仍为 v0。',
+      'プレビュージオメトリ（簡略化またはクリップ済み）は静的モードでは読み取り専用です。頂点ドラッグ、再描画、GeoJSON インポートには編集バックエンドが必要です。公開原本は v0 のままです。',
+      'La géométrie d’aperçu (simplifiée ou découpée) est en lecture seule en mode statique : le glisser des sommets, le redessin et l’import GeoJSON exigent le backend d’édition. L’original publié reste en v0.',
+      '미리 보기 지오메트리(단순화 또는 잘림)는 정적 모드에서 읽기 전용입니다. 꼭짓점 드래그, 다시 그리기, GeoJSON 가져오기는 편집 백엔드가 필요합니다. 게시된 원본은 v0로 유지됩니다.',
+      'A geometria de visualização (simplificada ou recortada) é somente leitura no modo estático: arrastar vértices, redesenhar e importar GeoJSON exigem o backend de edição. O original publicado permanece v0.',
+      'Vorschaugeometrie (vereinfacht oder zugeschnitten) ist im statischen Modus schreibgeschützt: Eckpunktziehen, Neuerzeichnen und GeoJSON-Import benötigen das Bearbeitungs-Backend. Das veröffentlichte Original bleibt v0.',
+      'पूर्वावलोकन ज्यामिति (सरलीकृत या क्लिप की गई) स्थिर मोड में केवल-पढ़ने योग्य है: शीर्ष खींचना, दोबारा बनाना और GeoJSON आयात के लिए संपादन बैकएंड आवश्यक है। प्रकाशित मूल v0 ही रहता है।',
+      'La geometría de vista previa (simplificada o recortada) es de solo lectura en modo estático: arrastrar vértices, redibujar e importar GeoJSON requieren el backend de edición. El original publicado permanece en v0.'
     ],
     'community.geom.editVertices': [
       'Edit vertices',
@@ -1641,6 +1663,28 @@
       'Verlauf und Mitwirkende',
       'इतिहास और योगदानकर्ता',
       'Historial y colaboradores'
+    ],
+    'community.history.publicNote': [
+      'Community revisions are publicly readable with contributor, date, source and reason.',
+      '社区修订对公众可读，并显示贡献者、日期、来源与理由。',
+      'コミュニティ改訂は貢献者・日付・出典・理由とともに公開閲覧できます。',
+      'Les révisions communautaires sont lisibles publiquement avec contributeur, date, source et motif.',
+      '커뮤니티 개정은 기여자, 날짜, 출처, 이유와 함께 공개적으로 열람할 수 있습니다.',
+      'As revisões comunitárias são legíveis publicamente com contribuinte, data, fonte e motivo.',
+      'Community-Revisionen sind öffentlich mit Mitwirkendem, Datum, Quelle und Grund lesbar.',
+      'कम्युनिटी संशोधन योगदानकर्ता, तिथि, स्रोत और कारण के साथ सार्वजनिक रूप से पढ़े जा सकते हैं।',
+      'Las revisiones comunitarias son de lectura pública con colaborador, fecha, fuente y motivo.'
+    ],
+    'community.history.baseline': [
+      'Published original (v0)',
+      '发布原件（v0）',
+      '公開原本（v0）',
+      'Original publié (v0)',
+      '게시된 원본(v0)',
+      'Original publicado (v0)',
+      'Veröffentlichtes Original (v0)',
+      'प्रकाशित मूल (v0)',
+      'Original publicado (v0)'
     ],
     'community.history.loading': [
       'Loading history…',

@@ -1534,6 +1534,7 @@ class Service:
             "is_latest": int(version) == int(latest),
             "geometry_quality": quality,
             "geometry_source": "community" if quality == "community" else "baseline",
+            "has_baseline": baseline_feat is not None,
             "editable": editable,
             "editable_reason": reason,
             "frozen": reason is not None,
@@ -1615,7 +1616,7 @@ class Service:
         if year is not None and level is not None:
             self.validate_scope(year, level)
         sql = (
-            "SELECT u.* FROM units u JOIN revisions r "
+            "SELECT u.*, r.source_url AS revision_source_url FROM units u JOIN revisions r "
             "ON r.year = u.year AND r.level = u.level AND r.unit_id = u.unit_id AND r.version = u.version "
             "WHERE 1=1"
         )
@@ -1651,6 +1652,7 @@ class Service:
                 "action": row["action"],
                 "geometry_quality": quality,
                 "comment": row["comment"],
+                "source_url": row["revision_source_url"],
                 "editable": reason is None,
             }
             if reason is not None:

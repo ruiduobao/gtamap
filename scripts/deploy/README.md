@@ -1,0 +1,197 @@
+# GTAmap Cloudflare Pages 发布脚本
+
+本目录是 GTAmap 站点（Cloudflare Pages Direct Upload 项目 `gtamap`）的最小可重复 staging / 配置 / 本地预览 / 部署入口。与 `scripts/build_community_baseline.py`、`community/`、`cloudflare/`、`functions/` 等基线/API/UI 文件完全分离；本目录的脚本不改写它们，也不做 R2 写入或 Cloudflare 账号/绑定 API 写入。
+
+## 文件
+
+| 文件 | 用途 |
+|---|---|
+| `build_pages_stage.ps1` | 组装独立 release 根：静态白名单、正式数据小文件、可选基线、显式应用清单、校验、审计清单 |
+| `deploy_pages.ps1` | 生成 `wrangler.json`、本地受控预览、预览/生产部署、部署列表、下载现有项目配置 |
+| `pages_config.py` | 合并现有设置与 D1 绑定，生成相对路径的 `wrangler.json`；拒绝生产/预览共用 DB |
+| `check_baseline.py` | 基线静态准入：版本、availability、manifest、SHA-256、25 MiB/文件数限制 |
+| `verify_release.py` | 发布目录校验：必需静态路径、文档/open-data、data 路径、路由隔离、基线、审计一致性、SHA-256 清单 |
+| `wrangler.pages.template.json` | 独立 Pages 配置模板（不含账号、ID 或密钥） |
+| `_headers` / `_routes.json` | 已验证 `_headers` 模板与仅匹配 `/api/community/*` 的路由模板 |
+| `release_include.txt` | 未入库/应用新文件的显式清单；本目录不按目录递归抓取未跟踪文件 |
+
+`build_pages_stage.ps1` 输出结构（整个目录可复制到另一个临时目录后继续使用）：
+
+```
+<OutputRoot>/
+  dist/                     # 仅此目录作为 Pages 静态资产上传
+  functions/                # 仅显式清单列出的 /api/community 入口
+  cloudflare/community/     # 仅显式清单列出的函数依赖模块（含 migrations 供 D1 迁移）
+  release-info.json         # 发布溯源与校验期望（在 dist 外，不上传）
+  dist-sha256.txt           # dist 全量 SHA-256（在 dist 外，不上传）
+```
+
+`wrangler.json` 由 `deploy_pages.ps1` 生成在 release 根（`dist/` 外），不会被当作静态资产上传；不要提交生成后的配置（可能含当前项目设置）。
+
+## 静态与数据边界
+
+- 静态文件只来自 Git 跟踪的公开白名单：
+  - 根级 `*.html` 与公开元数据/许可/发现文件（`index.html`…、`catalog.json`、`dataset.json`、`citation.*`、`CITATION.cff`、`LICENSE`、`README.md`、`DATA_RIGHTS.md`、`THIRD_PARTY_NOTICES.md`、`robots.txt`、`sitemap.xml`、`llms.txt`、`favicon.*`、`_headers`）；
+  - `assets/**` 中的公开扩展名（`.js .css .svg .png .jpg .jpeg .webp .gif .ico .woff .woff2 .ttf .otf .wasm .json .geojson .txt` 与 `assets/vendor/**` 下的 LICENSE 文件）；`.map`、`.bak*`、隐藏文件和源脚本一律不进入 dist；地图新增的同源 vendored 文件（`assets/vendor/maplibre-gl/*`、`assets/vendor/pmtiles/*`）由同一条资产白名单规则接收，显式清单可用于尚未提交入 Git 的同一批文件；
+  - `docs/**` 的 72 个 HTML 静态文档与 8 个 Markdown（含 `制图标准与边界政策.md`）；
+  - `open-data/` 的公开清单（`v1.1-assets.csv`、`v1.1-country-packages.csv`、`v1.1-release-members.csv`、`v1.1-source-terms.csv` 及 `us-census/README.md`、`MANIFEST.csv`；`open-data/us-census` 的 40 MB 研究数据包不进入 Pages，避免突破 25 MiB 单文件限制）；
+  - 根级 `data/` 六个轻量元数据（`stats.json`、`index.json`、`manifest.csv`、`country_manifest.csv`、`country_zip_contents.json`、`events_summary.csv`）。
+- `scripts/`、`community/`、`cloudflare/`、`functions/` 在源码树内不进入 `dist/`；SQLite、`.sql`、`.env`、`.key`、`.pem`、`credentials*`、`.bak`、`.map`、日志/临时目录由校验器拒绝。
+- 传入 `-DataSourceRoot` 时只复制正式数据根中已有且必要的小文件：
+  - 六个元数据必须与 Git 跟踪副本逐字节一致（校验 SHA-256）；
+  - `data/all_events.csv`、`data/pmtiles/index.json`；
+  - `data/web/` 中所有 `.geojson`/`.json` 且单文件 ≤25 MiB 的现有网页层（含四年 ADM0 与 `events_summary.json`；超限文件记录在 `release-info.json`，例如 `data/web/global_adm1_2025.geojson` 不复制）；
+  - 可用 `-ExtraPmtiles`（相对于数据根）显式补入 ≤25 MiB 的预览瓦片：正式预览建议同时加入 `pmtiles/map/adm0_2025.pmtiles`（4,178,565 B）与 `pmtiles/map/adm1_2025.pmtiles`（13,258,759 B，保证 2025 ADM1 在预览可显示）；不写 R2、不改 R2 CORS。162,862,622 B 的 `web/global_adm1_2025.geojson` 明确不进入 Pages 包。
+  - `-DataSourceRoot` 省略时只得到轻量元数据 staging，不复制 `data/web`、`all_events.csv` 或 `pmtiles/index.json`，避免从旧主站仓库整树盲拷数据。
+- 不修改 R2；现有 `data/packages/v1.1/...` 路径与下载页链接保持不变。
+
+### 基线静态准入
+
+`-BaselineRoot` 显式传入（即基线生成命令 `--out` 指定的**新的基线目录**），才会复制到 `dist/data/community-baseline/v1.1/`。准入检查 `check_baseline.py` 验证：
+
+- `availability.json` / `manifest.json` 的 `version == v1.1`、`storage.url_base == /data/community-baseline/v1.1/`；
+- availability matrix 与 manifest layers 完整对应、每层有文件；
+- `SHA256SUMS` 覆盖全部文件且逐个重算匹配；
+- 单文件 ≤25 MiB、总文件数 ≤20,000。
+
+不满足即失败；脚本不会从主站 `data/` 猜测或整树复制旧基线。`--require-full` 检查用于生产（要求 ADM0/ADM1 四个锚点完整且至少一个完整 ADM2 层；预览可用部分预检结果）。
+
+基线产物可复算入口（需 Python 与 **Shapely 2.x**；脚本拒绝覆盖既有输出目录，请使用全新目录）：
+
+```powershell
+python -I -B scripts/build_community_baseline.py `
+  --data-root '<v1.1 正式数据根>' `
+  --out '<新的基线目录>'
+```
+
+生成完成后，将 `<新的基线目录>` 直接传给发布命令的 `-BaselineRoot`（该目录应包含 `availability.json`、`manifest.json`、`SHA256SUMS` 等）；不要复用既有目录或把基线输出放进站点仓库根目录。
+
+## 常用命令（PowerShell）
+
+在站点仓库根目录执行；`-OutputRoot` 必须是新的目录（脚本拒绝覆盖已有目录，也不提供递归删除能力）：
+
+```powershell
+# 真实 staging（含正式数据小文件、完整基线、显式应用模块、默认清单含地图 vendor 资产）
+# 输出放仓库同级的新目录，避免 260MB 未跟踪产物落在仓库根内
+$ReleaseRoot = Join-Path (Split-Path -Parent "${PWD}") 'release_final'
+$DataSourceRoot = '<v1.1 正式数据目录>'
+$BaselineRoot = '<新的基线目录>'
+
+& .\scripts\deploy\build_pages_stage.ps1 `
+  -SourceRoot "${PWD}" `
+  -OutputRoot "${ReleaseRoot}" `
+  -DataSourceRoot "${DataSourceRoot}" `
+  -BaselineRoot "${BaselineRoot}" `
+  -ExtraPmtiles @('pmtiles/map/adm0_2025.pmtiles', 'pmtiles/map/adm1_2025.pmtiles')
+```
+
+脚本输出固定行 `Pages stage ready: <OutputRoot>`，并运行 `verify_release.py`；失败退出码非 0。
+
+```powershell
+# 仅校验 release 目录（不联网、不需登录）
+& .\scripts\deploy\deploy_pages.ps1 `
+  -Mode verify -ReleaseRoot "${ReleaseRoot}"
+
+# 本地受控预览（仅 127.0.0.1；本地 D1 状态放在 release 目录之外）
+$PreviewState = Join-Path (Split-Path -Parent "${PWD}") 'local-preview-d1-state'
+$PreviewPort = 28788
+& .\scripts\deploy\deploy_pages.ps1 `
+  -Mode local -ReleaseRoot "${ReleaseRoot}" `
+  -PreviewD1Id '<本地测试 D1 UUID（仅本机占位，远端禁止复用）>' `
+  -Port "${PreviewPort}" -PersistTo "${PreviewState}"
+
+# 预览部署（默认分支 community-online-preview；不会命中生产分支 main）
+$PreviewConfig = '<已下载的当前项目 wrangler.toml 路径>'
+& .\scripts\deploy\deploy_pages.ps1 `
+  -Mode preview -ReleaseRoot "${ReleaseRoot}" `
+  -PreviewD1Id '<预览 D1 UUID>' -ExistingConfig "${PreviewConfig}" -DryRun
+
+# 生产部署（先 DryRun；正式执行需主审批准后加 -ApproveProduction）
+& .\scripts\deploy\deploy_pages.ps1 `
+  -Mode production -ReleaseRoot "${ReleaseRoot}" `
+  -ProductionD1Id '<生产 D1 UUID>' -PreviewD1Id '<预览 D1 UUID>' `
+  -ExistingConfig "${PreviewConfig}" -ApproveProduction -DryRun
+```
+
+`-DryRun` 只做校验、生成 `wrangler.json` 并打印将要运行的 Wrangler 命令，不调用云 API。`-Mode preview` / `production` 在生成配置前还会调用 `verify_release.py`；生产模式额外要求 `-ApproveProduction`、分支为 `main`、源码工作树干净（或显式 `-AllowDirtySource`）、完整基线、Functions 与生产/预览两个不同 D1 ID。`-StaticOnly` 仅用于不含 Functions 的静态 release 应急/夹具，release 内含 Functions 时直接拒绝。
+
+## 从现有项目保留设置并生成配置
+
+Cloudflare 官方文档说明：现有 Pages 项目支持 `wrangler pages download config <project>`；配置文件成为部署配置源后，匹配的 dashboard 字段变为只读并由文件决定。为了让发布配置保留当前设置（兼容日期 `2026-09-27`、兼容 flags、现有 vars/其他绑定等），主审在有登录态的终端执行一次：
+
+```powershell
+# 在一个全新的空目录执行；命令写入该目录的 wrangler.toml
+wrangler pages download config gtamap
+```
+
+将下载的 `wrangler.toml` 路径通过 `-ExistingConfig` 传给 `deploy_pages.ps1`。生成的 release 根 `wrangler.json` 使用相对 `pages_build_output_dir: "./dist"`，合并保留现有设置，并注入：
+
+- 顶层 `d1_databases` 的 `COMMUNITY_DB` 绑定 → 生产 D1（`ProductionD1Id` 或现有配置中的对应项）；
+- `env.preview.d1_databases` 的**同名** `COMMUNITY_DB` 绑定 → 独立预览 D1（`PreviewD1Id` 或现有配置中的对应项）；
+- 若配置已有 `env.production` 块，同时保证其中的 `COMMUNITY_DB` 指向生产 D1；
+- 合并后的 D1 条目带有 `"migrations_dir": "cloudflare/community/migrations"`，便于主审在发布的 release 根内执行本地/远端迁移。
+
+`pages_config.py` 强制：
+- 生产与预览 D1 ID 必须不同；缺失且无现有配置时按模式失败；
+- 不写死账户 ID、API token、D1 UUID；UUID 仅从 CLI 参数或已下载现有配置注入；
+- placeholder 未替换即失败。
+
+生产 D1 `gtamap-community` 的建库/迁移确认、预览库 `gtamap-community-preview` 与生产库隔离，均由主审在批准生产前复核；本脚本不创建数据库、不改账户计费、不写 R2。
+
+## 本地受控预览与多人编辑验收
+
+- `-Mode local` 使用已安装的 Wrangler（默认复用 `../toolchain/node_modules/.bin/wrangler*.cmd`，可用 `-WranglerPath` 覆盖）运行 `wrangler pages dev ./dist --ip 127.0.0.1 --port <Port> --persist-to <PersistTo>`；不需要 Cloudflare 登录。
+- 本地模式会在 release 根生成仅用于本机的 `wrangler.json`（顶层绑定使用传入的预览 D1 ID 占位），并在 `PersistTo` 执行 `wrangler d1 migrations apply COMMUNITY_DB --local --persist-to <PersistTo> --force`；不会连接远端 D1。**本地临时 D1 UUID 与本地 `PersistTo` SQLite 仅用于本机测试，不是远端数据库身份，禁止用于远端绑定、迁移或复用；远端绑定只能来自主审提供的已确认参数或当前项目配置。**
+- 受控范围：仅监听 loopback `127.0.0.1`；本地 D1 状态放在 release 目录之外，避免污染 release/静态资产与仓库；验收完停止进程即可。
+- 已知本机 workerd 限制：`wrangler pages dev` 对静态 `dist/data/pmtiles/map/*.pmtiles` 的 `Range: bytes=...` 返回 HTTP 200 chunked 全量内容而非 206；生产数据子域此前已核验的 Range 206 证据不受影响，真实 HTTPS 预览上的静态 Range 需等远端预览验收判定；不得为模拟器修改生产 R2 路径。
+- 页面验收建议：
+  1. `curl.exe -s http://127.0.0.1:28788/api/community/status` 返回 `application/json`，`community.storage.binding == "COMMUNITY_DB"`；
+  2. 打开 `http://127.0.0.1:28788/map.html`、`/community.html`、`/docs/zh/attribution.html`、`/open-data/v1.1-assets.csv` 与四年 ADM0 GeoJSON；
+  3. 浏览器两个独立会话（不同本地账号）各自 `POST /api/community/register` 后登录，编辑不同/同一单元验证历史、冲突、幂等与只读边界；CHN/TWN 保持只读；
+  4. 确认静态页面不触发 Functions（`_routes.json` 仅 include `/api/community/*`），API 身份/写入响应由 Functions 自身设置 `Cache-Control: no-store`（`_headers` 仅约束静态响应，不能替代 Functions 响应头）。
+- 本机 `curl` 访问 `/api/community/status` 若返回 JSON，证明本地 workerd + D1 + 静态基线同根装配可用。预览部署的 HTTPS 验收由主审执行：预览分支上的 `/api/community/status` 必须是本次 Functions 返回的 JSON，而不是静态 HTML/404。
+- 同源地图一致性验收：预览包含四年 ADM0 GeoJSON 原字节（`data/web/global_adm0_{2000,2010,2020,2025}.geojson`）；2025 ADM1 的 `13,258,759 B` PMTiles 与 ADM0 2025 的 `4,178,565 B` PMTiles（<25 MiB 时）用于预览；`162,862,622 B` 的 `web/global_adm1_2025.geojson` 绝不进入 Pages。
+
+## 预览 / 生产 D1 绑定隔离
+
+- `-Mode local`、`-Mode preview`：要求预览 D1 (`PreviewD1Id` 或现有 `env.preview` 配置)；部署 branch 不能等于项目 `production_branch`（`main`），默认 `community-online-preview`。配置的 `env.preview.COMMUNITY_DB` 指向独立预览库。若同时传生产 ID，生成器仍拒绝两者相同。
+- `-Mode production`：分支必须是 `main`，必须显式 `-ApproveProduction`；要求顶层生产绑定与 `env.preview` 预览绑定都存在且 ID 不同；`-AllowPartialBaseline` 默认关闭，即要求完整基线；`-AllowDirtySource` 默认关闭。
+- 本地预览请求只命中本地测试 D1；**所有会写数据库的 API 测试仅限本机本地 D1 或远端隔离的 preview 部署**（`community-online-preview` 分支 → `env.preview` 独立预览库）。**生产部署仅做只读巡查**（GET / 静态路径 / `/api/community/status` 等只读入口），不在生产或生产 D1 上执行写入/注册/编辑操作；生产写入 API 不做“最终发布核验”。本脚本本身不执行写 API。
+- 预览与生产 D1 不得共用：`pages_config.py` 与 `deploy_pages.ps1` 拒绝两端 database_id 相同；预览分支不得等于 `main`；远端预览/生产绑定由主审提供并复核，本地临时 UUID 不复用。
+
+## Functions / D1 必要配置（Cloudflare 官方文档核对）
+
+- 使用 Wrangler 4.x（本机已安装并验证版本 `4.173.1`）。Direct Upload 的 Functions 必须由 Wrangler 部署（Dashboard 拖拽不编译 `functions/`）；`functions/` 必须位于执行 `wrangler pages deploy` 的当前工作目录根，本脚本从 release 根运行，并只复制显式清单内的 `functions/api/community/...` 与 `cloudflare/community/...`（测试、SQL 迁移仅保留在 release 根供迁移命令，不进 `dist/`）。
+- Pages 配置必须包含顶层 `name`、`pages_build_output_dir`、`compatibility_date`；本项目使用 `2026-09-27`。JSON/JSONC 与 TOML 均受支持（Wrangler 3.91+）；生成 `wrangler.json` 可被 Wrangler 发现并优先读取。Pages 配置文件不支持 `--env` 部署：
+  - production 分支：`wrangler pages deploy ./dist --project-name gtamap --branch main` → 项目 top-level 配置；
+  - preview 分支：`--branch community-online-preview` → `env.preview` 配置。
+- D1 binding：`COMMUNITY_DB`。Pages Functions 使用 `env.COMMUNITY_DB`；`env.preview` 与顶层都必须显式给出同名 `d1_databases`，因为 D1 绑定不可继承。
+- `_routes.json`：位于静态输出根 `dist/_routes.json`；`{ "version": 1, "include": ["/api/community/*"], "exclude": [] }` 保证只有 `/api/community/*` 调用 Functions，静态页面/数据读取不消耗 Functions 免费请求。`verify_release.py` 拒绝任何宽于 `/api/community` 的 include 规则。
+- `_headers` 沿用旧站验证文件（安全响应头、`Link` 发现、wasm content-type、catalog/dataset/citation 头）。Functions 的用户身份/写入响应需由函数代码返回 `Cache-Control: no-store`；`_headers` 规则不覆盖 Function 响应。
+- 基线静态文件由 Functions 通过 `env.ASSETS.fetch` 读取 `dist/data/community-baseline/v1.1/`；发布器只在基线通过 `availability.json`/`manifest.json`/`SHA256SUMS`/版本准入后复制。
+- 预览/生产部署需要操作者的 Cloudflare 鉴权。当前本机在未登录 shell 下实测 `wrangler whoami` 返回“You are not authenticated. Please run `wrangler login`.”（退出码 0，未读取/输出任何凭据）。安全复用入口：主审在有授权的终端执行 `wrangler login` 或提供临时授权环境后运行本脚本；脚本本身不读取或保存凭据。不要创建额外账号，不更改计费方案（Pages/Workers Free + D1 免费路径）。
+- D1 迁移由主审在 release 根按确认后的配置执行，例如：
+  - 本地：`wrangler d1 migrations apply COMMUNITY_DB --local --persist-to <PersistTo> --force`；
+  - 预览：`wrangler d1 migrations apply COMMUNITY_DB --remote --env preview`（具体由主审复核绑定与迁移文件后执行）；
+  - 生产：待主审确认生产 D1 与迁移后再执行 `--remote`。本脚本不自动执行任何远端迁移。
+
+## 回滚到已知上一版本
+
+已验证的上一生产部署：`8643eab0-0309-4c83-8d09-37c4ca94b2bb`（短 ID `8643eab0`，`https://8643eab0.gtamap-7wu.pages.dev`，当前 canonical deployment，`uses_functions: false`）。发布前主审可用现有登录态只读执行：
+
+```powershell
+& .\scripts\deploy\deploy_pages.ps1 -Mode list-deployments -ProjectName gtamap -Environment production -Json
+```
+
+回滚方式：
+
+1. **Cloudflare Pages Dashboard 回滚（推荐）**：Workers & Pages → `gtamap` → Deployments → 找到 `8643eab0-0309-4c83-8d09-37c4ca94b2bb` 的生产部署 → 选择 “Rollback to this deployment”。只有成功构建且未删除的 **production** deployment 可作为回滚目标；preview deployment 不可作为回滚目标。回滚不会撤销 D1/R2 等绑定资源的状态。
+2. **API（由主审使用授权令牌执行）**：`POST https://api.cloudflare.com/client/v4/accounts/{account_id}/pages/projects/gtamap/deployments/8643eab0-0309-4c83-8d09-37c4ca94b2bb/rollback`（Pages Write 权限）。本脚本不处理令牌、不执行该写操作。
+3. **重部署已知旧版本**：用旧 commit 重新执行 `build_pages_stage.ps1` 得到新的 release 目录，再按同样 `deploy_pages.ps1 -Mode production` 流程部署。公开源码的 `4de55e6` 提交可作为静态基线夹具复核。
+
+Cloudflare 保留规则：超过 30 天的部署会删除，但保留最近 100 个及当前生产部署；已删除部署不能作为回滚目标。
+
+## 首轮状态
+
+- 已安装 Wrangler 4.173.1；本机无 Cloudflare 登录态（`wrangler whoami` 明确提示未登录），因此首轮只做本地装配/本地 preview，不做远端部署、绑定、R2 写入或生产切换。
+- 正式生产切换等待预览验收与主审返工批准；生产阶段仅只读巡查，本脚本不自动写任何远端数据库。

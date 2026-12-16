@@ -56,3 +56,7 @@ open-data/** -text
 *.woff2 binary
 *.ttf binary
 *.otf binary
+
+# Vendored upstream browser assets: keep exact upstream bytes (no line-ending conversion).
+assets/vendor/maplibre-gl/** -text
+assets/vendor/pmtiles/** -text
