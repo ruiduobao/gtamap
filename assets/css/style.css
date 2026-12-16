@@ -376,6 +376,21 @@ code, kbd, pre, .mono { font-family: var(--font-mono); font-size: 0.875em; }
 }
 .lang-select:hover { color: var(--text); border-color: var(--brand); }
 .lang-select:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+/* GitHub 仓库入口：仅图标，链接名称由 aria-label 提供 */
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 0.35rem 0.45rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  line-height: 1;
+  vertical-align: middle;
+}
+.github-link:hover { color: var(--text); background: var(--bg-alt); text-decoration: none; }
+.github-link:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.github-link svg { display: block; width: 18px; height: 18px; fill: currentColor; }
 /* 页脚/正文中的备用位置 */
 .site-footer .lang-select { margin-top: 0.5rem; color: var(--text-muted); }
 
@@ -402,6 +417,26 @@ code, kbd, pre, .mono { font-family: var(--font-mono); font-size: 0.875em; }
   .site-nav.is-open { display: flex; }
   .nav-link { padding: 0.7rem 0.75rem; font-size: 1rem; }
   .site-header .container { flex-wrap: wrap; position: relative; }
+}
+
+/* 顶部导航适配：隐藏长品牌副标题，允许导航换行，保证 GitHub 等入口在所有页面可见 */
+.site-header .site-brand .brand-sub {
+  display: none;
+}
+@media (min-width: 901px) {
+  .site-header .container { gap: 0.65rem; }
+  .site-header .site-brand { min-width: 0; }
+  .site-header .site-nav {
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 0.15rem;
+    min-width: 0;
+  }
+  .site-header .nav-link { padding: 0.4rem 0.55rem; font-size: 0.9rem; }
+  .site-header .theme-toggle,
+  .site-header .lang-select { margin-left: 0; flex: none; }
+  .site-header .lang-select { max-width: 8rem; }
 }
 
 /* --------------------------------------------------------------------------

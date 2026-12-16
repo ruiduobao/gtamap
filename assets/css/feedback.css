@@ -163,6 +163,7 @@ code {
 }
 .fb-nav a:hover { background: var(--fb-accent-soft); color: var(--fb-accent); }
 .fb-nav a.is-current { background: var(--fb-accent-soft); color: var(--fb-accent); font-weight: 600; }
+.fb-nav a.github-link { display: inline-flex; align-items: center; justify-content: center; padding: 7px 10px; }
 
 .fb-footer {
   border-top: 1px solid var(--fb-border);
