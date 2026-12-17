@@ -11,7 +11,7 @@ These are static files, not `/api/community/*` routes. They do not take query pa
 | GET path | Content and use |
 |---|---|
 | `/api/v1/countries.json` | Generated country and territory directory: `schema_version`, `release_version`, `count`, and `countries[]` entries with `iso3`, names, `entity_type`, `page_url`, and `api_url`. An entry may represent a country or a region; check `entity_type`. |
-| `/api/v1/countries/bra.json` | Generated release profile for Brazil (`BRA`), with `package.download_url`, `package.bytes`, `package.sha256`, and `levels` keyed by `"0"`–`"3"` containing `status`, `rows`, and `years`; follow an entry's `api_url` for another country or region. The human-readable directory is `/countries/`. These candidate static files must be generated and deployed before they are available. |
+| `/api/v1/countries/bra.json` | Generated release profile for Brazil (`BRA`), with `package.download_url`, `package.bytes`, `package.sha256`, and `levels` keyed by `"0"`–`"3"` containing `status`, `rows`, and `years`; follow an entry's `api_url` for another country or region. The human-readable directory is `/countries/`. Both endpoints are generated into every staged site and are available on the current deployment. |
 | `/catalog.json` | Machine-readable v1.1 file catalog: `version`, `updated`, `base_url`, `dataset_url`, `stats`, `geometry_crs`, `source_terms`, `checksum_manifest`, `verification_tables`, and `files[]`. Each file has `path`, `bytes`, `url`, `media_type`, and `geometry` (simplified web geometry, generalized tiles, or research package). Follow `files[].url` for downloads. |
 | `/dataset.json` | Schema.org `Dataset` JSON-LD: title, version, temporal and spatial coverage, creator, citation, access conditions, and `distribution[]` with `contentUrl`, `encodingFormat`, and `contentSize`. |
 | `/open-data/v1.1-assets.csv` | Public asset inventory (69 data rows at v1.1). Columns include `asset_id`, `category`, `release_path`, `canonical_url`, `media_type`, `bytes`, `sha256`, `availability`, and `verification_status`. Use it to choose and verify a downloadable asset. |
@@ -25,7 +25,7 @@ The official static `_headers` policy specifies anonymous CORS with `Access-Cont
 
 ### Brazil: discovery, release evidence, and community reads
 
-The generated directory and profiles describe the published release, including countries and regions. These endpoints are part of the candidate site and may return 404 on a remote deployment until that candidate is deployed. Resolve root-relative `api_url` and `page_url` against the deployment origin; preserve the profile's absolute `package.download_url`, which points to the original package on the data domain. This standard-library example requests the BRA profile and reads the package and observed years directly from its JSON. Set `GTAMAP_BASE` to a deployment or staged preview that contains the generated files.
+The generated directory and profiles describe the published release, including countries and regions. These endpoints are generated into every staged site and are available on the current deployment. Resolve root-relative `api_url` and `page_url` against the deployment origin; preserve the profile's absolute `package.download_url`, which points to the original package on the data domain. This standard-library example requests the BRA profile and reads the package and observed years directly from its JSON. Set `GTAMAP_BASE` to a deployment or staged preview that contains the generated files.
 
 ```python
 import json

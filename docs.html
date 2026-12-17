@@ -205,8 +205,6 @@
         <h3 data-i18n="footer.contact">Contact</h3>
         <ul>
           <li><a href="feedback.html" data-i18n="footer.l.contact">Report an issue / data correction</a></li>
-          <li><a href="mailto:contact@example.org">contact@example.org</a> <span data-i18n="footer.emailPlaceholder">Feedback: see &lt;a href="feedback.html"&gt;feedback.html&lt;/a&gt;</span></li>
-          <li data-i18n="footer.sitePlaceholder">Feedback: see &lt;a href="feedback.html"&gt;feedback.html&lt;/a&gt;</li>
         </ul>
       </div>
     </div>
@@ -469,7 +467,7 @@
     function renderDoc(text) {
       slugCount = {};
       var displayFile = doc.displayFile || doc.file;
-      var meta = tr('docs.meta', { file: displayFile }, 'GTAmap v1.0 · docs/' + displayFile + ' · view Markdown source');
+      var meta = tr('docs.meta', { file: displayFile }, 'GTAmap v1.1 · docs/' + displayFile + ' · view Markdown source');
       var lang = currentLang();
       var canonical = document.querySelector('link[rel="canonical"]');
       if (canonical && new URLSearchParams(location.search).has('doc')) canonical.href = 'https://gtamapdata.org/docs/' + lang + '/' + doc.slug;

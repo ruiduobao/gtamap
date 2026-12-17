@@ -774,7 +774,7 @@
     version: 'v1.1',
     year: '2026',
     title: 'GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026)',
-    url: 'https://zenodo.org/'
+    url: 'https://gtamapdata.org/'
   };
 
   function initCitation() {
@@ -787,7 +787,7 @@
         '  year      = {' + CITATION.year + '},',
         '  version   = {1.1},',
         '  url       = {' + CITATION.url + '},',
-        '  note      = {Zenodo record pending; URL is the Zenodo homepage}',
+        '  note      = {No GTAmap DOI has been assigned; cite the project URL and release version}',
         '}'
       ].join('\n');
     }

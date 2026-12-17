@@ -54,7 +54,9 @@ def render_country(profile: dict) -> str:
     canonical = _SITE + page_path
     name = _text(profile.get("name")).strip() or iso
     name_zh = _text(profile.get("name_zh")).strip()
-    display_name = name + (" / " + name_zh if name_zh and name_zh != name else "")
+    display_name = _escape(name)
+    if name_zh and name_zh != name:
+        display_name += ' / <span lang="zh">{}</span>'.format(_escape(name_zh))
     entity = "territory" if iso == "TWN" else (_text(profile.get("entity_type")).strip() or "country or territory")
     version = _text(profile.get("release_version")).strip()
     package = profile.get("package") or {}
@@ -91,7 +93,13 @@ def render_country(profile: dict) -> str:
                        else "Package download details are not available."))
     if len(description) > 5000:
         description = description[:4999].rstrip() + "…"
-    title = "{} ({}) administrative boundaries | GTAmap".format(name, iso)
+    meta_description = ("{} ({}) boundary data, GTAmap {}. "
+                        "Observed snapshot years are not legal effective dates; "
+                        "see coverage and download.").format(name, iso, version or "v1.1")
+    full_title = "{} ({}) administrative boundaries | GTAmap".format(name, iso)
+    title = full_title
+    if len(full_title) > 60:
+        title = "{} ({}) | GTAmap".format(name, iso)
     api_url = _api_url(profile.get("api_url"))
     alternate = ('<link rel="alternate" type="application/json" href="{}">'.format(_escape(api_url))
                  if api_url else "")
@@ -153,18 +161,18 @@ def render_country(profile: dict) -> str:
 
     return '''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title><meta name="description" content="{description}">
+<title>{title}</title><meta name="description" content="{meta_description}">
 <link rel="canonical" href="{canonical}">{alternate}
 <link rel="stylesheet" href="/assets/css/style.css"><link rel="stylesheet" href="/assets/css/country-pages.css">
 <script type="application/ld+json">{json_ld}</script></head>
-<body><main class="country-page">
+<body><main class="country-page container">
 <nav aria-label="Breadcrumb"><a href="/">GTAmap</a> / <a href="/countries/">Countries and territories</a> / {_iso}</nav>
 <header><h1>{display_name} administrative boundaries</h1><p>{entity} · {_iso} · GTAmap {version}</p></header>
 <section class="country-actions" aria-label="Download and API">{action}{package_html}<p>{api_link}<a href="/countries/">Browse countries and territories</a></p></section>
 <section class="country-cover"><h2>Coverage by administrative level</h2><p>Observed snapshot years are discrete, may have gaps and are not legal effective dates. Coverage differs by level.</p><table><thead><tr><th scope="col">Level</th><th scope="col">Coverage and observed snapshot years</th></tr></thead><tbody>{level_rows}</tbody></table></section>
 <section class="country-sources compact"><h2>Sources and attribution</h2>{sources_html}<p>v1.1 <a href="/open-data/v1.1-source-terms.csv">source-terms evidence</a> · <a href="/docs/en/attribution">licence and attribution guidance</a>. Terms vary by source; consult feature-level provenance.</p></section>
-</main></body></html>'''.format(title=_escape(title), description=_escape(description), canonical=_escape(canonical),
+</main></body></html>'''.format(title=_escape(title), meta_description=_escape(meta_description), canonical=_escape(canonical),
                                 alternate=alternate, json_ld=json_ld, _iso=_escape(iso),
-                                display_name=_escape(display_name), entity=_escape(entity),
+                                display_name=display_name, entity=_escape(entity),
                                 version=_escape(version), action=action, package_html=package_html,
                                 api_link=api_link, level_rows="".join(level_rows), sources_html=sources_html)
