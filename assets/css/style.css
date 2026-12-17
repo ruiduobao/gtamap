@@ -439,6 +439,35 @@ code, kbd, pre, .mono { font-family: var(--font-mono); font-size: 0.875em; }
   .site-header .lang-select { max-width: 8rem; }
 }
 
+/* Shared navigation: keep secondary links compact and keyboard accessible. */
+.site-header .nav-more { position: relative; }
+.site-header .nav-more summary { cursor: pointer; list-style: none; }
+.site-header .nav-more summary::-webkit-details-marker { display: none; }
+.site-header .nav-more summary::after { content: ' ▾'; }
+.site-header .nav-more-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 1;
+  min-width: 12rem;
+  max-width: min(20rem, 90vw);
+  padding: 0.35rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+}
+.site-header .nav-more-menu .nav-link { display: block; white-space: normal; overflow-wrap: anywhere; }
+.site-header :is(a, button, select, summary):focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.site-header .nav-more:has([aria-current="page"]) > summary { color: var(--brand); font-weight: 700; }
+@media (max-width: 900px) {
+  .site-header { position: relative; }
+  .site-header .site-nav { position: static; flex: 1 0 100%; min-width: 0; }
+  .site-header .site-nav .nav-link { white-space: normal; overflow-wrap: anywhere; }
+  .site-header .nav-more summary { display: block; }
+  .site-header .nav-more-menu { position: static; min-width: 0; max-width: none; box-shadow: none; }
+}
+
 /* --------------------------------------------------------------------------
    5. Hero
    -------------------------------------------------------------------------- */

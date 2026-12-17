@@ -116,25 +116,29 @@
 <header class="site-header">
   <div class="container">
     <a class="site-brand" href="index.html">
-      <span class="brand-mark" aria-hidden="true">GT</span>
-      <span>GTAmap</span>
-      <span class="brand-sub" data-i18n="common.brand.sub" data-i18n-auto="1">Global multi-year administrative divisions</span>
+      <span class="brand-mark" aria-hidden="true">GT</span><span>GTAmap</span>
     </a>
     <button class="nav-toggle" type="button" data-nav-toggle="" aria-expanded="false" aria-controls="site-nav" data-i18n="common.menu">☰ Menu</button>
-    <button class="theme-toggle" type="button" data-theme-toggle="">◐ 主题</button>
+    <button class="theme-toggle" type="button" data-theme-toggle="">◐ Theme</button>
     <select class="lang-select" data-lang-select="" data-i18n-attr="aria-label:common.lang.aria" aria-label="Choose interface language"></select>
     <nav class="site-nav" id="site-nav" data-i18n-attr="aria-label:common.nav.aria" aria-label="Main navigation">
-      <a class="nav-link" href="index.html" data-i18n="footer.l.home">Home</a>
-      <a class="nav-link" href="download.html" data-i18n="footer.l.download">Download data</a>
-      <a class="nav-link" href="map.html" data-i18n="footer.l.map">Map explorer</a>
-      <a class="nav-link" href="about.html" data-i18n="footer.l.about">About the project</a>
-      <a class="nav-link" href="feedback.html" data-i18n="footer.l.feedback">Feedback &amp; corrections</a>
-      <a class="nav-link" href="docs.html" aria-current="page" data-i18n="footer.l.docs">Documentation</a>
-      <a class="nav-link github-link" href="https://github.com/ruiduobao/gtamap" target="_blank" rel="noopener noreferrer" aria-label="GTAmap on GitHub" title="GTAmap on GitHub">
-        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
-      </a>
+      <a class="nav-link" href="map.html" data-i18n="simple.nav.map" data-i18n-en="Map">Map</a>
+      <a class="nav-link" href="download.html" data-i18n="simple.nav.download" data-i18n-en="Download">Download</a>
+      <a class="nav-link" href="community.html?year=2025&amp;level=adm0" data-i18n="simple.nav.edit" data-i18n-en="Edit">Edit</a>
+      <a class="nav-link" href="community.html#changes" data-i18n="simple.nav.changes" data-i18n-en="Changes">Changes</a>
+      <details class="nav-more">
+        <summary class="nav-link" data-i18n="simple.nav.more" data-i18n-en="More">More</summary>
+        <div class="nav-more-menu">
+          <a class="nav-link" href="docs.html" aria-current="page" data-i18n="footer.l.docs">Documentation</a>
+          <a class="nav-link" href="about.html" data-i18n="footer.l.about">About</a>
+          <a class="nav-link" href="feedback.html" data-i18n="fb.nav.feedback">Feedback</a>
+          <a class="nav-link" href="api.md">API</a>
+        </div>
+      </details>
+      <a class="nav-link github-link" href="https://github.com/ruiduobao/gtamap" target="_blank" rel="noopener noreferrer" aria-label="GTAmap on GitHub" title="GTAmap on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
     </nav>
   </div>
+  <noscript><style>@media(max-width:900px){.site-header .nav-toggle{display:none}.site-header .site-nav{display:flex;position:static;flex-basis:100%}}</style></noscript>
 </header>
 
 <main id="main"><nav class="container doc-static-links" data-static-docs=""><p data-i18n="docs.static">Read without JavaScript</p><ul><li><a data-static-doc="getting-started" href="docs/en/getting-started.html">5-minute quick start</a></li><li><a data-static-doc="data-format" href="docs/en/data-format.html">Data format &amp; field dictionary</a></li><li><a data-static-doc="methods" href="docs/en/methods.html">Methods summary</a></li><li><a data-static-doc="attribution" href="docs/en/attribution.html">Citation &amp; licence</a></li><li><a data-static-doc="faq" href="docs/en/faq.html">FAQ</a></li><li><a data-static-doc="changelog" href="docs/en/changelog.html">Changelog</a></li><li><a data-static-doc="glossary" href="docs/en/glossary.html">Glossary</a></li><li><a data-static-doc="cartographic-policy" href="docs/en/cartographic-policy.html">Map standards &amp; boundary policy</a></li></ul></nav>

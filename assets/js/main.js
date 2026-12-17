@@ -301,8 +301,16 @@
         toggle.setAttribute('aria-expanded', 'false');
       }
     });
+    var more = nav.querySelector('.nav-more');
+    document.addEventListener('click', function (e) {
+      if (more && !more.contains(e.target)) more.open = false;
+    });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+      if (e.key !== 'Escape') return;
+      if (more && more.open) {
+        more.open = false;
+        more.querySelector('summary').focus();
+      } else if (nav.classList.contains('is-open')) {
         nav.classList.remove('is-open');
         toggle.setAttribute('aria-expanded', 'false');
         toggle.focus();
