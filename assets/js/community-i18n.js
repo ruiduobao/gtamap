@@ -1998,6 +1998,72 @@
     ]
   };
 
+  /* Short labels without a reusable source row (edit-layout / edit-flow / history groups).
+     Fallbacks follow each page's actual code; actions stays until the layout rework lands. */
+  var SIMPLE_COPY = {
+    'community.simple.download': [
+      'Download', '下载', 'ダウンロード', 'Télécharger', '다운로드', 'Baixar', 'Herunterladen', 'डाउनलोड', 'Descargar'
+    ],
+    'community.simple.changes': [
+      'Changes', '变更', '変更', 'Modifications', '변경', 'Alterações', 'Änderungen', 'बदलाव', 'Cambios'
+    ],
+    'community.simple.edit': [
+      'Edit', '编辑', '編集', 'Modifier', '편집', 'Editar', 'Bearbeiten', 'संपादित करें', 'Editar'
+    ],
+    'community.simple.noSource': [
+      'No source available', '暂无来源', '出典なし', 'Aucune source disponible', '출처 없음', 'Sem fonte disponível', 'Keine Quelle verfügbar', 'कोई स्रोत उपलब्ध नहीं', 'Sin fuente disponible'
+    ],
+    'community.simple.geometry': [
+      'Boundary tools', '边界工具', '境界ツール', 'Outils de limites', '경계 도구', 'Ferramentas de limites', 'Grenzwerkzeuge', 'सीमा उपकरण', 'Herramientas de límites'
+    ],
+    'community.simple.baselineSource': [
+      'Published baseline source', '发布原件来源', '公開原本の出典', 'Source de l’original publié', '게시 원본 출처', 'Fonte do original publicado', 'Quelle des veröffentlichten Originals', 'प्रकाशित मूल का स्रोत', 'Fuente del original publicado'
+    ],
+    'community.simple.communitySource': [
+      'Community source', '社区来源', 'コミュニティ出典', 'Source communautaire', '커뮤니티 출처', 'Fonte comunitária', 'Community-Quelle', 'कम्युनिटी स्रोत', 'Fuente comunitaria'
+    ],
+    'community.simple.sourceUnavailable': [
+      'Source unavailable', '来源不可用', '出典を利用できません', 'Source indisponible', '출처 사용 불가', 'Fonte indisponível', 'Quelle nicht verfügbar', 'स्रोत उपलब्ध नहीं', 'Fuente no disponible'
+    ],
+    'community.simple.viewSource': [
+      'View source', '查看来源', '出典を見る', 'Voir la source', '출처 보기', 'Ver fonte', 'Quelle ansehen', 'स्रोत देखें', 'Ver fuente'
+    ],
+    'community.simple.viewVersion': [
+      'View version', '查看版本', 'バージョンを表示', 'Voir la version', '버전 보기', 'Ver versão', 'Version ansehen', 'संस्करण देखें', 'Ver versión'
+    ],
+    'community.simple.noSourceLink': [
+      'No source link provided', '未提供来源链接', '出典リンクが未入力です', 'Aucun lien source fourni', '출처 링크가 제공되지 않았습니다', 'Nenhum link da fonte fornecido', 'Kein Quellenlink angegeben', 'कोई स्रोत लिंक प्रदान नहीं किया गया', 'No se proporcionó enlace de fuente'
+    ],
+    'community.simple.recentScope': [
+      'Showing {level} · {year}. Change the year or level in the toolbar to see other changes.',
+      '当前显示 {level} · {year}。如需查看其他变更，请在工具栏中更改年份或层级。',
+      '{level} · {year} を表示中。他の変更を見るには、ツールバーで年またはレベルを変更してください。',
+      'Affichage de {level} · {year}. Modifiez l’année ou le niveau dans la barre d’outils pour voir d’autres modifications.',
+      '{level} · {year} 표시 중입니다. 다른 변경 내역을 보려면 도구 모음에서 연도 또는 수준을 변경하세요.',
+      'Mostrando {level} · {year}. Altere o ano ou o nível na barra de ferramentas para ver outras alterações.',
+      '{level} · {year} wird angezeigt. Ändern Sie Jahr oder Ebene in der Werkzeugleiste, um andere Änderungen zu sehen.',
+      '{level} · {year} दिखाए जा रहे हैं। अन्य बदलाव देखने के लिए टूलबार में वर्ष या स्तर बदलें।',
+      'Mostrando {level} · {year}. Cambie el año o el nivel en la barra de herramientas para ver otros cambios.'
+    ],
+    'community.simple.history': [
+      'History', '历史', '履歴', 'Historique', '기록', 'Histórico', 'Verlauf', 'इतिहास', 'Historial'
+    ],
+    'community.simple.details': [
+      'Details', '详情', '詳細', 'Détails', '상세', 'Detalhes', 'Einzelheiten', 'विवरण', 'Detalles'
+    ],
+    'community.simple.exitEdit': [
+      'Exit editing', '退出编辑', '編集を終了', 'Quitter l’édition', '편집 종료', 'Sair da edição', 'Bearbeitung beenden', 'संपादन से बाहर निकलें', 'Salir de la edición'
+    ]
+  };
+  Object.keys(SIMPLE_COPY).forEach(function (key) { ROWS[key] = SIMPLE_COPY[key]; });
+
+  /* Short labels reuse the existing translations and remain available to both APIs.
+     Trimmed to keys confirmed by the final editor-flow/editor-layout/history frontends. */
+  var SIMPLE_ROWS = {
+    'community.simple.source': 'community.history.source'
+  };
+  Object.keys(SIMPLE_ROWS).forEach(function (key) { ROWS[key] = ROWS[SIMPLE_ROWS[key]]; });
+
   /* 兼容别名（前端使用不同命名时在此映射到规范键） */
   var ALIASES = {};
 

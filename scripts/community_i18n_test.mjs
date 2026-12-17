@@ -35,7 +35,8 @@ const COGNATE_ALLOW = new Set([
   'community.unit.version|fr', 'community.unit.version|de',
   'community.unit.editable|es',
   'community.attr.name|de',
-  'community.history.source|fr'
+  'community.history.source|fr',
+  'community.simple.source|fr'
 ]);
 /* 协调者授权补充的非前端表键（静态 aria 区域标签） */
 const ALLOWED_EXTRA = new Set([
