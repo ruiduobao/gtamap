@@ -1,9 +1,18 @@
-/* Single-feature exports. Coordinates stay in WGS 84; conversion runs in the browser.
-   SHP is a ZIP with UTF-8 DBF, projection and original-attribute mapping.
-   GPKG uses sql.js and the OGC core feature schema / GeoPackageBinary encoding. */
+/* Single-feature exports. Input coordinates are WGS 84 (EPSG:4326) longitude/latitude.
+   GeoJSON, GPKG and SHP write the geometry exactly as supplied: no simplification,
+   clipping, densification or coordinate rounding. SHP stores Float64 shape points and
+   a UTF-8 DBF plus attributes.json (full, untruncated property values and field map).
+   GPKG uses sql.js and OGC GeoPackageBinary / WKB encoding with srs_id 4326.
+   SVG is a screen-space illustration only: coordinates are fitted into a 1200x900
+   viewBox, rounded to 4 screen decimals, and metadata says so explicitly (original
+   feature geometry is still embedded in SVG metadata for traceability). */
 (function (root) {
   'use strict';
   var WKT = 'GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563]],PRIMEM["Greenwich",0],UNIT["degree",0.0174532925199433],AUTHORITY["EPSG","4326"]]';
+  var PROJECT_URL = 'https://gtamapdata.org/';
+  var PROJECT_LICENSE = 'CC BY 4.0';
+  var PROJECT_LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
+  var PROJECT_LICENSE_NOTE = 'GTAmap project licence (CC BY 4.0) applies to GTAmap original content, metadata and documentation; third-party data and geometry retain their own source licences.';
   var encoder = new TextEncoder();
   var sqlPromise;
   var scriptBase = new URL('.', document.currentScript.src);
@@ -18,6 +27,72 @@
       document.head.appendChild(script);
     }).catch(function (err) { sqlPromise = null; throw err; });
     return sqlPromise;
+  }
+  function propertiesOf(feature) {
+    return feature && feature.properties && typeof feature.properties === 'object' ? feature.properties : {};
+  }
+  function pickFirst(feature, keys) {
+    var p = propertiesOf(feature);
+    for (var i = 0; i < keys.length; i++) {
+      var pv = p[keys[i]];
+      if (pv !== undefined && pv !== null && pv !== '') return pv;
+    }
+    for (var j = 0; j < keys.length; j++) {
+      var fv = feature ? feature[keys[j]] : undefined;
+      if (fv !== undefined && fv !== null && fv !== '') return fv;
+    }
+    return null;
+  }
+  function provenanceOf(feature) {
+    var p = propertiesOf(feature);
+    function pick(key) { return p[key] === undefined ? null : p[key]; }
+    return {
+      geometry_quality: pick('geometry_quality'),
+      geometry_source: pick('geometry_source'),
+      snapshot_year: pick('snapshot_year'),
+      requested_year: pickFirst(feature, ['requested_year', 'requestedYear']),
+      source_year: pick('source_year'),
+      level: pick('level'),
+      name: pick('name'),
+      iso3: pick('iso3'),
+      unit_id: pick('unit_id'),
+      src_id: pick('src_id'),
+      src_name: pick('src_name'),
+      src_url: pick('src_url'),
+      src_license: pick('src_license'),
+      src_vintage: pick('src_vintage'),
+      src_type: pick('src_type'),
+      geom_origin: pick('geom_origin'),
+      conf_grade: pick('conf_grade'),
+      license: pick('license')
+    };
+  }
+  function sourceLicenseOf(feature) {
+    return pickFirst(feature, ['src_license', 'license']);
+  }
+  function researchYearOf(feature) {
+    // Actual data/snapshot year only; never fall back to the requested selection year.
+    return pickFirst(feature, ['snapshot_year', 'source_year', 'year']);
+  }
+  function metadataValueText(v) {
+    return v === null || v === undefined ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v);
+  }
+  function exportMetadata(feature) {
+    var prov = provenanceOf(feature);
+    return {
+      project: 'GTAmap',
+      project_url: PROJECT_URL,
+      project_license: PROJECT_LICENSE,
+      project_license_url: PROJECT_LICENSE_URL,
+      project_license_note: PROJECT_LICENSE_NOTE,
+      research_year: researchYearOf(feature),
+      snapshot_year: prov.snapshot_year,
+      requested_year: prov.requested_year,
+      geometry_quality: prov.geometry_quality,
+      geometry_source: prov.geometry_source,
+      source_license: sourceLicenseOf(feature),
+      provenance: prov
+    };
   }
   function bounds(geometry) {
     var box = [Infinity, Infinity, -Infinity, -Infinity];
@@ -35,17 +110,64 @@
     if (!box.every(Number.isFinite)) throw new Error('Empty geometry');
     return box;
   }
-  function collection(feature) { return { type: 'FeatureCollection', name: 'GTAmap selected administrative unit', features: [feature] }; }
+  function collection(feature) {
+    var meta = exportMetadata(feature);
+    return {
+      type: 'FeatureCollection',
+      name: 'GTAmap selected administrative unit',
+      project: meta.project,
+      project_url: meta.project_url,
+      project_license: meta.project_license,
+      project_license_url: meta.project_license_url,
+      research_year: meta.research_year,
+      snapshot_year: meta.snapshot_year,
+      requested_year: meta.requested_year,
+      geometry_quality: meta.geometry_quality,
+      geometry_source: meta.geometry_source,
+      source_license: meta.source_license,
+      provenance: meta.provenance,
+      metadata: meta,
+      features: [feature]
+    };
+  }
   function xml(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]; }); }
   function svg(feature) {
-    var b = bounds(feature.geometry), w = 1200, h = 900, pad = 24;
+    var geometry = feature.geometry, properties = propertiesOf(feature);
+    if (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon') throw new Error('SVG supports only Polygon and MultiPolygon geometry; ' + geometry.type + ' is not supported and no parts were dropped silently');
+    var b = bounds(geometry), w = 1200, h = 900, pad = 24;
     var scale = Math.min((w - 2 * pad) / Math.max(b[2] - b[0], 1e-9), (h - 2 * pad) / Math.max(b[3] - b[1], 1e-9));
     function point(p) { return [(w / 2 + (p[0] - (b[0] + b[2]) / 2) * scale).toFixed(4), (h / 2 - (p[1] - (b[1] + b[3]) / 2) * scale).toFixed(4)].join(','); }
     function ring(r) { return r.map(function (p, i) { return (i ? 'L' : 'M') + point(p); }).join('') + 'Z'; }
-    var polygons = feature.geometry.type === 'Polygon' ? [feature.geometry.coordinates] : feature.geometry.coordinates;
-    if (feature.geometry.type !== 'Polygon' && feature.geometry.type !== 'MultiPolygon') throw new Error('SVG requires polygons');
+    var polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
     var path = polygons.map(function (p) { return p.map(ring).join(''); }).join('');
-    return new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900"><title>' + xml(feature.properties.name || 'GTAmap') + '</title><metadata>' + xml(JSON.stringify({ source: 'https://gtamapdata.org/', crs: 'EPSG:4326', projection: 'Equirectangular, fitted to extent', feature: feature })) + '</metadata><path d="' + path + '" fill="#0b6b6b" fill-rule="evenodd" stroke="#063f3f" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>'], { type: 'image/svg+xml;charset=utf-8' });
+    var note = 'Rendering only. Path coordinates are SVG screen units fitted to a 1200x900 viewBox and rounded to 4 decimal places; they are not WGS 84 longitude/latitude and must not be used for measurement, area calculation or GIS analysis. Use the GeoJSON, GPKG or SHP export for data.';
+    var meta = exportMetadata(feature);
+    var metadata = {
+      source: meta.project_url,
+      export_format: 'svg',
+      kind: 'screen-rendering',
+      crs: 'none (SVG screen coordinates, not geographic)',
+      source_crs: 'EPSG:4326',
+      projection: 'Equirectangular fitted to feature extent, y axis inverted, 1200x900 viewBox with 24px padding',
+      coordinate_space: 'SVG user units (pixels), viewBox 0 0 1200 900',
+      coordinate_rounding: 'path coordinates rounded to 4 decimal places in SVG user units',
+      note: note,
+      project: meta.project,
+      project_url: meta.project_url,
+      project_license: meta.project_license,
+      project_license_url: meta.project_license_url,
+      project_license_note: meta.project_license_note,
+      research_year: meta.research_year,
+      snapshot_year: meta.snapshot_year,
+      requested_year: meta.requested_year,
+      geometry_quality: meta.geometry_quality,
+      geometry_source: meta.geometry_source,
+      source_license: meta.source_license,
+      provenance: meta.provenance,
+      metadata: meta,
+      feature: feature
+    };
+    return new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900"><title>' + xml(properties.name || properties.iso3 || 'GTAmap') + '</title><desc>' + xml(note) + '</desc><metadata>' + xml(JSON.stringify(metadata)) + '</metadata><path d="' + path + '" fill="#0b6b6b" fill-rule="evenodd" stroke="#063f3f" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>'], { type: 'image/svg+xml;charset=utf-8' });
   }
   function concat(parts) { var size = parts.reduce(function (n, p) { return n + p.length; }, 0), bytes = new Uint8Array(size), at = 0; parts.forEach(function (p) { bytes.set(p, at); at += p.length; }); return bytes; }
   function crc32(bytes) { var crc = -1; for (var i = 0; i < bytes.length; i++) { crc ^= bytes[i]; for (var j = 0; j < 8; j++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0); } return (crc ^ -1) >>> 0; }
@@ -66,21 +188,44 @@
     e.setUint32(0, 0x06054b50, true); e.setUint16(8, count, true); e.setUint16(10, count, true); e.setUint32(12, central.length, true); e.setUint32(16, offset, true);
     return new Blob(locals.concat([central, end]), { type: 'application/zip' });
   }
+  function dbfFieldName(key, used) {
+    var base = String(key).replace(/[^A-Za-z0-9_]/g, '_').slice(0, 10) || 'field';
+    if (!used[base.toLowerCase()]) { used[base.toLowerCase()] = true; return base; }
+    for (var n = 1; n < 10000; n++) {
+      var suffix = '_' + n;
+      var candidate = base.slice(0, Math.max(0, 10 - suffix.length)) + suffix;
+      if (!used[candidate.toLowerCase()]) { used[candidate.toLowerCase()] = true; return candidate; }
+    }
+    throw new Error('Too many DBF fields');
+  }
   function dbf(properties) {
-    var used = {}, mapping = {}, fields = Object.keys(properties).map(function (key, i) {
-      var name = key.replace(/[^A-Za-z0-9_]/g, '_').slice(0, 10) || 'field';
-      if (used[name.toLowerCase()]) name = name.slice(0, 5) + '_' + i;
-      used[name.toLowerCase()] = true; mapping[name] = key;
-      var value = properties[key], numeric = typeof value === 'number' && Number.isFinite(value);
-      var text = value === null || value === undefined ? '' : (typeof value === 'object' ? JSON.stringify(value) : String(value));
-      if (numeric && !Number.isInteger(value)) text = value.toFixed(8);
-      var encoded = encoder.encode(text), width = numeric ? Math.max(20, encoded.length) : Math.min(254, Math.max(1, encoded.length));
-      if (numeric && width > 254) throw new Error('DBF value too large');
-      while (encoded.length > width) { text = Array.from(text).slice(0, -1).join(''); encoded = encoder.encode(text); }
-      return { name: name, bytes: encoded, width: width, type: numeric ? 'N' : 'C', decimals: numeric && !Number.isInteger(value) ? 8 : 0 };
+    var used = {}, mapping = {}, fields = Object.keys(properties).map(function (key) {
+      var name = dbfFieldName(key, used);
+      mapping[name] = key;
+      var value = properties[key], isNumber = typeof value === 'number' && Number.isFinite(value);
+      var text;
+      if (value === null || value === undefined) text = '';
+      else if (typeof value === 'object') text = JSON.stringify(value);
+      else text = String(value);
+      var type = 'C', decimals = 0, width;
+      if (isNumber) {
+        // Keep the exact shortest round-trip decimal when a valid DBF numeric field can hold it.
+        var numeric = /^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$/.test(text);
+        var dec = numeric && text.indexOf('.') !== -1 ? text.length - text.indexOf('.') - 1 : 0;
+        if (numeric && text.length <= 20 && dec <= 15) { type = 'N'; decimals = dec; width = 20; }
+      }
+      var encoded = encoder.encode(text);
+      if (type === 'N') {
+        if (encoded.length > width) throw new Error('DBF numeric value does not fit');
+      } else {
+        width = Math.min(254, Math.max(1, encoded.length));
+        while (encoded.length > width) { text = Array.from(text).slice(0, -1).join(''); encoded = encoder.encode(text); }
+      }
+      return { name: name, bytes: encoded, width: width, type: type, decimals: decimals };
     });
     if (!fields.length) fields = [{ name: 'feature_id', bytes: encoder.encode('1'), width: 1, type: 'N', decimals: 0 }];
     var headerLength = 33 + fields.length * 32, recordLength = 1 + fields.reduce(function (n, f) { return n + f.width; }, 0);
+    if (recordLength > 65535) throw new Error('DBF record too wide');
     var bytes = new Uint8Array(headerLength + recordLength + 1), view = new DataView(bytes.buffer), now = new Date();
     bytes[0] = 3; bytes[1] = now.getUTCFullYear() - 1900; bytes[2] = now.getUTCMonth() + 1; bytes[3] = now.getUTCDate();
     view.setUint32(4, 1, true); view.setUint16(8, headerLength, true); view.setUint16(10, recordLength, true);
@@ -90,17 +235,22 @@
     return { bytes: bytes, mapping: mapping };
   }
   function shp(feature, name) {
-    var geometry = feature.geometry, polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
-    if (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon') throw new Error('SHP requires polygons');
+    var geometry = feature.geometry, properties = propertiesOf(feature);
+    if (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon') throw new Error('SHP supports only Polygon and MultiPolygon geometry; ' + geometry.type + ' is not supported and no parts were dropped silently');
+    var polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
     var parts = [], points = [];
-    polygons.forEach(function (polygon) { polygon.forEach(function (original, index) {
-      var ring = original.map(function (p) { return [p[0], p[1]]; });
-      if (ring.length < 3) return;
-      if (ring[0][0] !== ring[ring.length - 1][0] || ring[0][1] !== ring[ring.length - 1][1]) ring.push(ring[0].slice());
-      var area = 0; for (var i = 0; i < ring.length - 1; i++) area += ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1];
-      if ((index === 0 && area > 0) || (index > 0 && area < 0)) ring.reverse();
-      parts.push(points.length); points = points.concat(ring);
-    }); });
+    polygons.forEach(function (polygon) {
+      if (!Array.isArray(polygon) || !polygon.length) throw new Error('Empty polygon');
+      polygon.forEach(function (original, index) {
+        if (!Array.isArray(original) || original.length < 3) throw new Error('SHP polygon ring requires at least 3 vertices');
+        var ring = original.map(function (p) { return [p[0], p[1]]; });
+        if (ring[0][0] !== ring[ring.length - 1][0] || ring[0][1] !== ring[ring.length - 1][1]) ring.push(ring[0].slice());
+        if (ring.length < 4) throw new Error('SHP polygon ring requires at least 3 distinct vertices');
+        var area = 0; for (var i = 0; i < ring.length - 1; i++) area += ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1];
+        if ((index === 0 && area > 0) || (index > 0 && area < 0)) ring.reverse();
+        parts.push(points.length); points = points.concat(ring);
+      });
+    });
     if (!parts.length) throw new Error('Empty polygon');
     var b = bounds(geometry), contentLength = 44 + parts.length * 4 + points.length * 16;
     function header(length) { var bytes = new Uint8Array(length), v = new DataView(bytes.buffer); v.setInt32(0, 9994); v.setInt32(24, length / 2); v.setInt32(28, 1000, true); v.setInt32(32, 5, true); b.forEach(function (n, i) { v.setFloat64(36 + i * 8, n, true); }); return bytes; }
@@ -111,9 +261,29 @@
     parts.forEach(function (n, i) { sv.setInt32(152 + i * 4, n, true); });
     points.forEach(function (p, i) { var at = 152 + parts.length * 4 + i * 16; sv.setFloat64(at, p[0], true); sv.setFloat64(at + 8, p[1], true); });
     var index = header(108), iv = new DataView(index.buffer); iv.setInt32(100, 50); iv.setInt32(104, contentLength / 2);
-    var table = dbf(feature.properties), files = {};
-    files[name + '.shp'] = shape; files[name + '.shx'] = index; files[name + '.dbf'] = table.bytes; files[name + '.prj'] = WKT; files[name + '.cpg'] = 'UTF-8';
-    files['attributes.json'] = JSON.stringify({ fields: table.mapping, properties: feature.properties }, null, 2);
+    var base = name || 'gtamap_feature', table = dbf(properties), files = {};
+    var meta = exportMetadata(feature);
+    files[base + '.shp'] = shape; files[base + '.shx'] = index; files[base + '.dbf'] = table.bytes; files[base + '.prj'] = WKT; files[base + '.cpg'] = 'UTF-8';
+    files['attributes.json'] = JSON.stringify({
+      format: 'ESRI Shapefile',
+      crs: 'EPSG:4326',
+      crs_wkt: WKT,
+      project: meta.project,
+      project_url: meta.project_url,
+      project_license: meta.project_license,
+      project_license_url: meta.project_license_url,
+      project_license_note: meta.project_license_note,
+      research_year: meta.research_year,
+      snapshot_year: meta.snapshot_year,
+      requested_year: meta.requested_year,
+      geometry_quality: meta.geometry_quality,
+      geometry_source: meta.geometry_source,
+      source_license: meta.source_license,
+      provenance: meta.provenance,
+      metadata: meta,
+      fields: table.mapping,
+      properties: properties
+    }, null, 2);
     return zip(files);
   }
   function wkb(geometry) {
@@ -122,7 +292,7 @@
     function point(p) { var bytes = new Uint8Array(16), v = new DataView(bytes.buffer); v.setFloat64(0, p[0], true); v.setFloat64(8, p[1], true); parts.push(bytes); }
     function write(g) {
       var types = { Point: 1, LineString: 2, Polygon: 3, MultiPoint: 4, MultiLineString: 5, MultiPolygon: 6, GeometryCollection: 7 };
-      if (!types[g.type]) throw new Error('Unsupported geometry');
+      if (!types[g.type]) throw new Error('Unsupported geometry type for GPKG: ' + String(g && g.type));
       parts.push(new Uint8Array([1])); integer(types[g.type]);
       if (g.type === 'Point') point(g.coordinates);
       else if (g.type === 'LineString') { integer(g.coordinates.length); g.coordinates.forEach(point); }
@@ -132,27 +302,61 @@
     write(geometry); return concat(parts);
   }
   async function gpkg(feature, name) {
-    var SQL = await sqlite(), db = new SQL.Database(), b = bounds(feature.geometry), type = feature.geometry.type.toUpperCase();
+    var SQL = await sqlite(), db = new SQL.Database(), geometry = feature.geometry, properties = propertiesOf(feature), b = bounds(geometry), type = geometry.type.toUpperCase();
     try {
-      db.run("PRAGMA application_id=1196444487; PRAGMA user_version=10300; PRAGMA foreign_keys=ON; CREATE TABLE gpkg_spatial_ref_sys (srs_name TEXT NOT NULL,srs_id INTEGER PRIMARY KEY,organization TEXT NOT NULL,organization_coordsys_id INTEGER NOT NULL,definition TEXT NOT NULL,description TEXT); CREATE TABLE gpkg_contents (table_name TEXT NOT NULL PRIMARY KEY,data_type TEXT NOT NULL,identifier TEXT UNIQUE,description TEXT DEFAULT '',last_change DATETIME NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),min_x DOUBLE,min_y DOUBLE,max_x DOUBLE,max_y DOUBLE,srs_id INTEGER,CONSTRAINT fk_gc_r_srs_id FOREIGN KEY (srs_id) REFERENCES gpkg_spatial_ref_sys(srs_id)); CREATE TABLE gpkg_geometry_columns (table_name TEXT NOT NULL,column_name TEXT NOT NULL,geometry_type_name TEXT NOT NULL,srs_id INTEGER NOT NULL,z TINYINT NOT NULL,m TINYINT NOT NULL,CONSTRAINT pk_geom_cols PRIMARY KEY(table_name,column_name),CONSTRAINT uk_gc_table_name UNIQUE(table_name),CONSTRAINT fk_gc_tn FOREIGN KEY(table_name) REFERENCES gpkg_contents(table_name),CONSTRAINT fk_gc_srs FOREIGN KEY(srs_id) REFERENCES gpkg_spatial_ref_sys(srs_id));");
+      db.run("PRAGMA application_id=1196444487; PRAGMA user_version=10300; PRAGMA foreign_keys=ON; CREATE TABLE gpkg_spatial_ref_sys (srs_name TEXT NOT NULL,srs_id INTEGER PRIMARY KEY,organization TEXT NOT NULL,organization_coordsys_id INTEGER NOT NULL,definition TEXT NOT NULL,description TEXT); CREATE TABLE gpkg_contents (table_name TEXT NOT NULL PRIMARY KEY,data_type TEXT NOT NULL,identifier TEXT UNIQUE,description TEXT DEFAULT '',last_change DATETIME NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),min_x DOUBLE,min_y DOUBLE,max_x DOUBLE,max_y DOUBLE,srs_id INTEGER,CONSTRAINT fk_gc_r_srs_id FOREIGN KEY (srs_id) REFERENCES gpkg_spatial_ref_sys(srs_id)); CREATE TABLE gpkg_geometry_columns (table_name TEXT NOT NULL,column_name TEXT NOT NULL,geometry_type_name TEXT NOT NULL,srs_id INTEGER NOT NULL,z TINYINT NOT NULL,m TINYINT NOT NULL,CONSTRAINT pk_geom_cols PRIMARY KEY(table_name,column_name),CONSTRAINT uk_gc_table_name UNIQUE(table_name),CONSTRAINT fk_gc_tn FOREIGN KEY(table_name) REFERENCES gpkg_contents(table_name),CONSTRAINT fk_gc_srs FOREIGN KEY(srs_id) REFERENCES gpkg_spatial_ref_sys(srs_id)); CREATE TABLE gtamap_export_metadata (key TEXT PRIMARY KEY,value TEXT NOT NULL);");
       db.run('INSERT INTO gpkg_spatial_ref_sys VALUES (?,?,?,?,?,?)', ['WGS 84',4326,'EPSG',4326,WKT,'Longitude/latitude']);
       [-1,0].forEach(function (id) { db.run('INSERT INTO gpkg_spatial_ref_sys VALUES (?,?,?,?,?,?)', ['Undefined ' + (id === -1 ? 'Cartesian' : 'geographic'),id,'NONE',id,'undefined','Undefined coordinate reference system']); });
-      var keys = Object.keys(feature.properties), used = { fid: true, geom: true };
-      var fields = keys.map(function (key, i) { var field = key; while (used[field.toLowerCase()]) field = 'attribute_' + i + '_' + field; used[field.toLowerCase()] = true; return field; });
+      var keys = Object.keys(properties), used = { fid: true, geom: true };
+      var fields = keys.map(function (key, i) {
+        var field = key === '' ? 'attribute_' + i : String(key);
+        while (used[field.toLowerCase()]) field = 'attribute_' + i + '_' + field;
+        used[field.toLowerCase()] = true; return field;
+      });
       function quote(s) { return '"' + s.replace(/"/g, '""') + '"'; }
-      var types = keys.map(function (key) { var v = feature.properties[key]; return typeof v === 'number' ? (Number.isInteger(v) ? 'INTEGER' : 'REAL') : typeof v === 'boolean' ? 'BOOLEAN' : 'TEXT'; });
+      var types = keys.map(function (key) { var v = properties[key]; return typeof v === 'number' && Number.isFinite(v) ? (Number.isInteger(v) ? 'INTEGER' : 'REAL') : typeof v === 'boolean' ? 'BOOLEAN' : 'TEXT'; });
       db.run('CREATE TABLE features (fid INTEGER PRIMARY KEY AUTOINCREMENT, geom ' + type + fields.map(function (f, i) { return ',' + quote(f) + ' ' + types[i]; }).join('') + ')');
-      db.run('INSERT INTO gpkg_contents (table_name,data_type,identifier,description,last_change,min_x,min_y,max_x,max_y,srs_id) VALUES (?,?,?,?,?,?,?,?,?,?)', ['features','features',name,'GTAmap web-map geometry; full-resolution data in country packages.',new Date().toISOString(),b[0],b[1],b[2],b[3],4326]);
+      var meta = exportMetadata(feature), prov = meta.provenance;
+      var description = 'GTAmap single-feature export' +
+        '; project_license=' + meta.project_license +
+        '; project_license_url=' + meta.project_license_url +
+        '; research_year=' + metadataValueText(meta.research_year) +
+        '; snapshot_year=' + metadataValueText(meta.snapshot_year) +
+        '; requested_year=' + metadataValueText(meta.requested_year) +
+        '; source_license=' + metadataValueText(meta.source_license) +
+        '; geometry_quality=' + (prov.geometry_quality === null ? 'unspecified' : String(prov.geometry_quality)) +
+        (prov.geometry_source === null ? '' : '; geometry_source=' + String(prov.geometry_source)) +
+        '; geometry stored verbatim as supplied by the caller; exporter adds no simplification, clipping or coordinate rounding.';
+      meta.provenance = prov;
+      db.run('INSERT INTO gpkg_contents (table_name,data_type,identifier,description,last_change,min_x,min_y,max_x,max_y,srs_id) VALUES (?,?,?,?,?,?,?,?,?,?)', ['features','features',name || 'gtamap_feature',description,new Date().toISOString(),b[0],b[1],b[2],b[3],4326]);
       db.run('INSERT INTO gpkg_geometry_columns VALUES (?,?,?,?,?,?)', ['features','geom',type,4326,0,0]);
+      var metaRows = [
+        ['project', meta.project],
+        ['project_url', meta.project_url],
+        ['project_license', meta.project_license],
+        ['project_license_url', meta.project_license_url],
+        ['project_license_note', meta.project_license_note],
+        ['research_year', metadataValueText(meta.research_year)],
+        ['snapshot_year', metadataValueText(meta.snapshot_year)],
+        ['requested_year', metadataValueText(meta.requested_year)],
+        ['geometry_quality', metadataValueText(meta.geometry_quality)],
+        ['geometry_source', metadataValueText(meta.geometry_source)],
+        ['source_license', metadataValueText(meta.source_license)],
+        ['provenance', JSON.stringify(meta.provenance)],
+        ['metadata', JSON.stringify(meta)]
+      ];
+      metaRows.forEach(function (row) { db.run('INSERT INTO gtamap_export_metadata VALUES (?,?)', row); });
       var header = new Uint8Array(8); header.set([71,80,0,1]); new DataView(header.buffer).setInt32(4,4326,true);
-      var values = keys.map(function (key) { var v = feature.properties[key]; return v === null || v === undefined ? null : typeof v === 'object' ? JSON.stringify(v) : typeof v === 'boolean' ? Number(v) : v; });
-      db.run('INSERT INTO features (geom' + fields.map(function (f) { return ',' + quote(f); }).join('') + ') VALUES (' + [concat([header,wkb(feature.geometry)])].concat(values).map(function () { return '?'; }).join(',') + ')', [concat([header,wkb(feature.geometry)])].concat(values));
+      var geomBlob = concat([header, wkb(geometry)]);
+      var values = keys.map(function (key) { var v = properties[key]; return v === null || v === undefined ? null : typeof v === 'object' ? JSON.stringify(v) : typeof v === 'boolean' ? Number(v) : (typeof v === 'number' && !Number.isFinite(v) ? String(v) : v); });
+      db.run('INSERT INTO features (geom' + fields.map(function (f) { return ',' + quote(f); }).join('') + ') VALUES (' + [geomBlob].concat(values).map(function () { return '?'; }).join(',') + ')', [geomBlob].concat(values));
       return new Blob([db.export()], { type: 'application/geopackage+sqlite3' });
     } finally { db.close(); }
   }
   root.GTAMAP_FEATURE_EXPORT = {
     warmup: function () { sqlite().catch(function () { /* A click retries initialization. */ }); },
     create: async function (feature, format, name) {
+      if (!feature || !feature.geometry || typeof feature.geometry.type !== 'string') throw new Error('Missing feature geometry');
       bounds(feature.geometry);
       if (format === 'geojson') return new Blob([JSON.stringify(collection(feature))], { type: 'application/geo+json;charset=utf-8' });
       if (format === 'svg') return svg(feature);
