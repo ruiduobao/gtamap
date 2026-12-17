@@ -10,6 +10,8 @@ These are static files, not `/api/community/*` routes. They do not take query pa
 
 | GET path | Content and use |
 |---|---|
+| `/api/v1/countries.json` | Generated country and territory directory: `schema_version`, `release_version`, `count`, and `countries[]` entries with `iso3`, names, `entity_type`, `page_url`, and `api_url`. An entry may represent a country or a region; check `entity_type`. |
+| `/api/v1/countries/bra.json` | Generated release profile for Brazil (`BRA`), with `package.download_url`, `package.bytes`, `package.sha256`, and `levels` keyed by `"0"`–`"3"` containing `status`, `rows`, and `years`; follow an entry's `api_url` for another country or region. The human-readable directory is `/countries/`. These candidate static files must be generated and deployed before they are available. |
 | `/catalog.json` | Machine-readable v1.1 file catalog: `version`, `updated`, `base_url`, `dataset_url`, `stats`, `geometry_crs`, `source_terms`, `checksum_manifest`, `verification_tables`, and `files[]`. Each file has `path`, `bytes`, `url`, `media_type`, and `geometry` (simplified web geometry, generalized tiles, or research package). Follow `files[].url` for downloads. |
 | `/dataset.json` | Schema.org `Dataset` JSON-LD: title, version, temporal and spatial coverage, creator, citation, access conditions, and `distribution[]` with `contentUrl`, `encodingFormat`, and `contentSize`. |
 | `/open-data/v1.1-assets.csv` | Public asset inventory (69 data rows at v1.1). Columns include `asset_id`, `category`, `release_path`, `canonical_url`, `media_type`, `bytes`, `sha256`, `availability`, and `verification_status`. Use it to choose and verify a downloadable asset. |
@@ -19,7 +21,60 @@ These are static files, not `/api/community/*` routes. They do not take query pa
 | `/data/index.json` | Generated data-tree inventory: `generated` and `files[]` with `path` and `bytes`. It includes non-public research paths; use `catalog.json` for public download URLs. |
 | `/open-data/v1.1-source-terms.csv` | Aggregated provenance/licence counts by `iso3`, `level`, `src_id`, `src_name`, `src_license`, and `rows`. Counts are an index, not a legal conclusion or a replacement for per-feature fields. |
 
-The static `_headers` policy allows anonymous CORS with `Access-Control-Allow-Origin: *` for `/catalog.json`, `/dataset.json`, `/llms.txt`, `/openapi.json`, `/api.md`, the four public CSV tables above, `/data/index.json`, `/data/stats.json`, and the other listed public JSON/CSV assets under `/data/` (including manifests, event summaries, and the PMTiles index). `catalog.json` points to the data domain in `base_url`; use the absolute URLs it supplies. Public downloads need no account. Web-map GeoJSON and PMTiles are simplified/generalized; use country packages for research-resolution geometry.
+The official static `_headers` policy specifies anonymous CORS with `Access-Control-Allow-Origin: *` for the generated country JSON endpoints, `/assets/country-coverage.json`, `/catalog.json`, `/dataset.json`, `/llms.txt`, `/openapi.json`, `/api.md`, the four public CSV tables above, `/data/index.json`, `/data/stats.json`, and the other listed public JSON/CSV assets under `/data/`. The country JSON rules also expose `Link`; the local Node preview does not apply `_headers`. Package URLs point to the separate data domain, whose CORS policy must be checked independently for browser downloads. Public downloads need no account. Web-map GeoJSON and PMTiles are simplified/generalized; use country packages for research-resolution geometry.
+
+### Brazil: discovery, release evidence, and community reads
+
+The generated directory and profiles describe the published release, including countries and regions. These endpoints are part of the candidate site and may return 404 on a remote deployment until that candidate is deployed. Resolve root-relative `api_url` and `page_url` against the deployment origin; preserve the profile's absolute `package.download_url`, which points to the original package on the data domain. This standard-library example requests the BRA profile and reads the package and observed years directly from its JSON. Set `GTAMAP_BASE` to a deployment or staged preview that contains the generated files.
+
+```python
+import json
+import os
+from urllib.error import HTTPError
+from urllib.parse import urljoin, urlencode
+from urllib.request import urlopen
+
+base = os.environ.get("GTAMAP_BASE", "https://gtamapdata.org").rstrip("/") + "/"
+
+def get(path):
+    with urlopen(urljoin(base, path), timeout=30) as response:
+        return response.read().decode("utf-8-sig")
+
+directory = json.loads(get("/api/v1/countries.json"))
+bra = next(item for item in directory["countries"] if item["iso3"] == "BRA")
+print("directory entry:", bra)
+profile = json.loads(get(bra["api_url"]))  # /api/v1/countries/bra.json
+package = profile["package"]
+print("release:", profile["release_version"], "entity:", profile["entity_type"])
+print("package:", urljoin(base, package["download_url"]), "bytes:", package["bytes"], "SHA-256:", package["sha256"])
+for level, info in profile["levels"].items():
+    print("ADM" + level, info["status"], "rows:", info["rows"], "observed years:", info["years"])
+
+try:
+    status = json.loads(get("/api/community/status"))
+except HTTPError as error:
+    if error.code != 404:
+        raise
+    status = {}  # Static preview has no community API.
+if status.get("available") and status.get("matrix", {}).get("0", {}).get("2025", {}).get("available"):
+    def community(path, params):
+        return json.loads(get(path + "?" + urlencode(params)))
+    scope = {"year": 2025, "level": 0}
+    units = community("/api/community/units", {**scope, "q": "BRA", "limit": 10})
+    print("BRA matches:", units)
+    match = next((item for item in units["items"] if item.get("iso3") == "BRA"), None)
+    if match:
+        identity = {**scope, "id": match["unit_id"]}
+        print("current unit:", community("/api/community/unit", identity))
+        print("community history:", community("/api/community/history", identity))
+    print("recent community revisions:", community("/api/community/recent", {**scope, "limit": 10}))
+```
+
+The package inventory gives a checksum for the entire ZIP; compare it with the SHA-256 of the downloaded bytes. The release member manifest provides separate hashes and `years_covered` for individual files. Coverage `years` are discrete observed snapshot years for each level, not an annual sequence or legal effective dates. `features`, `zero_rows_file`, and `no_file` distinguish populated, empty, and absent level files. Check the exact release and level before comparison; the community status matrix instead describes availability of simplified web layers and may cover fewer years.
+
+Community `/units` merges the web baseline with community overlays; `/unit` defaults to the current effective version, while `version=0` requests the published web baseline when one exists. `/history` lists community revisions, and `/recent` lists latest community records across units; neither is the release change-event library. For published event evidence, follow `all_events.csv` and `events_summary.csv` in `/catalog.json` or `/open-data/v1.1-assets.csv`, and inspect source references and confidence in the relevant records. An event date may be a legal effective date or an observation date depending on its source; OSM dates can indicate when a change appeared in OSM, not when it legally took effect. Do not infer legal dates or continuous coverage from snapshot years or revision timestamps.
+
+For development, run `python scripts/countries/build.py --source-root <site-root> --output-root <staging-dist>`, then run `GTAMAP_SITE_ROOT=<staging-dist> node scripts/preview_site.mjs` from the source checkout and open `http://127.0.0.1:8099/countries/` or set `GTAMAP_BASE=http://127.0.0.1:8099` for the example; use a separate staging directory, distinct from the source root. The builder generates country pages, JSON and sitemap only, so use a prepared staging site if other assets are needed; the Node preview serves static files and has no community API. See [the staging guide](scripts/deploy/README.md).
 
 ## 2. Community read API
 

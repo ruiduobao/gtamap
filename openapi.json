@@ -4,7 +4,7 @@
   "info": {
     "title": "GTAmap Public Data & Community API",
     "version": "1.1",
-    "description": "Contract for the GTAmap public static v1.1 discovery files and the /api/community shared-boundary overlay API. All read endpoints (status, health, context, units, unit, history, recent) and static discovery files are anonymous; /api/community/me returns {username: string|null} and is not CORS-enabled.\n\nAccounts and writes: POST /api/community/register and /api/community/login require JSON username/password and a same-origin check (Origin or Referer matching this origin, and Sec-Fetch-Site same-origin/none when present); on success (HTTP 200) they return {username} and issue the rdb_community_session cookie (opaque token; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800; Secure on HTTPS). No pre-existing session is required. POST /api/community/logout accepts an optional session, clears the cookie, and returns {}. Only POST /api/community/changes requires an existing session cookie; anonymous writes return 401 auth_required. All POST routes enforce same-origin (else 403 cross_origin_forbidden), never return CORS headers, and reject cross-origin preflight. Changes require year, level, unit_id, expected_version, name, iso3, source_url, comment and optional geometry; unit_id=null with expected_version=0 creates a new unit and requires a complete GeoJSON Polygon/MultiPolygon, while an existing unit_id may omit geometry to retain current geometry. expected_version is an optimistic lock (mismatch 409 version_conflict); optional Idempotency-Key replays the same canonical body and returns 409 idempotency_key_conflict for a different body. Revisions are immutable and v0 is the published baseline.\n\nPublic reads: the seven GET routes status, health, context, units, unit, history and recent return Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: Link without credentials, including public JSON error responses; OPTIONS GET preflight returns 204. /me and all POST routes never receive CORS headers. Unknown scope availability is discovered from status.matrix rather than assumed. All API responses use Cache-Control: no-store, X-Content-Type-Options: nosniff, Referrer-Policy: no-referrer and Link discovery headers; errors are {error, message}. Limits: JSON body 2 MiB; geometry up to 1,500,000 canonical UTF-8 bytes, 5,000 polygons, 20,000 rings and 300,000 positions. Server URL is relative (/) so the same contract applies to production https://gtamapdata.org and preview/local origins; do not treat preview as production."
+    "description": "Contract for the GTAmap public static v1.1 discovery files and the /api/community shared-boundary overlay API. All read endpoints (status, health, context, units, unit, history, recent) and static discovery files are anonymous; /api/community/me returns {username: string|null} and is not CORS-enabled.\n\nAccounts and writes: POST /api/community/register and /api/community/login require JSON username/password and a same-origin check (Origin or Referer matching this origin, and Sec-Fetch-Site same-origin/none when present); on success (HTTP 200) they return {username} and issue the rdb_community_session cookie (opaque token; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800; Secure on HTTPS). No pre-existing session is required. POST /api/community/logout accepts an optional session, clears the cookie, and returns {}. Only POST /api/community/changes requires an existing session cookie; anonymous writes return 401 auth_required. All POST routes enforce same-origin (else 403 cross_origin_forbidden), never return CORS headers, and reject cross-origin preflight. Changes require year, level, unit_id, expected_version, name, iso3, source_url, comment and optional geometry; unit_id=null with expected_version=0 creates a new unit and requires a complete GeoJSON Polygon/MultiPolygon, while an existing unit_id may omit geometry to retain current geometry. expected_version is an optimistic lock (mismatch 409 version_conflict); optional Idempotency-Key replays the same canonical body and returns 409 idempotency_key_conflict for a different body. Revisions are immutable and v0 is the published baseline.\n\nPublic reads: the seven GET routes status, health, context, units, unit, history and recent return Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: Link without credentials, including public JSON error responses; OPTIONS GET preflight returns 204. /me and all POST routes never receive CORS headers. Unknown scope availability is discovered from status.matrix rather than assumed. Community API responses use Cache-Control: no-store, X-Content-Type-Options: nosniff, Referrer-Policy: no-referrer and Link discovery headers; community errors are {error, message}. Static resource responses, including 404s, depend on the host. Limits: JSON body 2 MiB; geometry up to 1,500,000 canonical UTF-8 bytes, 5,000 polygons, 20,000 rings and 300,000 positions. Server URL is relative (/) so the same contract applies to production https://gtamapdata.org and preview/local origins; do not treat preview as production."
   },
   "servers": [
     {
@@ -139,6 +139,55 @@
             }
           }
         }
+      }
+    },
+    "/api/v1/countries.json": {
+      "get": {
+        "tags": ["Public data discovery"],
+        "operationId": "getCountriesDirectory",
+        "summary": "Country and region directory",
+        "description": "Generated static country and region directory. These files are available only in deployments that include the generated country API. ISO3 values in the response are uppercase; page_url and api_url are site-root-relative paths.",
+        "responses": {
+          "200": {
+            "description": "Country and region directory.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/CountryDirectory"}}}
+          },
+          "404": {"description": "The static directory resource was not found. The response body and media type depend on the static host and may be HTML."}
+        }
+      }
+    },
+    "/api/v1/countries/{iso3}.json": {
+      "get": {
+        "tags": ["Public data discovery"],
+        "operationId": "getCountryDetail",
+        "summary": "Country or region detail",
+        "description": "Generated static detail document, available only when the country API has been generated and deployed. The path uses exactly three lowercase ASCII letters; the returned iso3 is uppercase. page_url and api_url are site-root-relative; the package download URL is absolute. Level years are discrete observed snapshot years, not legal effective dates or evidence of continuous annual coverage.",
+        "parameters": [{"name": "iso3", "in": "path", "required": true, "description": "Three lowercase ASCII letters, for example usa.", "schema": {"type": "string", "pattern": "^[a-z]{3}$", "minLength": 3, "maxLength": 3}}],
+        "responses": {
+          "200": {
+            "description": "Country or region detail document.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/CountryDetail"}}}
+          },
+          "404": {"description": "The requested static resource was not found, for example for an unknown code or when the generated API is absent from the deployment. Only lowercase filenames are generated; host case handling may vary. The response body and media type depend on the static host and may be HTML."}
+        }
+      }
+    },
+    "/data/all_events.csv": {
+      "get": {
+        "tags": ["Public data discovery"],
+        "operationId": "getAllEventsCsv",
+        "summary": "Published event records CSV",
+        "description": "Public static release change-event records for traceability, assembled from individual event CSVs with a dataset column; these are not community revision history. Inspect each record's source references, confidence and date basis: an event date may represent a legal effective date or an observation date, and OSM dates can indicate mapping time rather than legal effect. Formal Pages staging copies this file from the formal data source; lightweight staging without a data source omits it. The configured response type is text/csv; charset=utf-8 with Access-Control-Allow-Origin: *. No authentication.",
+        "responses": {"200": {"description": "Event records CSV.", "content": {"text/csv": {"schema": {"type": "string"}}}}, "404": {"description": "The static file is not present in this deployment; the response body and media type depend on the host and may be HTML."}}
+      }
+    },
+    "/open-data/v1.1-source-terms.csv": {
+      "get": {
+        "tags": ["Public data discovery"],
+        "operationId": "getV11SourceTermsCsv",
+        "summary": "Source and licence counts CSV",
+        "description": "Public static index of aggregated source and licence counts. Columns: iso3, level, src_id, src_name, src_license, rows. Counts are an index, not a legal conclusion or a substitute for per-feature source fields and provider terms. The configured response type is text/csv; charset=utf-8 with Access-Control-Allow-Origin: *. No authentication.",
+        "responses": {"200": {"description": "Source terms index CSV.", "content": {"text/csv": {"schema": {"type": "string"}}}}, "404": {"description": "The static file is not present in this deployment; the response body and media type depend on the host and may be HTML."}}
       }
     },
     "/api/community/status": {
@@ -1249,6 +1298,86 @@
   },
   "components": {
     "schemas": {
+      "CountryDirectory": {
+        "type": "object",
+        "required": ["schema_version", "release_version", "count", "countries"],
+        "properties": {
+          "schema_version": {"const": "1.0"},
+          "release_version": {"type": "string"},
+          "count": {"type": "integer", "minimum": 0, "description": "Number of entries in countries."},
+          "countries": {"type": "array", "items": {"$ref": "#/components/schemas/CountryDirectoryEntry"}}
+        }
+      },
+      "CountryDirectoryEntry": {
+        "type": "object",
+        "required": ["iso3", "name", "name_zh", "entity_type", "page_url", "api_url"],
+        "properties": {
+          "iso3": {"type": "string", "pattern": "^[A-Z]{3}$", "minLength": 3, "maxLength": 3},
+          "name": {"type": "string"},
+          "name_zh": {"type": ["string", "null"], "description": "Chinese name from the manifest or name snapshot; null when neither supplies one."},
+          "entity_type": {"type": "string", "enum": ["country", "region"]},
+          "page_url": {"type": "string", "pattern": "^/countries/[a-z]{3}/$", "description": "Site-root-relative page path using the lowercase iso3."},
+          "api_url": {"type": "string", "pattern": "^/api/v1/countries/[a-z]{3}\\.json$", "description": "Site-root-relative detail API path using the lowercase iso3."}
+        }
+      },
+      "CountryDetail": {
+        "allOf": [
+          {"$ref": "#/components/schemas/CountryDirectoryEntry"},
+          {
+            "type": "object",
+            "required": ["schema_version", "release_version", "package", "levels", "sources"],
+            "properties": {
+              "schema_version": {"const": "1.0"},
+              "release_version": {"type": "string"},
+              "package": {"$ref": "#/components/schemas/CountryPackage"},
+              "levels": {
+                "type": "object",
+                "required": ["0", "1", "2", "3"],
+                "properties": {
+                  "0": {"$ref": "#/components/schemas/CountryLevel"},
+                  "1": {"$ref": "#/components/schemas/CountryLevel"},
+                  "2": {"$ref": "#/components/schemas/CountryLevel"},
+                  "3": {"$ref": "#/components/schemas/CountryLevel"}
+                }
+              },
+              "sources": {"type": "array", "items": {"$ref": "#/components/schemas/CountrySource"}}
+            }
+          }
+        ]
+      },
+      "CountryPackage": {
+        "type": "object",
+        "required": ["download_url", "bytes", "sha256"],
+        "properties": {
+          "download_url": {"type": "string", "format": "uri", "pattern": "^https?://", "description": "Absolute HTTP(S) package download URL."},
+          "bytes": {"type": "integer", "minimum": 1},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$", "minLength": 64, "maxLength": 64, "description": "Lowercase SHA-256 of the complete package."}
+        }
+      },
+      "CountryLevel": {
+        "type": "object",
+        "required": ["status", "rows", "years"],
+        "properties": {
+          "status": {"type": "string", "enum": ["features", "no_file", "zero_rows_file"], "description": "features: file has rows; no_file: no level file; zero_rows_file: file exists but has zero rows."},
+          "rows": {"type": ["integer", "null"], "minimum": 0, "description": "Row count, or null when no file exists."},
+          "years": {"type": "array", "uniqueItems": true, "items": {"type": "integer"}, "description": "Discrete observed snapshot years for this level. Gaps are possible; these are not legal effective dates and do not imply continuous annual coverage."}
+        },
+        "oneOf": [
+          {"properties": {"status": {"const": "features"}, "rows": {"type": "integer", "minimum": 1}, "years": {"minItems": 1}}},
+          {"properties": {"status": {"const": "zero_rows_file"}, "rows": {"const": 0}, "years": {"maxItems": 0}}},
+          {"properties": {"status": {"const": "no_file"}, "rows": {"type": "null"}, "years": {"maxItems": 0}}}
+        ]
+      },
+      "CountrySource": {
+        "type": "object",
+        "description": "Unique source name and licence-text pairs derived from v1.1-source-terms.csv, sorted by those values. These source-level strings do not establish a licence for the whole country package; consult feature-level provenance and provider terms.",
+        "required": ["name", "url", "license"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1, "description": "Nonempty trimmed src_name; rows with a blank src_name are omitted."},
+          "url": {"type": "null", "description": "Always null in the current generated profiles: the source-terms index does not supply a profile URL. This does not imply that the source has no URL or licence."},
+          "license": {"type": ["string", "null"], "description": "Trimmed src_license from the source-terms index; null when that field is blank. Null is not a public-domain grant. This source-specific text does not license the whole package."}
+        }
+      },
       "ErrorResponse": {
         "type": "object",
         "description": "Public error envelope used by all /api/community endpoints: {\"error\":\"<code>\",\"message\":\"<human text>\", ...extra fields for some errors such as 409 version_conflict}. Error codes are stable identifiers; message text is informational.",

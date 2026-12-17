@@ -2,7 +2,7 @@
 
 Explore administrative boundaries across years, download research data, and contribute revisions backed by sources. **GTAmap v1.1** includes **244 country and territory packages**.
 
-[Explore the map](https://gtamapdata.org/map) · [Download data](https://gtamapdata.org/download) · [Contribute a revision](https://gtamapdata.org/community) · [Getting started](https://gtamapdata.org/docs/en/getting-started) · [Chinese guide](https://gtamapdata.org/docs/zh/getting-started)
+[Explore the map](https://gtamapdata.org/map) · [Countries and territories](https://gtamapdata.org/countries/) · [Download data](https://gtamapdata.org/download) · [Contribute a revision](https://gtamapdata.org/community) · [Getting started](https://gtamapdata.org/docs/en/getting-started) · [Chinese guide](https://gtamapdata.org/docs/zh/getting-started)
 
 [![GTAmap world map for 2025 with Brazil selected and its export options visible](assets/readme/map-brazil.webp)](https://gtamapdata.org/map)
 
@@ -20,7 +20,7 @@ Explore administrative boundaries across years, download research data, and cont
 
 ## API and citation
 
-Public queries are available without an account. Scripts and agents can sign in with a GTAmap account to submit community revisions. The OpenAPI 3.1 specification covers 17 operations. [API guide](https://gtamapdata.org/api.md) · [OpenAPI](https://gtamapdata.org/openapi.json) · [llms.txt](https://gtamapdata.org/llms.txt) · [API source](cloudflare/community/)
+Public queries are available without an account. Country profiles show downloadable packages and discrete observed snapshot years by administrative level. Legal effective dates are recorded separately in the event data. Community queries return a separate overlay on the simplified web baseline. Scripts and agents can sign in with a GTAmap account to submit revisions. [Country directory](https://gtamapdata.org/countries/) · [Directory JSON](https://gtamapdata.org/api/v1/countries.json) · [Brazil profile](https://gtamapdata.org/api/v1/countries/bra.json) · [API guide](https://gtamapdata.org/api.md) · [OpenAPI](https://gtamapdata.org/openapi.json) · [llms.txt](https://gtamapdata.org/llms.txt) · [API source](cloudflare/community/)
 
 For a reproducible citation, record the release version, administrative level, snapshot year, and access date. [CITATION.cff](CITATION.cff) · [BibTeX](citation.bib) · [RIS](citation.ris)
 

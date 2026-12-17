@@ -102,9 +102,11 @@
     <noscript><p>GeoJSON · 0.87 MB · <a href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2025.geojson" download>Download 2025 ADM0</a></p></noscript>
     <p class="file-meta" data-i18n="simple.download.snapshotNote" data-i18n-en="Anchor-year snapshots; research GeoParquet retains full resolution.">Anchor-year snapshots; research GeoParquet retains full resolution.</p>
   </section>
+  <noscript><style>.simple-download #countries[hidden]{display:block!important}.simple-download #countries label,.simple-download #simple-country-results,.simple-download #simple-country-more{display:none}</style></noscript>
   <section id="countries" hidden aria-labelledby="simple-countries-heading">
     <h2 id="simple-countries-heading" data-i18n="simple.download.countries" data-i18n-en="Country or territory">Country or territory</h2>
     <p data-i18n="simple.download.countryNote" data-i18n-en="One ZIP per country or territory, containing available time series.">One ZIP per country or territory, containing available time series.</p>
+    <p><a href="/countries/">Browse country data</a></p>
     <label><span data-i18n="simple.download.search" data-i18n-en="Search by name or ISO3">Search by name or ISO3</span><input id="simple-country-search" type="search" autocomplete="off" placeholder="Brazil / BRA" aria-controls="simple-country-results"></label>
     <div id="simple-country-results" class="country-results" aria-live="polite"></div>
     <button id="simple-country-more" class="btn" type="button" hidden data-i18n="simple.download.showMore" data-i18n-en="Show more">Show more</button>
@@ -918,7 +920,7 @@ print(bad[["iso3", "zip_bytes", "local"]])</code></pre>
 <script src="assets/js/i18n-extra.js?v=20261217-ui1"></script>
 <script src="assets/js/countries.js"></script>
 <script src="assets/js/main.js?v=20261217-ui1"></script>
-<script src="assets/js/download.js?v=20261217-ui1"></script>
+<script src="assets/js/download.js?v=20261217-ui3"></script>
 <script src="assets/js/official-events.js?v=20261217-ui1"></script>
 <script src="assets/js/download-guide.js?v=20261130-download1"></script>
 

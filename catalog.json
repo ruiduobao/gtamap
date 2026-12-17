@@ -4,6 +4,20 @@
   "updated": "2026-09-30",
   "base_url": "https://data.gtamapdata.org/data/packages/v1.1/",
   "dataset_url": "https://gtamapdata.org/dataset.json",
+  "discovery": {
+    "urls_origin": "site-root-relative (https://gtamapdata.org)",
+    "countries_page": "/countries/",
+    "country_page_template": "/countries/{iso3}/",
+    "countries_index_json": "/api/v1/countries.json",
+    "country_detail_json_template": "/api/v1/countries/{iso3}.json",
+    "country_detail_json_example": "/api/v1/countries/bra.json",
+    "country_url_iso3_case": "lowercase",
+    "country_json_iso3_field_case": "uppercase",
+    "release_version_field": "release_version",
+    "release_version_example": "v1.1",
+    "openapi": "/openapi.json",
+    "api_guide": "/api.md"
+  },
   "stats": {
     "version": "v1.1",
     "generated": "2026-09-30",

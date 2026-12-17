@@ -3,7 +3,8 @@ import http from 'node:http';
 import { createReadStream, statSync, existsSync } from 'node:fs';
 import { resolve, extname, sep, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const sourceRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const root = resolve(process.env.GTAMAP_SITE_ROOT || sourceRoot);
 const data = resolve(process.env.GTAMAP_DATA_ROOT || process.argv[2] || resolve(root, 'data'));
 const port = Number(process.env.PORT || 8099);
 const types = {
@@ -57,7 +58,17 @@ function publicFile(urlPath, inData) {
     return resolve(data, ...data_parts);
   }
   if (!parts.length) return resolve(root, 'index.html');
+  // Only the generated directory indexes and JSON endpoints are public.
+  if (/^\/countries\/?$/.test(path) || path === '/countries/index.html') {
+    return resolve(root, 'countries', 'index.html');
+  }
+  const countryPage = /^\/countries\/([a-z]{3})(?:\/?|\/index\.html)$/.exec(path);
+  if (countryPage) return resolve(root, 'countries', countryPage[1], 'index.html');
+  if (path === '/api/v1/countries.json') return resolve(root, 'api', 'v1', 'countries.json');
+  const countryApi = /^\/api\/v1\/countries\/([a-z]{3})\.json$/.exec(path);
+  if (countryApi) return resolve(root, 'api', 'v1', 'countries', countryApi[1] + '.json');
   const first = parts[0];
+  if (first === 'countries' || first === 'api') return null;
   if (parts.length === 1) {
     if (first.endsWith('.html') || ROOT_FILES.has(first) || ROOT_MD.has(first)) return resolve(root, first);
     if (!first.includes('.')) return resolve(root, first + '.html');
@@ -95,4 +106,4 @@ http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': ctype, 'Content-Length': stat.size });
     if (req.method === 'HEAD') res.end(); else createReadStream(file).pipe(res);
   } catch { res.writeHead(404); res.end('Not found'); }
-}).listen(port, '127.0.0.1', () => console.log(`Preview http://127.0.0.1:${port} — site HTML, data root: ${data}, no Range (GeoJSON fallback)`));
+}).listen(port, '127.0.0.1', () => console.log(`Preview http://127.0.0.1:${port} — site root: ${root}, data root: ${data}, no Range (GeoJSON fallback)`));

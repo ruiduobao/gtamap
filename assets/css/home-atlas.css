@@ -112,6 +112,70 @@
   color: var(--text-muted);
 }
 
+/* Four chronological map sheets. The left gutter keeps every year above
+   the overlapping image stack, while the sheets retain their native ratio. */
+.atlas-timeline .atlas-snapshots {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1.15;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface-2);
+}
+
+.atlas-timeline .atlas-snapshot {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.atlas-timeline .atlas-snapshot:nth-child(1) { top: 3%; }
+.atlas-timeline .atlas-snapshot:nth-child(2) { top: 20.5%; }
+.atlas-timeline .atlas-snapshot:nth-child(3) { top: 38%; }
+.atlas-timeline .atlas-snapshot:nth-child(4) { top: 55.5%; }
+
+.atlas-timeline .atlas-snapshot img {
+  width: 78%;
+  max-height: none;
+  margin-left: 17%;
+  aspect-ratio: 768 / 360;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  opacity: 0.8;
+  transform: rotate(-3deg);
+}
+
+.atlas-timeline .atlas-snapshot:nth-child(even) img {
+  margin-left: 19%;
+  transform: rotate(3deg);
+}
+
+.atlas-timeline .atlas-snapshot-year {
+  position: absolute;
+  top: 0.35rem;
+  left: 1%;
+  z-index: 1;
+  display: inline-block;
+  padding: 0.2rem 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: clamp(0.68rem, 1vw, 0.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Dark theme polish: rely on theme variables; soften image glare and shadows. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .atlas-visual {

@@ -484,6 +484,25 @@ if ($hasFunctions) {
     $routesSha = Get-Sha256 (Join-Path $distRoot '_routes.json')
 }
 
+# Generate static country pages and API before inventory and SHA verification.
+$countryScripts = Join-Path $SourceRoot 'scripts/countries'
+$countryBuilder = Join-Path $countryScripts 'build.py'
+if (-not (Test-Path -LiteralPath $countryBuilder -PathType Leaf)) {
+    # Older source trees can use the tools beside this staging script.
+    $countryScripts = Join-Path $scriptDir '../countries'
+    $countryBuilder = Join-Path $countryScripts 'build.py'
+}
+$countryVerifier = Join-Path $countryScripts 'verify.py'
+foreach ($requiredScript in @($countryBuilder, $countryVerifier)) {
+    if (-not (Test-Path -LiteralPath $requiredScript -PathType Leaf)) {
+        throw "Country build/verification script missing: $requiredScript"
+    }
+}
+& $pythonCmd -B $countryBuilder --source-root $SourceRoot --output-root $distRoot
+if ($LASTEXITCODE -ne 0) { throw 'Country static build failed.' }
+& $pythonCmd -I -B $countryVerifier --source-root $SourceRoot --output-root $distRoot
+if ($LASTEXITCODE -ne 0) { throw 'Country static verification failed.' }
+
 $distFiles = @(Get-ChildItem -LiteralPath $distRoot -Recurse -File)
 $distBytes = 0
 foreach ($f in $distFiles) { $distBytes += $f.Length }

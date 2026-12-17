@@ -1,0 +1,56 @@
+/* Shared country and territory pages; loaded after style.css. */
+.country-page {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+  min-width: 0;
+}
+.country-page h1 { overflow-wrap: anywhere; }
+.country-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.country-actions a { overflow-wrap: anywhere; }
+.country-cover {
+  max-width: 100%;
+  height: auto;
+  overflow-wrap: anywhere;
+}
+.country-sources { overflow-wrap: anywhere; }
+/* Checksums, package names and other long unbroken tokens must wrap on mobile. */
+.country-page :where(code, pre, .sha, .mono, .country-checksum) {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+  max-width: 100%;
+}
+.country-letter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin-bottom: 1rem;
+}
+.country-group { margin-top: 1.5rem; }
+.country-group h2 { overflow-wrap: anywhere; }
+.country-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .6rem 1.5rem;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  list-style: none;
+}
+.country-directory li { min-width: 0; }
+.country-directory a {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.country-code {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .country-page { padding-top: 1.25rem; }
+  .country-directory { grid-template-columns: minmax(0, 1fr); }
+}

@@ -847,7 +847,11 @@
       var size = r.bytes ? G.fmtBytes(r.bytes) : simpleText('sizeUnknown', 'Size unavailable');
       if (state.source !== 'manifest' && r.bytes) size = simpleText('approx', 'Approx.') + ' ' + size;
       var path = r.zipPath || ('countries/' + r.iso3 + '.zip');
-      return '<div class="file-row"><span><strong>' + G.escapeHtml(name || r.iso3) + '</strong> · ' + G.escapeHtml(r.iso3) + ' <span class="file-meta">· ZIP · ' + G.escapeHtml(size) + '</span></span><a class="btn btn-sm" href="' + G.escapeHtml(joinUrl(BASE, path)) + '" data-dl-link="' + G.escapeHtml(path) + '" aria-label="' + G.escapeHtml(simpleText('download', 'Download') + ' ' + (name || r.iso3) + ' ' + r.iso3 + ' ZIP') + '" download>' + G.escapeHtml(simpleText('download', 'Download')) + '</a></div>';
+      var title = G.escapeHtml(name || r.iso3);
+      if (/^[A-Z]{3}$/.test(r.iso3)) {
+        title = '<a href="/countries/' + r.iso3.toLowerCase() + '/">' + title + ' · Details</a>';
+      }
+      return '<div class="file-row"><span><strong>' + title + '</strong> · ' + G.escapeHtml(r.iso3) + ' <span class="file-meta">· ZIP · ' + G.escapeHtml(size) + '</span></span><a class="btn btn-sm" href="' + G.escapeHtml(joinUrl(BASE, path)) + '" data-dl-link="' + G.escapeHtml(path) + '" aria-label="' + G.escapeHtml(simpleText('download', 'Download') + ' ' + (name || r.iso3) + ' ' + r.iso3 + ' ZIP') + '" download>' + G.escapeHtml(simpleText('download', 'Download')) + '</a></div>';
     }).join('');
   }
   function syncSimpleScope(initial) {

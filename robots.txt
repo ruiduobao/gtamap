@@ -4,24 +4,40 @@
 User-agent: *
 Allow: /
 
+# Human-readable country pages, documentation, API and discovery resources.
+Allow: /countries/
+Allow: /api/
+Allow: /api.md$
+Allow: /docs.html$
+Allow: /docs/
+Allow: /llms.txt$
+Allow: /catalog.json$
+Allow: /dataset.json$
+Allow: /openapi.json$
+Allow: /open-data/
+
+# Public small data and metadata explicitly declared by the site.
+Allow: /data/stats.json$
+Allow: /data/index.json$
+Allow: /data/manifest.csv$
+Allow: /data/country_manifest.csv$
+Allow: /data/country_zip_contents.json$
+Allow: /data/events_summary.csv$
+Allow: /data/all_events.csv$
+Allow: /data/pmtiles/index.json$
+Allow: /data/web/events_summary.json$
+
 # Keep bulk data payloads and deployment internals out of search results.
 Disallow: /data/
 Disallow: /deploy/
-Disallow: /assets/js/countries.js
-
-# Static localized documentation and machine-readable discovery are crawlable.
-Allow: /docs.html
-Allow: /docs/
-Allow: /catalog.json
-Allow: /dataset.json
-Allow: /llms.txt
 Disallow: /scripts/
 Disallow: /HANDOFF
 
-# Exclude large downloadable data files if they are ever served outside /data/.
+# Exclude large downloadable data files outside /data/ as well.
 Disallow: /*.parquet$
 Disallow: /*.gpkg$
 Disallow: /*.geoparquet$
+Disallow: /*.pmtiles$
 Disallow: /*.zip$
 Disallow: /*.tar.gz$
 

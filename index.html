@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <link rel="canonical" href="https://gtamapdata.org/">
+<link rel="alternate" type="application/json" href="/api/v1/countries.json" title="Countries API">
 <!-- ---- 图标 / Icons（SVG 优先，ICO 兜底老浏览器） ---- -->
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -11,8 +12,8 @@
 <meta name="color-scheme" content="light dark">
 <!-- ---- 分享卡片 / Open Graph + Twitter Card ---- -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="GTAmap">
-<meta property="og:title" data-i18n-attr="content:meta.index.title" content="GTAmap · Global Multi-year Administrative Divisions Dataset (2000–2026)">
+<meta property="og:site_name" content="GTAMAP">
+<meta property="og:title" content="GTAMAP · Global Multi-year Administrative Divisions Dataset (2000–2026)">
 <meta property="og:description" data-i18n-attr="content:home.metaDesc" content="GTAmap v1.1 provides global administrative-division time series: 244 country/region packages, primarily ADM0–ADM2 with actual coverage varying by country/region and year (China additionally has ADM3), and 20,006 documented change events. The project focuses on 2000 onward; observed snapshot years across all packages span 1986–2026, countries hold discrete years, and the four global anchor years are 2000, 2010, 2020 and 2025.">
 <meta property="og:url" content="https://gtamapdata.org/">
 <meta property="og:image" content="https://gtamapdata.org/assets/img/og-cover.png">
@@ -22,18 +23,18 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" data-i18n-attr="content:meta.index.title" content="GTAmap · Global Multi-year Administrative Divisions Dataset (2000–2026)">
+<meta name="twitter:title" content="GTAMAP · Global Multi-year Administrative Divisions Dataset (2000–2026)">
 <meta name="twitter:description" data-i18n-attr="content:home.metaDesc" content="GTAmap v1.1 provides global administrative-division time series: 244 country/region packages, primarily ADM0–ADM2 with actual coverage varying by country/region and year (China additionally has ADM3), and 20,006 documented change events. The project focuses on 2000 onward; observed snapshot years across all packages span 1986–2026, countries hold discrete years, and the four global anchor years are 2000, 2010, 2020 and 2025.">
 <meta name="twitter:image" content="https://gtamapdata.org/assets/img/og-cover.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="meta.index.title">GTAmap · Global Multi-year Administrative Divisions Dataset (2000–2026)</title>
+<title data-i18n="simple.home.brandFixed" data-i18n-en="GTAMAP">GTAMAP</title>
 <meta name="description" data-i18n-attr="content:home.metaDesc" content="GTAmap v1.1 provides global administrative-division time series: 244 country/region packages, primarily ADM0–ADM2 with actual coverage varying by country/region and year (China additionally has ADM3), and 20,006 documented change events. The project focuses on 2000 onward; observed snapshot years across all packages span 1986–2026, countries hold discrete years, and the four global anchor years are 2000, 2010, 2020 and 2025.">
 <meta name="keywords" content="行政区划,全球边界,时间序列,ADM0,ADM1,ADM2,变更事件,GIS,GTAmap">
 <meta name="author" content="GTAmap Project">
 <link rel="stylesheet" href="assets/css/style.css?v=20261217-ui2">
 <link rel="stylesheet" href="assets/css/guide.css">
 <link rel="stylesheet" href="assets/css/polish.css?v=20260930-discovery4">
-<link rel="stylesheet" href="assets/css/home-atlas.css?v=20261217-ui1">
+<link rel="stylesheet" href="assets/css/home-atlas.css?v=20261217-timeline1">
 <link rel="stylesheet" href="assets/css/home-coverage.css?v=20261215-1">
 <link rel="alternate" type="application/ld+json" href="dataset.json" data-discovery-meta=""><link rel="service-desc" type="application/json" href="openapi.json" data-discovery-meta=""><link rel="service-doc" type="text/markdown" href="api.md" data-discovery-meta=""><script type="application/ld+json" data-discovery-meta="">{"@context":"https://schema.org","@type":"Dataset","@id":"https://gtamapdata.org/#dataset","name":"GTAmap v1.1: Global Multi-year Administrative Divisions Dataset","description":"Global administrative boundaries: 244 country/territory packages with source-specific time coverage. The project focuses on 2000 onward, but observed snapshot years across all packages range from 1986 (Norway) to 2026; individual packages hold discrete observed years with gaps left as-is, not a continuous annual series. Four global anchor years (2000, 2010, 2020, 2025) are worldwide snapshots. Feature-level provenance and confidence, and documented change-event tables. Web-map geometry is simplified; country GeoParquet packages provide research geometry.","url":"https://gtamapdata.org/","version":"1.1","datePublished":"2026-09-29","dateModified":"2026-09-30","temporalCoverage":"1986/2026","creator":{"@type":"Organization","name":"GTAmap Project","url":"https://gtamapdata.org/"},"keywords":["administrative boundaries","GeoParquet","historical GIS","boundary changes","ADM0","ADM1","ADM2"],"spatialCoverage":{"@type":"Place","name":"Global"},"inLanguage":["en","zh","ja","fr","ko","pt","de","hi","es"],"license":"https://gtamapdata.org/docs/en/attribution","conditionsOfAccess":"Licences are layered by source; public download does not grant third-party rights. Original software is Apache-2.0; original documentation, catalog and coverage statistics are CC BY 4.0; third-party data and geometry retain source terms (GADM non-commercial/redistribution-restricted; OSM ODbL); no blanket CC BY applies to the data packages.","citation":"GTAmap Project. (2026). GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026) [Data set]. Version 1.1. https://gtamapdata.org/","distribution":[{"@type":"DataDownload","name":"countries/AFG.zip","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/countries/AFG.zip","encodingFormat":"application/zip","contentSize":"14896473 bytes"},{"@type":"DataDownload","name":"web/global_adm0_2025.geojson","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2025.geojson","encodingFormat":"application/geo+json","contentSize":"874563 bytes"},{"@type":"DataDownload","name":"web/global_adm1_2025.geojson","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2025.geojson","encodingFormat":"application/geo+json","contentSize":"162862622 bytes"}]}</script><meta name="citation_title" content="GTAmap v1.1: Global Multi-year Administrative Divisions Dataset"><meta name="citation_author" content="GTAmap Project"><meta name="citation_publication_date" content="2026/09/29"><meta name="citation_online_date" content="2026/09/29"></head>
 <body>
@@ -43,7 +44,7 @@
 <header class="site-header">
   <div class="container">
     <a class="site-brand" href="index.html" aria-current="page">
-      <span class="brand-mark" aria-hidden="true">GT</span><span>GTAmap</span>
+      <span class="brand-mark" aria-hidden="true">GT</span><span data-i18n="simple.home.brandFixed" data-i18n-en="GTAMAP">GTAMAP</span>
     </a>
     <button class="nav-toggle" type="button" data-nav-toggle="" aria-expanded="false" aria-controls="site-nav" data-i18n="common.menu">☰ Menu</button>
     <button class="theme-toggle" type="button" data-theme-toggle="">◐ Theme</button>
@@ -72,7 +73,7 @@
   <section class="hero atlas-hero" aria-labelledby="home-hero-title">
     <div class="container atlas-hero-grid">
       <div class="atlas-hero-copy">
-        <h1 id="home-hero-title" data-i18n="simple.home.title" data-i18n-en="Historical administrative boundaries">Historical administrative boundaries</h1>
+        <h1 id="home-hero-title" data-i18n="simple.home.brandFixed" data-i18n-en="GTAMAP">GTAMAP</h1>
         <p class="atlas-hero-lede" data-i18n="simple.home.lede" data-i18n-en="Find boundaries for a place and year.">Find boundaries for a place and year.</p>
         <div class="hero-actions atlas-actions">
           <a class="btn btn-primary" href="download.html" data-i18n="simple.nav.download" data-i18n-en="Download">Download</a>
@@ -80,14 +81,21 @@
           <a class="btn" href="community.html#changes" data-i18n="simple.nav.changes" data-i18n-en="View changes">View changes</a>
         </div>
       </div>
-      <figure class="atlas-visual">
-        <img src="assets/img/atlas-2025.webp" width="1440" height="1040" loading="eager" fetchpriority="high" decoding="async" alt="Schematic world land outline from Natural Earth (public domain) used as the homepage illustration; it is not the GTAmap 2025 administrative boundaries." data-atlas-i18n-attr="alt:home.mapAlt">
-        <figcaption>Natural Earth (public domain) · schematic land outline</figcaption>
+      <figure class="atlas-visual atlas-timeline">
+        <!-- 正式全球 ADM0 快照，由 scripts/render_home_snapshots.py 渲染。 -->
+        <ol class="atlas-snapshots" aria-label="Global map snapshots">
+          <li class="atlas-snapshot"><img src="assets/img/history-world-2000.webp" width="768" height="360" alt="Global boundaries in 2000" decoding="async"><span class="atlas-snapshot-year">2000</span></li>
+          <li class="atlas-snapshot"><img src="assets/img/history-world-2010.webp" width="768" height="360" alt="Global boundaries in 2010" decoding="async"><span class="atlas-snapshot-year">2010</span></li>
+          <li class="atlas-snapshot"><img src="assets/img/history-world-2020.webp" width="768" height="360" alt="Global boundaries in 2020" decoding="async"><span class="atlas-snapshot-year">2020</span></li>
+          <li class="atlas-snapshot"><img src="assets/img/history-world-2025.webp" width="768" height="360" alt="Global boundaries in 2025" decoding="async"><span class="atlas-snapshot-year">2025</span></li>
+        </ol>
+        <figcaption>Global boundary snapshots · GTAmap v1.1</figcaption>
       </figure>
     </div>
   </section>
   <section class="section section-tight">
     <div class="container">
+      <p><a href="/countries/">Browse countries and territories</a></p>
       <details class="coverage-explorer" id="coverage-explorer" data-download-base="auto">
         <summary class="coverage-explorer-summary">
           <span class="coverage-explorer-heading">
@@ -581,7 +589,7 @@ release/
       <summary data-i18n="simple.nav.more" data-i18n-en="More">More</summary>
     <div class="footer-grid">
       <div class="footer-col">
-        <h3>GTAmap</h3>
+        <h3 data-i18n="simple.home.brandFixed" data-i18n-en="GTAMAP">GTAMAP</h3>
         <p data-i18n="footer.tagline" data-i18n-auto="1">Global multi-year administrative divisions (focus 2000 onward; observed years 1986–2026 overall). Primarily ADM0–ADM2 with actual coverage varying by country/region and year; China additionally has ADM3. Per-feature provenance, event-driven.</p>
         <div class="footer-cite">GTAmap Project (2026). GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026) [Data set].</div>
       </div>

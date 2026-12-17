@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Build the static country pages and API from the repository metadata."""
+import argparse
+import json
+import re
+from pathlib import Path
+
+import directory
+import profiles as profile_loader
+import render
+import sitemap
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source-root', required=True, type=Path)
+    parser.add_argument('--output-root', required=True, type=Path)
+    args = parser.parse_args()
+    source = args.source_root.resolve(strict=True)
+    output = args.output_root.resolve()
+    if not source.is_dir():
+        parser.error('source-root must be a directory')
+    if source == output:
+        parser.error('output-root must differ from source-root')
+    output.mkdir(parents=True, exist_ok=True)
+    if not output.is_dir():
+        parser.error('output-root must be a directory')
+
+    release_version, profiles = profile_loader.load_profiles(source)
+    entries = []
+    seen = set()
+    for profile in profiles:
+        iso = profile.get('iso3')
+        if not isinstance(iso, str) or not re.fullmatch(r'[A-Za-z]{3}', iso, flags=re.ASCII):
+            raise ValueError(f'invalid ISO3: {iso!r}')
+        slug = iso.lower()
+        if slug in seen:
+            raise ValueError(f'duplicate ISO3: {iso}')
+        if 'schema_version' in profile:
+            raise ValueError(f'profile contains reserved schema_version: {iso}')
+        if (profile.get('page_url') != f'/countries/{slug}/' or
+                profile.get('api_url') != f'/api/v1/countries/{slug}.json'):
+            raise ValueError(f'profile has inconsistent country URLs: {iso}')
+        seen.add(slug)
+        entries.append((slug, profile))
+
+    def write(relative, content):
+        target = output.joinpath(*relative.split('/'))
+        if not target.resolve().is_relative_to(output):
+            raise ValueError(f'output path escapes output-root: {relative}')
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding='utf-8', newline='\n')
+
+    def json_text(value):
+        return json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
+
+    write('countries/index.html', directory.render_directory(release_version, profiles))
+    countries = []
+    for slug, profile in entries:
+        page_url = f'/countries/{slug}/'
+        api_url = f'/api/v1/countries/{slug}.json'
+        countries.append({
+            'iso3': profile['iso3'], 'name': profile['name'],
+            'name_zh': profile['name_zh'], 'entity_type': profile['entity_type'],
+            'page_url': page_url, 'api_url': api_url,
+        })
+        write(f'countries/{slug}/index.html', render.render_country(profile))
+        write(f'api/v1/countries/{slug}.json', json_text({'schema_version': '1.0', **profile}))
+    write('api/v1/countries.json', json_text({
+        'schema_version': '1.0', 'release_version': release_version,
+        'count': len(countries), 'countries': countries,
+    }))
+    sitemap.write_sitemap(source, output, profiles)
+
+
+if __name__ == '__main__':
+    main()
