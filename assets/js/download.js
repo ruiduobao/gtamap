@@ -657,9 +657,13 @@
       var n = (m[1] || '') + m[2] + (m[3] ? '–' + m[3] : '');
       var unit = tr('download.eta.seconds', { n: n }, n + ' seconds');
       var hasRate = /\bMbps\b|\bMbit\/s\b/i.test(source);
-      node.textContent = hasRate
+      var label = hasRate
         ? tr('download.global.eta', { value: unit }, '50 Mbps · about ' + unit)
         : tr('download.eta.approx', { value: unit }, 'About ' + unit);
+      node.textContent = label;
+      node.removeAttribute('lang');
+      node.title = label;
+      node.setAttribute('aria-label', label);
     });
   }
 
