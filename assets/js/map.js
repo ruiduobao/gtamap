@@ -1702,7 +1702,14 @@
     if (props.iso3) row('ISO3', '<span class="tag">' + escapeHtml(props.iso3) + '</span>');
     row(tr('map.row.level', 'Level'), name.tag + ' · ' + tr(name.key, name.tag));
     row(tr('map.row.year', 'Year'), String(year));
-    var sourceName = String(props.src_name || '').trim();
+    var rawSourceName = String(props.src_name || '').trim();
+    var sourceName = rawSourceName;
+    if (rawSourceName) {
+      var sourceLang = (window.GTAMAP_I18N && typeof window.GTAMAP_I18N.getLang === 'function' && window.GTAMAP_I18N.getLang()) ||
+        String(document.documentElement.lang || 'en').split('-')[0].toLowerCase();
+      if (window.GTAMAP_SOURCE_I18N && typeof window.GTAMAP_SOURCE_I18N.name === 'function') sourceName = window.GTAMAP_SOURCE_I18N.name(rawSourceName, sourceLang);
+      else if (typeof window.GTAMAP_SOURCE_NAME_EN === 'function') sourceName = window.GTAMAP_SOURCE_NAME_EN(rawSourceName);
+    }
     var sourceUrl = String(props.src_url || '').trim();
     var safeSourceUrl = '';
     try {

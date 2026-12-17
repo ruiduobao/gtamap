@@ -59,3 +59,8 @@
   .country-directory { grid-template-columns: minmax(0, 1fr); }
   .country-page > section.country-actions { padding: .9rem 1rem; }
 }
+
+.country-languages { display: flex; flex-wrap: wrap; gap: .35rem .7rem; margin: 0 0 1.1rem; font-size: .86rem; }
+.country-languages a { display: inline-block; padding: .18rem .55rem; border-radius: 999px; text-decoration: none; color: var(--link); }
+.country-languages a:hover { background: var(--surface-2); text-decoration: none; }
+.country-languages a[aria-current="page"] { background: var(--brand-soft); color: var(--brand); font-weight: 700; }

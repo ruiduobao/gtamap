@@ -1,8 +1,10 @@
-"""Merge the existing sitemap with canonical country pages."""
+"""Merge the existing sitemap with canonical localized country pages."""
 
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 import xml.etree.ElementTree as ET
+
+from country_i18n import LANGS, directory_url, page_url
 
 
 _NAMESPACE = "http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -23,7 +25,7 @@ def _page_key(url: str) -> tuple[str, str, str]:
 
 
 def write_sitemap(source_root: Path, output_root: Path, profiles: list[dict]) -> None:
-    """Preserve the source sitemap and add missing human-readable country pages."""
+    """Preserve the source sitemap and add every localized directory and country page."""
     parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
     tree = ET.parse(source_root / "sitemap.xml", parser=parser)
     root = tree.getroot()
@@ -40,7 +42,11 @@ def write_sitemap(source_root: Path, output_root: Path, profiles: list[dict]) ->
     base = f"{origin.scheme}://{origin.netloc}/"
     seen = {_page_key(url) for url in locations}
 
-    for page in ["/countries/", *(profile["page_url"] for profile in profiles)]:
+    pages = []
+    for locale in LANGS:
+        pages.append(directory_url(locale))
+        pages.extend(page_url(profile["iso3"], locale) for profile in profiles)
+    for page in pages:
         if not isinstance(page, str) or not page.strip():
             raise ValueError("country page_url must be a non-empty string")
         url = urljoin(base, page.strip())

@@ -59,9 +59,14 @@ function publicFile(urlPath, inData) {
   }
   if (!parts.length) return resolve(root, 'index.html');
   // Only the generated directory indexes and JSON endpoints are public.
+  const countryLocales = 'zh|ja|fr|ko|pt|de|hi|es';
   if (/^\/countries\/?$/.test(path) || path === '/countries/index.html') {
     return resolve(root, 'countries', 'index.html');
   }
+  const countryLocaleDir = new RegExp('^/countries/(' + countryLocales + ')(?:/?|/index\.html)$').exec(path);
+  if (countryLocaleDir) return resolve(root, 'countries', countryLocaleDir[1], 'index.html');
+  const countryLocalePage = new RegExp('^/countries/(' + countryLocales + ')/([a-z]{3})(?:/?|/index\.html)$').exec(path);
+  if (countryLocalePage) return resolve(root, 'countries', countryLocalePage[1], countryLocalePage[2], 'index.html');
   const countryPage = /^\/countries\/([a-z]{3})(?:\/?|\/index\.html)$/.exec(path);
   if (countryPage) return resolve(root, 'countries', countryPage[1], 'index.html');
   if (path === '/api/v1/countries.json') return resolve(root, 'api', 'v1', 'countries.json');

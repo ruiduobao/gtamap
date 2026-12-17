@@ -666,12 +666,21 @@
     if (version !== null && version !== undefined && version !== '' && /^\d+$/.test(String(version))) sp.set('version', String(version));
     return 'community.html?' + sp.toString() + '#history';
   }
+  function localizedSourceName(raw) {
+    var value = String(raw || '');
+    if (!value) return '';
+    var lang = (window.GTAMAP_I18N && typeof window.GTAMAP_I18N.getLang === 'function' && window.GTAMAP_I18N.getLang()) ||
+      String(document.documentElement.lang || 'en').split('-')[0].toLowerCase();
+    if (window.GTAMAP_SOURCE_I18N && typeof window.GTAMAP_SOURCE_I18N.name === 'function') return window.GTAMAP_SOURCE_I18N.name(value, lang);
+    if (lang !== 'zh' && typeof window.GTAMAP_SOURCE_NAME_EN === 'function') return window.GTAMAP_SOURCE_NAME_EN(value);
+    return value;
+  }
   function revisionSourceHtml(url, baseline, name, known) {
     var label = baseline ? communityT('community.simple.baselineSource', 'Published baseline source') : communityT('community.simple.communitySource', 'Community source');
     var evidence = isHttpUrl(url)
       ? '<a href="' + escAttr(url.trim()) + '" target="_blank" rel="noopener noreferrer">' + esc(communityT('community.simple.viewSource', 'View source')) + '</a>'
       : esc(known === false ? communityT('community.simple.sourceUnavailable', 'Source unavailable') : communityT('community.simple.noSourceLink', 'No source link provided'));
-    return '<span class="cm-revision-source">' + esc(label) + (name ? ': ' + esc(name) : '') + ' · ' + evidence + '</span>';
+    return '<span class="cm-revision-source">' + esc(label) + (name ? ': ' + esc(localizedSourceName(name)) : '') + ' · ' + evidence + '</span>';
   }
   function parseUrlParams() {
     var out = {};
@@ -2452,7 +2461,7 @@
     var source = String(s.committedSource || '').trim();
     var sourceName = s.committedSourceName || (s.props && (s.props.src_name || s.props.source_name || s.props.source)) || '';
     if (typeof sourceName !== 'string' || isHttpUrl(sourceName)) sourceName = '';
-    sourceName = sourceName.trim();
+    sourceName = localizedSourceName(sourceName.trim());
     var sourceHtml = (sourceName ? esc(sourceName) : '') + (isHttpUrl(source)
       ? (sourceName ? ' · ' : '') + '<a href="' + escAttr(source) + '" target="_blank" rel="noopener noreferrer">' + esc(T('community.simple.viewSource')) + '</a>'
       : (!sourceName ? esc(T('community.simple.noSource')) : ''));

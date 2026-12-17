@@ -15,6 +15,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
+LANGS = ('en','zh','ja','fr','ko','pt','de','hi','es')
+HTML_LANG = {'en':'en','zh':'zh-CN','ja':'ja','fr':'fr','ko':'ko','pt':'pt-BR','de':'de','hi':'hi','es':'es'}
+
 
 class VerificationError(Exception):
     pass
@@ -49,15 +52,25 @@ class Page(HTMLParser):
         self.canonicals = []
         self.jsonld = []
         self.text = []
+        self.html_lang = None
+        self.hreflangs = {}
         self._script = None
         self._hidden = 0
+        self._in_lang_nav = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "html":
+            self.html_lang = attrs.get("lang")
+        if tag == "nav" and "country-languages" in attrs.get("class", "").split():
+            self._in_lang_nav = True
         if tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
-        if tag == "link" and "canonical" in attrs.get("rel", "").lower().split():
+        rel = attrs.get("rel", "").lower().split()
+        if tag == "link" and "canonical" in rel:
             self.canonicals.append(attrs.get("href", ""))
+        if tag == "link" and "alternate" in rel and attrs.get("hreflang"):
+            self.hreflangs[attrs["hreflang"]] = attrs.get("href", "")
         if tag in ("script", "style", "template"):
             self._hidden += 1
         if tag == "script" and attrs.get("type", "").lower().split(";")[0].strip() == "application/ld+json":
@@ -66,7 +79,7 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if self._script is not None:
             self._script.append(data)
-        if not self._hidden:
+        if not self._hidden and not self._in_lang_nav:
             self.text.append(data)
 
     def handle_endtag(self, tag):
@@ -76,6 +89,8 @@ class Page(HTMLParser):
             except ValueError as exc:
                 raise VerificationError(f"invalid JSON-LD: {exc}") from exc
             self._script = None
+        if tag == "nav" and self._in_lang_nav:
+            self._in_lang_nav = False
         if tag in ("script", "style", "template") and self._hidden:
             self._hidden -= 1
 
@@ -256,9 +271,29 @@ def verify(source, root, allow_source_fallback=False):
     base = urlsplit(directory_url)
     require(base.scheme in ("http", "https") and base.netloc and not base.query and not base.fragment, "sitemap.xml: invalid directory URL")
     origin = base.netloc.lower()
-    expected_urls = {urljoin(directory_url, iso.lower() + "/") for iso in countries}
-    actual_urls = {loc for loc in locs if urlsplit(loc).path.startswith(dir_path) and urlsplit(loc).path != dir_path}
-    require(actual_urls == expected_urls, f"sitemap.xml: country URL set mismatch (missing {len(expected_urls - actual_urls)}, unexpected {len(actual_urls - expected_urls)})")
+    origin_root = f"{base.scheme}://{base.netloc}/"
+    i18n_path = root / "assets/data/source-terms-i18n.json"
+    if not i18n_path.is_file() and allow_source_fallback:
+        i18n_path = source / "assets/data/source-terms-i18n.json"
+    i18n = load_json(i18n_path)
+    require(i18n.get("languages") == list(LANGS), "source-terms-i18n.json: language order mismatch")
+    source_name_i18n, source_license_i18n = i18n.get("source_names", {}), i18n.get("source_licenses", {})
+    require(isinstance(source_name_i18n, dict) and isinstance(source_license_i18n, dict), "source-terms-i18n.json: missing maps")
+    term_rows = load_csv(source / "open-data/v1.1-source-terms.csv")
+    for entry in term_rows:
+        raw_name, raw_license = entry.get("src_name", "").strip(), entry.get("src_license", "").strip()
+        if raw_name:
+            require(raw_name in source_name_i18n and len(source_name_i18n[raw_name]) == 9, f"source-terms-i18n.json: missing name {raw_name[:60]}")
+        if raw_license:
+            require(raw_license in source_license_i18n and len(source_license_i18n[raw_license]) == 9, f"source-terms-i18n.json: missing license {raw_license[:60]}")
+    def loc_dir(loc):
+        return origin_root + ("countries/" if loc == "en" else f"countries/{loc}/")
+    def loc_page(iso, loc):
+        return origin_root + (f"countries/{iso.lower()}/" if loc == "en" else f"countries/{loc}/{iso.lower()}/")
+    expected_dirs = {loc_dir(loc) for loc in LANGS}
+    expected_urls = set(expected_dirs) | {loc_page(iso, loc) for iso in countries for loc in LANGS}
+    actual_urls = {loc for loc in locs if urlsplit(loc).path.startswith(dir_path)}
+    require(actual_urls == expected_urls, f"sitemap.xml: localized country URL set mismatch (missing {len(expected_urls - actual_urls)}, unexpected {len(actual_urls - expected_urls)})")
     try:
         source_sitemap = ET.parse(source / "sitemap.xml").getroot()
     except (OSError, ET.ParseError) as exc:
@@ -267,12 +302,40 @@ def verify(source, root, allow_source_fallback=False):
     original_urls = {element.text for element in source_sitemap.findall(ns + "url/" + ns + "loc") if element.text}
     require(bool(original_urls) and original_urls <= set(locs), "sitemap.xml: existing authoritative URLs are missing")
     require(all(urlsplit(url).scheme == base.scheme and urlsplit(url).netloc.lower() == origin for url in original_urls), "sitemap.xml: country origin differs from source sitemap")
-    directory_page = check_page(root / "countries/index.html", directory_url, origin, root, fallback=fallback)
-    directory_links = {urljoin(directory_url, link) for link in directory_page.links}
-    require(expected_urls <= directory_links, "countries/index.html: directory does not link to every country page")
+
+    def norm_text(value):
+        return " ".join(str(value).split())
+
+    def check_locale_page(file_path, loc, expected_url, iso, item, package, visible_years):
+        page = check_page(file_path, expected_url, origin, root, visible_years, package["download_url"], package["zip_sha256"], fallback)
+        require(page.html_lang == HTML_LANG[loc], f"{file_path}: html lang {page.html_lang!r} != {HTML_LANG[loc]!r}")
+        expected_alternates = {HTML_LANG[l]: loc_page(iso, l) for l in LANGS}
+        expected_alternates["x-default"] = loc_page(iso, "en")
+        require(page.hreflangs == expected_alternates, f"{file_path}: hreflang alternates mismatch")
+        api_url = origin_root + item["api_url"].lstrip("/")
+        require(api_url in {urljoin(expected_url, link) for link in page.links}, f"{iso}/{loc}: profile API link missing from HTML")
+        profile = load_json(local_file(root, api_url))
+        visible = norm_text(" ".join(page.text))
+        for source in profile.get("sources", []):
+            expected_name = norm_text(source_name_i18n[source["name"]][LANGS.index(loc)])
+            require(expected_name in visible, f"{file_path}: localized source name missing: {expected_name[:80]}")
+            if source.get("license"):
+                expected_license = norm_text(source_license_i18n[source["license"]][LANGS.index(loc)])
+                require(expected_license in visible, f"{file_path}: localized license missing: {expected_license[:80]}")
+        if loc not in ("zh", "ja"):
+            require(not re.search(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]", visible), f"{file_path}: untranslated Han characters on {loc} page")
+        return page
+
+    for loc in LANGS:
+        rel_dir = "countries/index.html" if loc == "en" else f"countries/{loc}/index.html"
+        directory_page = check_page(root / rel_dir, loc_dir(loc), origin, root, fallback=fallback)
+        require(directory_page.html_lang == HTML_LANG[loc], f"{rel_dir}: html lang mismatch")
+        require(directory_page.hreflangs == {**{HTML_LANG[l]: loc_dir(l) for l in LANGS}, "x-default": loc_dir("en")}, f"{rel_dir}: directory hreflang mismatch")
+        directory_links = {urljoin(loc_dir(loc), link) for link in directory_page.links}
+        expected_for_locale = {loc_page(iso, loc) for iso in countries}
+        require(expected_for_locale <= directory_links, f"{rel_dir}: directory does not link to every country page")
+
     for iso, item in by_iso.items():
-        page_url = urljoin(directory_url, item["page_url"])
-        require(page_url in expected_urls, f"{iso}: page_url does not match sitemap canonical")
         api_url = urljoin(directory_url, item["api_url"])
         require(urlsplit(api_url).netloc.lower() == origin, f"{iso}: profile API must be same-origin")
         profile = load_json(local_file(root, api_url))
@@ -291,11 +354,12 @@ def verify(source, root, allow_source_fallback=False):
             require(not entry["url"] or urlsplit(entry["url"]).scheme in ("http", "https"), f"{iso}: invalid source URL")
         actual_terms = [(entry["name"], entry["license"]) for entry in sources]
         require(len(actual_terms) == len(set(actual_terms)) and set(actual_terms) == source_terms[iso], f"{iso}: profile sources differ from source-terms evidence")
-        years = {year for level in coverage[iso]["levels"].values() for year in level["years"]}
-        page = check_page(root / "countries" / iso.lower() / "index.html", page_url, origin, root, years, package["download_url"], package["zip_sha256"], fallback)
-        require(api_url in {urljoin(page_url, link) for link in page.links}, f"{iso}: profile API link missing from HTML")
+        visible_years = {year for level in coverage[iso]["levels"].values() for year in level["years"]}
+        for loc in LANGS:
+            page_path = root / "countries" / ("" if loc == "en" else loc) / iso.lower() / "index.html"
+            check_locale_page(page_path, loc, loc_page(iso, loc), iso, item, package, visible_years)
     mode = " (smoke: source fallback enabled for other static links)" if allow_source_fallback else ""
-    print(f"PASS: {len(by_iso)} country profiles and pages, directory and sitemap match {version} release metadata{mode}")
+    print(f"PASS: {len(by_iso)} country profiles and {len(LANGS)} locales ({len(by_iso)*len(LANGS)} pages), localized directories and sitemap match {version} release metadata{mode}")
 
 
 def main(argv=None):

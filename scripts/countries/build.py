@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the static country pages and API from the repository metadata."""
+"""Build localized static country pages and the stable API from release metadata."""
 import argparse
 import json
 import re
@@ -9,6 +9,7 @@ import directory
 import profiles as profile_loader
 import render
 import sitemap
+from country_i18n import LANGS, directory_url, page_url
 
 
 def main():
@@ -38,7 +39,7 @@ def main():
             raise ValueError(f'duplicate ISO3: {iso}')
         if 'schema_version' in profile:
             raise ValueError(f'profile contains reserved schema_version: {iso}')
-        if (profile.get('page_url') != f'/countries/{slug}/' or
+        if (profile.get('page_url') != page_url(iso, 'en') or
                 profile.get('api_url') != f'/api/v1/countries/{slug}.json'):
             raise ValueError(f'profile has inconsistent country URLs: {iso}')
         seen.add(slug)
@@ -54,17 +55,21 @@ def main():
     def json_text(value):
         return json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
 
-    write('countries/index.html', directory.render_directory(release_version, profiles))
+    # The English URLs are the x-default compatibility routes; the other eight
+    # locales have distinct, canonical country paths and reciprocal hreflang.
+    for locale in LANGS:
+        write(directory_url(locale) + 'index.html', directory.render_directory(release_version, profiles, locale))
+        for slug, profile in entries:
+            write(page_url(profile['iso3'], locale).lstrip('/') + 'index.html',
+                  render.render_country(profile, locale))
+
     countries = []
     for slug, profile in entries:
-        page_url = f'/countries/{slug}/'
-        api_url = f'/api/v1/countries/{slug}.json'
         countries.append({
             'iso3': profile['iso3'], 'name': profile['name'],
             'name_zh': profile['name_zh'], 'entity_type': profile['entity_type'],
-            'page_url': page_url, 'api_url': api_url,
+            'page_url': profile['page_url'], 'api_url': profile['api_url'],
         })
-        write(f'countries/{slug}/index.html', render.render_country(profile))
         write(f'api/v1/countries/{slug}.json', json_text({'schema_version': '1.0', **profile}))
     write('api/v1/countries.json', json_text({
         'schema_version': '1.0', 'release_version': release_version,
