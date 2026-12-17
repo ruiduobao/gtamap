@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/guide.css">
 <link rel="stylesheet" href="assets/css/polish.css?v=20260930-discovery4">
-<link rel="stylesheet" href="assets/css/home-atlas.css?v=20261215-1">
+<link rel="stylesheet" href="assets/css/home-atlas.css?v=20261217-1">
 <link rel="stylesheet" href="assets/css/home-coverage.css?v=20261215-1">
 <link rel="alternate" type="application/ld+json" href="dataset.json" data-discovery-meta=""><link rel="service-desc" type="application/json" href="openapi.json" data-discovery-meta=""><link rel="service-doc" type="text/markdown" href="api.md" data-discovery-meta=""><script type="application/ld+json" data-discovery-meta="">{"@context":"https://schema.org","@type":"Dataset","@id":"https://gtamapdata.org/#dataset","name":"GTAmap v1.1: Global Multi-year Administrative Divisions Dataset","description":"Global administrative boundaries: 244 country/territory packages with source-specific time coverage. The project focuses on 2000 onward, but observed snapshot years across all packages range from 1986 (Norway) to 2026; individual packages hold discrete observed years with gaps left as-is, not a continuous annual series. Four global anchor years (2000, 2010, 2020, 2025) are worldwide snapshots. Feature-level provenance and confidence, and documented change-event tables. Web-map geometry is simplified; country GeoParquet packages provide research geometry.","url":"https://gtamapdata.org/","version":"1.1","datePublished":"2026-09-29","dateModified":"2026-09-30","temporalCoverage":"1986/2026","creator":{"@type":"Organization","name":"GTAmap Project","url":"https://gtamapdata.org/"},"keywords":["administrative boundaries","GeoParquet","historical GIS","boundary changes","ADM0","ADM1","ADM2"],"spatialCoverage":{"@type":"Place","name":"Global"},"inLanguage":["en","zh","ja","fr","ko","pt","de","hi","es"],"license":"https://gtamapdata.org/docs/en/attribution","conditionsOfAccess":"Licences are layered by source; public download does not grant third-party rights. Original software is Apache-2.0; original documentation, catalog and coverage statistics are CC BY 4.0; third-party data and geometry retain source terms (GADM non-commercial/redistribution-restricted; OSM ODbL); no blanket CC BY applies to the data packages.","citation":"GTAmap Project. (2026). GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026) [Data set]. Version 1.1. https://gtamapdata.org/","distribution":[{"@type":"DataDownload","name":"countries/AFG.zip","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/countries/AFG.zip","encodingFormat":"application/zip","contentSize":"14896473 bytes"},{"@type":"DataDownload","name":"web/global_adm0_2025.geojson","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2025.geojson","encodingFormat":"application/geo+json","contentSize":"874563 bytes"},{"@type":"DataDownload","name":"web/global_adm1_2025.geojson","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2025.geojson","encodingFormat":"application/geo+json","contentSize":"162862622 bytes"}]}</script><meta name="citation_title" content="GTAmap v1.1: Global Multi-year Administrative Divisions Dataset"><meta name="citation_author" content="GTAmap Project"><meta name="citation_publication_date" content="2026/09/29"><meta name="citation_online_date" content="2026/09/29"></head>
 <body>
@@ -65,28 +65,44 @@
 </header>
 
 <main id="main">
-
-  <!-- ============================== Hero ============================== -->
   <section class="hero atlas-hero" aria-labelledby="home-hero-title">
     <div class="container atlas-hero-grid">
       <div class="atlas-hero-copy">
-        <span class="eyebrow" data-i18n="index.eyebrow" data-i18n-auto="1">GTAmap v1.1 · released 2026-09-29</span>
-        <h1 id="home-hero-title" data-i18n="index.hero.title">Global administrative divisions with a time dimension</h1>
-        <p class="atlas-hero-lede" data-atlas-i18n="home.lede">See what a place looked like in a given year, where its boundary came from, and what changed — built for research, statistical alignment and mapping.</p>
+        <h1 id="home-hero-title" data-i18n="simple.home.title" data-i18n-en="Historical administrative boundaries">Historical administrative boundaries</h1>
+        <p class="atlas-hero-lede" data-i18n="simple.home.lede" data-i18n-en="Find boundaries for a place and year.">Find boundaries for a place and year.</p>
         <div class="hero-actions atlas-actions">
-          <a class="btn btn-primary" href="map.html" data-i18n="index.hero.ctaMap">Preview the map online</a>
-          <a class="btn" href="download.html" data-i18n="index.hero.ctaDownload">Download data</a>
-          <a class="btn" href="community.html" data-atlas-i18n="home.communityCta">Community map editor</a>
+          <a class="btn btn-primary" href="download.html" data-i18n="simple.nav.download" data-i18n-en="Download">Download</a>
+          <a class="btn" href="community.html?year=2025&amp;level=adm0" data-i18n="simple.nav.edit" data-i18n-en="Edit">Edit</a>
+          <a class="btn" href="community.html#changes" data-i18n="simple.nav.changes" data-i18n-en="View changes">View changes</a>
         </div>
-        <p class="atlas-anchor-note" data-atlas-i18n-html="home.anchorNote"><strong>Four global anchor years: 2000 / 2010 / 2020 / 2025.</strong> The project focuses on 2000 onward, but observed snapshot years across all packages span 1986 (Norway) to 2026. Each country holds discrete observed years — many only 1–2 vintages, with gaps left unfilled — so check each country’s actual years before a cross-country annual comparison.</p>
       </div>
       <figure class="atlas-visual">
         <img src="assets/img/atlas-2025.webp" width="1440" height="1040" loading="eager" fetchpriority="high" decoding="async" alt="Schematic world land outline from Natural Earth (public domain) used as the homepage illustration; it is not the GTAmap 2025 administrative boundaries." data-atlas-i18n-attr="alt:home.mapAlt">
-        <figcaption data-atlas-i18n-html="home.mapCaption">Schematic global land outline from Natural Earth (public domain), for orientation only — not the 2025 ADM0 boundaries. Open the <a href="map.html">2025 map explorer →</a></figcaption>
+        <figcaption>Natural Earth (public domain) · schematic land outline</figcaption>
       </figure>
     </div>
   </section>
-
+  <section class="section section-tight">
+    <div class="container">
+      <details class="coverage-explorer" id="coverage-explorer" data-download-base="auto">
+        <summary class="coverage-explorer-summary">
+          <span class="coverage-explorer-heading">
+            <span class="coverage-explorer-title" data-cov-i18n="entry.title">Check actual observed years by country and level</span>
+          </span>
+          <span class="coverage-explorer-chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="coverage-explorer-body">
+          <div id="coverage-app">
+            <p class="coverage-intro" data-cov-i18n="panel.intro">Pick a country or region to see which ADM0–ADM3 files exist in its package and which snapshot years each file actually contains. The project focuses on 2000 onward; observed years across all packages span 1986–2026 and are discrete (gaps are not filled).</p>
+            <p class="coverage-footer"><a class="btn btn-sm coverage-download-link" href="download.html#countries" data-cov-i18n="downloadPage">Open the download page by country →</a><a class="coverage-manifest-link" href="assets/country-coverage.json" target="_blank" rel="noopener" data-cov-i18n="manifestLink">Open / save the coverage manifest (JSON)</a></p>
+            <p class="coverage-caution small muted" data-cov-i18n="caution">“No file” and “Empty file” describe what this release package contains only. They do not imply that the administrative level does not exist. Years are listed exactly as observed; gaps are not filled. The four global anchor years (2000, 2010, 2020, 2025) are worldwide snapshots, not a guarantee that every package contains them.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+  <details class="home-details" id="home-details">
+    <summary class="container" data-i18n="simple.home.details" data-i18n-en="Dataset details and technical guidance">Dataset details and technical guidance</summary>
   <!-- ============================ 关键数字 ============================ -->
   <section class="section section-tight" aria-labelledby="h-stats">
     <div class="container">
@@ -112,22 +128,7 @@
       <p class="small faint" style="margin-top:0.4rem" data-i18n="home.scaleNote" data-i18n-en="Scale: 297 published resources totalling about 43.0 GB (244 country/region packages, 12 global GeoParquet files, 15 GeoJSON previews, 17 PMTiles and 9 other release files: event tables, indexes and manifests). Country packages range from 12.9 KB to 7.35 GB; each item shows its actual size and estimated download time.">Scale: 297 published resources totalling about 43.0 GB (244 country/region packages, 12 global GeoParquet files, 15 GeoJSON previews, 17 PMTiles and 9 other release files: event tables, indexes and manifests). Country packages range from 12.9 KB to 7.35 GB; each item shows its actual size and estimated download time.</p>
       <p class="small faint" style="margin-top:0.3rem" data-i18n="home.coverageNote" data-i18n-en="Coverage is uneven: 173 of 244 packages hold only 1–2 distinct snapshot years across all layers, and only five exceed 26 years. Check the download guide before cross-country annual analysis.">Coverage is uneven: observed snapshot years across all packages span 1986–2026 (Norway starts in 1986), while the project focuses on 2000 onward. 173 of 244 packages hold only 1–2 distinct snapshot years across all layers, and only five exceed 26 years. Years are discrete and gaps are not filled; check the download guide before cross-country annual analysis.</p>
 
-      <details class="coverage-explorer" id="coverage-explorer" data-download-base="auto">
-        <summary class="coverage-explorer-summary">
-          <span class="coverage-explorer-heading">
-            <span class="coverage-explorer-title" data-cov-i18n="entry.title">Check actual observed years by country and level</span>
-            <span class="coverage-explorer-hint" data-cov-i18n="entry.hint">ADM0–ADM3 · 244 packages · observed 1986–2026 overall · focus 2000+</span>
-          </span>
-          <span class="coverage-explorer-chevron" aria-hidden="true">▾</span>
-        </summary>
-        <div class="coverage-explorer-body">
-          <div id="coverage-app">
-            <p class="coverage-intro" data-cov-i18n="panel.intro">Pick a country or region to see which ADM0–ADM3 files exist in its package and which snapshot years each file actually contains. The project focuses on 2000 onward; observed years across all packages span 1986–2026 and are discrete (gaps are not filled).</p>
-            <p class="coverage-footer"><a class="btn btn-sm coverage-download-link" href="download.html#countries" data-cov-i18n="downloadPage">Open the download page by country →</a><a class="coverage-manifest-link" href="assets/country-coverage.json" target="_blank" rel="noopener" data-cov-i18n="manifestLink">Open / save the coverage manifest (JSON)</a></p>
-            <p class="coverage-caution small muted" data-cov-i18n="caution">“No file” and “Empty file” describe what this release package contains only. They do not imply that the administrative level does not exist. Years are listed exactly as observed; gaps are not filled. The four global anchor years (2000, 2010, 2020, 2025) are worldwide snapshots, not a guarantee that every package contains them.</p>
-          </div>
-        </div>
-      </details>
+
     </div>
   </section>
 
@@ -566,35 +567,7 @@ release/
     </div>
   </section>
 
-  <!-- ============================ 行动号召 ============================ -->
-  <section class="section section-alt" aria-labelledby="h-cta">
-    <div class="container">
-      <div class="section-head center" data-i18n="index.cta.lead" data-i18n-auto="1">Download a single country package, or take a global anchor year. Country packages give exact ZIP byte sizes; unpacked members carry SHA-256 checksums in the release manifest.</div>
-      <div class="grid grid-4">
-        <div class="card card-hover">
-          <h3 class="card-title" data-i18n="index.hero.ctaPrimary" data-i18n-auto="1">Which file should I get?</h3>
-          <p class="card-body" data-i18n="index.cta.wizard.body" data-i18n-auto="1">Answer three questions (global or one country, how many years, and which software) to get a tailored file recommendation and download links.</p>
-          <p><a class="btn btn-primary btn-sm" href="download.html#wizard" data-i18n="index.cta.wizard.button" data-i18n-auto="1">Start choosing →</a></p>
-        </div>
-        <div class="card card-hover">
-          <h3 class="card-title" data-i18n="index.cta.c1.title" data-i18n-auto="1">Download by country</h3>
-          <p class="card-body" data-i18n="index.cta.c1.body" data-i18n-auto="1">244 time-series packages with continent filtering and search, showing levels, year range and size.</p>
-          <p><a class="btn btn-sm" href="download.html#countries" data-i18n="common.go" data-i18n-auto="1">Open →</a></p>
-        </div>
-        <div class="card card-hover">
-          <h3 class="card-title" data-i18n="index.cta.c2.title" data-i18n-auto="1">Global packages</h3>
-          <p class="card-body" data-i18n="index.cta.c2.body" data-i18n-auto="1">4 anchor years × 3 levels = 12 global files, plus the full event library.</p>
-          <p><a class="btn btn-sm" href="download.html#global" data-i18n="common.go" data-i18n-auto="1">Open →</a></p>
-        </div>
-        <div class="card card-hover">
-          <h3 class="card-title" data-i18n="index.cta.c3.title" data-i18n-auto="1">Map explorer</h3>
-          <p class="card-body" data-i18n="index.cta.c3.body" data-i18n-auto="1">View boundaries and change events for each year online, and play them year by year.</p>
-          <p><a class="btn btn-sm" href="map.html" data-i18n="common.go" data-i18n-auto="1">Open →</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  </details>
 </main>
 
 <!-- ============================== 页脚 ============================== -->
@@ -646,7 +619,7 @@ release/
 </footer>
 
   <script src="assets/js/i18n.js?v=20260927-i18n6"></script>
-<script src="assets/js/home-atlas.js?v=20261215-2"></script>
+<script src="assets/js/home-atlas.js?v=20261217-2"></script>
 <script src="assets/js/i18n-extra.js?v=20260930-discovery4"></script>
 <script src="assets/js/main.js?v=20260930-release4"></script>
 <script src="assets/js/home-coverage.js?v=20261215-1"></script>

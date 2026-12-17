@@ -289,7 +289,37 @@
     }
   }
 
+  function revealHashTarget() {
+    if (!doc || !root.location.hash) return;
+    var id;
+    try { id = decodeURIComponent(root.location.hash.slice(1)); } catch (e) { return; }
+    var target = doc.getElementById(id);
+    if (!target) return;
+    var parent = target.parentElement;
+    var opened = false;
+    while (parent) {
+      if (parent.tagName === 'DETAILS' && !parent.open) {
+        parent.open = true;
+        opened = true;
+      }
+      parent = parent.parentElement;
+    }
+    if (opened) target.scrollIntoView();
+  }
+
+  if (root.addEventListener) {
+    root.addEventListener('hashchange', revealHashTarget);
+    root.addEventListener('load', function () {
+      var id;
+      try { id = decodeURIComponent(root.location.hash.slice(1)); } catch (e) { return; }
+      var target = id && doc.getElementById(id);
+      var details = doc.getElementById('home-details');
+      if (target && details && details.contains(target)) target.scrollIntoView();
+    });
+  }
+
   function init() {
+    revealHashTarget();
     if (installPackCopy() && root.GTAMAP_I18N && typeof root.GTAMAP_I18N.apply === 'function') {
       try { root.GTAMAP_I18N.apply(); } catch (e) { /* ignore */ }
     }
