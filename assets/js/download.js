@@ -801,6 +801,126 @@
     }
   }
 
+  /* Compact first-screen selector. Research files are published on R2 even
+     when the page's configurable base points to a local mirror. */
+  var RESEARCH_BYTES = {
+    2000: [521681753, 755279343, 1682321676],
+    2010: [581734521, 819178693, 1821253335],
+    2020: [646818488, 892281215, 2018936790],
+    2025: [1027982658, 1296226235, 2599136737]
+  };
+  function simpleText(key, fallback) { return tr('simple.download.' + key, null, fallback); }
+  function simpleLink(path, label, bytes, absolute) {
+    var url = absolute || joinUrl(BASE, path);
+    return '<div class="file-row"><span><strong>' + G.escapeHtml(label) + '</strong> <span class="file-meta">· ' + G.escapeHtml(G.fmtBytes(bytes)) + '</span></span>' +
+      '<a class="btn btn-sm" href="' + G.escapeHtml(url) + '" data-dl-link="' + G.escapeHtml(absolute || path) + '" aria-label="' + G.escapeHtml(simpleText('download', 'Download') + ' ' + label) + '" download>' + G.escapeHtml(simpleText('download', 'Download')) + '</a></div>';
+  }
+  function renderSimpleGlobal() {
+    var result = document.getElementById('simple-global-result');
+    if (!result) return;
+    var year = document.getElementById('simple-year').value;
+    var level = document.getElementById('simple-level').value.toLowerCase();
+    var n = Number(level.slice(-1));
+    var path = 'global/' + year + '/gtamap_' + level + '_' + year + '.geoparquet';
+    var html = '';
+    BUILTIN_GLOBAL.filter(function (r) { return String(r.year) === year && r.level === level; }).forEach(function (r) {
+      var suffix = r.continent ? ' · ' + r.continent.replace(/_/g, ' ') : '';
+      html += simpleLink(r.parquetPath, 'GeoJSON · ' + simpleText('simplified', 'Simplified') + suffix, r.bytes);
+    });
+    html += simpleLink(path, 'GeoParquet · ' + simpleText('research', 'Research resolution'), RESEARCH_BYTES[year][n], R2_BASE + path);
+    result.innerHTML = html;
+  }
+  var simpleCountryLimit = 8;
+  function renderSimpleCountries() {
+    var input = document.getElementById('simple-country-search');
+    var result = document.getElementById('simple-country-results');
+    if (!input || !result) return;
+    var q = input.value.trim().toLocaleLowerCase();
+    var rows = state.all.filter(function (r) {
+      return !q || [r.iso3, r.zh, r.en].some(function (v) { return String(v || '').toLocaleLowerCase().indexOf(q) !== -1; });
+    });
+    var more = document.getElementById('simple-country-more');
+    if (more) more.hidden = rows.length <= simpleCountryLimit;
+    if (!rows.length) { result.textContent = simpleText('noResults', 'No matching countries or territories.'); return; }
+    result.innerHTML = rows.slice(0, simpleCountryLimit).map(function (r) {
+      var name = currentLang() === 'zh' ? (r.zh || r.en) : (r.en || r.zh);
+      var size = r.bytes ? G.fmtBytes(r.bytes) : simpleText('sizeUnknown', 'Size unavailable');
+      if (state.source !== 'manifest' && r.bytes) size = simpleText('approx', 'Approx.') + ' ' + size;
+      var path = r.zipPath || ('countries/' + r.iso3 + '.zip');
+      return '<div class="file-row"><span><strong>' + G.escapeHtml(name || r.iso3) + '</strong> · ' + G.escapeHtml(r.iso3) + ' <span class="file-meta">· ZIP · ' + G.escapeHtml(size) + '</span></span><a class="btn btn-sm" href="' + G.escapeHtml(joinUrl(BASE, path)) + '" data-dl-link="' + G.escapeHtml(path) + '" aria-label="' + G.escapeHtml(simpleText('download', 'Download') + ' ' + (name || r.iso3) + ' ' + r.iso3 + ' ZIP') + '" download>' + G.escapeHtml(simpleText('download', 'Download')) + '</a></div>';
+    }).join('');
+  }
+  function syncSimpleScope(initial) {
+    var hash = window.location.hash.slice(1);
+    var scopes = ['global', 'countries', 'events'];
+    if (scopes.indexOf(hash) !== -1 || !hash) {
+      var active = hash || 'global';
+      scopes.forEach(function (id) {
+        var panel = document.getElementById(id);
+        if (panel) panel.hidden = id !== active;
+        var link = document.querySelector('.scope-links a[href="#' + id + '"]');
+        if (link) {
+          if (id === active) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        }
+      });
+      if (initial && active === 'countries' && new URLSearchParams(window.location.search).get('iso3')) {
+        var input = document.getElementById('simple-country-search');
+        if (input) input.focus({ preventScroll: true });
+      }
+      return;
+    }
+    // Legacy technical anchors remain directly reachable inside the collapsed details.
+    var details = document.getElementById('download-details');
+    var target = document.getElementById(hash);
+    if (details && target && details.contains(target)) {
+      var wasClosed = !details.open;
+      details.open = true;
+      if (wasClosed) requestAnimationFrame(function () { target.scrollIntoView(); });
+    }
+  }
+  function initSimpleDownload() {
+    var year = document.getElementById('simple-year');
+    var level = document.getElementById('simple-level');
+    var search = document.getElementById('simple-country-search');
+    var more = document.getElementById('simple-country-more');
+    if (!year || !level || !search) return;
+    var iso = new URLSearchParams(window.location.search).get('iso3');
+    if (iso && /^[a-z]{3}$/i.test(iso)) search.value = iso.toUpperCase();
+    year.addEventListener('change', renderSimpleGlobal);
+    level.addEventListener('change', renderSimpleGlobal);
+    search.addEventListener('input', function () { simpleCountryLimit = 8; renderSimpleCountries(); });
+    if (more) more.addEventListener('click', function () {
+      simpleCountryLimit += 20;
+      renderSimpleCountries();
+      if (more.hidden) search.focus({ preventScroll: true });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.scope-links a'), function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        var hash = link.getAttribute('href');
+        if (window.location.hash !== hash) window.history.pushState(null, '', hash);
+        syncSimpleScope(false);
+      });
+    });
+    window.addEventListener('hashchange', function () {
+      syncSimpleScope(false);
+      var id = window.location.hash.slice(1);
+      if (['global', 'countries', 'events'].indexOf(id) !== -1) {
+        requestAnimationFrame(function () { document.getElementById(id).scrollIntoView(); });
+      }
+    });
+    document.addEventListener('gtamap:langchange', function () { renderSimpleGlobal(); renderSimpleCountries(); });
+    renderSimpleGlobal();
+    renderSimpleCountries();
+    syncSimpleScope(true);
+    if (iso && window.location.hash === '#countries') {
+      window.addEventListener('load', function () {
+        if (window.location.hash === '#countries') search.focus({ preventScroll: true });
+      }, { once: true });
+    }
+  }
+
   /* ----------------------------------------------------------------------
      启动 / Boot
      ---------------------------------------------------------------------- */
@@ -824,6 +944,8 @@
     };
 
     initCitation();
+    state.all = COUNTRIES.map(fromBuiltin);
+    initSimpleDownload();
 
     if (els.search) {
       els.search.addEventListener('input', function () {
@@ -868,6 +990,7 @@
     Promise.all([loadCountryData(), loadGlobalIndex(), loadZipContents()]).then(function () {
       renderContinentPills();
       renderCountries();
+      renderSimpleCountries();
       renderGlobal();
       renderSourceNotices();
       G.initCopyButtons(document);
