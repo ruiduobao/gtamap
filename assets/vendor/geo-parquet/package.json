@@ -1,0 +1,11 @@
+{
+  "name": "gtamap-geo-parquet-reader-deps",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pinned, vendored runtime dependencies for assets/js/geo-parquet-reader.js",
+  "dependencies": {
+    "hyparquet": "1.35.2",
+    "fzstd": "0.1.1"
+  }
+}

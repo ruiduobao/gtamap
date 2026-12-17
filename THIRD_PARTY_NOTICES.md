@@ -1,10 +1,10 @@
 # Third-Party Notices / 第三方组件声明
 
-更新日期：2026-12-16（Updated: 2026-12-16）
+更新日期：2026-12-17（Updated: 2026-12-17）
 
-本文件汇总 GTAmap 网站源码中使用的第三方软件、在线服务与生成资源。本站原创代码采用 Apache-2.0（见根目录 [LICENSE](LICENSE)）；第三方组件保留各自许可。数据来源与权利分层见 [DATA_RIGHTS.md](DATA_RIGHTS.md)，不因本文件改变。
+本文件汇总 GTAmap 网站源码中使用的第三方软件、在线服务与生成资源。本站原创代码、原创文档、目录编排与覆盖统计采用 **CC BY 4.0**（见根目录 [LICENSE](LICENSE)）；第三方组件保留各自许可（MIT、BSD-3-Clause、公有领域等），**不因本仓的 CC BY 4.0 而改变许可**。数据来源与权利分层见 [DATA_RIGHTS.md](DATA_RIGHTS.md)，不因本文件改变。
 
-This file lists third-party software, online services and generated assets used by the GTAmap website source. Original site code is Apache-2.0 (see root [LICENSE](LICENSE)). Third-party components remain under their own licences. Data rights are described separately in [DATA_RIGHTS.md](DATA_RIGHTS.md).
+This file lists third-party software, online services and generated assets used by the GTAmap website source. Original GTAmap code, original documentation, catalog arrangement and coverage statistics are licensed under **CC BY 4.0** (see root [LICENSE](LICENSE)); third-party components remain under their own licences (MIT, BSD-3-Clause, public domain, etc.) and are **not relicensed under the repository's CC BY 4.0**. Data rights are described separately in [DATA_RIGHTS.md](DATA_RIGHTS.md).
 
 ## 随库软件 / Vendored software
 
@@ -32,21 +32,59 @@ This file lists third-party software, online services and generated assets used 
 - 上游 / Upstream: <https://github.com/protomaps/PMTiles>（固定版本 3.2.0 / pinned 3.2.0）
 - 加载方式 / Loading: `map.html` 从同源 `assets/vendor/pmtiles/` 加载；不再从 unpkg 运行时加载
 
+### hyparquet 1.35.2
+
+- 位置 / Location: `assets/vendor/geo-parquet/hyparquet-1.35.2/`、`assets/vendor/geo-parquet/entry-1.0.0.js`、`assets/vendor/geo-parquet/package.json`
+- 许可 / Licence: MIT，全文见 [assets/vendor/geo-parquet/LICENSE-hyparquet-1.35.2.txt](assets/vendor/geo-parquet/LICENSE-hyparquet-1.35.2.txt)；**MIT 许可仅适用于上游代码，不按本仓 CC BY 4.0 发布**
+- 版权 / Copyright: hyparquet contributors；随库 `src/snappy.js` 另注明 `The MIT License (MIT) / Copyright (c) 2016 Zhipeng Jia`（源自 snappyjs，<https://github.com/zhipeng-jia/snappyjs>）
+- 上游 / Upstream: <https://github.com/hyparam/hyparquet>（固定版本 1.35.2 / pinned 1.35.2）
+- 加载方式 / Loading: `assets/js/geo-parquet-reader.js` 从同源 `assets/vendor/geo-parquet/` 动态导入；不经第三方 CDN
+- 说明 / Note: `entry-1.0.0.js` 与 `package.json` 是本仓的集成入口与版本固定文件，不属于上游发行物；上游源码保留 MIT 许可与版权声明
+
+### fzstd 0.1.1
+
+- 位置 / Location: `assets/vendor/geo-parquet/fzstd-0.1.1/esm/index.mjs`
+- 许可 / Licence: MIT，全文见 [assets/vendor/geo-parquet/LICENSE-fzstd-0.1.1.txt](assets/vendor/geo-parquet/LICENSE-fzstd-0.1.1.txt)；**MIT 许可仅适用于上游代码，不按本仓 CC BY 4.0 发布**
+- 版权 / Copyright: Copyright (c) 2020 Arjun Barrett
+- 上游 / Upstream: <https://github.com/101arrowz/fzstd>（固定版本 0.1.1 / pinned 0.1.1）
+- 加载方式 / Loading: 由 `assets/vendor/geo-parquet/entry-1.0.0.js` 从同源 ESM 导入；不经第三方 CDN
+
 ## 运行时从 CDN 加载的库 / Runtime CDN libraries
 
-当前地图页的 MapLibre GL JS 与 PMTiles JS 已随仓库分发（见上节「随库软件 / Vendored software」），地图不再依赖 unpkg 等第三方 CDN。No map library is loaded from a third-party CDN at runtime; the two libraries above are vendored with the repository.
+当前地图页的 MapLibre GL JS 与 PMTiles JS 已随仓库分发（见上节「随库软件 / Vendored software」）；`assets/js/geo-parquet-reader.js` 使用的 hyparquet 1.35.2 与 fzstd 0.1.1 也已固化在 `assets/vendor/geo-parquet/` 同源加载。目前没有从 unpkg/jsDelivr 等第三方 CDN 运行时加载的库。No runtime library is loaded from a third-party CDN: MapLibre GL JS and PMTiles JS are vendored, and the GeoParquet reader's hyparquet 1.35.2 / fzstd 0.1.1 dependencies are pinned under `assets/vendor/geo-parquet/`.
 
 ## 地图底图服务 / Basemap services
 
-地图页将 Esri World Light Gray Base 与 World Light Gray Reference 在线服务作为可选参考底图叠加；服务及瓦片不随本仓库分发，加载失败或被网络阻断时，同源行政边界层与交互仍正常显示。官方服务元数据的 `copyrightText` 为：
+地图页与社区编辑页可通过 `assets/js/basemaps.js` 选择以下 Esri ArcGIS Online 公共缓存服务，作为可选参考底图叠加；服务及瓦片不随本仓库分发，均不要求 API key，加载失败、超时、注记缺失或被网络阻断时，底图层隐藏且同源行政边界层、编辑与交互仍正常显示。`none`（无底图）不发起任何外部请求。
 
-`Esri, HERE, Garmin, (c) OpenStreetMap contributors, and the GIS user community`
+The map and community editor can optionally overlay these Esri ArcGIS Online cached services via `assets/js/basemaps.js`. Tiles are not redistributed with this repository and require no API key. On failure, timeout, missing reference labels or blocked network the basemap layers are hidden while the same-origin administrative layers, editing and interactions remain usable. `none` makes no external requests.
 
-- World Light Gray Base metadata: <https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer?f=pjson>
-- World Light Gray Reference metadata: <https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer?f=pjson>
-- Esri Terms of Use: <https://www.esri.com/en-us/legal/terms/full-master-agreement>
+以下为 2026-12-17 核对的官方服务元数据 `copyrightText`（页面署名与链接必须保留 / official metadata credits checked 2026-12-17; keep credits and links visible）：
 
-页面上的底图署名与上述服务版权文字对应；使用时须遵守 Esri 条款及 OpenStreetMap 署名要求。
+- **Light**（`light`）: Canvas/World_Light_Gray_Base + Canvas/World_Light_Gray_Reference — `Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS user community`
+- **Dark**（`dark`）: Canvas/World_Dark_Gray_Base + Canvas/World_Dark_Gray_Reference — `Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS user community`
+- **Streets**（`streets`）: World_Street_Map — `Sources: Esri, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCan, Esri Japan, METI, Esri China (Hong Kong), Esri Korea, Esri (Thailand), NGCC, © OpenStreetMap contributors, and the GIS User Community`
+- **Terrain**（`terrain`）: World_Topo_Map — `Sources: Esri, HERE, Garmin, Intermap, increment P Corp., GEBCO, USGS, FAO, NPS, NRCAN, GeoBase, IGN, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), © OpenStreetMap contributors, and the GIS User Community`
+- **Satellite imagery**（`imagery`）: World_Imagery — `Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community`
+
+2026-12-17 实测当前主机 `https://server.arcgisonline.com` 上上述 Light/Dark 的 Base、Reference 及 Streets、Terrain、Imagery 共 7 个瓦片 URL（z4 样点）均返回 HTTP 200，内容类型为 `image/jpeg` 或 `image/png`。同一日期实测可用缩放范围（同一伦敦样点，HTTP 200）：Light/Dark Gray 在 z0–z16 有内容，z17–z19 返回空白瓦片，因此 `maxzoom: 16`（更高缩放由 MapLibre overzoom 拉伸，不再请求空白瓦片）；World Street Map / World Topo Map / World Imagery 在 z0–z19 有内容，z20+ 为空白，`maxzoom: 19`。Verified zoom support: Light/Dark Gray content at z0–z16 (blank at z17+ → maxzoom 16, overzoomed client-side); Streets/Terrain/Imagery content at z0–z19 (blank at z20+ → maxzoom 19).
+
+服务元数据链接 / Service metadata:
+
+- <https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer?f=pjson>
+- <https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer?f=pjson>
+- <https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer?f=pjson>
+- <https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer?f=pjson>
+- <https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer?f=pjson>
+- <https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer?f=pjson>
+- <https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer?f=pjson>
+
+条款与署名 / Terms and attribution:
+
+- Esri Terms of Use（Master Agreement）: <https://www.esri.com/en-us/legal/terms/full-master-agreement>
+- OpenStreetMap copyright（ODbL 数据署名）: <https://www.openstreetmap.org/copyright>
+
+页面上的底图署名、控件帮助与链接须与上述服务版权文字对应；使用时须遵守 Esri 条款及 OpenStreetMap 署名要求。其他商用底图（如 CARTO）因需要 API key 而未启用。Basemap credits in the UI must keep these exact credits and links; usage is subject to Esri's terms and OpenStreetMap attribution requirements. Commercial keyed basemaps (e.g. CARTO) are not enabled.
 
 ## 首页地图图片 / Homepage map image
 

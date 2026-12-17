@@ -1,0 +1,436 @@
+[
+  {
+    "iso": "ABW",
+    "level": "adm0",
+    "member": "ABW_adm0_timeseries.parquet",
+    "dataStart": 57,
+    "parquetLength": 41179,
+    "rowGroup": 0,
+    "geometryOffset": 2240,
+    "geometryLength": 7998,
+    "numValues": 1,
+    "rowWithinGroup": 0,
+    "type": "Polygon",
+    "pointCount": 2161,
+    "ringCount": 1,
+    "wkbBytes": 34589,
+    "sha256": "89ed403ada946cb92ce55cd079135ad10ce8d288c5e60bf72db9f74e2deb2725",
+    "first": [
+      -69.97819519042969,
+      12.469861030578727
+    ],
+    "last": [
+      -69.97819519042969,
+      12.469861030578727
+    ],
+    "bbox": [
+      -70.06346893310547,
+      12.412361145019531,
+      -69.8654174804687,
+      12.624029159545898
+    ]
+  },
+  {
+    "iso": "AUS",
+    "level": "adm2",
+    "member": "AUS_adm2_timeseries.parquet",
+    "dataStart": 344299183,
+    "parquetLength": 345204685,
+    "rowGroup": 0,
+    "geometryOffset": 344302058,
+    "geometryLength": 223073,
+    "numValues": 4,
+    "rowWithinGroup": 0,
+    "type": "Polygon",
+    "pointCount": 2950,
+    "ringCount": 1,
+    "wkbBytes": 47213,
+    "sha256": "b90cd983b883d0d3581f680dcffc15d867b291aca33c0acad1a96bb4fc7a5b39",
+    "first": [
+      146.88960984,
+      -36.08808147
+    ],
+    "last": [
+      146.88960984,
+      -36.08808147
+    ],
+    "bbox": [
+      146.81448179999998,
+      -36.115989479999996,
+      147.09920616,
+      -35.913894029999994
+    ]
+  },
+  {
+    "iso": "AUS",
+    "level": "adm2",
+    "member": "AUS_adm2_timeseries.parquet",
+    "dataStart": 344299183,
+    "parquetLength": 345204685,
+    "rowGroup": 0,
+    "geometryOffset": 344302058,
+    "geometryLength": 223073,
+    "numValues": 4,
+    "rowWithinGroup": 1,
+    "type": "Polygon",
+    "pointCount": 10623,
+    "ringCount": 1,
+    "wkbBytes": 169981,
+    "sha256": "d64fb62e376ebb748244923120ca4006a1b36e417e797b8ffdfec7cce1492f99",
+    "first": [
+      151.74319211999997,
+      -30.673418849999997
+    ],
+    "last": [
+      151.74319211999997,
+      -30.673418849999997
+    ],
+    "bbox": [
+      151.32162599999998,
+      -30.931032059999996,
+      152.42807807999998,
+      -30.231445139999998
+    ]
+  },
+  {
+    "iso": "AUS",
+    "level": "adm2",
+    "member": "AUS_adm2_timeseries.parquet",
+    "dataStart": 344299183,
+    "parquetLength": 345204685,
+    "rowGroup": 0,
+    "geometryOffset": 344302058,
+    "geometryLength": 223073,
+    "numValues": 4,
+    "rowWithinGroup": 3,
+    "type": "Polygon",
+    "pointCount": 1325,
+    "ringCount": 1,
+    "wkbBytes": 21213,
+    "sha256": "4e2ed5a70892d474c4dc7a3335b2958800da04f2d5658be0267cc5ea29a03b3f",
+    "first": [
+      151.01653499999998,
+      -33.84530505
+    ],
+    "last": [
+      151.01653499999998,
+      -33.84530505
+    ],
+    "bbox": [
+      151.01212715999998,
+      -33.88822254,
+      151.0841214,
+      -33.82038387
+    ]
+  },
+  {
+    "iso": "BRA",
+    "level": "adm1",
+    "member": "BRA_adm1_timeseries.parquet",
+    "dataStart": 88386809,
+    "parquetLength": 183950386,
+    "rowGroup": 0,
+    "geometryOffset": 88389406,
+    "geometryLength": 76957,
+    "numValues": 2,
+    "rowWithinGroup": 0,
+    "type": "Polygon",
+    "pointCount": 3529,
+    "ringCount": 1,
+    "wkbBytes": 56477,
+    "sha256": "fe9ffd9b4f7a1f1b39f63de4df8f92963c2fdc36a6ae1a5e99c4061466a87e39",
+    "first": [
+      -69.42397222222222,
+      -10.92776
+    ],
+    "last": [
+      -69.42397222222222,
+      -10.92776
+    ],
+    "bbox": [
+      -73.99094388888889,
+      -11.144833055555555,
+      -66.61936055555556,
+      -7.1114572222222225
+    ]
+  },
+  {
+    "iso": "BRA",
+    "level": "adm1",
+    "member": "BRA_adm1_timeseries.parquet",
+    "dataStart": 88386809,
+    "parquetLength": 183950386,
+    "rowGroup": 0,
+    "geometryOffset": 88389406,
+    "geometryLength": 76957,
+    "numValues": 2,
+    "rowWithinGroup": 1,
+    "type": "Polygon",
+    "pointCount": 1667,
+    "ringCount": 1,
+    "wkbBytes": 26685,
+    "sha256": "b73de8d059f947a34885c7b2aa12e8b70437781e8851c3751f75868f1704eadf",
+    "first": [
+      -37.15262333333333,
+      -9.900427222222222
+    ],
+    "last": [
+      -37.15262333333333,
+      -9.900427222222222
+    ],
+    "bbox": [
+      -38.23723722222222,
+      -10.500754722222222,
+      -35.15166027777778,
+      -8.812708055555555
+    ]
+  },
+  {
+    "iso": "BRA",
+    "level": "adm0",
+    "member": "BRA_adm0_timeseries.parquet",
+    "dataStart": 57,
+    "parquetLength": 88386695,
+    "rowGroup": 4,
+    "geometryOffset": 1865844,
+    "geometryLength": 8431476,
+    "numValues": 1,
+    "rowWithinGroup": 0,
+    "type": "MultiPolygon",
+    "pointCount": 702325,
+    "ringCount": 24473,
+    "wkbBytes": 11339970,
+    "sha256": "f0a4f7e5fc8bf7398377d80613d9e25e10acacec6e393f24261edb14979e92ed",
+    "first": [
+      -50.17427431716699,
+      1.8775247114188898
+    ],
+    "last": [
+      -35.19241056940159,
+      -5.88807516660391
+    ],
+    "bbox": [
+      -73.99044996899829,
+      -33.752081270595895,
+      -28.8359076292382,
+      5.27184107724554
+    ]
+  },
+  {
+    "iso": "BRA",
+    "level": "adm2",
+    "member": "BRA_adm2_timeseries.parquet",
+    "dataStart": 272337272,
+    "parquetLength": 2809718246,
+    "rowGroup": 0,
+    "geometryOffset": 272339988,
+    "geometryLength": 18662,
+    "numValues": 4,
+    "rowWithinGroup": 0,
+    "type": "Polygon",
+    "pointCount": 331,
+    "ringCount": 1,
+    "wkbBytes": 5309,
+    "sha256": "992fb4bda1be1fad3c3bfda1ec8bd9ba5602a73d42e962c99196a19d2aaa9477",
+    "first": [
+      -73.88717027777778,
+      -7.377986944444445
+    ],
+    "last": [
+      -73.88717027777778,
+      -7.377986944444445
+    ],
+    "bbox": [
+      -73.99094388888889,
+      -7.772399444444445,
+      -72.73874694444444,
+      -7.1114572222222225
+    ]
+  },
+  {
+    "iso": "JPN",
+    "level": "adm1",
+    "member": "JPN_adm1_timeseries.parquet",
+    "dataStart": 1830210441,
+    "parquetLength": 2014768886,
+    "rowGroup": 0,
+    "geometryOffset": 1830214068,
+    "geometryLength": 347799,
+    "numValues": 2,
+    "rowWithinGroup": 0,
+    "type": "MultiPolygon",
+    "pointCount": 20684,
+    "ringCount": 481,
+    "wkbBytes": 337143,
+    "sha256": "39051747895cccde1f4573ee7c81b6ba94a16223e5f59b119bec62e2f6b98eaa",
+    "first": [
+      139.79763889,
+      41.36202778
+    ],
+    "last": [
+      148.75458333,
+      45.55711111
+    ],
+    "bbox": [
+      139.33433333,
+      41.35202778,
+      148.89483333,
+      45.55766667
+    ]
+  },
+  {
+    "iso": "JPN",
+    "level": "adm1",
+    "member": "JPN_adm1_timeseries.parquet",
+    "dataStart": 1830210441,
+    "parquetLength": 2014768886,
+    "rowGroup": 0,
+    "geometryOffset": 1830214068,
+    "geometryLength": 347799,
+    "numValues": 2,
+    "rowWithinGroup": 1,
+    "type": "MultiPolygon",
+    "pointCount": 12536,
+    "ringCount": 58,
+    "wkbBytes": 201321,
+    "sha256": "c03413f401313a8b5af6e9cb2327361daadc61f7134fe52cea27991bd5fb8d05",
+    "first": [
+      139.93683333,
+      40.43183333
+    ],
+    "last": [
+      141.43694444,
+      41.414
+    ],
+    "bbox": [
+      139.49711111,
+      40.217715,
+      141.68305556,
+      41.55591667
+    ]
+  },
+  {
+    "iso": "JPN",
+    "level": "adm2",
+    "member": "JPN_adm2_timeseries.parquet",
+    "dataStart": 3844979404,
+    "parquetLength": 3506001031,
+    "rowGroup": 0,
+    "geometryOffset": 3844983143,
+    "geometryLength": 65583,
+    "numValues": 4,
+    "rowWithinGroup": 0,
+    "type": "Polygon",
+    "pointCount": 1760,
+    "ringCount": 1,
+    "wkbBytes": 28173,
+    "sha256": "e71c2d3a7be1695ead17b5f2faaf926b1f8401f7d7fa571a2b080c1f72af00cb",
+    "first": [
+      141.328272,
+      43.086116
+    ],
+    "last": [
+      141.328272,
+      43.086116
+    ],
+    "bbox": [
+      141.201874,
+      42.997475,
+      141.389636,
+      43.086116
+    ]
+  },
+  {
+    "iso": "JPN",
+    "level": "adm2",
+    "member": "JPN_adm2_timeseries.parquet",
+    "dataStart": 3844979404,
+    "parquetLength": 3506001031,
+    "rowGroup": 2800,
+    "geometryOffset": 4402147316,
+    "geometryLength": 141959,
+    "numValues": 4,
+    "rowWithinGroup": 0,
+    "type": "MultiPolygon",
+    "pointCount": 3776,
+    "ringCount": 8,
+    "wkbBytes": 60520,
+    "sha256": "73c4a9a3e074635f992b136ce919a94d2c065857f6e076004ba16f611c39c730",
+    "first": [
+      130.485369,
+      33.841241
+    ],
+    "last": [
+      130.442143,
+      33.818316
+    ],
+    "bbox": [
+      130.442055,
+      33.730612,
+      130.555367,
+      33.850703
+    ]
+  },
+  {
+    "iso": "SGP",
+    "level": "adm2",
+    "member": "SGP_adm2_timeseries.parquet",
+    "dataStart": 410252,
+    "parquetLength": 531153,
+    "rowGroup": 0,
+    "geometryOffset": 416451,
+    "geometryLength": 512814,
+    "numValues": 220,
+    "rowWithinGroup": 100,
+    "type": "MultiPolygon",
+    "pointCount": 460,
+    "ringCount": 1,
+    "wkbBytes": 7382,
+    "sha256": "a92df5a7d5e0d85247a5900eda1bc75e011f2b3e7b38eda1fc7f91768de27382",
+    "first": [
+      103.77444078786228,
+      1.390289735196154
+    ],
+    "last": [
+      103.77444078786228,
+      1.390289735196154
+    ],
+    "bbox": [
+      103.73699792831634,
+      1.388857306520334,
+      103.77444078786228,
+      1.446309772988594
+    ]
+  },
+  {
+    "iso": "CHN",
+    "level": "adm2",
+    "member": "CHN_adm2_timeseries.parquet",
+    "dataStart": 334592263,
+    "parquetLength": 672526308,
+    "rowGroup": 0,
+    "geometryOffset": 334594896,
+    "geometryLength": 157762,
+    "numValues": 4,
+    "rowWithinGroup": 3,
+    "type": "Polygon",
+    "pointCount": 3773,
+    "ringCount": 2,
+    "wkbBytes": 60385,
+    "sha256": "f385067581ff1a7a1d5edf27ff6e27423c09ae2a9df265488c8a8edc99bf2fae",
+    "first": [
+      90.67027070512898,
+      45.48713861555473
+    ],
+    "last": [
+      87.77583681471731,
+      47.39010729991202
+    ],
+    "bbox": [
+      85.52653477046334,
+      45.00034977971859,
+      91.07382353542789,
+      49.1830970953547
+    ]
+  }
+]

@@ -1,0 +1,289 @@
+@charset "UTF-8";
+/* ==========================================================================
+   GTAmap — 共享底图选择器 / Shared basemap control & attribution styles
+   Copyright GTAmap Project. Original code licensed under CC BY 4.0
+   (see LICENSE at the repository root; third-party components excluded).
+   Used with assets/js/basemaps.js. Prefix: .gtamap-bm*
+   Tokens come from assets/css/style.css (with light fallbacks); no external
+   fonts, images or network resources. Never covers or intercepts the map.
+   ========================================================================== */
+
+.gtamap-bm,
+.gtamap-bm-attrib {
+  --gbm-surface: var(--surface, #ffffff);
+  --gbm-surface-2: var(--surface-2, #f8fafc);
+  --gbm-border: var(--border, #d8e1ea);
+  --gbm-border-strong: var(--border-strong, #bccbd9);
+  --gbm-text: var(--text, #16222e);
+  --gbm-muted: var(--text-muted, #5a6b7c);
+  --gbm-brand: var(--brand, #0b6b6b);
+  --gbm-brand-contrast: var(--brand-contrast, #ffffff);
+  --gbm-brand-soft: var(--brand-soft, #e2f1f0);
+  --gbm-link: var(--link, #0a5f8a);
+  --gbm-error: var(--grade-d, #a32020);
+  --gbm-warn: var(--grade-c, #92500a);
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans Devanagari", sans-serif);
+  box-sizing: border-box;
+}
+.gtamap-bm *,
+.gtamap-bm *::before,
+.gtamap-bm *::after,
+.gtamap-bm-attrib *,
+.gtamap-bm-attrib *::before,
+.gtamap-bm-attrib *::after { box-sizing: border-box; }
+
+@media (prefers-color-scheme: dark) {
+  .gtamap-bm,
+  .gtamap-bm-attrib {
+    --gbm-surface: var(--surface, #17202a);
+    --gbm-surface-2: var(--surface-2, #1c2632);
+    --gbm-border: var(--border, #2b3846);
+    --gbm-border-strong: var(--border-strong, #3d4d5e);
+    --gbm-text: var(--text, #e7eef5);
+    --gbm-muted: var(--text-muted, #9fb0c0);
+    --gbm-brand: var(--brand, #3fb6ad);
+    --gbm-brand-contrast: var(--brand-contrast, #08171a);
+    --gbm-brand-soft: var(--brand-soft, #16302f);
+    --gbm-link: var(--link, #6fb6e8);
+    --gbm-error: var(--grade-d, #f08c8c);
+    --gbm-warn: var(--grade-c, #e8b96a);
+  }
+}
+:root[data-theme="light"] .gtamap-bm,
+:root[data-theme="light"] .gtamap-bm-attrib {
+  --gbm-surface: var(--surface, #ffffff);
+  --gbm-surface-2: var(--surface-2, #f8fafc);
+  --gbm-border: var(--border, #d8e1ea);
+  --gbm-border-strong: var(--border-strong, #bccbd9);
+  --gbm-text: var(--text, #16222e);
+  --gbm-muted: var(--text-muted, #5a6b7c);
+  --gbm-brand: var(--brand, #0b6b6b);
+  --gbm-brand-contrast: var(--brand-contrast, #ffffff);
+  --gbm-brand-soft: var(--brand-soft, #e2f1f0);
+  --gbm-link: var(--link, #0a5f8a);
+  --gbm-error: var(--grade-d, #a32020);
+  --gbm-warn: var(--grade-c, #92500a);
+}
+
+.gtamap-bm [hidden],
+.gtamap-bm-attrib [hidden],
+.gtamap-bm-attrib[hidden] { display: none !important; }
+
+/* ---------------- selector ---------------- */
+.gtamap-bm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.32rem 0.5rem;
+  max-width: 100%;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  color: var(--gbm-text);
+  vertical-align: middle;
+}
+.gtamap-bm-label {
+  flex: none;
+  font-weight: 600;
+  font-size: 0.76rem;
+  color: var(--gbm-muted);
+  white-space: nowrap;
+}
+.gtamap-bm-options {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  max-width: 100%;
+  border: 1px solid var(--gbm-border);
+  border-radius: 999px;
+  background: var(--gbm-surface);
+}
+.gtamap-bm-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  min-height: 30px;
+  margin: 0;
+  padding: 0.28rem 0.52rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gbm-muted);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.gtamap-bm-btn:hover {
+  background: var(--gbm-surface-2);
+  color: var(--gbm-brand);
+}
+.gtamap-bm-btn[aria-checked="true"] {
+  background: var(--gbm-brand);
+  color: var(--gbm-brand-contrast);
+  font-weight: 700;
+}
+.gtamap-bm-btn[aria-checked="true"]:hover {
+  background: var(--gbm-brand);
+  color: var(--gbm-brand-contrast);
+}
+.gtamap-bm-btn:focus-visible {
+  outline: 2px solid var(--gbm-brand);
+  outline-offset: 2px;
+}
+.gtamap-bm-btn-text { pointer-events: none; }
+
+/* Tiny visual swatches for quick scanning / small screens. */
+.gtamap-bm-swatch {
+  flex: none;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(15, 30, 40, 0.28);
+  background: var(--gbm-surface-2);
+  pointer-events: none;
+}
+.gtamap-bm-swatch[data-bm="light"] {
+  background: linear-gradient(135deg, #f1f5f8 0 52%, #cbd5dd 52% 100%);
+}
+.gtamap-bm-swatch[data-bm="dark"] {
+  background: linear-gradient(135deg, #1d2834 0 52%, #3d4c5d 52% 100%);
+}
+.gtamap-bm-swatch[data-bm="streets"] {
+  background: linear-gradient(135deg, #f1e8cc 0 38%, #ffffff 38% 58%, #bfe0f2 58% 100%);
+}
+.gtamap-bm-swatch[data-bm="terrain"] {
+  background: linear-gradient(135deg, #d7e7c4 0 38%, #a8bd8f 38% 60%, #a4cee4 60% 100%);
+}
+.gtamap-bm-swatch[data-bm="imagery"] {
+  background: linear-gradient(135deg, #355f31 0 45%, #7d9a5d 45% 60%, #1f5c88 60% 100%);
+}
+.gtamap-bm-swatch[data-bm="none"] {
+  background: repeating-linear-gradient(45deg, var(--gbm-surface) 0 3px, var(--gbm-border-strong) 3px 4px);
+}
+
+.gtamap-bm-status {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--gbm-muted);
+}
+.gtamap-bm-status[data-kind="error"] { color: var(--gbm-error); }
+.gtamap-bm-status[data-kind="offline"] { color: var(--gbm-warn); }
+
+.gtamap-bm-retry {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  margin: 0;
+  padding: 0.16rem 0.55rem;
+  border: 1px solid var(--gbm-border-strong);
+  border-radius: 999px;
+  background: var(--gbm-surface);
+  color: var(--gbm-brand);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.gtamap-bm-retry:hover {
+  border-color: var(--gbm-brand);
+  background: var(--gbm-brand-soft);
+}
+.gtamap-bm-retry:focus-visible {
+  outline: 2px solid var(--gbm-brand);
+  outline-offset: 2px;
+}
+
+/* ---------------- attribution / inline status ---------------- */
+.gtamap-bm-attrib {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.55rem;
+  max-width: 100%;
+  color: var(--gbm-muted);
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+.gtamap-bm-credit {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gtamap-bm-credit a {
+  color: var(--gbm-link);
+  text-decoration: underline;
+  text-underline-offset: 1px;
+}
+.gtamap-bm-credit a:hover { color: var(--gbm-brand); }
+.gtamap-bm-credit a:focus-visible,
+.gtamap-bm-attrib a:focus-visible {
+  outline: 2px solid var(--gbm-brand);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Touch devices: no hover-only affordance; every option keeps its visible text. */
+@media (hover: none) {
+  .gtamap-bm-btn:hover:not([aria-checked="true"]) {
+    background: transparent;
+    color: var(--gbm-muted);
+  }
+  .gtamap-bm-btn[aria-checked="true"]:hover {
+    background: var(--gbm-brand);
+    color: var(--gbm-brand-contrast);
+  }
+  .gtamap-bm-retry:hover {
+    border-color: var(--gbm-border-strong);
+    background: var(--gbm-surface);
+  }
+}
+
+/* ---------------- touch / narrow screens ---------------- */
+@media (pointer: coarse) {
+  .gtamap-bm-btn { min-height: 44px; padding: 0.45rem 0.68rem; }
+  .gtamap-bm-retry { min-height: 40px; padding: 0.32rem 0.7rem; }
+  .gtamap-bm-options { padding: 3px; }
+}
+@media (max-width: 640px) {
+  .gtamap-bm {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+  }
+  .gtamap-bm-label { flex: 1 0 100%; }
+  .gtamap-bm-options {
+    flex: 1 1 100%;
+    width: 100%;
+    border-radius: 12px;
+  }
+  .gtamap-bm-btn {
+    flex: 1 1 auto;
+    border-radius: 9px;
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+  }
+  .gtamap-bm-status { flex: 1 1 100%; }
+  .gtamap-bm-attrib { font-size: 0.66rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gtamap-bm-btn { transition: none; }
+}
