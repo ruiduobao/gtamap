@@ -37,7 +37,7 @@ const W = {
   fallback: k('fallback source', '代替ソース', 'source de repli', '대체 출처', 'fonte alternativa', 'Ausweichquelle', 'वैकल्पिक स्रोत', 'fuente alternativa'),
   current: k('current edition', '現行版', 'édition en vigueur', '현재판', 'versão atual', 'aktuelle Fassung', 'वर्तमान संस्करण', 'versión vigente'),
   edition: k('edition', '年版', 'édition', '년판', 'edição', 'Ausgabe', 'संस्करण', 'edición'),
-  viaHdx: k('via HDX', 'HDX経由', 'via HDX', 'HDX 경유', 'via HDX', 'über HDX', 'HDX के माध्यम से', 'vía HDX'),
+  viaHdx: k('via HDX', 'HDX経由', 'par HDX', 'HDX 경유', 'através do HDX', 'über HDX', 'HDX के माध्यम से', 'vía HDX'),
   abs: k('Australian Bureau of Statistics official digital boundaries', 'オーストラリア統計局の公式デジタル境界', 'limites numériques officielles de l’Australian Bureau of Statistics', '호주 통계청 공식 디지털 경계', 'limites digitais oficiais da Australian Bureau of Statistics', 'offizielle digitale Grenzen des Australian Bureau of Statistics', 'ऑस्ट्रेलियाई सांख्यिकी ब्यूरो की आधिकारिक डिजिटल सीमाएँ', 'límites digitales oficiales de la Oficina Australiana de Estadística'),
   swiss: k('Swiss Federal Office of Topography official municipal boundaries', 'スイス連邦地形局の公式市町村境界', 'limites municipales officielles de l’Office fédéral de topographie suisse', '스위스 연방 지형국 공식 기초자치단체 경계', 'limites municipais oficiais do Departamento Federal de Topografia da Suíça', 'offizielle Gemeindegrenzen des Schweizer Bundesamts für Landestopografie', 'स्विस संघीय स्थलाकृति कार्यालय की आधिकारिक नगरपालिका सीमाएँ', 'límites municipales oficiales de la Oficina Federal de Topografía de Suiza'),
   ignFr: k('French National Institute of Geographic and Forest Information official administrative boundaries, as of 1 January', 'フランス国立地理・森林情報院の公式行政境界、1月1日時点', 'limites administratives officielles de l’Institut national de l’information géographique et forestière, au 1ᵉʳ janvier', '프랑스 국립지리산림정보원 공식 행정 경계, 1월 1일 기준', 'limites administrativas oficiais do Instituto Nacional de Informação Geográfica e Florestal da França, em 1.º de janeiro', 'offizielle Verwaltungsgrenzen des französischen Nationalinstituts für Geografie- und Forstinformation, Stand 1. Januar', 'फ्रांसीसी राष्ट्रीय भौगोलिक एवं वन सूचना संस्थान की आधिकारिक प्रशासनिक सीमाएँ, 1 जनवरी की स्थिति', 'límites administrativos oficiales del Instituto Nacional de Información Geográfica y Forestal de Francia, al 1 de enero'),
@@ -102,8 +102,8 @@ const PHRASES = {
   '上游=': ['upstream: ', '上流: ', 'amont : ', '상류: ', 'a montante: ', 'vorgelagert: ', 'अपस्ट्रीम: ', 'aguas arriba: '],
   '上游': ['upstream', '上流', 'amont', '상류', 'a montante', 'vorgelagert', 'अपस्ट्रीम', 'aguas arriba'],
   '源：': ['source: ', '出典: ', 'source : ', '출처: ', 'fonte: ', 'Quelle: ', 'स्रोत: ', 'fuente: '],
-  '经 HDX': ['via HDX', 'HDX経由', 'via HDX', 'HDX 경유', 'via HDX', 'über HDX', 'HDX के माध्यम से', 'vía HDX'],
-  '经 geoBoundaries': ['via geoBoundaries', 'geoBoundaries経由', 'via geoBoundaries', 'geoBoundaries 경유', 'via geoBoundaries', 'über geoBoundaries', 'geoBoundaries के माध्यम से', 'vía geoBoundaries'],
+  '经 HDX': ['via HDX', 'HDX経由', 'par HDX', 'HDX 경유', 'através do HDX', 'über HDX', 'HDX के माध्यम से', 'vía HDX'],
+  '经 geoBoundaries': ['via geoBoundaries', 'geoBoundaries経由', 'par geoBoundaries', 'geoBoundaries 경유', 'através do geoBoundaries', 'über geoBoundaries', 'geoBoundaries के माध्यम से', 'vía geoBoundaries'],
   '镜像': ['mirror', 'ミラー', 'miroir', '미러', 'espelho', 'Spiegel', 'मिरर', 'espejo'],
   '现状': ['current status', '現状', 'état actuel', '현황', 'situação atual', 'aktueller Stand', 'वर्तमान स्थिति', 'situación actual'],
   '普查年': ['census year', '国勢調査年', 'année de recensement', '인구조사 연도', 'ano do censo', 'Volkszählungsjahr', 'जनगणना वर्ष', 'año del censo'],
@@ -130,11 +130,105 @@ const PHRASES = {
   '年版界限': ['edition boundary', '年版境界', 'limite de l’édition', '연도판 경계', 'limite da edição', 'Grenze der Ausgabe', 'संस्करण सीमा', 'límite de la edición'],
   '官方分类变更记录': ['official classification-change records', '公式分類変更記録', 'registres officiels des changements de classification', '공식 분류 변경 기록', 'registos oficiais de alteração de classificação', 'amtliche Klassifikationsänderungen', 'आधिकारिक वर्गीकरण-परिवर्तन रिकॉर्ड', 'registros oficiales de cambio de clasificación']
 };
+const p8 = (...xs) => xs;
+Object.assign(PHRASES, {
+  '罗马尼亚': p8('Romania', 'ルーマニア', 'Roumanie', '루마니아', 'Roménia', 'Rumänien', 'रोमानिया', 'Rumanía'),
+  '法国政府': p8('Government of France', 'フランス政府', 'Gouvernement français', '프랑스 정부', 'Governo da França', 'Französische Regierung', 'फ़्रांस सरकार', 'Gobierno de Francia'),
+  '数据': p8('data', 'データ', 'données', '데이터', 'dados', 'Daten', 'डेटा', 'datos'),
+  '海岸线': p8('coastline', '海岸線', 'trait de côte', '해안선', 'linha de costa', 'Küstenlinie', 'तटरेखा', 'línea de costa'),
+  '全国': p8('national', '全国', 'national', '전국', 'nacional', 'national', 'राष्ट्रीय', 'nacional'),
+  '印度尼西亚中央统计局': p8('Statistics Indonesia (BPS)', 'インドネシア中央統計局', 'Statistics Indonesia (BPS)', '인도네시아 중앙통계청', 'Statistics Indonesia (BPS)', 'Statistikbehörde Indonesiens (BPS)', 'सांख्यिकी इंडोनेशिया (BPS)', 'Statistics Indonesia (BPS)'),
+  '民政部沿革重建': p8('Ministry of Civil Affairs historical reconstruction', '民政部の沿革再構築', 'reconstruction historique du ministère des Affaires civiles', '민정부 연혁 재구성', 'reconstrução histórica do Ministério de Assuntos Civis', 'historische Rekonstruktion des Ministeriums für zivile Angelegenheiten', 'नागरिक मामलों के मंत्रालय का ऐतिहासिक पुनर्निर्माण', 'reconstrucción histórica del Ministerio de Asuntos Civiles'),
+  '哥伦比亚': p8('Colombia', 'コロンビア', 'Colombie', '콜롬비아', 'Colômbia', 'Kolumbien', 'कोलंबिया', 'Colombia'),
+  '托管层': p8('custodian layer', '管理レイヤー', 'couche de dépôt', '보관 레이어', 'camada de custódia', 'Verwahrungsebene', 'संरक्षक परत', 'capa de custodia'),
+  '组织直采': p8('directly sourced by the organization', '組織による直接取得', 'issu directement de l’organisation', '조직 직접 수집', 'obtido diretamente da organização', 'direkt von der Organisation bezogen', 'संगठन द्वारा सीधे प्राप्त', 'obtenido directamente de la organización'),
+  '葡萄牙国土总局': p8('Directorate-General for the Territory (Portugal)', 'ポルトガル国土総局', 'Direction générale du territoire (Portugal)', '포르투갈 국토총국', 'Direção-Geral do Território (Portugal)', 'Generaldirektion für das Territorium (Portugal)', 'पुर्तगाल भूभाग महानिदेशालय', 'Dirección General del Territorio (Portugal)'),
+  '行政底图': p8('administrative basemap', '行政ベースマップ', 'fond de carte administratif', '행정 기본도', 'mapa de base administrativo', 'administrative Basiskarte', 'प्रशासनिक आधार मानचित्र', 'mapa base administrativo'),
+  '经 Esri Portugal 镜像': p8('mirrored via Esri Portugal', 'Esri Portugal 経由のミラー', 'miroir via Esri Portugal', 'Esri Portugal 경유 미러', 'espelho via Esri Portugal', 'Spiegel über Esri Portugal', 'Esri Portugal के माध्यम से मिरर', 'espejo vía Esri Portugal'),
+  '保加利亚': p8('Bulgaria', 'ブルガリア', 'Bulgarie', '불가리아', 'Bulgária', 'Bulgarien', 'बुल्गारिया', 'Bulgaria'),
+  '克罗地亚': p8('Croatia', 'クロアチア', 'Croatie', '크로아티아', 'Croácia', 'Kroatien', 'क्रोएशिया', 'Croacia'),
+  '北塞浦路斯': p8('Northern Cyprus', '北キプロス', 'Chypre du Nord', '북키프로스', 'Chipre do Norte', 'Nordzypern', 'उत्तरी साइप्रस', 'Chipre del Norte'),
+  '按国际默认并入塞浦路斯': p8('merged into Cyprus by international default', '国際的既定によりキプロスに編入', 'rattaché à Chypre par défaut international', '국제적 기본에 따라 키프로스에 병합', 'integrado em Chipre por padrão internacional', 'nach internationaler Vorgabe in Zypern eingegliedert', 'अंतरराष्ट्रीय डिफ़ॉल्ट से साइप्रस में विलय', 'integrado en Chipre por defecto internacional'),
+  '圣皮埃尔和密克隆': p8('Saint Pierre and Miquelon', 'サンピエール島・ミクロン島', 'Saint-Pierre-et-Miquelon', '생피에르미클롱', 'São Pedro e Miquelão', 'Saint-Pierre und Miquelon', 'सेंट पियरे और मिकेलॉन', 'San Pedro y Miquelón'),
+  '圣马丁': p8('Saint Martin', 'サン・マルタン', 'Saint-Martin', '생마르탱', 'São Martinho', 'Saint-Martin', 'सेंट मार्टिन', 'San Martín'),
+  '法属': p8('French', 'フランス領', 'français', '프랑스령', 'francês', 'französisch', 'फ़्रांसीसी', 'francés'),
+  '荷属': p8('Dutch', 'オランダ領', 'néerlandais', '네덜란드령', 'neerlandês', 'niederländisch', 'डच', 'neerlandés'),
+  '布韦岛': p8('Bouvet Island', 'ブーベ島', 'Île Bouvet', '부베섬', 'Ilha Bouvet', 'Bouvetinsel', 'बौवेट द्वीप', 'Isla Bouvet'),
+  '斯瓦尔巴和扬马延': p8('Svalbard and Jan Mayen', 'スヴァールバル諸島およびヤンマイエン島', 'Svalbard et Jan Mayen', '스발바르 및 얀마옌', 'Svalbard e Jan Mayen', 'Svalbard und Jan Mayen', 'स्वालबार्ड और जान मायेन', 'Svalbard y Jan Mayen'),
+  '法属南方和南极领地': p8('French Southern and Antarctic Lands', 'フランス領南方・南極地域', 'Terres australes et antarctiques françaises', '프랑스령 남방 및 남극 지역', 'Terras Austrais e Antárticas Francesas', 'Französische Süd- und Antarktisgebiete', 'फ़्रांसीसी दक्षिणी और अंटार्कटिक भूमि', 'Tierras Australes y Antárticas Francesas'),
+  '泽西岛': p8('Jersey', 'ジャージー島', 'Jersey', '저지섬', 'Jersey', 'Jersey', 'जर्सी', 'Jersey'),
+  '美国本土外小岛屿': p8('United States Minor Outlying Islands', 'アメリカ合衆国領有小離島', 'Îles mineures éloignées des États-Unis', '미국령 군소 제도', 'Ilhas Menores Distantes dos EUA', 'Kleinere Amerikanische Überseeinseln', 'संयुक्त राज्य के छोटे दूरस्थ द्वीप', 'Islas Ultramarinas Menores de EE. UU.'),
+  '英属印度洋领地': p8('British Indian Ocean Territory', 'イギリス領インド洋地域', 'Territoire britannique de l’océan Indien', '영국령 인도양 지역', 'Território Britânico do Oceano Índico', 'Britisches Territorium im Indischen Ozean', 'ब्रिटिश हिंद महासागर क्षेत्र', 'Territorio Británico del Océano Índico'),
+  '英属基地区': p8('British Sovereign Base Areas', 'イギリス主権基地地域', 'Zones de souveraineté britannique', '영국 주권 기지 지역', 'Áreas de Base Soberana Britânica', 'Britische Souveräne Militärbasen', 'ब्रिटिश संप्रभु आधार क्षेत्र', 'Bases Soberanas Británicas'),
+  '西撒哈拉': p8('Western Sahara', '西サハラ', 'Sahara occidental', '서사하라', 'Sara Ocidental', 'Westsahara', 'पश्चिमी सहारा', 'Sahara Occidental'),
+  '州/LGA': p8('state/LGA', '州/LGA', 'État/LGA', '주/LGA', 'estado/LGA', 'Staat/LGA', 'राज्य/LGA', 'estado/LGA'),
+  '口径': p8('definition', '定義', 'définition', '기준', 'definição', 'Definition', 'परिभाषा', 'definición'),
+  '省/县界': p8('provincial/district boundaries', '省/県境界', 'limites provinciaux/de district', '성/현 경계', 'limites provinciais/distritais', 'Provinz-/Bezirksgrenzen', 'प्रांतीय/ज़िला सीमाएँ', 'límites provinciales/de distrito'),
+  '土耳其省': p8('Turkey provinces', 'トルコの県', 'provinces turques', '튀르키예 주', 'províncias da Turquia', 'türkische Provinzen', 'तुर्की के प्रांत', 'provincias de Turquía'),
+  '土耳其省/县界': p8('Turkey provincial/district boundaries', 'トルコの県/郡境界', 'limites provinciales/de district de Turquie', '튀르키예 성/현 경계', 'limites provinciais/distritais da Turquia', 'türkische Provinz-/Bezirksgrenzen', 'तुर्की की प्रांतीय/ज़िला सीमाएँ', 'límites provinciales/de distrito de Turquía'),
+  '副县': p8('sub-county', '副郡', 'sous-comté', '부군', 'subcondado', 'Unterbezirk', 'उप-काउंटी', 'subcondado'),
+  '县': p8('district', '郡', 'district', '군', 'distrito', 'Bezirk', 'ज़िला', 'distrito'),
+  '县界': p8('county boundaries', '郡境', 'limites de comté', '카운티 경계', 'limites de condado', 'County-Grenzen', 'काउंटी सीमाएँ', 'límites de condado'),
+  '省界': p8('provincial boundaries', '省境', 'limites provinciales', '성 경계', 'limites provinciais', 'Provinzgrenzen', 'प्रांतीय सीमाएँ', 'límites provinciales'),
+  '经 Esri España 镜像': p8('mirrored via Esri Spain', 'Esri España 経由のミラー', 'miroir via Esri España', 'Esri España 경유 미러', 'espelho via Esri España', 'Spiegel über Esri España', 'Esri España के माध्यम से मिरर', 'espejo vía Esri España'),
+  '西班牙国家地理院与国家统计局': p8('National Geographic Institute and National Statistics Institute of Spain', 'スペイン国立地理院・国立統計局', 'Institut géographique national et Institut national de la statistique d’Espagne', '스페인 국립지리원 및 국가통계청', 'Instituto Geográfico Nacional e Instituto Nacional de Estatística de Espanha', 'Nationales Geografieinstitut und Nationales Statistikamt Spaniens', 'स्पेन का राष्ट्रीय भूगोल संस्थान और राष्ट्रीय सांख्यिकी संस्थान', 'Instituto Geográfico Nacional y Instituto Nacional de Estadística de España'),
+  '意大利国家统计局': p8('Italian National Institute of Statistics', 'イタリア国立統計研究所', 'Institut national de la statistique italien', '이탈리아 국가통계연구소', 'Instituto Nacional de Estatística Italiano', 'Italienisches Nationales Statistikinstitut', 'इतालवी राष्ट्रीय सांख्यिकी संस्थान', 'Instituto Nacional de Estadística de Italia'),
+  '基于': p8('based on', '基づく', 'basé sur', '기반', 'com base em', 'basierend auf', 'पर आधारित', 'basado en'),
+  '的成果': p8('product', '成果', 'résultat', '결과물', 'resultado', 'Ergebnis', 'परिणाम', 'resultado'),
+  '爱沙尼亚土地与空间局': p8('Estonian Land and Space Board', 'エストニア土地・空間局', 'Conseil estonien de la terre et de l’espace', '에스토니아 토지·공간위원회', 'Conselho Estónio da Terra e do Espaço', 'Estnisches Land- und Raumamt', 'एस्टोनियाई भूमि एवं अंतरिक्ष बोर्ड', 'Consejo Estonio de Tierra y Espacio'),
+  '印度': p8('India', 'インド', 'Inde', '인도', 'Índia', 'Indien', 'भारत', 'India'),
+  '英国国家统计局地理门户': p8('UK Office for National Statistics Open Geography Portal', '英国国家統計局地理ポータル', 'portail géographique ouvert de l’Office national de la statistique du Royaume-Uni', '영국 국가통계청 공개 지리 포털', 'portal geográfico aberto do Instituto Nacional de Estatística do Reino Unido', 'Open-Geografieportal des britischen nationalen Statistikamts', 'यूके राष्ट्रीय सांख्यिकी कार्यालय का खुला भूगोल पोर्टल', 'portal geográfico abierto de la Oficina Nacional de Estadística del Reino Unido'),
+  '以色列区': p8('Israel districts', 'イスラエルの郡', 'districts israéliens', '이스라엘 구', 'distritos de Israel', 'israelische Bezirke', 'इज़राइल के ज़िले', 'distritos de Israel'),
+  '分区': p8('subdistricts', '分区', 'sous-districts', '분구', 'subdistritos', 'Unterbezirke', 'उप-ज़िले', 'subdistritos'),
+  'Wikimedia 源': p8('Wikimedia source', 'Wikimedia 出典', 'source Wikimedia', 'Wikimedia 출처', 'fonte Wikimedia', 'Wikimedia-Quelle', 'Wikimedia स्रोत', 'fuente Wikimedia'),
+  '尼泊尔': p8('Nepal', 'ネパール', 'Népal', '네팔', 'Nepal', 'Nepal', 'नेपाल', 'Nepal'),
+  '尼泊尔政府': p8('Government of Nepal', 'ネパール政府', 'Gouvernement du Népal', '네팔 정부', 'Governo do Nepal', 'Regierung Nepals', 'नेपाल सरकार', 'Gobierno de Nepal'),
+  '希腊环境与能源部': p8('Ministry of Environment and Energy of Greece', 'ギリシャ環境・エネルギー省', 'ministère de l’Environnement et de l’Énergie de Grèce', '그리스 환경에너지부', 'Ministério do Ambiente e Energia da Grécia', 'griechisches Ministerium für Umwelt und Energie', 'यूनान का पर्यावरण एवं ऊर्जा मंत्रालय', 'Ministerio de Medio Ambiente y Energía de Grecia'),
+  '摩洛哥南部省份': p8('southern provinces of Morocco', 'モロッコ南部諸州', 'provinces du sud du Maroc', '모로코 남부 주', 'províncias do sul de Marrocos', 'südliche Provinzen Marokkos', 'मोरक्को के दक्षिणी प्रांत', 'provincias del sur de Marruecos'),
+  '按 GADM 4.1 西撒哈拉边界裁切': p8('clipped to the GADM 4.1 Western Sahara boundary', 'GADM 4.1 西サハラ境界でクリップ', 'découpé selon la limite du Sahara occidental GADM 4.1', 'GADM 4.1 서사하라 경계로 자름', 'recortado segundo o limite do Saara Ocidental GADM 4.1', 'auf die GADM-4.1-Grenze Westsaharas zugeschnitten', 'GADM 4.1 पश्चिमी सहारा सीमा पर क्लिप', 'recortado según el límite del Sahara Occidental GADM 4.1'),
+  '摩洛哥大区': p8('regions of Morocco', 'モロッコの地域', 'régions du Maroc', '모로코 대구', 'regiões de Marrocos', 'Regionen Marokkos', 'मोरक्को के क्षेत्र', 'regiones de Marruecos'),
+  '斯里兰卡调查部区界': p8('Survey Department of Sri Lanka district boundaries', 'スリランカ測量局の郡境界', 'limites de district du Département des levés topographiques du Sri Lanka', '스리랑카 측량국 군 경계', 'limites distritais do Departamento de Levantamentos do Sri Lanka', 'Bezirksgrenzen des Vermessungsamts Sri Lanka', 'श्रीलंका सर्वेक्षण विभाग की ज़िला सीमाएँ', 'límites de distrito del Departamento de Topografía de Sri Lanka'),
+  '泰国': p8('Thailand', 'タイ', 'Thaïlande', '태국', 'Tailândia', 'Thailand', 'थाईलैंड', 'Tailandia'),
+  '菲律宾': p8('Philippines', 'フィリピン', 'Philippines', '필리핀', 'Filipinas', 'Philippinen', 'फ़िलीपींस', 'Filipinas'),
+  '蒙古': p8('Mongolia', 'モンゴル', 'Mongolie', '몽골', 'Mongólia', 'Mongolei', 'मंगोलिया', 'Mongolia'),
+  '越南': p8('Vietnam', 'ベトナム', 'Viêt Nam', '베트남', 'Vietnã', 'Vietnam', 'वियतनाम', 'Vietnam'),
+  '越南政府': p8('Government of Vietnam', 'ベトナム政府', 'Gouvernement du Viet Nam', '베트남 정부', 'Governo do Vietnã', 'Regierung Vietnams', 'वियतनाम सरकार', 'Gobierno de Vietnam'),
+  '马来西亚政府': p8('Government of Malaysia', 'マレーシア政府', 'Gouvernement malaisien', '말레이시아 정부', 'Governo da Malásia', 'Regierung Malaysias', 'मलेशिया सरकार', 'Gobierno de Malasia'),
+  'MIMU/UN 支持': p8('supported by MIMU/UN', 'MIMU/UN による支援', 'soutenu par MIMU/UN', 'MIMU/UN 지원', 'apoiado por MIMU/UN', 'unterstützt von MIMU/UN', 'MIMU/UN द्वारा समर्थित', 'apoyado por MIMU/UN'),
+  '越南 34 个省级行政单位（由 2020 年 COD-AB 省级几何按 Nghị quyết 202/2025/QH15 合并清单并集派生）': p8(
+    'Vietnam 34 provincial-level administrative units (derived from the union of 2020 COD-AB provincial geometries using the merged list in Nghị quyết 202/2025/QH15)',
+    'ベトナム 34 の省級行政単位（2020 年 COD-AB の省級ジオメトリを Nghị quyết 202/2025/QH15 の統合リストに従って結合し派生）',
+    'Vietnam 34 unités administratives de niveau provincial (dérivées de l’union des géométries provinciales COD-AB 2020 selon la liste fusionnée de la Nghị quyết 202/2025/QH15)',
+    '베트남 34개 성급 행정 단위(2020년 COD-AB 성급 지오메트리를 Nghị quyết 202/2025/QH15 통합 목록에 따라 병합하여 파생)',
+    'Vietnã 34 unidades administrativas de nível provincial (derivadas da união das geometrias provinciais COD-AB de 2020 conforme a lista consolidada da Nghị quyết 202/2025/QH15)',
+    'Vietnam 34 Verwaltungseinheiten auf Provinzebene (abgeleitet aus der Vereinigung der COD-AB-Provinzgeometrien 2020 gemäß der konsolidierten Liste in Nghị quyết 202/2025/QH15)',
+    'वियतनाम के 34 प्रांतीय-स्तरीय प्रशासनिक इकाइयाँ (2020 COD-AB प्रांतीय ज्यामिति को Nghị quyết 202/2025/QH15 की मर्ज सूची के अनुसार संयोजित कर व्युत्पन्न)',
+    'Vietnam 34 unidades administrativas de nivel provincial (derivadas de la unión de las geometrías provinciales COD-AB 2020 según la lista fusionada de la Nghị quyết 202/2025/QH15)'
+  )
+});
 const PKEYS = Object.keys(PHRASES).sort((a, b) => b.length - a.length);
+
+const PHRASES9 = Object.fromEntries(Object.entries(PHRASES).map(([key, vals]) => {
+  if (!Array.isArray(vals) || vals.length !== LOC.length) throw new Error(`phrase ${key}: expected ${LOC.length} values, got ${vals && vals.length}`);
+  return [key, [vals[0], key, ...vals.slice(1)]];
+}));
+for (const [key, vals] of Object.entries(PHRASES9)) {
+  if (vals.length !== LANGS.length || vals[1] !== key || vals.some(x => typeof x !== 'string' || !x.trim())) {
+    throw new Error(`phrase ${key}: bad nine-language row`);
+  }
+}
+
+function untranslatedHan(raw) {
+  let v = raw;
+  for (const key of PKEYS) if (v.includes(key)) v = v.split(key).join('');
+  v = v.replace(/(\d{4})\s*(?:年)?版/g, '').replace(/[\s,，、；;：:（）()/@《》–—-]/g, '');
+  return HAN.test(v);
+}
 
 function generic(raw, l) {
   if (l === 'en') return raw;
-  const i = LOC.indexOf(l) - 1;
+  const i = LOC.indexOf(l);
+  if (i < 0) throw new Error(`unknown locale ${l}`);
   let v = raw;
   for (const key of PKEYS) if (v.includes(key)) v = v.split(key).join(PHRASES[key][i]);
   v = v.replace(/（/g, '(').replace(/）/g, ')').replace(/，/g, ', ').replace(/：/g, ': ').replace(/《/g, '"').replace(/》/g, '"');
@@ -146,11 +240,12 @@ function generic(raw, l) {
 
 function displayName(raw, l, enCanonical) {
   if (l === 'zh') return raw;
+  if (l === 'en') return enCanonical;
   const p = patterned(raw, l);
   if (p) return p;
   if (HAN.test(raw)) {
     const g = generic(raw, l);
-    if (l !== 'ja' && !HAN.test(g) && g) return g;
+    if (g && !untranslatedHan(raw)) return g;
   }
   return enCanonical;
 }
@@ -224,14 +319,43 @@ for (const raw of rawLicenses) {
   }
   sourceLicenses[raw] = values;
 }
-const data = { schema_version: 1, languages: LANGS, source_names: sourceNames, source_licenses: sourceLicenses, phrases: PHRASES };
+const KANA = /[\u3040-\u30ff]/;
+const HANGUL = /[\uac00-\ud7af\u1100-\u11ff]/;
+const DEVA = /[\u0900-\u097f]/;
+function assertLocalized(label, values, raw) {
+  if (!Array.isArray(values) || values.length !== LANGS.length) throw new Error(`${label}: expected ${LANGS.length} values`);
+  LANGS.forEach((l, i) => {
+    const s = String(values[i] ?? '');
+    if (!s.trim()) throw new Error(`${label} [${l}] is empty: ${raw}`);
+    if (l === 'zh') return;
+    if (l !== 'ja' && HAN.test(s)) throw new Error(`${label} [${l}] has Han residue: ${raw}`);
+    if (l !== 'ja' && KANA.test(s)) throw new Error(`${label} [${l}] has kana residue: ${raw}`);
+    if (l !== 'ko' && HANGUL.test(s)) throw new Error(`${label} [${l}] has Hangul residue: ${raw}`);
+    if (l !== 'hi' && DEVA.test(s)) throw new Error(`${label} [${l}] has Devanagari residue: ${raw}`);
+  });
+}
+for (const [raw, values] of Object.entries(sourceNames)) assertLocalized('source_names', values, raw);
+for (const [raw, values] of Object.entries(sourceLicenses)) assertLocalized('source_licenses', values, raw);
+for (const [key, values] of Object.entries(PHRASES9)) {
+  if (values.length !== LANGS.length || values[1] !== key) throw new Error(`phrases: bad nine-language row for ${key}`);
+  assertLocalized('phrases', values, key);
+}
+// Guard against the old LOC-index drift: every shared wording must match its exact locale slot.
+for (const [phrasesKey, w] of [['官方直采', W.direct], ['替代源', W.fallback], ['现行版', W.current], ['经 HDX', W.viaHdx]]) {
+  for (const l of LOC) {
+    const got = PHRASES[phrasesKey][LOC.indexOf(l)];
+    if (got !== w[l]) throw new Error(`locale drift for ${phrasesKey} [${l}]: ${got} != ${w[l]}`);
+  }
+}
+
+const data = { schema_version: 1, languages: LANGS, source_names: sourceNames, source_licenses: sourceLicenses, phrases: PHRASES9 };
 const out = resolve(root, 'assets/data/source-terms-i18n.json');
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, JSON.stringify(data), 'utf8');
 const js = `/* Generated from scripts/countries/build_source_terms_i18n.mjs; raw release metadata stays untouched. */
 (function(root){'use strict';var data=${JSON.stringify(data)};
 function idx(lang){lang=String(lang||'en').toLowerCase().split('-')[0];var i=data.languages.indexOf(lang);return i<0?0:i;}
-function text(v,lang){var s=String(v||''),i=idx(lang);if(i===1)return s;var pi=i===0?0:i-1,ks=Object.keys(data.phrases).sort(function(a,b){return b.length-a.length;});for(var j=0;j<ks.length;j++)s=s.split(ks[j]).join(data.phrases[ks[j]][pi]);return s;}
+function text(v,lang){var s=String(v||''),i=idx(lang);if(i===1)return s;var ks=Object.keys(data.phrases).sort(function(a,b){return b.length-a.length;});for(var j=0;j<ks.length;j++)s=s.split(ks[j]).join(data.phrases[ks[j]][i]);return s;}
 root.GTAMAP_SOURCE_I18N={data:data,name:function(v,lang){var i=idx(lang);return (data.source_names[v]||[])[i]||String(v||'');},license:function(v,lang){var i=idx(lang);return (data.source_licenses[v]||[])[i]||String(v||'');},text:text};
 if(typeof module==='object'&&module.exports)module.exports=root.GTAMAP_SOURCE_I18N;})(typeof window!=='undefined'?window:globalThis);
 `;

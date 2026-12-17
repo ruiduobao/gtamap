@@ -31,10 +31,10 @@
 <meta name="description" data-i18n-attr="content:home.metaDesc" content="GTAmap v1.1 provides global administrative-division time series: 244 country/region packages, primarily ADM0–ADM2 with actual coverage varying by country/region and year (China additionally has ADM3), and 20,006 documented change events. The project focuses on 2000 onward; observed snapshot years across all packages span 1986–2026, countries hold discrete years, and the four global anchor years are 2000, 2010, 2020 and 2025.">
 <meta name="keywords" content="行政区划,全球边界,时间序列,ADM0,ADM1,ADM2,变更事件,GIS,GTAmap">
 <meta name="author" content="GTAmap Project">
-<link rel="stylesheet" href="assets/css/style.css?v=20261217-ui2">
+<link rel="stylesheet" href="assets/css/style.css?v=20261217-r2">
 <link rel="stylesheet" href="assets/css/guide.css">
 <link rel="stylesheet" href="assets/css/polish.css?v=20260930-discovery4">
-<link rel="stylesheet" href="assets/css/home-atlas.css?v=20261217-buttons2">
+<link rel="stylesheet" href="assets/css/home-atlas.css?v=20261217-r2">
 <link rel="stylesheet" href="assets/css/home-coverage.css?v=20261215-1">
 <link rel="alternate" type="application/ld+json" href="dataset.json" data-discovery-meta=""><link rel="service-desc" type="application/json" href="openapi.json" data-discovery-meta=""><link rel="service-doc" type="text/markdown" href="api.md" data-discovery-meta=""><script type="application/ld+json" data-discovery-meta="">{"@context":"https://schema.org","@type":"Dataset","@id":"https://gtamapdata.org/#dataset","name":"GTAmap v1.1: Global Multi-year Administrative Divisions Dataset","description":"Global administrative boundaries: 244 country/territory packages with source-specific time coverage. The project focuses on 2000 onward, but observed snapshot years across all packages range from 1986 (Norway) to 2026; individual packages hold discrete observed years with gaps left as-is, not a continuous annual series. Four global anchor years (2000, 2010, 2020, 2025) are worldwide snapshots. Feature-level provenance and confidence, and documented change-event tables. Web-map geometry is simplified; country GeoParquet packages provide research geometry.","url":"https://gtamapdata.org/","version":"1.1","datePublished":"2026-09-29","dateModified":"2026-09-30","temporalCoverage":"1986/2026","creator":{"@type":"Organization","name":"GTAmap Project","url":"https://gtamapdata.org/"},"keywords":["administrative boundaries","GeoParquet","historical GIS","boundary changes","ADM0","ADM1","ADM2"],"spatialCoverage":{"@type":"Place","name":"Global"},"inLanguage":["en","zh","ja","fr","ko","pt","de","hi","es"],"license":"https://gtamapdata.org/docs/en/attribution","conditionsOfAccess":"Licences are layered by source; public download does not grant third-party rights. Original software is Apache-2.0; original documentation, catalog and coverage statistics are CC BY 4.0; third-party data and geometry retain source terms (GADM non-commercial/redistribution-restricted; OSM ODbL); no blanket CC BY applies to the data packages.","citation":"GTAmap Project. (2026). GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026) [Data set]. Version 1.1. https://gtamapdata.org/","distribution":[{"@type":"DataDownload","name":"countries/AFG.zip","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/countries/AFG.zip","encodingFormat":"application/zip","contentSize":"14896473 bytes"},{"@type":"DataDownload","name":"web/global_adm0_2025.geojson","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2025.geojson","encodingFormat":"application/geo+json","contentSize":"874563 bytes"},{"@type":"DataDownload","name":"web/global_adm1_2025.geojson","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2025.geojson","encodingFormat":"application/geo+json","contentSize":"162862622 bytes"}]}</script><meta name="citation_title" content="GTAmap v1.1: Global Multi-year Administrative Divisions Dataset"><meta name="citation_author" content="GTAmap Project"><meta name="citation_publication_date" content="2026/09/29"><meta name="citation_online_date" content="2026/09/29"></head>
 <body>
@@ -307,7 +307,7 @@ plt.tight_layout(); plt.savefig("chn_adm2_4panel.png", dpi=150)</code></pre>
       <div class="section-head">
         <span class="eyebrow" data-i18n="index.quick.eyebrow">Quick start</span>
         <h2 id="h-quickstart" data-i18n="index.quick.title">Three lines of code to read one year of boundaries</h2>
-        <p data-i18n="index.quick.lead">The paths below match what the site actually serves: unzip a country package to get &lt;code&gt;&amp;lt;ISO3&amp;gt;_adm2_timeseries.parquet&lt;/code&gt; (plus &lt;code&gt;README.txt&lt;/code&gt; and &lt;code&gt;&amp;lt;ISO3&amp;gt;_timeline_events.csv&lt;/code&gt;); global anchor years are served as GeoJSON (repo path &lt;code&gt;data/web/&lt;/code&gt;; the downloaded file keeps its own name); the event library is &lt;code&gt;data/all_events.csv&lt;/code&gt;.</p>
+        <p data-i18n-html="index.quick.lead">The paths below match what the site actually serves: unzip a country package to get <code>&lt;ISO3&gt;_adm2_timeseries.parquet</code> (plus <code>README.txt</code> and <code>&lt;ISO3&gt;_timeline_events.csv</code>); global anchor years are served as GeoJSON (repo path <code>data/web/</code>; the downloaded file keeps its own name); the event library is <code>data/all_events.csv</code>.</p>
       </div>
 
       <div class="split">
@@ -633,9 +633,9 @@ release/
   </div>
 </footer>
 
-  <script src="assets/js/i18n.js?v=20260927-i18n6"></script>
+  <script src="assets/js/i18n.js?v=20261217-r2"></script>
 <script src="assets/js/home-atlas.js?v=20261217-ui1"></script>
-<script src="assets/js/i18n-extra.js?v=20261217-ui1"></script>
+<script src="assets/js/i18n-extra.js?v=20261217-r2"></script>
 <script src="assets/js/main.js?v=20261217-ui1"></script>
 <script src="assets/js/home-coverage.js?v=20261215-1"></script>
 

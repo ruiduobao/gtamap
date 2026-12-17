@@ -249,17 +249,25 @@
 
 @media (max-width: 520px) {
   .atlas-hero .hero-actions.atlas-actions {
-    flex-wrap: wrap;
     align-items: stretch;
   }
 
   .atlas-hero .hero-actions.atlas-actions .btn {
-    flex: 1 1 auto;
-    width: auto;
+    padding-right: 0.35rem;
+    padding-left: 0.35rem;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    overflow-wrap: normal;
   }
 
   .atlas-visual figcaption {
     padding: 0.65rem 0.85rem;
     font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .atlas-hero .hero-actions.atlas-actions {
+    grid-template-columns: 1fr;
   }
 }

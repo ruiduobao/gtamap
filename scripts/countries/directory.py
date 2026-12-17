@@ -1,13 +1,67 @@
 """Render the static country and territory directory for one locale."""
 
 from html import escape
+import re
+import unicodedata
 
 from country_i18n import HTML_LANG, LANGS, LANG_NAMES, SITE, UI, directory_url, page_url
+from country_names import display_lang, display_name
+
+try:
+    from pypinyin import Style as _PinyinStyle
+    from pypinyin import lazy_pinyin as _lazy_pinyin
+    from pypinyin import load_phrases_dict as _load_phrases_dict
+except Exception:  # pragma: no cover - exercised when pypinyin is unavailable
+    _PinyinStyle = None
+    _lazy_pinyin = None
+    _load_phrases_dict = None
+
+# Country names whose first character is polyphonic and whose default dictionary
+# reading would give the wrong grouping letter (e.g. 秘鲁 Mìlǔ, not Bìlǔ).
+if _lazy_pinyin is not None and _load_phrases_dict is not None:
+    try:
+        _load_phrases_dict({"秘鲁": [["mi4"], ["lu3"]]})
+    except Exception:  # pragma: no cover - older/incompatible pypinyin data
+        pass
+
+_HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
 
 
 def _letter(name: str) -> str:
-    first = name[:1].upper()
-    return first if "A" <= first <= "Z" else "#"
+    text = str(name or "").strip()
+    if not text:
+        return "#"
+    first = text[:1].upper()
+    if "A" <= first <= "Z":
+        return first
+    # Fold Latin diacritics (É->E, Î->I, Ö->O) so accented display names keep
+    # their base-letter group; non-Latin scripts remain in the "#" group.
+    base = "".join(
+        ch for ch in unicodedata.normalize("NFKD", first)
+        if not unicodedata.combining(ch)
+    )[:1].upper()
+    return base if "A" <= base <= "Z" else "#"
+
+
+def _zh_initial(profile, name: str) -> str:
+    """Return the grouping letter for a Chinese directory display name.
+
+    Uses pypinyin's first letter for Han names. If pypinyin is unavailable or a
+    name cannot be converted, falls back to the English name's initial so the
+    grouping stays deterministic and every entry remains reachable.
+    """
+    english = str(profile.get("name") or "")
+    text = str(name or "").strip()
+    if _lazy_pinyin is None or not text:
+        return _letter(english or text)
+    if not _HAN.match(text[:1]):
+        return _letter(text)
+    try:
+        initials = _lazy_pinyin(text, style=_PinyinStyle.FIRST_LETTER)
+    except Exception:
+        return _letter(english or text)
+    letter = str(initials[0] if initials else "").strip()[:1].upper()
+    return letter if "A" <= letter <= "Z" else _letter(english or text)
 
 
 def _alternates():
@@ -28,23 +82,25 @@ def _language_nav(locale):
         escape(UI[locale]["language"]), "".join(items))
 
 
-def _display_name(profile, locale):
-    if locale == "zh" and str(profile.get("name_zh") or "").strip():
-        return str(profile["name_zh"]).strip()
-    return str(profile["name"])
+def _group_key(profile, locale: str, name: str) -> str:
+    return _zh_initial(profile, name) if locale == "zh" else _letter(name)
 
 
 def render_directory(release_version: str, profiles: list[dict], locale: str = "en") -> str:
     """Return a crawlable directory of country and territory pages."""
     if locale not in LANGS:
         raise ValueError("unsupported directory locale: {}".format(locale))
-    clean = sorted(
-        (p for p in profiles if str(p.get("name") or "").strip()),
-        key=lambda p: (_display_name(p, locale).casefold(), str(p.get("iso3") or "")),
-    )
-    groups: dict[str, list[dict]] = {}
-    for profile in clean:
-        groups.setdefault(_letter(_display_name(profile, locale)), []).append(profile)
+    entries = []
+    for profile in profiles:
+        name = display_name(profile, locale)
+        if not name.strip():
+            continue
+        entries.append((name, profile))
+    entries.sort(key=lambda item: (item[0].casefold(), str(item[1].get("iso3") or "")))
+
+    groups: dict[str, list[tuple[str, dict]]] = {}
+    for name, profile in entries:
+        groups.setdefault(_group_key(profile, locale, name), []).append((name, profile))
 
     order = sorted(groups, key=lambda key: (key == "#", key))
     nav = " ".join(
@@ -54,15 +110,14 @@ def render_directory(release_version: str, profiles: list[dict], locale: str = "
     sections = []
     for key in order:
         items = []
-        for p in groups[key]:
+        for name, p in groups[key]:
             iso = str(p.get("iso3") or "")
-            name = _display_name(p, locale)
-            name_html = escape(name)
+            name_lang = display_lang(p, locale)
             items.append(
                 '      <li><a href="{}"{}>{} <span class="country-code">{}</span></a></li>'.format(
                     escape(page_url(iso, locale), quote=True),
-                    ' lang="zh"' if locale == "zh" else "",
-                    name_html, escape(iso)))
+                    ' lang="{}"'.format(escape(name_lang, quote=True)) if name_lang else "",
+                    escape(name), escape(iso)))
         label = escape(key)
         aria = ' aria-label="{}"'.format(escape(UI[locale]["other"])) if key == "#" else ""
         sections.append(
@@ -70,7 +125,7 @@ def render_directory(release_version: str, profiles: list[dict], locale: str = "
             '      <h2{}>{}</h2>\n      <ul class="country-directory">\n{}\n      </ul>\n    </section>'.format(
                 escape(key.lower(), quote=True), aria, label, "\n".join(items)))
     body = "\n".join(sections) if sections else "<p>{}</p>".format(escape(UI[locale]["no_sources"]))
-    version, count = escape(str(release_version)), len(clean)
+    version, count = escape(str(release_version)), len(entries)
     ui = UI[locale]
     canonical = SITE + directory_url(locale)
     return '''<!doctype html>
@@ -81,8 +136,8 @@ def render_directory(release_version: str, profiles: list[dict], locale: str = "
   <title>{title}</title>
   <meta name="description" content="{desc}">
   <link rel="canonical" href="{canonical}">{alternates}
-  <link rel="stylesheet" href="/assets/css/style.css">
-  <link rel="stylesheet" href="/assets/css/country-pages.css?v=20261217-i18n1">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261217-r2">
+  <link rel="stylesheet" href="/assets/css/country-pages.css?v=20261217-r2">
 </head>
 <body>
   <main class="country-page container" id="main" lang="{html_lang}">

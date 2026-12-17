@@ -2459,7 +2459,15 @@
     }
 
     var source = String(s.committedSource || '').trim();
-    var sourceName = s.committedSourceName || (s.props && (s.props.src_name || s.props.source_name || s.props.source)) || '';
+    var sourceName = s.committedSourceName || '';
+    if (!sourceName && s.props) {
+      // Baseline src_name only describes the published source; never pair it
+      // with a community revision's (or another) source URL.
+      var baselineSource = String(s.props.src_url || s.props.boundary_source_url || '').trim();
+      if (!source || (baselineSource && source === baselineSource)) {
+        sourceName = s.props.src_name || s.props.source_name || s.props.source || '';
+      }
+    }
     if (typeof sourceName !== 'string' || isHttpUrl(sourceName)) sourceName = '';
     sourceName = localizedSourceName(sourceName.trim());
     var sourceHtml = (sourceName ? esc(sourceName) : '') + (isHttpUrl(source)
@@ -3773,6 +3781,7 @@
       s.geometryChange = 'none';
       s.vertexDirty = false;
       s.committedSource = payload.source_url;
+      s.committedSourceName = j.source_name || j.src_name || '';
       s.sourceUrl = '';
       s.comment = '';
       s.attrName = payload.name;

@@ -40,7 +40,9 @@ def write_sitemap(source_root: Path, output_root: Path, profiles: list[dict]) ->
     if origin.scheme not in ("http", "https") or not origin.netloc:
         raise ValueError("source sitemap must contain absolute canonical URLs")
     base = f"{origin.scheme}://{origin.netloc}/"
-    seen = {_page_key(url) for url in locations}
+    seen = {}
+    for existing in locations:
+        seen.setdefault(_page_key(existing), []).append(existing)
 
     pages = []
     for locale in LANGS:
@@ -57,10 +59,13 @@ def write_sitemap(source_root: Path, output_root: Path, profiles: list[dict]) ->
             raise ValueError(f"country page URL must not contain a query or fragment: {page}")
         key = _page_key(url)
         if key in seen:
-            continue
+            if url in seen[key]:
+                # Preserve the exact existing source entry; do not add a duplicate.
+                continue
+            raise ValueError(f"country page URL conflicts with existing sitemap alias {seen[key][0]!r}: {url}")
         entry = ET.SubElement(root, _URL)
         ET.SubElement(entry, _LOC).text = url
-        seen.add(key)
+        seen[key] = [url]
 
     ET.register_namespace("", _NAMESPACE)
     output_root.mkdir(parents=True, exist_ok=True)

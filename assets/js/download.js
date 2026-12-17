@@ -368,7 +368,7 @@
     if (!g || 'ABCD'.indexOf(g) < 0) return '<span class="faint">—</span>';
     var m = G.gradeMeta[g];
     return '<span class="badge badge-' + g.toLowerCase() + '" title="' +
-      G.escapeHtml(m ? m.label + '：' + m.desc : g) + '">' + g + '</span>';
+      G.escapeHtml(m ? m.label + ' — ' + m.desc : g) + '">' + g + '</span>';
   }
 
   function shaCell(row, isGlobalMember) {
@@ -630,10 +630,12 @@
       if (gpkg.length) {
         els.globalExtra.innerHTML = tr('download.global.gpkgExtra', null, '<strong>另有 GPKG 版本</strong>：') +
           gpkg.map(function (r) {
+            var b = Number(r.bytes);
+            var size = (r.bytes !== null && r.bytes !== undefined && r.bytes !== '' && isFinite(b) && b >= 0)
+              ? ' (' + (b === 0 ? '0 B' : G.fmtBytes(b)) + ')' : '';
             return '<a href="' + G.escapeHtml(joinUrl(BASE, r.path)) + '" target="_blank" rel="noopener">' +
-              r.year + '/' + r.level.toUpperCase() + '</a>' +
-              (r.bytes ? '（' + G.fmtBytes(r.bytes) + '）' : '');
-          }).join('、') + '。';
+              r.year + '/' + r.level.toUpperCase() + '</a>' + size;
+          }).join(', ') + '.';
       } else {
         els.globalExtra.innerHTML = tr('download.global.gpkgNone', null,
           '<strong>关于格式</strong>：全球锚点年以 GeoParquet 发布；部分年份另附 GPKG 版本。');
@@ -644,17 +646,20 @@
   /* The static web-release table predates the dynamic index renderer. Keep its
      visible ETA labels in the selected locale as well. */
   function localizeStaticEta() {
-    Array.prototype.forEach.call(document.querySelectorAll('#global .eta'), function (node) {
+    Array.prototype.forEach.call(document.querySelectorAll('#global-formats .eta:not([data-i18n])'), function (node) {
       var source = node.getAttribute('data-eta-source');
       if (!source) {
         source = node.textContent || '';
         node.setAttribute('data-eta-source', source);
       }
-      var m = /([\d.,]+)\s*(?:秒|seconds?|s)/i.exec(source);
+      var m = /(<?)\s*([\d.,]+)(?:\s*[–—-]\s*([\d.,]+))?\s*(?:秒|seconds?|s)/i.exec(source);
       if (!m) return;
-      var n = m[1];
+      var n = (m[1] || '') + m[2] + (m[3] ? '–' + m[3] : '');
       var unit = tr('download.eta.seconds', { n: n }, n + ' seconds');
-      node.textContent = tr('download.global.eta', { value: unit }, '50 Mbps · about ' + unit);
+      var hasRate = /\bMbps\b|\bMbit\/s\b/i.test(source);
+      node.textContent = hasRate
+        ? tr('download.global.eta', { value: unit }, '50 Mbps · about ' + unit)
+        : tr('download.eta.approx', { value: unit }, 'About ' + unit);
     });
   }
 

@@ -2,6 +2,9 @@
 """Verify generated country pages and APIs against the published release metadata.
 
 Usage: python -I -B verify.py --source-root REPO --output-root DIST
+The output-root must be a complete staged site tree (the deployment staging
+script copies static assets before running build.py). For a standalone smoke
+build produced by build.py into an empty directory, add --allow-source-fallback.
 This verifier reads local files only and does not write to either tree.
 """
 import argparse
@@ -18,6 +21,13 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 LANGS = ('en','zh','ja','fr','ko','pt','de','hi','es')
 HTML_LANG = {'en':'en','zh':'zh-CN','ja':'ja','fr':'fr','ko':'ko','pt':'pt-BR','de':'de','hi':'hi','es':'es'}
+# Han ideographs, including extensions B-H and compatibility supplements.
+HAN_RE = re.compile(
+    "[\u3005\u3007\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff"
+    "\U00020000-\U0002a6df\U0002a700-\U0002ebef"
+    "\U0002f800-\U0002fa1f\U00030000-\U000323af]"
+)
+COUNTRY_PAGE_PATH_RE = re.compile(r"^/countries/(?:[a-z]{2}/)?[a-z]{3}/$")
 
 
 class VerificationError(Exception):
@@ -27,6 +37,142 @@ class VerificationError(Exception):
 def require(condition, message):
     if not condition:
         raise VerificationError(message)
+
+
+def norm_text(value):
+    return " ".join(str(value).split())
+
+
+def iter_json_strings(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            if isinstance(key, str):
+                yield key
+            yield from iter_json_strings(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from iter_json_strings(item)
+
+
+def check_no_han(page, path_label):
+    candidates = list(page.text) + list(page.attrs_text)
+    for block in page.jsonld:
+        candidates.extend(iter_json_strings(block))
+    for value in candidates:
+        if HAN_RE.search(value):
+            raise VerificationError(f"{path_label}: untranslated Han characters in visible/attribute/JSON-LD text")
+
+
+def check_hreflangs(page, expected, path_label):
+    actual = list(page.hreflangs)
+    counts = Counter(lang for lang, _ in actual)
+    duplicates = sorted(lang for lang, count in counts.items() if count > 1)
+    require(not duplicates, f"{path_label}: duplicate hreflang alternates: {duplicates}")
+    actual_map = {}
+    for lang, href in actual:
+        actual_map[lang] = href
+    missing = sorted(set(expected) - set(actual_map))
+    extra = sorted(set(actual_map) - set(expected))
+    require(not missing, f"{path_label}: missing hreflang alternates: {missing}")
+    require(not extra, f"{path_label}: unexpected hreflang alternates: {extra}")
+    require(actual_map == expected, f"{path_label}: hreflang alternates mismatch")
+
+
+def check_language_nav(page, base_url, current_locale, targets, path_label):
+    require(page.lang_nav_count == 1, f"{path_label}: expected exactly one country-languages nav, got {page.lang_nav_count}")
+    target_by_url = {url: loc for loc, url in targets.items()}
+    nav_anchors = [anchor for anchor in page.anchors if anchor["in_lang_nav"]]
+    require(len(nav_anchors) == len(targets), f"{path_label}: language nav expected {len(targets)} links, got {len(nav_anchors)}")
+    seen = set()
+    for anchor in nav_anchors:
+        attrs = anchor["attrs"]
+        absolute = urljoin(base_url, anchor["href"])
+        require(absolute in target_by_url, f"{path_label}: language nav links to unexpected target {anchor['href']!r}")
+        loc = target_by_url[absolute]
+        require(loc not in seen, f"{path_label}: duplicate language nav target for {loc}")
+        seen.add(loc)
+        require(attrs.get("hreflang") == HTML_LANG[loc], f"{path_label}: language nav {loc} hreflang {attrs.get('hreflang')!r} != {HTML_LANG[loc]!r}")
+        require(attrs.get("lang") == HTML_LANG[loc], f"{path_label}: language nav {loc} lang {attrs.get('lang')!r} != {HTML_LANG[loc]!r}")
+        expected_current = "page" if loc == current_locale else None
+        require(attrs.get("aria-current") == expected_current, f"{path_label}: language nav {loc} aria-current {attrs.get('aria-current')!r} != {expected_current!r}")
+    require(seen == set(targets), f"{path_label}: language nav missing targets: {sorted(set(targets) - seen)}")
+
+
+def check_directory_entries(page, locale, base_url, expected_names, path_label):
+    base = urlsplit(base_url)
+    origin_root = f"{base.scheme}://{base.netloc}/"
+    expected = {origin_root + (f"countries/{iso.lower()}/" if locale == "en" else f"countries/{locale}/{iso.lower()}/"): iso
+                for iso in expected_names}
+    entries = []
+    for anchor in page.anchors:
+        if anchor["in_lang_nav"]:
+            continue
+        absolute = urljoin(base_url, anchor["href"])
+        parsed = urlsplit(absolute)
+        if parsed.scheme not in ("http", "https") or parsed.netloc.lower() != base.netloc.lower():
+            continue
+        if COUNTRY_PAGE_PATH_RE.fullmatch(unquote(parsed.path)):
+            entries.append((absolute, anchor))
+    actual_urls = [absolute for absolute, _ in entries]
+    require(len(actual_urls) == len(set(actual_urls)), f"{path_label}: duplicate country links in directory")
+    require(set(actual_urls) == set(expected), f"{path_label}: directory country link set mismatch (missing {len(set(expected) - set(actual_urls))}, unexpected {len(set(actual_urls) - set(expected))})")
+    for absolute, anchor in entries:
+        iso = expected[absolute]
+        display_name = expected_names[iso]
+        actual_text = norm_text(" ".join(anchor["text"]))
+        expected_text = norm_text(f"{display_name} {iso}")
+        require(actual_text == expected_text, f"{path_label}: localized directory name for {iso} is {actual_text!r}, expected {expected_text!r}")
+
+
+def validate_i18n(i18n, path_label="source-terms-i18n.json"):
+    require(isinstance(i18n, dict), f"{path_label}: expected an object")
+    require(i18n.get("languages") == list(LANGS), f"{path_label}: language order mismatch")
+    maps = {}
+    for field in ("source_names", "source_licenses"):
+        mapping = i18n.get(field)
+        require(isinstance(mapping, dict), f"{path_label}: missing {field} map")
+        for raw, translations in mapping.items():
+            require(isinstance(raw, str) and raw.strip(), f"{path_label}: {field} has an empty source key")
+            require(isinstance(translations, list) and len(translations) == len(LANGS), f"{path_label}: {field}[{raw[:60]}] must have {len(LANGS)} translations")
+            for index, value in enumerate(translations):
+                require(isinstance(value, str) and value.strip(), f"{path_label}: {field}[{raw[:60]}] translation for {LANGS[index]} must be a non-empty string")
+        maps[field] = mapping
+    return maps["source_names"], maps["source_licenses"]
+
+
+def sitemap_alias_key(url):
+    parts = urlsplit(url)
+    path = parts.path or "/"
+    if path.endswith("/index.html"):
+        path = path[:-len("index.html")]
+    elif path.endswith(".html"):
+        path = path[:-len(".html")]
+    path = path.rstrip("/") or "/"
+    return parts.scheme.lower(), parts.netloc.lower(), path
+
+
+def validate_sitemap_aliases(locs, path_label="sitemap.xml"):
+    seen = {}
+    for loc in locs:
+        key = sitemap_alias_key(loc)
+        require(key not in seen, f"{path_label}: alias collision between {seen.get(key)!r} and {loc!r}")
+        seen[key] = loc
+
+
+def check_coverage_rows(page, levels, path_label):
+    all_years = {str(year) for level in levels.values() for year in level["years"]}
+    for level in "0123":
+        expected_years = {str(year) for year in levels[level]["years"]}
+        rows = [row for row in page.rows if row and row[0].strip().upper() == f"ADM{level}"]
+        require(len(rows) == 1, f"{path_label}: expected exactly one ADM{level} coverage row, got {len(rows)}")
+        row_text = " ".join(rows[0])
+        if levels[level].get("status") == "features" and isinstance(levels[level].get("rows"), int) and levels[level]["rows"] > 0:
+            value = levels[level]["rows"]
+            row_text = re.sub(r"(?<!\d)(?:" + re.escape(str(value)) + "|" + re.escape(format(value, ",")) + r")(?!\d)", " ", row_text, count=1)
+        present = {year for year in all_years if re.search(r"(?<!\d)" + re.escape(year) + r"(?!\d)", row_text)}
+        require(present == expected_years, f"{path_label}: ADM{level} coverage years {sorted(present)} != expected {sorted(expected_years)}")
 
 
 def load_json(path):
@@ -50,28 +196,50 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.links = []
+        self.anchors = []
         self.canonicals = []
         self.jsonld = []
         self.text = []
+        self.attrs_text = []
+        self.rows = []
         self.html_lang = None
-        self.hreflangs = {}
+        self.hreflangs = []
+        self.lang_nav_count = 0
         self._script = None
         self._hidden = 0
+        self._nav_stack = []
         self._in_lang_nav = False
+        self._anchor_stack = []
+        self._row = None
+        self._cell = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "html":
             self.html_lang = attrs.get("lang")
-        if tag == "nav" and "country-languages" in attrs.get("class", "").split():
-            self._in_lang_nav = True
+        for value in attrs.values():
+            if value is not None:
+                self.attrs_text.append(value)
+        if tag == "nav":
+            is_lang_nav = "country-languages" in attrs.get("class", "").split()
+            if is_lang_nav:
+                self.lang_nav_count += 1
+            self._nav_stack.append(is_lang_nav)
+            self._in_lang_nav = any(self._nav_stack)
         if tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
+            anchor = {"href": attrs["href"], "attrs": attrs, "text": [], "in_lang_nav": self._in_lang_nav}
+            self.anchors.append(anchor)
+            self._anchor_stack.append(anchor)
+        if tag == "tr":
+            self._row = []
+        if tag in ("th", "td") and self._row is not None:
+            self._cell = []
         rel = attrs.get("rel", "").lower().split()
         if tag == "link" and "canonical" in rel:
             self.canonicals.append(attrs.get("href", ""))
         if tag == "link" and "alternate" in rel and attrs.get("hreflang"):
-            self.hreflangs[attrs["hreflang"]] = attrs.get("href", "")
+            self.hreflangs.append((attrs["hreflang"], attrs.get("href", "")))
         if tag in ("script", "style", "template"):
             self._hidden += 1
         if tag == "script" and attrs.get("type", "").lower().split(";")[0].strip() == "application/ld+json":
@@ -80,18 +248,31 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if self._script is not None:
             self._script.append(data)
+        if self._anchor_stack:
+            self._anchor_stack[-1]["text"].append(data)
+        if self._cell is not None:
+            self._cell.append(data)
         if not self._hidden and not self._in_lang_nav:
             self.text.append(data)
 
     def handle_endtag(self, tag):
+        if tag == "a" and self._anchor_stack:
+            self._anchor_stack.pop()
+        if tag in ("th", "td") and self._cell is not None and self._row is not None:
+            self._row.append(norm_text("".join(self._cell)))
+            self._cell = None
+        if tag == "tr" and self._row is not None:
+            self.rows.append(self._row)
+            self._row = None
         if tag == "script" and self._script is not None:
             try:
                 self.jsonld.append(json.loads("".join(self._script)))
             except ValueError as exc:
                 raise VerificationError(f"invalid JSON-LD: {exc}") from exc
             self._script = None
-        if tag == "nav" and self._in_lang_nav:
-            self._in_lang_nav = False
+        if tag == "nav" and self._nav_stack:
+            self._nav_stack.pop()
+            self._in_lang_nav = any(self._nav_stack)
         if tag in ("script", "style", "template") and self._hidden:
             self._hidden -= 1
 
@@ -142,7 +323,7 @@ def read_inputs(root):
     countries = load_csv(root / "data/country_manifest.csv")
     packages = load_csv(root / "open-data/v1.1-country-packages.csv")
     manifest = load_csv(root / "data/manifest.csv", skip_header=True)
-    require(isinstance(stats, dict) and stats.get("country_zips") == 244, "stats.json: expected 244 packages")
+    require(isinstance(stats, dict), "stats.json: expected an object")
     version = stats.get("version")
     require(isinstance(version, str) and version, "stats.json: missing version")
     require(isinstance(coverage, dict) and coverage.get("release_version") == version and isinstance(coverage.get("countries"), dict), "country-coverage.json: invalid version or countries")
@@ -155,7 +336,8 @@ def read_inputs(root):
         return result
     countries = indexed(countries, "country_manifest.csv")
     packages = indexed(packages, "country-packages.csv")
-    require(len(countries) == 244 and set(countries) == set(packages) == set(coverage["countries"]), "source ISO3 sets do not match all 244 packages")
+    require(len(countries) > 0 and set(countries) == set(packages) == set(coverage["countries"]), "source ISO3 sets do not match")
+    require(stats.get("country_zips") == len(countries), f"stats.json: expected {len(countries)} packages, got {stats.get('country_zips')!r}")
     members = {}
     for row in manifest:
         path = row.get("path", "").replace("\\", "/")
@@ -191,7 +373,7 @@ def read_inputs(root):
     return version, countries, packages, coverage["countries"]
 
 
-def check_page(path, expected_url, origin, root, years=None, download=None, sha256=None, fallback=None):
+def check_page(path, expected_url, origin, root, levels=None, download=None, sha256=None, fallback=None):
     page = parse_page(path)
     require(page.canonicals == [expected_url], f"{path}: expected exactly one canonical {expected_url!r}, got {page.canonicals!r}")
     for link in page.links:
@@ -199,10 +381,9 @@ def check_page(path, expected_url, origin, root, years=None, download=None, sha2
         parsed = urlsplit(absolute)
         if parsed.scheme in ("http", "https") and parsed.netloc.lower() == origin:
             local_file(root, absolute, fallback)
-    if years is not None:
+    if levels is not None:
+        check_coverage_rows(page, levels, str(path))
         visible = " ".join(page.text)
-        for year in sorted(years):
-            require(re.search(r"(?<!\d)" + str(year) + r"(?!\d)", visible) is not None, f"{path}: observed year {year} missing from visible HTML")
         require(any(urljoin(expected_url, link) == download for link in page.links), f"{path}: package download link missing from HTML")
         require(sha256 in visible, f"{path}: package SHA-256 missing from visible HTML")
         found = [dataset for block in page.jsonld for dataset in datasets(block)]
@@ -240,7 +421,8 @@ def verify(source, root, allow_source_fallback=False):
     directory = load_json(root / "api/v1/countries.json")
     require(isinstance(directory, dict) and directory.get("schema_version") and directory.get("release_version") == version, "countries.json: missing schema_version or incorrect release_version")
     entries = directory.get("countries")
-    require(isinstance(entries, list) and directory.get("count") == len(entries) == 244, "countries.json: expected count and list of 244")
+    expected_count = len(countries)
+    require(isinstance(entries, list) and directory.get("count") == len(entries) == expected_count, f"countries.json: expected count and list of {expected_count}")
     by_iso = {}
     fields = ("iso3", "name", "name_zh", "entity_type", "page_url", "api_url")
     for item in entries:
@@ -266,6 +448,7 @@ def verify(source, root, allow_source_fallback=False):
     require(xml.tag == ns + "urlset", "sitemap.xml: expected sitemap urlset")
     locs = [element.text or "" for element in xml.findall(ns + "url/" + ns + "loc")]
     require(len(locs) == len(set(locs)), "sitemap.xml: duplicate URLs")
+    validate_sitemap_aliases(locs, "sitemap.xml")
     dir_path = "/countries/"
     directory_urls = [loc for loc in locs if urlsplit(loc).path == dir_path]
     require(len(directory_urls) == 1, "sitemap.xml: missing or duplicate /countries/ URL")
@@ -274,13 +457,29 @@ def verify(source, root, allow_source_fallback=False):
     require(base.scheme in ("http", "https") and base.netloc and not base.query and not base.fragment, "sitemap.xml: invalid directory URL")
     origin = base.netloc.lower()
     origin_root = f"{base.scheme}://{base.netloc}/"
+    for relative in ("assets/data/source-terms-i18n.json", "assets/data/country-names-i18n.json"):
+        if not (root / relative).is_file() and not allow_source_fallback:
+            raise VerificationError(
+                f"{relative}: missing from output-root; output-root must be a complete staged site tree "
+                "(copy assets/docs before build.py), or use --allow-source-fallback for a standalone smoke verify")
     i18n_path = root / "assets/data/source-terms-i18n.json"
     if not i18n_path.is_file() and allow_source_fallback:
         i18n_path = source / "assets/data/source-terms-i18n.json"
     i18n = load_json(i18n_path)
-    require(i18n.get("languages") == list(LANGS), "source-terms-i18n.json: language order mismatch")
-    source_name_i18n, source_license_i18n = i18n.get("source_names", {}), i18n.get("source_licenses", {})
-    require(isinstance(source_name_i18n, dict) and isinstance(source_license_i18n, dict), "source-terms-i18n.json: missing maps")
+    source_name_i18n, source_license_i18n = validate_i18n(i18n, str(i18n_path))
+    names_path = root / "assets/data/country-names-i18n.json"
+    if not names_path.is_file() and allow_source_fallback:
+        names_path = source / "assets/data/country-names-i18n.json"
+    name_payload = load_json(names_path)
+    require(name_payload.get("languages") == list(LANGS), "country-names-i18n.json: language order mismatch")
+    country_name_i18n = name_payload.get("names")
+    require(isinstance(country_name_i18n, dict) and set(country_name_i18n) == set(countries), "country-names-i18n.json: country set mismatch")
+    for iso, row in country_name_i18n.items():
+        require(isinstance(row, dict), f"country-names-i18n.json: invalid row for {iso}")
+        for loc in LANGS:
+            require(isinstance(row.get(loc), str) and row[loc].strip(), f"country-names-i18n.json: missing {loc} name for {iso}")
+    for loc in LANGS:
+        local_file(root, origin_root + f"docs/{loc}/attribution", fallback)
     term_rows = load_csv(source / "open-data/v1.1-source-terms.csv")
     for entry in term_rows:
         raw_name, raw_license = entry.get("src_name", "").strip(), entry.get("src_license", "").strip()
@@ -305,37 +504,47 @@ def verify(source, root, allow_source_fallback=False):
     require(bool(original_urls) and original_urls <= set(locs), "sitemap.xml: existing authoritative URLs are missing")
     require(all(urlsplit(url).scheme == base.scheme and urlsplit(url).netloc.lower() == origin for url in original_urls), "sitemap.xml: country origin differs from source sitemap")
 
-    def norm_text(value):
-        return " ".join(str(value).split())
-
-    def check_locale_page(file_path, loc, expected_url, iso, item, package, visible_years):
-        page = check_page(file_path, expected_url, origin, root, visible_years, package["download_url"], package["zip_sha256"], fallback)
+    def check_locale_page(file_path, loc, expected_url, iso, item, package, levels):
+        page = check_page(file_path, expected_url, origin, root, levels=levels, download=package["download_url"], sha256=package["zip_sha256"], fallback=fallback)
         require(page.html_lang == HTML_LANG[loc], f"{file_path}: html lang {page.html_lang!r} != {HTML_LANG[loc]!r}")
         expected_alternates = {HTML_LANG[l]: loc_page(iso, l) for l in LANGS}
         expected_alternates["x-default"] = loc_page(iso, "en")
-        require(page.hreflangs == expected_alternates, f"{file_path}: hreflang alternates mismatch")
+        check_hreflangs(page, expected_alternates, str(file_path))
+        check_language_nav(page, expected_url, loc, {l: loc_page(iso, l) for l in LANGS}, str(file_path))
+        if loc not in ("zh", "ja"):
+            check_no_han(page, str(file_path))
         api_url = origin_root + item["api_url"].lstrip("/")
         require(api_url in {urljoin(expected_url, link) for link in page.links}, f"{iso}/{loc}: profile API link missing from HTML")
         profile = load_json(local_file(root, api_url))
         visible = norm_text(" ".join(page.text))
+        local_name = country_name_i18n[iso][loc]
+        require(local_name in visible, f"{file_path}: localized country name missing: {local_name}")
+        dataset_items = [d for block in page.jsonld for d in datasets(block)]
+        require(any(isinstance(d.get("spatialCoverage"), dict) and d["spatialCoverage"].get("name") == local_name
+                    for d in dataset_items), f"{file_path}: localized JSON-LD spatialCoverage.name missing: {local_name}")
+        expected_license = origin_root + f"docs/{loc}/attribution"
+        require(any(d.get("license") == expected_license for d in dataset_items),
+                f"{file_path}: JSON-LD license does not match {expected_license}")
+        require(expected_license in {urljoin(expected_url, link) for link in page.links},
+                f"{file_path}: localized attribution link missing: {expected_license}")
         for source in profile.get("sources", []):
             expected_name = norm_text(source_name_i18n[source["name"]][LANGS.index(loc)])
             require(expected_name in visible, f"{file_path}: localized source name missing: {expected_name[:80]}")
             if source.get("license"):
                 expected_license = norm_text(source_license_i18n[source["license"]][LANGS.index(loc)])
                 require(expected_license in visible, f"{file_path}: localized license missing: {expected_license[:80]}")
-        if loc not in ("zh", "ja"):
-            require(not re.search(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]", visible), f"{file_path}: untranslated Han characters on {loc} page")
         return page
 
     for loc in LANGS:
         rel_dir = "countries/index.html" if loc == "en" else f"countries/{loc}/index.html"
         directory_page = check_page(root / rel_dir, loc_dir(loc), origin, root, fallback=fallback)
         require(directory_page.html_lang == HTML_LANG[loc], f"{rel_dir}: html lang mismatch")
-        require(directory_page.hreflangs == {**{HTML_LANG[l]: loc_dir(l) for l in LANGS}, "x-default": loc_dir("en")}, f"{rel_dir}: directory hreflang mismatch")
-        directory_links = {urljoin(loc_dir(loc), link) for link in directory_page.links}
-        expected_for_locale = {loc_page(iso, loc) for iso in countries}
-        require(expected_for_locale <= directory_links, f"{rel_dir}: directory does not link to every country page")
+        check_hreflangs(directory_page, {**{HTML_LANG[l]: loc_dir(l) for l in LANGS}, "x-default": loc_dir("en")}, str(rel_dir))
+        check_language_nav(directory_page, loc_dir(loc), loc, {l: loc_dir(l) for l in LANGS}, str(rel_dir))
+        expected_names = {iso: country_name_i18n[iso][loc] for iso in by_iso}
+        check_directory_entries(directory_page, loc, loc_dir(loc), expected_names, str(rel_dir))
+        if loc not in ("zh", "ja"):
+            check_no_han(directory_page, str(rel_dir))
 
     for iso, item in by_iso.items():
         api_url = urljoin(directory_url, item["api_url"])
@@ -356,10 +565,9 @@ def verify(source, root, allow_source_fallback=False):
             require(not entry["url"] or urlsplit(entry["url"]).scheme in ("http", "https"), f"{iso}: invalid source URL")
         actual_terms = [(entry["name"], entry["license"]) for entry in sources]
         require(len(actual_terms) == len(set(actual_terms)) and set(actual_terms) == source_terms[iso], f"{iso}: profile sources differ from source-terms evidence")
-        visible_years = {year for level in coverage[iso]["levels"].values() for year in level["years"]}
         for loc in LANGS:
             page_path = root / "countries" / ("" if loc == "en" else loc) / iso.lower() / "index.html"
-            check_locale_page(page_path, loc, loc_page(iso, loc), iso, item, package, visible_years)
+            check_locale_page(page_path, loc, loc_page(iso, loc), iso, item, package, coverage[iso]["levels"])
     mode = " (smoke: source fallback enabled for other static links)" if allow_source_fallback else ""
     print(f"PASS: {len(by_iso)} country profiles and {len(LANGS)} locales ({len(by_iso)*len(LANGS)} pages), localized directories and sitemap match {version} release metadata{mode}")
 
@@ -368,7 +576,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", type=Path, required=True)
     parser.add_argument("--output-root", type=Path, required=True)
-    parser.add_argument("--allow-source-fallback", action="store_true", help="smoke only: resolve missing non-country static links against source root")
+    parser.add_argument("--allow-source-fallback", action="store_true", help="standalone build.py smoke only: resolve missing non-country static assets and links against source root")
     args = parser.parse_args(argv)
     try:
         verify(args.source_root, args.output_root, args.allow_source_fallback)

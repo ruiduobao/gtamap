@@ -88,6 +88,8 @@ $BaselineRoot = '<新的基线目录>'
 
 脚本输出固定行 `Pages stage ready: <OutputRoot>`，并运行 `verify_release.py`；失败退出码非 0。
 
+独立 `build.py` 冒烟输出（空目录，非完整站点树）用 `python -I -B scripts/countries/verify.py --source-root <repo> --output-root <tmp> --allow-source-fallback` 校验；严格校验（不带该参数）要求 output-root 是已铺好静态资源和 `docs/` 的完整 staging dist，由上面的 stage 脚本组装。
+
 ```powershell
 # 仅校验 release 目录（不联网、不需登录）
 & .\scripts\deploy\deploy_pages.ps1 `

@@ -36,6 +36,7 @@
       basis: 'Date basis',
       precision: 'Date precision',
       details: 'Details',
+      originalZh: 'Original text (Chinese)',
       shown: 'Showing up to ' + CAP + ' matching events.'
     };
     function tr(name) {
@@ -46,11 +47,29 @@
     function el(tag) {
       return document.createElement(tag);
     }
+    function uiLang() {
+      return (window.GTAMAP_I18N && typeof window.GTAMAP_I18N.getLang === 'function' && window.GTAMAP_I18N.getLang()) ||
+        String(document.documentElement.lang || 'en').split('-')[0].toLowerCase();
+    }
+    function hasHan(text) {
+      return /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/.test(String(text || ''));
+    }
+    function hasKana(text) {
+      return /[\u3040-\u30ff]/.test(String(text || ''));
+    }
+    function needsChineseTag(text) {
+      return uiLang() !== 'zh' && hasHan(text) && !hasKana(text);
+    }
+    function originalTag() {
+      var tag = el('span');
+      tag.className = 'event-original-tag';
+      tag.textContent = tr('originalZh') + ' ';
+      return tag;
+    }
     function eventSourceText(raw) {
       var value = String(raw || '');
       if (!value) return '';
-      var lang = (window.GTAMAP_I18N && typeof window.GTAMAP_I18N.getLang === 'function' && window.GTAMAP_I18N.getLang()) ||
-        String(document.documentElement.lang || 'en').split('-')[0].toLowerCase();
+      var lang = uiLang();
       var helper = window.GTAMAP_SOURCE_I18N;
       if (!helper) return value;
       if (helper.data && helper.data.source_names && Object.prototype.hasOwnProperty.call(helper.data.source_names, value)) return helper.name(value, lang);
@@ -141,7 +160,7 @@
         setState('failed');
       });
     }
-    function line(container, labelKey, text, allowLink) {
+    function line(container, labelKey, text, allowLink, originalZh) {
       if (!text) { return; }
       var p = el('p');
       p.style.overflowWrap = 'anywhere';
@@ -149,6 +168,8 @@
       var strong = el('strong');
       strong.textContent = tr(labelKey) + ': ';
       p.appendChild(strong);
+      var showZh = originalZh && needsChineseTag(text);
+      if (showZh) { p.appendChild(originalTag()); }
       var linked = false;
       if (allowLink && /^https?:\/\/\S+$/i.test(text)) {
         try {
@@ -163,7 +184,12 @@
           }
         } catch (e) { /* 保持纯文本 */ }
       }
-      if (!linked) { p.appendChild(document.createTextNode(text)); }
+      if (!linked) {
+        var span = el('span');
+        if (showZh) { span.lang = 'zh'; }
+        span.textContent = text;
+        p.appendChild(span);
+      }
       container.appendChild(p);
     }
     function renderRow(row) {
@@ -192,7 +218,7 @@
       head.style.overflowWrap = 'anywhere';
       article.appendChild(head);
       line(article, 'source', eventSourceText(value(row, 'source')), true);
-      line(article, 'legal', value(row, 'legal_reference'), true);
+      line(article, 'legal', value(row, 'legal_reference'), true, true);
       var extraBasis = value(row, 'date_basis');
       var extraPrecision = value(row, 'date_precision');
       var detail = value(row, 'detail');
@@ -207,7 +233,12 @@
           var p = el('p');
           p.style.overflowWrap = 'anywhere';
           p.style.margin = '0.3rem 0 0';
-          p.appendChild(document.createTextNode(detail));
+          var showZh = needsChineseTag(detail);
+          if (showZh) { p.appendChild(originalTag()); }
+          var detailSpan = el('span');
+          if (showZh) { detailSpan.lang = 'zh'; }
+          detailSpan.textContent = detail;
+          p.appendChild(detailSpan);
           box.appendChild(p);
         }
         article.appendChild(box);

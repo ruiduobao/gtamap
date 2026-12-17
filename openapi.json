@@ -4,7 +4,7 @@
   "info": {
     "title": "GTAmap Public Data & Community API",
     "version": "1.1",
-    "description": "Contract for the GTAmap public static v1.1 discovery files and the /api/community shared-boundary overlay API. All read endpoints (status, health, context, units, unit, history, recent) and static discovery files are anonymous; /api/community/me returns {username: string|null} and is not CORS-enabled.\n\nAccounts and writes: POST /api/community/register and /api/community/login require JSON username/password and a same-origin check (Origin or Referer matching this origin, and Sec-Fetch-Site same-origin/none when present); on success (HTTP 200) they return {username} and issue the rdb_community_session cookie (opaque token; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800; Secure on HTTPS). No pre-existing session is required. POST /api/community/logout accepts an optional session, clears the cookie, and returns {}. Only POST /api/community/changes requires an existing session cookie; anonymous writes return 401 auth_required. All POST routes enforce same-origin (else 403 cross_origin_forbidden), never return CORS headers, and reject cross-origin preflight. Changes require year, level, unit_id, expected_version, name, iso3, source_url, comment and optional geometry; unit_id=null with expected_version=0 creates a new unit and requires a complete GeoJSON Polygon/MultiPolygon, while an existing unit_id may omit geometry to retain current geometry. expected_version is an optimistic lock (mismatch 409 version_conflict); optional Idempotency-Key replays the same canonical body and returns 409 idempotency_key_conflict for a different body. Revisions are immutable and v0 is the published baseline.\n\nPublic reads: the seven GET routes status, health, context, units, unit, history and recent return Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: Link without credentials, including public JSON error responses; OPTIONS GET preflight returns 204. /me and all POST routes never receive CORS headers. Unknown scope availability is discovered from status.matrix rather than assumed. Community API responses use Cache-Control: no-store, X-Content-Type-Options: nosniff, Referrer-Policy: no-referrer and Link discovery headers; community errors are {error, message}. Static resource responses, including 404s, depend on the host. Limits: JSON body 2 MiB; geometry up to 1,500,000 canonical UTF-8 bytes, 5,000 polygons, 20,000 rings and 300,000 positions. Server URL is relative (/) so the same contract applies to production https://gtamapdata.org and preview/local origins; do not treat preview as production."
+    "description": "Contract for the GTAmap public static v1.1 discovery files and the /api/community shared-boundary overlay API. All read endpoints (status, health, context, units, unit, history, recent) and static discovery files are anonymous; /api/community/me returns {username: string|null} and is not CORS-enabled.\n\nAccounts and writes: POST /api/community/register and /api/community/login require JSON username/password and a same-origin check (Origin or Referer matching this origin, and Sec-Fetch-Site same-origin/none when present); on success (HTTP 200) they return {username} and issue the rdb_community_session cookie (opaque token; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800; Secure on HTTPS). No pre-existing session is required. POST /api/community/logout accepts an optional session, clears the cookie, and returns {}. Only POST /api/community/changes requires an existing session cookie; anonymous writes return 401 auth_required. All POST routes enforce same-origin (else 403 cross_origin_forbidden), never return CORS headers, and reject cross-origin preflight. Changes require year, level, unit_id, expected_version, name, iso3, source_url, comment and optional geometry; unit_id=null with expected_version=0 creates a new unit and requires a complete GeoJSON Polygon/MultiPolygon, while an existing unit_id may omit geometry to retain current geometry. expected_version is an optimistic lock (mismatch 409 version_conflict); optional Idempotency-Key replays the same canonical body and returns 409 idempotency_key_conflict for a different body. Revisions are immutable and v0 is the published baseline.\n\nPublic reads: the seven GET routes status, health, context, units, unit, history and recent return Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: Link without credentials, including public JSON error responses; OPTIONS GET preflight returns 204. /me and all POST routes never receive CORS headers. Unknown scope availability is discovered from status.matrix rather than assumed. Community API responses use Cache-Control: no-store, X-Content-Type-Options: nosniff, Referrer-Policy: no-referrer and Link discovery headers; community errors are {error, message}. Static resource responses, including 404s, depend on the host. Limits: JSON body 2 MiB; geometry up to 1,500,000 canonical UTF-8 bytes, 5,000 polygons, 20,000 rings and 300,000 positions. Server URL is relative (/) so the same contract applies to production https://gtamapdata.org and preview/local origins; do not treat preview as production.\n\nCountry localization: /api/v1/countries.json and /api/v1/countries/{iso3}.json are the English API contract. Localized country directory and detail pages at /countries/{lang}/ and /countries/{lang}/{iso3}/ for zh, ja, fr, ko, pt, de, hi and es are static HTML routes only, with English /countries/{iso3}/ as x-default. API JSON retains the original English page_url and raw sources[].name / sources[].license values from v1.1-source-terms.csv; display translations are never written into API responses."
   },
   "servers": [
     {
@@ -141,12 +141,30 @@
         }
       }
     },
+    "/open-data/v1.1-release-members.csv": {
+      "get": {
+        "tags": ["Public data discovery"],
+        "operationId": "getV11ReleaseMembersCsv",
+        "summary": "GTAmap v1.1 complete release-member manifest CSV",
+        "description": "Static read-only CSV at /open-data/v1.1-release-members.csv (712 release members at v1.1). The first line is a # metadata comment; the CSV header is on line 2. Columns include path, bytes, sha256, n_rows, iso3, level, and years_covered. Public asset; no authentication; no write API.",
+        "responses": {"200": {"description": "CSV table.", "content": {"text/csv": {"schema": {"type": "string"}}}}}
+      }
+    },
+    "/open-data/v1.1-country-packages.csv": {
+      "get": {
+        "tags": ["Public data discovery"],
+        "operationId": "getV11CountryPackagesCsv",
+        "summary": "GTAmap v1.1 country package inventory CSV",
+        "description": "Static read-only CSV at /open-data/v1.1-country-packages.csv (244 rows at v1.1). Columns: iso3, entity_type, zip_bytes, zip_sha256, download_url. Use this for whole-ZIP validation, not member-level hashes. Public asset; no authentication; no write API.",
+        "responses": {"200": {"description": "CSV table.", "content": {"text/csv": {"schema": {"type": "string"}}}}}
+      }
+    },
     "/api/v1/countries.json": {
       "get": {
         "tags": ["Public data discovery"],
         "operationId": "getCountriesDirectory",
         "summary": "Country and region directory",
-        "description": "Generated static country and region directory. These files are available only in deployments that include the generated country API. ISO3 values in the response are uppercase; page_url and api_url are site-root-relative paths.",
+        "description": "Generated static country and region directory. These files are available only in deployments that include the generated country API. ISO3 values in the response are uppercase; page_url and api_url are site-root-relative paths. Localized country/directory HTML routes are outside this API; JSON values, including page_url and raw sources, remain unlocalized.",
         "responses": {
           "200": {
             "description": "Country and region directory.",
@@ -161,7 +179,7 @@
         "tags": ["Public data discovery"],
         "operationId": "getCountryDetail",
         "summary": "Country or region detail",
-        "description": "Generated static detail document, available only when the country API has been generated and deployed. The path uses exactly three lowercase ASCII letters; the returned iso3 is uppercase. page_url and api_url are site-root-relative; the package download URL is absolute. Level years are discrete observed snapshot years, not legal effective dates or evidence of continuous annual coverage.",
+        "description": "Generated static detail document, available only when the country API has been generated and deployed. The path uses exactly three lowercase ASCII letters; the returned iso3 is uppercase. page_url and api_url are site-root-relative; the package download URL is absolute. Level years are discrete observed snapshot years, not legal effective dates or evidence of continuous annual coverage. Localized HTML pages under /countries/{lang}/{iso3}/ do not alter this JSON contract: page_url stays English and sources[].name/license stay raw.",
         "parameters": [{"name": "iso3", "in": "path", "required": true, "description": "Three lowercase ASCII letters, for example usa.", "schema": {"type": "string", "pattern": "^[a-z]{3}$", "minLength": 3, "maxLength": 3}}],
         "responses": {
           "200": {
@@ -1316,7 +1334,7 @@
           "name": {"type": "string"},
           "name_zh": {"type": ["string", "null"], "description": "Chinese name from the manifest or name snapshot; null when neither supplies one."},
           "entity_type": {"type": "string", "enum": ["country", "region"]},
-          "page_url": {"type": "string", "pattern": "^/countries/[a-z]{3}/$", "description": "Site-root-relative page path using the lowercase iso3."},
+          "page_url": {"type": "string", "pattern": "^/countries/[a-z]{3}/$", "description": "Site-root-relative English page path using the lowercase iso3; localized HTML pages at /countries/{lang}/{iso3}/ do not change this API value."},
           "api_url": {"type": "string", "pattern": "^/api/v1/countries/[a-z]{3}\\.json$", "description": "Site-root-relative detail API path using the lowercase iso3."}
         }
       },
@@ -1370,7 +1388,7 @@
       },
       "CountrySource": {
         "type": "object",
-        "description": "Unique source name and licence-text pairs derived from v1.1-source-terms.csv, sorted by those values. These source-level strings do not establish a licence for the whole country package; consult feature-level provenance and provider terms.",
+        "description": "Unique source name and licence-text pairs derived from v1.1-source-terms.csv, sorted by those values. These source-level strings do not establish a licence for the whole country package; consult feature-level provenance and provider terms. Values are returned raw from the CSV; localized HTML display translations are not written into the API.",
         "required": ["name", "url", "license"],
         "properties": {
           "name": {"type": "string", "minLength": 1, "description": "Nonempty trimmed src_name; rows with a blank src_name are omitted."},

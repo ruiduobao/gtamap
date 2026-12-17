@@ -6,6 +6,8 @@ import re
 from urllib.parse import urlsplit
 
 from country_i18n import HTML_LANG, LANGS, LANG_NAMES, SITE, UI, directory_url, page_url
+from country_names import display_lang as localized_lang
+from country_names import display_name as localized_name
 from source_terms_i18n import localize_license, localize_name
 
 
@@ -78,11 +80,9 @@ def render_country(profile: dict, locale: str = "en") -> str:
         raise ValueError("page_url must be the canonical lowercase ISO3 country path")
     canonical = SITE + page_url(iso, locale)
     name = _text(profile.get("name")).strip() or iso
-    name_zh = _text(profile.get("name_zh")).strip()
-    if locale == "zh" and name_zh:
-        display_name, display_lang = _escape(name_zh), HTML_LANG["zh"]
-    else:
-        display_name, display_lang = _escape(name), "en"
+    local_name = localized_name(profile, locale)
+    display_name_html = _escape(local_name)
+    display_lang_tag = localized_lang(profile, locale)
     entity = "territory" if iso == "TWN" else (_text(profile.get("entity_type")).strip() or "country or territory")
     entity_label = UI[locale]["territory"] if entity == "region" else UI[locale].get(entity, entity)
     version = _text(profile.get("release_version")).strip()
@@ -109,9 +109,16 @@ def render_country(profile: dict, locale: str = "en") -> str:
         description_parts.append("ADM{}: {}".format(level, detail))
         level_rows.append('<tr><th scope="row">ADM{}</th><td>{}</td></tr>'.format(level, _escape(detail)))
 
-    local_name = name_zh if locale == "zh" and name_zh else name
-    description = "{} ({}) — GTAmap {}. {}. {}".format(
-        local_name, iso, version or "v1.1", UI[locale]["coverage_note"], "; ".join(description_parts))
+    coverage_note = UI[locale]["coverage_note"].rstrip()
+    note_end = "" if coverage_note.endswith((".", "。", "।")) else "."
+    if locale in ("zh", "ja"):
+        description = "{}（{}）— GTAmap {}。{}{}{}".format(
+            local_name, iso, version or "v1.1", coverage_note, note_end,
+            "；".join(description_parts))
+    else:
+        description = "{} ({}) — GTAmap {}. {}{} {}".format(
+            local_name, iso, version or "v1.1", coverage_note, note_end,
+            "; ".join(description_parts))
     if len(description) > 5000:
         description = description[:4999].rstrip() + "…"
     meta_description = _fmt(locale, "meta_desc", name=local_name, iso=iso, version=version or "v1.1")
@@ -124,13 +131,14 @@ def render_country(profile: dict, locale: str = "en") -> str:
     alternate = ('<link rel="alternate" type="application/json" href="{}">'.format(_escape(api_url))
                  if api_url else "")
 
+    attribution_path = "/docs/{}/attribution".format(locale)
     dataset = {
         "@context": "https://schema.org", "@type": "Dataset",
         "@id": canonical + "#dataset", "url": canonical, "name": title, "description": description,
         "inLanguage": HTML_LANG[locale],
         "creator": {"@type": "Organization", "name": "GTAmap Project", "url": SITE + "/"},
-        "isPartOf": {"@id": SITE + "/#dataset"}, "spatialCoverage": {"@type": "Place", "name": name},
-        "license": SITE + "/docs/en/attribution",
+        "isPartOf": {"@id": SITE + "/#dataset"}, "spatialCoverage": {"@type": "Place", "name": local_name},
+        "license": SITE + attribution_path,
     }
     if version:
         dataset["version"] = version
@@ -177,12 +185,14 @@ def render_country(profile: dict, locale: str = "en") -> str:
     sources_html = "<ul>" + "".join(source_items) + "</ul>" if source_items else "<p>{}</p>".format(_escape(UI[locale]["no_sources"]))
     api_link = '<a href="{}">{}</a> · '.format(_escape(api_url), _escape(UI[locale]["api"])) if api_url else ""
     boundary_suffix = {"zh": "行政区划边界", "ja": "の行政境界", "fr": "— limites administratifs", "ko": "행정 경계", "pt": "— limites administrativos", "de": "— Verwaltungsgrenzen", "hi": "प्रशासनिक सीमाएँ", "es": "— límites administrativos", "en": "administrative boundaries"}[locale]
+    sentence_end = {"zh": "。", "ja": "。", "hi": "।"}.get(locale, ".")
+    terms_space = "" if locale in ("zh", "ja") else " "
 
     return '''<!doctype html>
 <html lang="{html_lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{meta_description}">
 <link rel="canonical" href="{canonical}">{alternates}{alternate}
-<link rel="stylesheet" href="/assets/css/style.css"><link rel="stylesheet" href="/assets/css/country-pages.css?v=20261217-i18n1">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261217-r2"><link rel="stylesheet" href="/assets/css/country-pages.css?v=20261217-r2">
 <script type="application/ld+json">{json_ld}</script></head>
 <body><main class="country-page container" lang="{html_lang}">
 <nav aria-label="{breadcrumb}"><a href="/">GTAmap</a> / <a href="{dir_url}">{countries_label}</a> / {_iso}</nav>
@@ -190,17 +200,18 @@ def render_country(profile: dict, locale: str = "en") -> str:
 <header><h1><span lang="{display_lang}">{display_name}</span> {boundary_suffix}</h1><p>{entity_label} · {_iso} · GTAmap {version}</p></header>
 <section class="country-actions" aria-label="{download}">{action}{package_html}<p>{api_link}<a href="{dir_url}">{browse}</a></p></section>
 <section class="country-cover"><h2>{coverage}</h2><p>{coverage_note}</p><table><thead><tr><th scope="col">{level}</th><th scope="col">{coverage_years}</th></tr></thead><tbody>{level_rows}</tbody></table></section>
-<section class="country-sources compact"><h2>{sources}</h2>{sources_html}<p>v1.1 <a href="/open-data/v1.1-source-terms.csv">{source_terms}</a> · <a href="/docs/en/attribution">{attribution}</a>. {terms_note}</p></section>
+<section class="country-sources compact"><h2>{sources}</h2>{sources_html}<p>v1.1 <a href="/open-data/v1.1-source-terms.csv">{source_terms}</a> · <a href="{attribution_path}">{attribution}</a>{sentence_end}{terms_space}{terms_note}</p></section>
 </main></body></html>'''.format(
         html_lang=HTML_LANG[locale], title=_escape(title), meta_description=_escape(meta_description),
         canonical=_escape(canonical), alternates=_alternates(iso), alternate=alternate,
         json_ld=json_ld, breadcrumb=_escape(UI[locale]["breadcrumb"]), dir_url=directory_url(locale),
         countries_label=_escape(UI[locale]["browse"]), _iso=_escape(iso), language_nav=_language_nav(iso, locale),
-        display_lang=display_lang, display_name=display_name, boundary_suffix=_escape(boundary_suffix),
+        display_lang=_escape(display_lang_tag), display_name=display_name_html, boundary_suffix=_escape(boundary_suffix),
         entity_label=_escape(entity_label), version=_escape(version), download=_escape(UI[locale]["download"]),
         action=action, package_html=package_html, api_link=api_link, browse=_escape(UI[locale]["browse"]),
         coverage=_escape(UI[locale]["coverage"]), coverage_note=_escape(UI[locale]["coverage_note"]),
         level=_escape(UI[locale]["level"]), coverage_years=_escape(UI[locale]["coverage_years"]),
         level_rows="".join(level_rows), sources=_escape(UI[locale]["sources"]), sources_html=sources_html,
         source_terms=_escape(UI[locale]["source_terms"]), attribution=_escape(UI[locale]["attribution"]),
-        terms_note=_escape(UI[locale]["terms_note"]))
+        attribution_path=_escape(attribution_path), sentence_end=_escape(sentence_end),
+        terms_space=terms_space, terms_note=_escape(UI[locale]["terms_note"]))
