@@ -62,6 +62,14 @@
     'community.panel.selectHint': 'Click a unit on the map or search to inspect and edit it.',
     'community.panel.new': 'New polygon',
     'community.panel.cancel': 'Cancel',
+    'community.simple.edit': 'Edit',
+    'community.simple.source': 'Source',
+    'community.simple.noSource': 'No source available',
+    'community.simple.geometry': 'Boundary tools',
+    'community.simple.viewSource': 'View source',
+    'community.simple.history': 'History',
+    'community.simple.details': 'Details',
+    'community.simple.exitEdit': 'Exit editing',
     'community.auth.signIn': 'Sign in',
     'community.auth.signOut': 'Sign out',
     'community.auth.register': 'Create account',
@@ -369,7 +377,7 @@
     search: { q: '', items: [], loading: false, error: null, active: -1, timer: null, reqId: 0, open: false },
     recent: { loading: false, items: [], error: null, key: '' },
     history: { loading: false, items: [], error: null, unitId: '' },
-    ui: { recentOpen: true, historyOpen: true, importOpen: false },
+    ui: { recentOpen: true, historyOpen: true, importOpen: false, geometryOpen: false },
     auth: { mode: 'login', notice: '', error: '', busy: false },
     conflict: null,
     reviewOpen: false,
@@ -1904,6 +1912,7 @@
     state.importText = '';
     state.importStatus = null;
     state.vertexInfo = null;
+    state.ui.geometryOpen = false;
     state.history = { loading: false, items: [], error: null, unitId: '' };
     state.resetPanelScroll = true;
   }
@@ -1932,6 +1941,7 @@
       restricted: restricted, geometry_quality: props.geometry_quality || 'preview',
       baseQuality: props.geometry_quality || 'preview',
       feature: item.feature, props: props,
+      committedSource: props.source_url || props.boundary_source_url || props.src_url || '', editing: false,
       baseName: item.name || '', baseIso3: iso3,
       baseGeometry: geom || null, baseD: built ? built.d : '', baseBBox: built ? built.bbox : item.bbox || null,
       attrName: item.name || '', attrIso3: iso3, sourceUrl: '', comment: '',
@@ -2015,6 +2025,8 @@
       editableReason: editableReason, restricted: restricted,
       geometry_quality: gq, baseQuality: gq,
       feature: feature, props: props,
+      committedSource: j.source_url || props.source_url || props.boundary_source_url || props.src_url || '',
+      committedSourceName: j.source_name || j.src_name || '', editing: false,
       baseName: props.name || '', baseIso3: iso3,
       baseGeometry: feature.geometry || null,
       baseD: built ? built.d : '', baseBBox: built ? built.bbox : null,
@@ -2037,6 +2049,7 @@
     state.importText = '';
     state.importStatus = null;
     state.vertexInfo = null;
+    state.ui.geometryOpen = false;
     state.history = { loading: true, items: [], error: null, unitId: unitId };
     ensurePanelOpen();
     state.resetPanelScroll = true;
@@ -2356,10 +2369,6 @@
       notes += '<div class="cm-note">' + esc(bannerTextForBackend()) + '</div>';
     } else if (!state.available) {
       notes += '<div class="cm-note cm-note-warn">' + esc(T('community.banner.unavailable')) + '</div>';
-    } else if (structural && !state.username) {
-      notes += '<div class="cm-note cm-note-info"><span>' + esc(T('community.auth.loginRequired')) + '</span>' +
-        '<div class="cm-note-row"><button type="button" class="btn btn-sm btn-primary" data-act="open-auth">' +
-        esc(T('community.auth.signIn')) + '</button></div></div>';
     }
     if (state.level !== 'adm0' && state.locatorMode && state.context.data && state.context.data.source === 'api') {
       notes += '<div class="cm-note">' + esc(T('community.map.selectedNote', { version: s.version })) + '</div>';
@@ -2370,6 +2379,28 @@
     }
     if (s.remoteGeomWarn && !state.conflict) {
       notes += '<div class="cm-note cm-note-warn">' + esc(T('community.conflict.remoteGeom')) + '</div>';
+    }
+
+    var source = String(s.committedSource || '').trim();
+    var sourceName = s.committedSourceName || (s.props && (s.props.src_name || s.props.source_name || s.props.source)) || '';
+    if (typeof sourceName !== 'string' || isHttpUrl(sourceName)) sourceName = '';
+    sourceName = sourceName.trim();
+    var sourceHtml = (sourceName ? esc(sourceName) : '') + (isHttpUrl(source)
+      ? (sourceName ? ' · ' : '') + '<a href="' + escAttr(source) + '" target="_blank" rel="noopener noreferrer">' + esc(T('community.simple.viewSource')) + '</a>'
+      : (!sourceName ? esc(T('community.simple.noSource')) : ''));
+    var summary = '<div class="cm-simple-summary"><p>' + esc(T('community.attr.iso3')) + ': ' + esc(s.baseIso3 || '—') + '</p>' +
+      '<p>' + esc(T('community.simple.source')) + ': ' + sourceHtml + '</p>' +
+      '<details><summary>' + esc(T('community.simple.details')) + '</summary><code class="cm-unit-id">unit_id: ' + esc(s.unit_id || '—') + '</code></details></div>';
+    var head = '<div class="cm-unit-head"><h2 class="cm-unit-name">' + esc(s.name || '—') + '</h2>' +
+      '<div class="cm-badges">' + badges.join('') + '</div></div>';
+    var historyAction = '<a class="btn btn-sm" href="#history">' + esc(T('community.simple.history')) + '</a>';
+    if (!s.editing || !canEdit) {
+      var entry = '<div class="cm-entry-actions">' + (structural ? '<button type="button" class="btn btn-primary" data-act="start-edit">' +
+        esc(T('community.simple.edit')) + '</button>' : '') + historyAction + '</div>';
+      var pending = state.actionError ? '<p class="cm-form-error" role="alert">' + esc(state.actionError) + '</p>' : '';
+      if (state.conflict) pending += conflictHtml();
+      return head + notes + summary + entry + pending +
+        '<div id="cm-history-section">' + historySectionHtml() + '</div>' + recentSectionHtml();
     }
 
     var attrsHtml = '<div class="cm-section">' +
@@ -2416,7 +2447,9 @@
       if (actionBtns.length) geomHtml += '<div class="cm-geo-actions">' + actionBtns.join('') + '</div>';
       if (state.mode !== 'draw') geomHtml += importDetailsHtml();
     }
-    var geomSection = '<div class="cm-section"><p class="cm-section-title">' + esc(T('community.geom.title')) + '</p>' + geomHtml + '</div>';
+    var geomSection = '<details class="cm-details cm-geometry-options" id="cm-geometry-options"' +
+      (state.ui.geometryOpen || state.mode === 'draw' || state.mode === 'vertex' ? ' open' : '') +
+      '><summary>' + esc(T('community.simple.geometry')) + '</summary><div class="cm-details-body">' + geomHtml + '</div></details>';
 
     var evidenceHtml = '';
     if (structural) {
@@ -2444,10 +2477,9 @@
       }
     }
 
-    return '<div class="cm-unit-head"><h2 class="cm-unit-name">' + esc(s.name || s.unit_id || '—') + '</h2>' +
-      '<div class="cm-badges">' + badges.join('') + '</div>' +
-      '<code class="cm-unit-id">unit_id: ' + esc(s.unit_id || '—') + '</code></div>' +
-      notes + attrsHtml + geomSection + evidenceHtml + footer +
+    var editActions = '<div class="cm-entry-actions"><button type="button" class="btn btn-sm" data-act="exit-edit"' +
+      (state.saving ? ' disabled' : '') + '>' + esc(T('community.simple.exitEdit')) + '</button>' + historyAction + '</div>';
+    return head + notes + summary + editActions + attrsHtml + evidenceHtml + geomSection + footer +
       '<div id="cm-history-section">' + historySectionHtml() + '</div>' + recentSectionHtml();
   }
   function renderCreatePanel() {
@@ -2492,7 +2524,9 @@
     } else if (state.mode === 'draw') {
       geomHtml += '<div class="cm-note cm-note-info">' + esc(T('community.draw.hint')) + '</div>';
     }
-    var geomSection = '<div class="cm-section"><p class="cm-section-title">' + esc(T('community.geom.title')) + '</p>' + geomHtml + '</div>';
+    var geomSection = '<details class="cm-details cm-geometry-options" id="cm-geometry-options"' +
+      (state.ui.geometryOpen || state.mode === 'draw' || state.mode === 'vertex' ? ' open' : '') +
+      '><summary>' + esc(T('community.simple.geometry')) + '</summary><div class="cm-details-body">' + geomHtml + '</div></details>';
     var evidenceHtml = '';
     if (structural) {
       evidenceHtml = '<div class="cm-section"><p class="cm-section-title">' + esc(T('community.evidence.title')) + '</p>' +
@@ -2761,6 +2795,7 @@
     state.importText = '';
     state.importStatus = null;
     state.vertexInfo = null;
+    state.ui.geometryOpen = false;
     state.history = { loading: false, items: [], error: null, unitId: '' };
     state.recent = { loading: false, items: [], error: null, key: '' };
     state.resetPanelScroll = true;
@@ -3629,6 +3664,7 @@
       s.draftBBox = null;
       s.geometryChange = 'none';
       s.vertexDirty = false;
+      s.committedSource = payload.source_url;
       s.sourceUrl = '';
       s.comment = '';
       s.attrName = payload.name;
@@ -3787,6 +3823,8 @@
       s.baseQuality = gq;
       s.feature = feature;
       s.props = props;
+      s.committedSource = j.source_url || props.source_url || props.boundary_source_url || props.src_url || '';
+      s.committedSourceName = j.source_name || j.src_name || '';
       s.baseName = props.name || '';
       s.baseIso3 = props.iso3 || '';
       s.baseGeometry = feature.geometry || null;
@@ -3980,6 +4018,7 @@
         renderAuth();
         toast(T('community.auth.signedInAs', { username: state.username }));
         renderPanel();
+        if (state.selected && state.selected.editing && canEditSelected()) focusEditor();
         if (state.pendingCreate) {
           state.pendingCreate = false;
           startNewPolygon();
@@ -4047,10 +4086,39 @@
       try { node.focus(); var v = node.value; if (node.setSelectionRange) node.setSelectionRange(v.length, v.length); } catch (e) { /* ignore */ }
     }
   }
+  function focusEditor() {
+    if (!el.panelBody) return;
+    var target = el.panelBody.querySelector('#cm-attr-name:not([disabled])') ||
+      el.panelBody.querySelector('button:not([disabled]), input:not([disabled]), textarea:not([disabled]), a[href]');
+    if (target) { try { target.focus(); } catch (e) { /* ignore */ } }
+  }
+  function exitEditing() {
+    var s = state.selected;
+    if (!s || !s.editing || state.saving) return;
+    if (state.conflict || hasUnsaved() || state.importText) {
+      toast(T('community.toast.unsaved'));
+      return;
+    }
+    if (state.mode === 'vertex') stopVertexEdit();
+    s.editing = false;
+    state.reviewOpen = false;
+    state.pendingSummary = null;
+    renderPanel();
+    var button = el.panelBody && el.panelBody.querySelector('[data-act="start-edit"]');
+    if (button) { try { button.focus(); } catch (e) { /* ignore */ } }
+  }
   function handleAction(act, btn, e) {
     if (!act) return;
     switch (act) {
       case 'new-polygon': startNewPolygon(); break;
+      case 'start-edit':
+        if (selectedBaseEditable(state.selected)) {
+          state.selected.editing = true;
+          if (!state.username) openAuth('login', T('community.auth.loginRequired'));
+          else { renderPanel(); focusEditor(); }
+        }
+        break;
+      case 'exit-edit': exitEditing(); break;
       case 'open-auth': openAuth('login', ''); break;
       case 'sign-out': doLogout(); break;
       case 'auth-close': closeAuthDialog(); break;
@@ -4319,7 +4387,8 @@
       el.panelBody.addEventListener('toggle', function (e) {
         var t = e.target;
         if (!t || !t.id) return;
-        if (t.id === 'cm-import-details') state.ui.importOpen = t.open;
+        if (t.id === 'cm-geometry-options') state.ui.geometryOpen = t.open;
+        else if (t.id === 'cm-import-details') state.ui.importOpen = t.open;
         else if (t.id === 'cm-history-details') state.ui.historyOpen = t.open;
         else if (t.id === 'cm-recent-details') state.ui.recentOpen = t.open;
       }, true);
