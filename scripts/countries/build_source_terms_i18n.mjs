@@ -113,7 +113,22 @@ const PHRASES = {
   '地方议会层': ['local council level', '地方議会レベル', 'niveau des conseils locaux', '지방의회 단위', 'nível do conselho local', 'Ebene der Kommunalräte', 'स्थानीय परिषद स्तर', 'nivel de consejo local'],
   '历史行政区划': ['historical administrative divisions', '歴史的行政区画', 'divisions administratives historiques', '역사적 행정구역', 'divisões administrativas históricas', 'historische Verwaltungsgliederungen', 'ऐतिहासिक प्रशासनिक प्रभाग', 'divisiones administrativas históricas'],
   '国土数値情報': ['National Land Numerical Information', '国土数値情報', 'Informations numériques nationales sur les terres', '국토수치정보', 'Informações Numéricas Nacionais do Território', 'Nationale numerische Landinformationen', 'राष्ट्रीय भूमि संख्यात्मक सूचना', 'Información Numérica Nacional del Territorio'],
-  '行政区域データ': ['administrative-area data', '行政区域データ', 'données de zone administrative', '행정구역 데이터', 'dados de área administrativa', 'Verwaltungsgebietsdaten', 'प्रशासनिक क्षेत्र डेटा', 'datos de área administrativa']
+  '行政区域データ': ['administrative-area data', '行政区域データ', 'données de zone administrative', '행정구역 데이터', 'dados de área administrativa', 'Verwaltungsgebietsdaten', 'प्रशासनिक क्षेत्र डेटा', 'datos de área administrativa'],
+  '官方/COD-AB 快照': ['official COD-AB snapshot', '公式COD-ABスナップショット', 'instantané officiel COD-AB', '공식 COD-AB 스냅샷', 'instantâneo oficial COD-AB', 'offizieller COD-AB-Schnappschuss', 'आधिकारिक COD-AB स्नैपशॉट', 'instantánea oficial COD-AB'],
+  '官方/COD-AB 序列': ['official COD-AB series', '公式COD-AB系列', 'série officielle COD-AB', '공식 COD-AB 시리즈', 'série oficial COD-AB', 'offizielle COD-AB-Reihe', 'आधिकारिक COD-AB श्रृंखला', 'serie oficial COD-AB'],
+  '年版边界': ['edition boundaries', '年版境界', 'limites de l’édition', '연도판 경계', 'limites da edição', 'Grenzen der Ausgabe', 'संस्करण सीमाएँ', 'límites de la edición'],
+  '版对比': ['edition comparison', '年版比較', 'comparaison d’éditions', '판 비교', 'comparação de edições', 'Ausgabenvergleich', 'संस्करण तुलना', 'comparación de ediciones'],
+  '行政改革市镇对应表': ['administrative-reform municipality crosswalk', '行政改革による市町村対応表', 'table de correspondance des municipalités issues de la réforme administrative', '행정개혁 지방자치단체 대응표', 'tabela de correspondência de municípios da reforma administrativa', 'Zuordnungstabelle der Gemeinden nach der Verwaltungsreform', 'प्रशासनिक सुधार नगरपालिका क्रॉसवॉक', 'tabla de correspondencia municipal de la reforma administrativa'],
+  '民政部区划变更文件': ['Ministry of Civil Affairs boundary-change documents', '民政部の行政区画変更文書', 'documents de modification des limites du ministère des Affaires civiles', '민정부 구역 변경 문서', 'documentos de alteração de limites do Ministério de Assuntos Civis', 'Grenzänderungsdokumente des Ministeriums für zivile Angelegenheiten', 'नागरिक मामलों के मंत्रालय के सीमा-परिवर्तन दस्तावेज़', 'documentos de cambio de límites del Ministerio de Asuntos Civiles'],
+  '快照对比': ['snapshot comparison', 'スナップショット比較', 'comparaison d’instantanés', '스냅샷 비교', 'comparação de instantâneos', 'Schnappschussvergleich', 'स्नैपशॉट तुलना', 'comparación de instantáneas'],
+  '年份快照': ['year snapshot', '年スナップショット', 'instantané annuel', '연도 스냅샷', 'instantâneo anual', 'Jahresschnappschuss', 'वर्ष स्नैपशॉट', 'instantánea anual'],
+  '快照': ['snapshot', 'スナップショット', 'instantané', '스냅샷', 'instantâneo', 'Schnappschuss', 'स्नैपशॉट', 'instantánea'],
+  '序列': ['series', '系列', 'série', '시리즈', 'série', 'Reihe', 'श्रृंखला', 'serie'],
+  '历史版': ['historical edition', '過去版', 'édition historique', '이전 판', 'edição histórica', 'historische Ausgabe', 'ऐतिहासिक संस्करण', 'edición histórica'],
+  '官方': ['official', '公式', 'officiel', '공식', 'oficial', 'offiziell', 'आधिकारिक', 'oficial'],
+  '年度版': ['annual edition', '年度版', 'édition annuelle', '연도판', 'edição anual', 'Jahresausgabe', 'वार्षिक संस्करण', 'edición anual'],
+  '年版界限': ['edition boundary', '年版境界', 'limite de l’édition', '연도판 경계', 'limite da edição', 'Grenze der Ausgabe', 'संस्करण सीमा', 'límite de la edición'],
+  '官方分类变更记录': ['official classification-change records', '公式分類変更記録', 'registres officiels des changements de classification', '공식 분류 변경 기록', 'registos oficiais de alteração de classificação', 'amtliche Klassifikationsänderungen', 'आधिकारिक वर्गीकरण-परिवर्तन रिकॉर्ड', 'registros oficiales de cambio de clasificación']
 };
 const PKEYS = Object.keys(PHRASES).sort((a, b) => b.length - a.length);
 
@@ -209,14 +224,15 @@ for (const raw of rawLicenses) {
   }
   sourceLicenses[raw] = values;
 }
-const data = { schema_version: 1, languages: LANGS, source_names: sourceNames, source_licenses: sourceLicenses };
+const data = { schema_version: 1, languages: LANGS, source_names: sourceNames, source_licenses: sourceLicenses, phrases: PHRASES };
 const out = resolve(root, 'assets/data/source-terms-i18n.json');
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, JSON.stringify(data), 'utf8');
 const js = `/* Generated from scripts/countries/build_source_terms_i18n.mjs; raw release metadata stays untouched. */
 (function(root){'use strict';var data=${JSON.stringify(data)};
 function idx(lang){lang=String(lang||'en').toLowerCase().split('-')[0];var i=data.languages.indexOf(lang);return i<0?0:i;}
-root.GTAMAP_SOURCE_I18N={data:data,name:function(v,lang){var i=idx(lang);return (data.source_names[v]||[])[i]||String(v||'');},license:function(v,lang){var i=idx(lang);return (data.source_licenses[v]||[])[i]||String(v||'');}};
+function text(v,lang){var s=String(v||''),i=idx(lang);if(i===1)return s;var pi=i===0?0:i-1,ks=Object.keys(data.phrases).sort(function(a,b){return b.length-a.length;});for(var j=0;j<ks.length;j++)s=s.split(ks[j]).join(data.phrases[ks[j]][pi]);return s;}
+root.GTAMAP_SOURCE_I18N={data:data,name:function(v,lang){var i=idx(lang);return (data.source_names[v]||[])[i]||String(v||'');},license:function(v,lang){var i=idx(lang);return (data.source_licenses[v]||[])[i]||String(v||'');},text:text};
 if(typeof module==='object'&&module.exports)module.exports=root.GTAMAP_SOURCE_I18N;})(typeof window!=='undefined'?window:globalThis);
 `;
 writeFileSync(resolve(root, 'assets/js/source-terms-i18n.js'), js, 'utf8');

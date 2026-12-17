@@ -46,6 +46,17 @@
     function el(tag) {
       return document.createElement(tag);
     }
+    function eventSourceText(raw) {
+      var value = String(raw || '');
+      if (!value) return '';
+      var lang = (window.GTAMAP_I18N && typeof window.GTAMAP_I18N.getLang === 'function' && window.GTAMAP_I18N.getLang()) ||
+        String(document.documentElement.lang || 'en').split('-')[0].toLowerCase();
+      var helper = window.GTAMAP_SOURCE_I18N;
+      if (!helper) return value;
+      if (helper.data && helper.data.source_names && Object.prototype.hasOwnProperty.call(helper.data.source_names, value)) return helper.name(value, lang);
+      if (typeof helper.text === 'function') return helper.text(value, lang);
+      return value;
+    }
     function value(row, key) {
       var v = row[key];
       return v === undefined || v === null ? '' : String(v).trim();
@@ -180,7 +191,7 @@
       }
       head.style.overflowWrap = 'anywhere';
       article.appendChild(head);
-      line(article, 'source', value(row, 'source'), true);
+      line(article, 'source', eventSourceText(value(row, 'source')), true);
       line(article, 'legal', value(row, 'legal_reference'), true);
       var extraBasis = value(row, 'date_basis');
       var extraPrecision = value(row, 'date_precision');
