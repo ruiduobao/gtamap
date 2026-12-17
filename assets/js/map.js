@@ -1702,6 +1702,20 @@
     if (props.iso3) row('ISO3', '<span class="tag">' + escapeHtml(props.iso3) + '</span>');
     row(tr('map.row.level', 'Level'), name.tag + ' · ' + tr(name.key, name.tag));
     row(tr('map.row.year', 'Year'), String(year));
+    var sourceName = String(props.src_name || '').trim();
+    var sourceUrl = String(props.src_url || '').trim();
+    var safeSourceUrl = '';
+    try {
+      var parsedSourceUrl = new URL(sourceUrl);
+      if (parsedSourceUrl.protocol === 'http:' || parsedSourceUrl.protocol === 'https:') safeSourceUrl = parsedSourceUrl.href;
+    } catch (e) { /* No usable source URL. */ }
+    if (sourceName || safeSourceUrl) {
+      var sourceHtml = sourceName ? escapeHtml(sourceName) : '';
+      if (safeSourceUrl) {
+        sourceHtml += (sourceHtml ? ' · ' : '') + '<a href="' + escapeHtml(safeSourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(tr('simple.map.sourceLink', 'Source link')) + '</a>';
+      }
+      row(tr('map.row.source', 'Source'), sourceHtml);
+    }
     var mainRows = rows;
     rows = '';
 
@@ -1710,13 +1724,6 @@
       ? '<span class="num">' + fmtArea(area) + '</span>' : '—');
 
     row(tr('map.row.grade', '置信度 / Grade'), gradeBadgeHtml(props.conf_grade));
-
-    if (props.src_name) {
-      var sourceName = typeof window.GTAMAP_SOURCE_NAME_EN === 'function'
-        ? window.GTAMAP_SOURCE_NAME_EN(props.src_name)
-        : 'Source name recorded in dataset metadata';
-      row(tr('map.row.source', '来源 / Source'), escapeHtml(sourceName));
-    }
 
     if (props.parent_unit_id) {
       var names = getParentNames(currentEntry(), cacheKey(displayedLevel(), state.year));
@@ -1729,27 +1736,35 @@
     var detailRows = rows;
     el.panelBody.innerHTML = mainRows;
     var entryInfo = communityEntryInfo(level, year, props, feature);
-    var editLink = document.createElement('a');
-    editLink.className = 'btn btn-sm map-community-edit';
-    editLink.id = 'map-community-edit';
-    editLink.href = entryInfo.url;
-    editLink.setAttribute('data-community-entry', entryInfo.mode);
-    editLink.setAttribute('data-community-i18n', entryInfo.key);
-    editLink.setAttribute('data-community-i18n-fallback', entryInfo.fallback);
-    var editLabel = entryInfo.fallback;
-    if (typeof window.communityText === 'function') {
-      try { editLabel = window.communityText(entryInfo.key, editLabel) || editLabel; } catch (e) { /* fallback */ }
+    var actions = document.createElement('div');
+    actions.className = 'map-panel-actions';
+    function action(url, label, primary) {
+      var link = document.createElement('a');
+      link.className = 'btn btn-sm' + (primary ? ' btn-primary' : '');
+      link.href = url;
+      link.textContent = label;
+      actions.appendChild(link);
     }
-    editLink.textContent = editLabel;
-    editLink.style.display = 'inline-flex';
-    editLink.style.margin = '0.15rem 0 0.65rem';
-    el.panelBody.appendChild(editLink);
+    if (entryInfo.mode === 'edit') {
+      action(entryInfo.url, tr('simple.map.edit', 'Edit'), true);
+    } else if (entryInfo.mode === 'search') {
+      action(entryInfo.url, tr('simple.map.searchCommunity', 'Search in community'), false);
+    }
+    if (props.unit_id && String(props.unit_id).trim()) {
+      action(buildCommunityUrl(level, year, props, 'view') + '#history', tr('simple.map.history', 'History & sources'), false);
+    }
+    var iso = String(props.iso3 || '').trim().toUpperCase();
+    if (/^[A-Z]{3}$/.test(iso)) {
+      action('download.html?iso3=' + encodeURIComponent(iso) + '#countries', tr('simple.map.countryPackage', 'Download country package'), false);
+    }
+    el.panelBody.appendChild(actions);
     if (currentPanel.feature) {
       var selectedPanel = currentPanel;
-      var heading = document.createElement('p');
-      heading.className = 'map-export-heading';
-      heading.textContent = tr('map.feature.download', 'Download this feature');
-      el.panelBody.appendChild(heading);
+      var exportDetails = document.createElement('details');
+      exportDetails.className = 'map-feature-details';
+      var heading = document.createElement('summary');
+      heading.textContent = tr('simple.map.exportFeature', 'Export this feature');
+      exportDetails.appendChild(heading);
       var buttons = document.createElement('div');
       buttons.className = 'map-export-formats';
       ['shp', 'gpkg', 'svg', 'geojson'].forEach(function (format) {
@@ -1761,21 +1776,22 @@
         button.addEventListener('click', function () { downloadSelectedFeature(selectedPanel, format, button); });
         buttons.appendChild(button);
       });
-      el.panelBody.appendChild(buttons);
-      window.GTAMAP_FEATURE_EXPORT.warmup();
-      var details = document.createElement('details');
-      details.className = 'map-feature-details';
-      var summary = document.createElement('summary');
-      summary.textContent = tr('map.feature.details', 'Attributes and export details');
-      details.appendChild(summary);
-      var attributes = document.createElement('dl');
-      attributes.innerHTML = detailRows; details.appendChild(attributes);
+      exportDetails.appendChild(buttons);
       var downloadNote = document.createElement('p');
       downloadNote.className = 'map-feature-download-note';
       downloadNote.textContent = tr('map.feature.downloadNote', 'Export uses web-map geometry. In vector-tile mode it is generalized and may be clipped to loaded tiles; use the country package for full-resolution data.');
-      details.appendChild(downloadNote);
-      el.panelBody.appendChild(details);
+      exportDetails.appendChild(downloadNote);
+      el.panelBody.appendChild(exportDetails);
+      window.GTAMAP_FEATURE_EXPORT.warmup();
     }
+    var details = document.createElement('details');
+    details.className = 'map-feature-details';
+    var summary = document.createElement('summary');
+    summary.textContent = tr('simple.map.attributes', 'More attributes');
+    details.appendChild(summary);
+    var attributes = document.createElement('dl');
+    attributes.innerHTML = detailRows; details.appendChild(attributes);
+    el.panelBody.appendChild(details);
     el.panel.hidden = false;
   }
 
@@ -2031,6 +2047,11 @@
         ev.preventDefault();
         var q = el.search.value.trim();
         if (!q) return;
+        var available = searchAll(q);
+        if (state.level === 'adm0' && available.length) {
+          selectSearchResult(available[0]);
+          return;
+        }
         var pending = ensureGazetteer(state.year);
         if (needsOnDemandSearch(state.level)) {
           pending = Promise.all([pending, requestCommunitySearch(state.level, state.year, q)]);
@@ -2167,13 +2188,17 @@
           : tr('map.toolbar.toggle', '⚙ Layers & filters ▾');
       }
       if (el.legend && !el.legend.hidden) refreshLegend();
-      if (currentPanel) showFeaturePanel(currentPanel.props, currentPanel.level, currentPanel.year, currentPanel.feature);
+      var selectedPanel = currentPanel;
       if (el.search && el.search.value.trim()) {
         renderSearchResults(searchAll(el.search.value.trim()), el.search.value.trim());
       }
       if (state.mapReady) loadData();
       else if (state.degraded) updateDegradedStatus();
       else if (fatalKey) showFatal(fatalKey);
+      if (selectedPanel) {
+        showFeaturePanel(selectedPanel.props, selectedPanel.level, selectedPanel.year, selectedPanel.feature);
+        if (selectedPanel.feature) setHighlight(selectedPanel.feature);
+      }
     });
   }
 
