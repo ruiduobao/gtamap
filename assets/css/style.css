@@ -862,6 +862,18 @@ p code, li code, td code, dd code {
   margin-top: 3rem;
   font-size: 0.9rem;
 }
+.footer-compact { padding: 1.25rem 0; }
+.footer-disclosure > summary {
+  width: fit-content;
+  max-width: 100%;
+  color: var(--text-muted);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.footer-disclosure > summary:hover { color: var(--brand); }
+.footer-disclosure > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.footer-disclosure[open] > .footer-grid { margin-top: 1.25rem; }
+.footer-disclosure + .footer-bottom { margin-top: 0.75rem; }
 .footer-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
