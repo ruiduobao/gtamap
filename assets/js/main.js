@@ -319,6 +319,156 @@
   }
 
   /* ----------------------------------------------------------------------
+     共享入口 / Shared entry: sign-in/account + mobile first-level feedback
+     ----------------------------------------------------------------------
+     登录入口指向 /login?next=<当前同源路径>；已登录用户在 /api/community/me
+     返回 username 时显示 @username，并仍进入 A07 的账号页。
+     移动端把 Feedback 从 More 提升到菜单一级；桌面保持原 More 折叠以免溢出。 */
+  var ENTRY_LANG_INDEX = { en: 0, zh: 1, ja: 2, fr: 3, ko: 4, pt: 5, de: 6, hi: 7, es: 8 };
+  var ENTRY_TEXT = {
+    signIn: [
+      'Sign in', '登录', 'サインイン', 'Se connecter', '로그인',
+      'Entrar', 'Anmelden', 'साइन इन करें', 'Iniciar sesión'
+    ],
+    signedInAs: [
+      'Signed in as {username}', '已登录为 {username}', '{username} としてサインイン中',
+      'Connecté en tant que {username}', '{username}(으)로 로그인됨', 'Conectado como {username}',
+      'Angemeldet als {username}', '{username} के रूप में साइन इन', 'Sesión iniciada como {username}'
+    ]
+  };
+
+  function entryLang() {
+    var code = '';
+    try {
+      if (window.GTAMAP_I18N && typeof window.GTAMAP_I18N.getLang === 'function') code = window.GTAMAP_I18N.getLang();
+    } catch (e) { /* ignore */ }
+    code = String(code || '').split('-')[0].toLowerCase();
+    if (ENTRY_LANG_INDEX[code] === undefined) {
+      try { code = String(localStorage.getItem('gtamap_lang') || '').toLowerCase(); } catch (e2) { code = ''; }
+    }
+    if (ENTRY_LANG_INDEX[code] === undefined) {
+      code = String(document.documentElement.lang || '').split('-')[0].toLowerCase();
+    }
+    return ENTRY_LANG_INDEX[code] === undefined ? 'en' : code;
+  }
+
+  function entryText(key, params) {
+    var row = ENTRY_TEXT[key] || [];
+    var value = row[ENTRY_LANG_INDEX[entryLang()]] || row[0] || '';
+    if (params) {
+      for (var k in params) {
+        if (Object.prototype.hasOwnProperty.call(params, k)) {
+          value = value.replace(new RegExp('\\{' + k + '\\}', 'g'), String(params[k]));
+        }
+      }
+    }
+    return value;
+  }
+
+  function isLoginPath() {
+    return /(?:^|\/)(?:login|login\.html)\/?$/i.test(String(location.pathname || ''));
+  }
+
+  function loginHref() {
+    /* Same-origin path only: location.pathname/search/hash never includes
+       credentials or another origin. Normalise leading slashes so next can
+       never become a protocol-relative URL. Computed at click time so map
+       year/level/zoom changes reflected in the URL are preserved. */
+    var path = String(location.pathname || '/');
+    if (path.charAt(0) !== '/') path = '/' + path;
+    path = path.replace(/^\/+/, '/');
+    var next = path + (location.search || '') + (location.hash || '');
+    return '/login?next=' + encodeURIComponent(next);
+  }
+
+  function ensureSharedEntryStyle() {
+    if (document.getElementById('gtamap-shared-entry-style')) return;
+    var style = document.createElement('style');
+    style.id = 'gtamap-shared-entry-style';
+    style.textContent =
+      '.site-nav .site-entry-feedback-mobile{display:none;}' +
+      '.site-nav .site-entry-account{max-width:11rem;overflow:hidden;text-overflow:ellipsis;}' +
+      '@media (max-width:900px){' +
+        '.site-nav .site-entry-feedback-mobile{display:block;}' +
+        '.site-header .site-nav .site-entry-feedback-source{display:none !important;}' +
+        '.site-nav .site-entry-account{max-width:none;}' +
+      '}';
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  function promoteFeedbackEntry(nav) {
+    var more = nav.querySelector('.nav-more');
+    if (!more) return;
+    var menu = more.querySelector('.nav-more-menu') || more;
+    var source = menu.querySelector('a[data-i18n="fb.nav.feedback"], a[href$="feedback.html"], a[href="/feedback"], a[href$="/feedback"]');
+    if (!source || nav.querySelector('[data-site-entry="feedback-mobile"]')) return;
+    var top = source.cloneNode(true);
+    source.classList.add('site-entry-feedback-source');
+    top.className = (top.className || 'nav-link') + ' site-entry-feedback-mobile';
+    top.setAttribute('data-site-entry', 'feedback-mobile');
+    if (top.id) top.removeAttribute('id');
+    more.parentNode.insertBefore(top, more);
+  }
+
+  function initSharedEntry() {
+    var nav = document.getElementById('site-nav') || document.querySelector('.site-header .site-nav');
+    if (!nav) return;
+    if (document.body && document.body.classList.contains('community-page')) return;
+    ensureSharedEntryStyle();
+    promoteFeedbackEntry(nav);
+    if (isLoginPath()) return;
+    if (nav.querySelector('[data-site-entry="account"]') || nav.querySelector('a[href*="/login"]')) return;
+
+    var account = document.createElement('a');
+    account.className = 'nav-link site-entry-account';
+    account.setAttribute('data-site-entry', 'account');
+    account.href = loginHref();
+    var username = '';
+    function syncAccountHref() {
+      var href = loginHref();
+      if (account.getAttribute('href') !== href) account.setAttribute('href', href);
+    }
+    ['pointerdown', 'mousedown', 'touchstart', 'focus', 'click'].forEach(function (ev) {
+      account.addEventListener(ev, syncAccountHref);
+    });
+    function paintAccount() {
+      if (username) {
+        account.textContent = '@' + username;
+        account.setAttribute('title', entryText('signedInAs', { username: username }));
+        account.setAttribute('aria-label', entryText('signedInAs', { username: username }));
+        account.classList.add('is-signed-in');
+      } else {
+        account.textContent = entryText('signIn');
+        account.removeAttribute('title');
+        account.setAttribute('aria-label', entryText('signIn'));
+        account.classList.remove('is-signed-in');
+      }
+    }
+    paintAccount();
+    var github = nav.querySelector('.github-link');
+    if (github && github.parentNode === nav) nav.insertBefore(account, github);
+    else nav.appendChild(account);
+
+    document.addEventListener('gtamap:langchange', paintAccount);
+    function loadMe() {
+      if (typeof fetch !== 'function') return;
+      try {
+        fetch('/api/community/me', { credentials: 'same-origin', cache: 'no-store', headers: { 'Accept': 'application/json' } })
+          .then(function (r) { return r && r.ok ? r.json() : null; })
+          .then(function (j) {
+            username = (j && typeof j.username === 'string' && j.username.trim()) ? j.username.trim() : '';
+            paintAccount();
+          })
+          .catch(function () { username = ''; paintAccount(); });
+      } catch (e) { /* ignore */ }
+    }
+    loadMe();
+    window.addEventListener('pageshow', function (ev) { syncAccountHref(); if (ev && ev.persisted) loadMe(); });
+    window.addEventListener('popstate', syncAccountHref);
+    window.addEventListener('hashchange', syncAccountHref);
+  }
+
+  /* ----------------------------------------------------------------------
      复制按钮 / Copy buttons
      用法：<button data-copy-target="#id"> 或 <button data-copy-text="...">
      ---------------------------------------------------------------------- */
@@ -489,6 +639,7 @@
   function boot() {
     initTheme();
     initNav();
+    initSharedEntry();
     initCopyButtons(document);
     initFooter();
     initStats();

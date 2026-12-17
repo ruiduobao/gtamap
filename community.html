@@ -7,13 +7,15 @@
 <title data-community-i18n="community.meta.title">Community map editor · GTAmap</title>
 <meta name="description" content="Inspect and edit GTAmap administrative units: attributes, boundaries, sources and version history on a coordinate map." data-community-i18n-attr="content:community.meta.desc">
 <link rel="canonical" href="https://gtamapdata.org/community">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/" title="Creative Commons Attribution 4.0 International">
 <meta name="theme-color" content="#0b6b6b" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e141b" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="stylesheet" href="assets/css/style.css?v=20261217-r2">
 <link rel="stylesheet" href="assets/css/polish.css?v=20260930-discovery4">
-<link rel="stylesheet" href="assets/css/community.css?v=20261217-ui1">
+<link rel="stylesheet" href="assets/css/community.css?release=20261217-real1">
+<link rel="stylesheet" href="assets/css/basemaps.css?release=20261217-real1">
 </head>
 <body class="community-page">
 <a class="skip-link" href="#cm-map-wrap" data-community-i18n="community.skip">Skip to map</a>
@@ -64,12 +66,22 @@
         <span class="cm-ctrl-label" id="cm-year-label" data-community-i18n="community.year.label">Year</span>
         <div class="seg cm-seg" id="cm-year-seg" role="group" aria-labelledby="cm-year-label"></div>
       </div>
+      <div class="cm-ctrl-group cm-basemap-group" id="cm-basemap-group" hidden>
+        <span class="cm-ctrl-label" id="cm-basemap-label" data-community-i18n="community.map.basemap">Basemap</span>
+        <div class="cm-basemap-control" id="cm-basemap-control"></div>
+      </div>
+      <div class="cm-ctrl-group cm-raw-group" id="cm-raw-group" hidden>
+        <span class="cm-ctrl-label" id="cm-raw-label" data-community-i18n="community.geom.rawShort">Original vector</span>
+        <button type="button" class="btn btn-sm cm-raw-btn" id="cm-raw-toggle" data-act="toggle-raw" aria-pressed="false" data-community-i18n="community.geom.rawLoad">Load original vector (read-only)</button>
+      </div>
+      <a class="cm-feedback-link" id="cm-feedback-link" href="/feedback" data-community-i18n="community.feedback">Feedback</a>
       <button class="btn btn-sm cm-new-btn" type="button" id="cm-new-btn" data-act="new-polygon">
         <span aria-hidden="true">+</span> <span data-community-i18n="community.panel.new">New polygon</span>
       </button>
     </div>
 
     <div class="cm-map-canvas" id="cm-map-canvas">
+      <div class="cm-basemap-layer" id="cm-basemap-layer" aria-hidden="true"></div>
       <svg class="cm-map" id="cm-map" role="application" tabindex="0"
            aria-label="Administrative boundaries coordinate map"
            data-community-i18n-attr="aria-label:community.map.aria">
@@ -77,6 +89,7 @@
         <g id="cm-world">
           <g id="cm-graticule" class="cm-graticule" aria-hidden="true"></g>
           <g id="cm-context" class="cm-context"></g>
+          <g id="cm-raw-layer" class="cm-raw-layer" aria-hidden="true"></g>
           <path id="cm-selected-ref" class="cm-ref" d="" aria-hidden="true"></path>
           <path id="cm-draft-path" class="cm-draft" d="" aria-hidden="true"></path>
         </g>
@@ -88,6 +101,7 @@
       </svg>
 
       <div class="cm-map-status" id="cm-map-status" role="status" aria-live="polite" hidden></div>
+      <div class="cm-geom-pill" id="cm-geom-pill" role="status" aria-live="polite" hidden></div>
       <div class="cm-hover" id="cm-hover" hidden></div>
 
       <div class="cm-map-controls" role="group" aria-label="Map controls" data-community-i18n-attr="aria-label:community.map.controls">
@@ -104,6 +118,7 @@
 
       <div class="cm-scale" id="cm-scale" aria-hidden="true"><span class="cm-scale-bar" id="cm-scale-bar"></span><span id="cm-scale-text"></span></div>
       <div class="cm-coords" id="cm-coords" aria-hidden="true"></div>
+      <div class="cm-basemap-attribution" id="cm-basemap-attribution"></div>
 
       <div class="cm-draw-bar" id="cm-draw-bar" role="toolbar" hidden>
         <span class="cm-draw-hint" id="cm-draw-hint" data-community-i18n="community.draw.hint">Click the map to add vertices</span>
@@ -132,9 +147,14 @@
       <button type="button" class="cm-icon-btn" id="cm-auth-close" data-act="auth-close" aria-label="Close" data-community-i18n-attr="aria-label:community.auth.close">×</button>
     </div>
     <p class="cm-auth-notice" id="cm-auth-notice" hidden></p>
-    <p class="cm-auth-hint" data-community-i18n="community.auth.hint">Username: 3–32 letters, digits, _ . - · Password: 8–128 characters.</p>
-    <label class="cm-field-label" for="cm-auth-username" data-community-i18n="community.auth.username">Username</label>
-    <input class="input" id="cm-auth-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="32" required>
+    <p class="cm-auth-hint" id="cm-auth-hint" data-community-i18n="community.auth.hint">Sign in with your email, or with your existing username, and your password. New accounts use email and password.</p>
+    <label class="cm-field-label" id="cm-auth-user-label" for="cm-auth-username" data-community-i18n="community.auth.identifier">Email or username</label>
+    <input class="input" id="cm-auth-username" name="identifier" type="text" autocomplete="username" maxlength="254" autocapitalize="none" spellcheck="false" required>
+    <div id="cm-auth-nickname-wrap" style="display:flex;flex-direction:column;gap:0.38rem" hidden>
+      <label class="cm-field-label" for="cm-auth-nickname" data-community-i18n="community.auth.nickname">Display name (optional)</label>
+      <input class="input" id="cm-auth-nickname" name="nickname" type="text" autocomplete="nickname" minlength="3" maxlength="32" autocapitalize="none" spellcheck="false">
+      <p class="cm-auth-hint" data-community-i18n="community.auth.nicknameHint">Optional. 3–32 letters, digits, _ . - · If blank, the server assigns a name.</p>
+    </div>
     <label class="cm-field-label" for="cm-auth-password" data-community-i18n="community.auth.password">Password</label>
     <input class="input" id="cm-auth-password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required>
     <p class="cm-form-error" id="cm-auth-error" role="alert" hidden></p>
@@ -143,11 +163,15 @@
   </form>
 </dialog>
 
-<script src="assets/js/i18n.js?v=20261217-r2"></script>
-<script src="assets/js/i18n-extra.js?v=20261217-r2"></script>
-<script src="assets/js/community-i18n.js?v=20261217-r2"></script>
-<script src="assets/js/main.js?v=20261217-ui1"></script>
+<script src="assets/js/i18n.js?release=20261217-real1"></script>
+<script src="assets/js/i18n-extra.js?release=20261217-real1"></script>
+<script src="assets/js/community-i18n.js?release=20261217-real1"></script>
+<script src="assets/js/main.js?release=20261217-real1"></script>
+<script defer src="assets/js/geo-parquet-reader.js?release=20261217-real1"></script>
+<script defer src="assets/js/raw-geometry.js?release=20261217-real1"></script>
+<script defer src="assets/js/basemaps.js?release=20261217-real1"></script>
+<script defer src="assets/js/account.js?release=20261217-real1"></script>
 <script defer src="assets/js/source-terms-i18n.js?v=20261217-r2"></script>
-<script defer src="assets/js/community.js?v=20261217-r2"></script>
+<script defer src="assets/js/community.js?release=20261217-real1"></script>
 </body>
 </html>

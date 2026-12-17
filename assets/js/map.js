@@ -33,10 +33,22 @@
   var GEOJSON_BASE = ON_PRODUCTION
     ? R2_GEOJSON_BASE
     : LOCAL_GEOJSON_BASE;                         // 非 ADM0 的 GeoJSON 回退沿用原路径（生产走 R2）
-  var PMTILES_MAXZOOM = 8;                       // 瓦片只到 z8，更高缩放由 MapLibre overzoom
+  var PMTILES_MAXZOOM = 8;                       // 总览瓦片只到 z8，更高缩放由原始精度细节层承接
   var VECTOR_LOAD_TIMEOUT_MS = 12000;            // 矢量源加载看门狗（超时即回退）
   var VECTOR_ERROR_GRACE_MS = 2500;              // 收到瓦片错误后加速判定
   var ADM2_SRC = 'gta-adm2-';                    // ADM2 每大洲一个 source：gta-adm2-<continent>
+  var DETAIL_SRC = 'gta-detail';                 // 视口原始精度细节层（独立 GeoJSON source）
+  var DETAIL_MIN_ZOOM = 7;                       // 达到该缩放后自动请求可见区域原始精度要素
+  var DETAIL_MIN_ZOOM_BY_LEVEL = { adm0: 7, adm1: 8, adm2: 8 }; // 总览 z8 上限后即尝试原始细节；过密/超字节由 queryViewport 预检拦截
+  var DETAIL_MAX_FEATURES = { adm0: 500, adm1: 800, adm2: 400 }; // 单视口细节要素上限，控制内存
+  var DETAIL_QUERY_MAX_BYTES = 24 * 1024 * 1024; // 单次视口 queryViewport 字节预算（底层预检）
+  var DETAIL_EXCLUDE_ISO3 = ['CHN', 'TWN', 'IND', 'JPN']; // 自动视口细节排除的政策敏感国家包
+  var FILTERED_OVERVIEW_UNIT_IDS = { 'u_90e016649460': true }; // PRI ADM1 错误重复概览
+  var NO_ORIGINAL_UNIT_YEARS = { 'u_90e016649460': { '2000': true, '2010': true } }; // 这些年份不提供/不自动填原件
+  var RAW_CACHE_MAX_BYTES = 24 * 1024 * 1024;    // 前端原始精度缓存字节上限
+  var DETAIL_SOURCE_MAXZOOM = 18;                // 细节层 source maxzoom（避免 z8 overzoom 上限）
+  var MAP_MAX_ZOOM = 18;                         // 地图最大缩放（原为 12）
+  var DETAIL_DEBOUNCE_MS = 180;
 
   /* --------------------------------------------------------------------
      DOM
@@ -150,31 +162,62 @@
       es: '{tag} no disponible — se muestran límites ADM0 de {year} ({count} países/regiones). Busque unidades {tag} a pedido o abra el editor comunitario.'
     },
     'map.msg.localLoading': {
-      en: 'Basemap unavailable — loading {year} ADM0 boundaries…',
-      zh: '底图不可用 — 正在加载 {year} 年 ADM0 边界…',
-      ja: 'ベースマップを利用できません — {year} 年の ADM0 境界を読み込んでいます…',
-      fr: 'Fond de carte indisponible — chargement des limites ADM0 de {year}…',
-      ko: '기본 지도를 사용할 수 없습니다 — {year} ADM0 경계를 불러오는 중…',
-      pt: 'Mapa base indisponível — carregando limites ADM0 de {year}…',
-      de: 'Basiskarte nicht verfügbar — ADM0-Grenzen von {year} werden geladen…',
-      hi: 'आधार मानचित्र उपलब्ध नहीं — {year} की ADM0 सीमाएँ लोड हो रही हैं…',
-      es: 'Mapa base no disponible — cargando límites ADM0 de {year}…'
+      en: 'Map rendering unavailable — loading {year} ADM0 boundaries…',
+      zh: '地图渲染不可用 — 正在加载 {year} 年 ADM0 边界…',
+      ja: '地図を描画できません — {year} 年の ADM0 境界を読み込んでいます…',
+      fr: 'Rendu cartographique indisponible — chargement des limites ADM0 de {year}…',
+      ko: '지도 렌더링을 사용할 수 없음 — {year} ADM0 경계를 불러오는 중…',
+      pt: 'Renderização do mapa indisponível — carregando limites ADM0 de {year}…',
+      de: 'Kartendarstellung nicht verfügbar — ADM0-Grenzen von {year} werden geladen…',
+      hi: 'मानचित्र प्रदर्शन उपलब्ध नहीं — {year} की ADM0 सीमाएँ लोड हो रही हैं…',
+      es: 'No se puede renderizar el mapa — cargando límites ADM0 de {year}…'
     },
     'map.msg.localFailed': {
-      en: 'Basemap unavailable and {year} ADM0 data could not be loaded ({msg}).',
-      zh: '底图不可用，且 {year} 年 ADM0 数据无法加载（{msg}）。',
-      ja: 'ベースマップを利用できず、{year} 年の ADM0 データも読み込めませんでした（{msg}）。',
-      fr: 'Fond de carte indisponible et les données ADM0 de {year} n’ont pas pu être chargées ({msg}).',
-      ko: '기본 지도를 사용할 수 없고 {year} ADM0 데이터도 불러오지 못했습니다({msg}).',
-      pt: 'Mapa base indisponível e não foi possível carregar os dados ADM0 de {year} ({msg}).',
-      de: 'Basiskarte nicht verfügbar und ADM0-Daten von {year} konnten nicht geladen werden ({msg}).',
-      hi: 'आधार मानचित्र उपलब्ध नहीं और {year} की ADM0 डेटा लोड नहीं हो सकी ({msg})।',
-      es: 'Mapa base no disponible y no se pudieron cargar los datos ADM0 de {year} ({msg}).'
+      en: 'Map rendering unavailable and {year} ADM0 data could not be loaded ({msg}).',
+      zh: '地图渲染不可用，且 {year} 年 ADM0 数据无法加载（{msg}）。',
+      ja: '地図を描画できず、{year} 年の ADM0 データも読み込めませんでした（{msg}）。',
+      fr: 'Rendu cartographique indisponible et les données ADM0 de {year} n’ont pas pu être chargées ({msg}).',
+      ko: '지도 렌더링을 사용할 수 없고 {year} ADM0 데이터도 불러오지 못했습니다({msg}).',
+      pt: 'Renderização do mapa indisponível e não foi possível carregar os dados ADM0 de {year} ({msg}).',
+      de: 'Kartendarstellung nicht verfügbar und ADM0-Daten von {year} konnten nicht geladen werden ({msg}).',
+      hi: 'मानचित्र प्रदर्शन उपलब्ध नहीं और {year} की ADM0 डेटा लोड नहीं हो सकी ({msg})।',
+      es: 'No se puede renderizar el mapa y no se pudieron cargar los datos ADM0 de {year} ({msg}).'
     },
     'map.search.loading': {
       en: 'Searching…', zh: '正在搜索…', ja: '検索中…', fr: 'Recherche…', ko: '검색 중…',
       pt: 'Pesquisando…', de: 'Suche…', hi: 'खोज की जा रही है…', es: 'Buscando…'
-    }
+    },
+    'map.quality.overview': { en: "Generalized overview", zh: "概化总览", ja: "概略表示", fr: "Aperçu généralisé", ko: "개괄 보기", pt: "Visão generalizada", de: "Generalisierte Übersicht", hi: "सामान्यीकृत अवलोकन", es: "Vista generalizada" },
+    'map.quality.full': { en: "Full resolution (in view)", zh: "原始精度（可见区域）", ja: "元の解像度（表示範囲）", fr: "Résolution d’origine (zone visible)", ko: "원본 정밀도(가시 영역)", pt: "Resolução original (área visível)", de: "Originalauflösung (sichtbarer Bereich)", hi: "मूल रिज़ॉल्यूशन (दृश्य क्षेत्र)", es: "Resolución original (área visible)" },
+    'map.quality.fullShort': { en: "Full resolution", zh: "原始精度", ja: "元の解像度", fr: "Résolution d’origine", ko: "원본 정밀도", pt: "Resolução original", de: "Originalauflösung", hi: "मूल रिज़ॉल्यूशन", es: "Resolución original" },
+    'map.quality.fullSelected': { en: "Full resolution · selected feature", zh: "原始精度 · 所选要素", ja: "元の解像度 · 選択した要素", fr: "Résolution d’origine · entité sélectionnée", ko: "원본 정밀도 · 선택한 요소", pt: "Resolução original · feição selecionada", de: "Originalauflösung · ausgewähltes Objekt", hi: "मूल रिज़ॉल्यूशन · चयनित फ़ीचर", es: "Resolución original · entidad seleccionada" },
+    'map.quality.preview': { en: "Generalized preview", zh: "概化预览", ja: "概略プレビュー", fr: "Aperçu généralisé", ko: "개괄 미리보기", pt: "Prévia generalizada", de: "Generalisierte Vorschau", hi: "सामान्यीकृत पूर्वावलोकन", es: "Vista previa generalizada" },
+    'map.quality.loading': { en: "Resolving full-resolution geometry…", zh: "正在解析原始精度几何…", ja: "元の解像度のジオメトリを読み込み中…", fr: "Chargement de la géométrie à résolution d’origine…", ko: "원본 정밀도 지오메트리 불러오는 중…", pt: "Carregando geometria em resolução original…", de: "Geometrie in Originalauflösung wird geladen…", hi: "मूल रिज़ॉल्यूशन ज्यामिति लोड हो रही है…", es: "Cargando geometría en resolución original…" },
+    'map.quality.unavailable': { en: "Full-resolution geometry unavailable — overview shown", zh: "原始精度几何不可用 — 已显示概化总览", ja: "元の解像度のジオメトリを利用できません — 概略表示を表示中", fr: "Géométrie à résolution d’origine indisponible — aperçu généralisé affiché", ko: "원본 정밀도 지오메트리를 사용할 수 없음 — 개괄 보기 표시 중", pt: "Geometria em resolução original indisponível — visão generalizada exibida", de: "Geometrie in Originalauflösung nicht verfügbar — generalisierte Übersicht wird angezeigt", hi: "मूल रिज़ॉल्यूशन ज्यामिति उपलब्ध नहीं — सामान्यीकृत अवलोकन दिखाया गया", es: "Geometría en resolución original no disponible — se muestra la vista generalizada" },
+    'map.quality.rawReady': { en: "Full resolution · {count} features in view", zh: "原始精度 · 视口内 {count} 个要素", ja: "元の解像度 · 表示範囲に {count} 要素", fr: "Résolution d’origine · {count} entités visibles", ko: "원본 정밀도 · 가시 영역 {count}개 요소", pt: "Resolução original · {count} feições na vista", de: "Originalauflösung · {count} Objekte sichtbar", hi: "मूल रिज़ॉल्यूशन · दृश्य में {count} फ़ीचर", es: "Resolución original · {count} entidades visibles" },
+    'map.row.geometry': { en: "Geometry", zh: "几何精度", ja: "ジオメトリ精度", fr: "Précision géométrique", ko: "지오메트리 정밀도", pt: "Precisão geométrica", de: "Geometriepräzision", hi: "ज्यामिति सटीकता", es: "Precisión geométrica" },
+    'map.row.geometrySource': { en: "Geometry source", zh: "几何来源", ja: "ジオメトリ出典", fr: "Source géométrique", ko: "지오메트리 출처", pt: "Fonte geométrica", de: "Geometriequelle", hi: "ज्यामिति स्रोत", es: "Fuente geométrica" },
+    'map.panel.feedback': { en: "Report / submit a clue", zh: "反馈线索", ja: "フィードバック・手がかりを送る", fr: "Signaler / proposer une piste", ko: "피드백·단서 제출", pt: "Enviar feedback / pista", de: "Hinweis melden / einreichen", hi: "फ़ीडबैक / सुराग भेजें", es: "Enviar comentario / pista" },
+    'map.feature.downloadNoteFull': { en: "Export uses full-resolution release-package geometry (original coordinates, not clipped).", zh: "导出使用发布包原始精度几何（原始坐标、未裁剪）。", ja: "書き出しには元の解像度のリリースパッケージのジオメトリ（元の座標・非クリップ）を使用します。", fr: "L’export utilise la géométrie à résolution d’origine du paquet de publication (coordonnées d’origine, non découpée).", ko: "내보내기는 배포 패키지의 원본 정밀도 지오메트리(원래 좌표, 잘리지 않음)를 사용합니다.", pt: "A exportação usa geometria em resolução original do pacote de publicação (coordenadas originais, sem recorte).", de: "Der Export verwendet Geometrie in Originalauflösung aus dem Release-Paket (Originalkoordinaten, nicht beschnitten).", hi: "निर्यात रिलीज़ पैकेज की मूल-रिज़ॉल्यूशन ज्यामिति (मूल निर्देशांक, बिना कटी) का उपयोग करता है।", es: "La exportación usa geometría en resolución original del paquete de publicación (coordenadas originales, sin recortes)." },
+    'map.feature.downloadNoteLoading': { en: "Resolving full-resolution geometry for export… If unavailable, the generalized preview is used and labeled.", zh: "正在为导出解析原始精度几何…若不可用，将使用并标注概化预览。", ja: "書き出し用の元の解像度のジオメトリを解決中…利用できない場合は概略プレビューを使用し、明示します。", fr: "Chargement de la géométrie à résolution d’origine pour l’export… Si indisponible, l’aperçu généralisé est utilisé et signalé.", ko: "내보내기용 원본 정밀도 지오메트리를 불러오는 중… 사용할 수 없으면 개괄 미리보기를 사용하고 표시합니다.", pt: "Carregando geometria em resolução original para exportação… Se indisponível, a prévia generalizada é usada e sinalizada.", de: "Geometrie in Originalauflösung für den Export wird geladen… Falls nicht verfügbar, wird die generalisierte Vorschau verwendet und gekennzeichnet.", hi: "निर्यात के लिए मूल-रिज़ॉल्यूशन ज्यामिति लोड हो रही है… उपलब्ध न होने पर सामान्यीकृत पूर्वावलोकन का उपयोग और लेबल किया जाएगा।", es: "Cargando geometría en resolución original para la exportación… Si no está disponible, se usa y etiqueta la vista previa generalizada." },
+    'map.feature.downloadNotePreview': { en: "Export uses generalized web-map geometry (not full resolution).", zh: "导出使用概化网页几何（非原始精度）。", ja: "書き出しには概化されたウェブ地図のジオメトリを使用します（元の解像度ではありません）。", fr: "L’export utilise la géométrie généralisée de la carte web (pas la résolution d’origine).", ko: "내보내기는 개괄된 웹 지도 지오메트리를 사용합니다(원본 정밀도 아님).", pt: "A exportação usa geometria generalizada do mapa web (não é resolução original).", de: "Der Export verwendet generalisierte Webkarten-Geometrie (nicht Originalauflösung).", hi: "निर्यात सामान्यीकृत वेब-मैप ज्यामिति का उपयोग करता है (मूल रिज़ॉल्यूशन नहीं)।", es: "La exportación usa geometría generalizada del mapa web (no es resolución original)." },
+    'map.toast.rawFallback': { en: "Full-resolution geometry is unavailable for this feature; showing/exporting the generalized preview.", zh: "该要素原始精度几何暂不可用；当前显示/导出为概化预览。", ja: "この要素の元の解像度のジオメトリは利用できません。概略プレビューを表示・書き出しします。", fr: "La géométrie à résolution d’origine est indisponible pour cette entité ; affichage/export de l’aperçu généralisé.", ko: "이 요소의 원본 정밀도 지오메트리를 사용할 수 없어 개괄 미리보기를 표시/내보냅니다.", pt: "Geometria em resolução original indisponível para esta feição; exibindo/exportando a prévia generalizada.", de: "Geometrie in Originalauflösung für dieses Objekt nicht verfügbar; generalisierte Vorschau wird angezeigt/exportiert.", hi: "इस फ़ीचर के लिए मूल-रिज़ॉल्यूशन ज्यामिति उपलब्ध नहीं है; सामान्यीकृत पूर्वावलोकन दिखाया/निर्यात किया जा रहा है।", es: "La geometría en resolución original no está disponible para esta entidad; se muestra/exporta la vista previa generalizada." },
+    'map.basemap.aria': { en: "Basemap", zh: "底图", ja: "ベースマップ", fr: "Fond de carte", ko: "기본 지도", pt: "Mapa base", de: "Basiskarte", hi: "आधार मानचित्र", es: "Mapa base" },
+    'map.policy.globalAdm0': { en: "Global CN_standard original (global ADM0 file)", zh: "全球 CN_standard 原件（全球 ADM0 文件）", ja: "世界 CN_standard 原件（世界 ADM0 ファイル）", fr: "Original mondial CN_standard (fichier ADM0 global)", ko: "전 세계 CN_standard 원본(전 세계 ADM0 파일)", pt: "Original global CN_standard (arquivo ADM0 global)", de: "Globales CN_standard-Original (globale ADM0-Datei)", hi: "वैश्विक CN_standard मूल (वैश्विक ADM0 फ़ाइल)", es: "Original global CN_standard (archivo ADM0 global)" },
+    'map.toast.globalAdm0Fallback': { en: "Global CN_standard ADM0 original is unavailable or failed strict validation — showing global overview preview (not a country package).", zh: "全球 CN_standard ADM0 原件不可用或未通过严格校验 — 当前显示全球总览预览（非国家包）。", ja: "世界 CN_standard ADM0 原件が利用できないか厳密検証に失敗しました — 世界概略プレビューを表示中（国別パッケージではありません）。", fr: "L’original ADM0 mondial CN_standard est indisponible ou a échoué à la validation stricte — aperçu mondial affiché (pas un paquet pays).", ko: "전 세계 CN_standard ADM0 원본을 사용할 수 없거나 엄격 검증에 실패했습니다 — 세계 개요 미리보기 표시 중(국가 패키지 아님).", pt: "O original ADM0 global CN_standard está indisponível ou falhou na validação estrita — exibindo prévia global (não é pacote de país).", de: "Globales CN_standard-ADM0-Original nicht verfügbar oder strikte Prüfung fehlgeschlagen — globale Übersichtsvorschau wird angezeigt (kein Länderpaket).", hi: "वैश्विक CN_standard ADM0 मूल उपलब्ध नहीं या सख़्त सत्यापन विफल — वैश्विक अवलोकन पूर्वावलोकन दिखाया जा रहा है (देश पैकेज नहीं)।", es: "El original ADM0 global CN_standard no está disponible o falló la validación estricta — se muestra la vista previa global (no es un paquete país)." },
+    'map.row.sourceYear': { en: "Country package snapshot year", zh: "国家包快照年份", ja: "国別パッケージのスナップショット年", fr: "Année d’instantané du paquet pays", ko: "국가 패키지 스냅샷 연도", pt: "Ano do instantâneo do pacote do país", de: "Snapshot-Jahr des Länderpakets", hi: "देश पैकेज स्नैपशॉट वर्ष", es: "Año de instantánea del paquete del país" },
+    'map.row.srcVintage': { en: "Actual source year", zh: "实际来源年", ja: "実際の出典年", fr: "Année source réelle", ko: "실제 출처 연도", pt: "Ano de origem real", de: "Tatsächliches Quelljahr", hi: "वास्तविक स्रोत वर्ष", es: "Año de origen real" },
+    'map.row.geomOrigin': { en: "Geometry origin", zh: "几何来源标识", ja: "ジオメトリ出典", fr: "Origine géométrique", ko: "지오메트리 출처", pt: "Origem geométrica", de: "Geometrieherkunft", hi: "ज्यामिति मूल", es: "Origen geométrico" },
+    'map.row.srcLicense': { en: "Source licence", zh: "来源许可", ja: "出典ライセンス", fr: "Licence source", ko: "출처 라이선스", pt: "Licença de origem", de: "Quelllizenz", hi: "स्रोत लाइसेंस", es: "Licencia de origen" },
+    'map.quality.crossYear': { en: "Full resolution · package snapshot {sourceYear} (requested {year})", zh: "原始精度 · 包快照 {sourceYear}（所选 {year}）", ja: "元の解像度 · パッケージ版 {sourceYear}（選択 {year}）", fr: "Résolution d’origine · instantané du paquet {sourceYear} (demandé {year})", ko: "원본 정밀도 · 패키지 스냅샷 {sourceYear}(선택 {year})", pt: "Resolução original · instantâneo do pacote {sourceYear} (pedido {year})", de: "Originalauflösung · Paket-Snapshot {sourceYear} (angefragt {year})", hi: "मूल रिज़ॉल्यूशन · पैकेज स्नैपशॉट {sourceYear} (अनुरोध {year})", es: "Resolución original · instantánea del paquete {sourceYear} (solicitado {year})" },
+    'map.year.sourceYearHint': { en: "Requested year {year}; country package snapshot year {sourceYear} (not the actual source year, not necessarily a same-year snapshot).", zh: "所选年份 {year}；国家包快照年份 {sourceYear}（不等于实际来源年，也不一定是同年快照）。", ja: "選択年 {year}、国別パッケージのスナップショット年 {sourceYear}（実際の出典年ではなく、同年スナップショットとは限りません）。", fr: "Année demandée {year} ; année d’instantané du paquet pays {sourceYear} (pas l’année source réelle, pas nécessairement un instantané de la même année).", ko: "선택 연도 {year}; 국가 패키지 스냅샷 연도 {sourceYear}(실제 출처 연도가 아니며 같은 해 스냅샷이 아닐 수 있음).", pt: "Ano solicitado {year}; ano do instantâneo do pacote do país {sourceYear} (não é o ano de origem real nem necessariamente um instantâneo do mesmo ano).", de: "Angefordertes Jahr {year}; Snapshot-Jahr des Länderpakets {sourceYear} (nicht das tatsächliche Quelljahr, nicht zwingend ein Snapshot desselben Jahres).", hi: "अनुरोधित वर्ष {year}; देश पैकेज स्नैपशॉट वर्ष {sourceYear} (वास्तविक स्रोत वर्ष नहीं, और जरूरी नहीं कि उसी वर्ष का स्नैपशॉट हो)।", es: "Año solicitado {year}; año de instantánea del paquete del país {sourceYear} (no es el año de origen real ni necesariamente una instantánea del mismo año)." },
+    'map.quality.policyKept': { en: "Global overview kept for policy-sensitive areas — select a unit to view the original package", zh: "政策敏感区域保留全球总览口径 — 选择单元可显式查看国家包原件", ja: "政策的に敏感な地域は世界概略の基準を維持 — 単位を選択するとパッケージ原件を表示", fr: "Vue d’ensemble mondiale conservée pour les zones sensibles — sélectionnez une unité pour voir l’original du paquet", ko: "정책 민감 지역은 세계 개요 기준 유지 — 단위를 선택하면 국가 패키지 원본 표시", pt: "Visão geral global mantida em áreas sensíveis — selecione uma unidade para ver o original do pacote", de: "Globale Übersicht für politisch sensible Gebiete beibehalten — Einheit wählen, um Original aus dem Paket zu sehen", hi: "नीति-संवेदनशील क्षेत्रों में वैश्विक अवलोकन बनाए रखा — मूल पैकेज देखने के लिए इकाई चुनें", es: "Se mantiene la vista general global en zonas sensibles — seleccione una unidad para ver el original del paquete" },
+    'map.quality.tooDense': { en: "Zoom in to load full-resolution geometry for this area (overview shown)", zh: "请放大以加载该区域的原始精度几何（当前显示概化总览）", ja: "この地域の元の解像度のジオメトリを読み込むには拡大してください（概略表示中）", fr: "Zoomez pour charger la géométrie à résolution d’origine de cette zone (aperçu affiché)", ko: "이 지역의 원본 정밀도 지오메트리를 불러오려면 확대하세요(개괄 보기 표시 중)", pt: "Amplie para carregar a geometria em resolução original desta área (visão geral exibida)", de: "Zoomen Sie hinein, um die Originalgeometrie dieses Bereichs zu laden (Übersicht wird angezeigt)", hi: "इस क्षेत्र की मूल-रिज़ॉल्यूशन ज्यामिति लोड करने के लिए ज़ूम इन करें (सामान्यीकृत अवलोकन दिखाया गया)", es: "Amplíe para cargar la geometría en resolución original de esta zona (se muestra la vista general)" },
+    'map.action.viewOriginal': { en: "View original country package geometry", zh: "查看国家包原始几何", ja: "国別パッケージの元ジオメトリを表示", fr: "Voir la géométrie originale du paquet pays", ko: "국가 패키지 원본 지오메트리 보기", pt: "Ver geometria original do pacote do país", de: "Originalgeometrie aus dem Länderpaket anzeigen", hi: "मूल देश पैकेज ज्यामिति देखें", es: "Ver geometría original del paquete del país" },
+    'map.row.policy': { en: "Boundary view", zh: "边界口径", ja: "境界基準", fr: "Référentiel de limites", ko: "경계 기준", pt: "Referência de limites", de: "Grenzreferenz", hi: "सीमा संदर्भ", es: "Referencia de límites" },
+    'map.policy.globalOverview': { en: "Global overview policy (CN_standard); country package originals are not auto-substituted", zh: "全球总览口径（CN_standard）；不会自动替换为国家包原件", ja: "世界概略の基準（CN_standard）。国別パッケージ原件へ自動置換しません", fr: "Référentiel de la vue mondiale (CN_standard) ; les originaux des paquets pays ne sont pas remplacés automatiquement", ko: "세계 개요 기준(CN_standard); 국가 패키지 원본으로 자동 대체하지 않음", pt: "Referência da visão global (CN_standard); originais de pacotes de países não são substituídos automaticamente", de: "Referenz der globalen Übersicht (CN_standard); Originale aus Länderpaketen werden nicht automatisch ersetzt", hi: "वैश्विक अवलोकन मानक (CN_standard); देश पैकेज मूल स्वतः प्रतिस्थापित नहीं होते", es: "Referencia de la vista global (CN_standard); los originales de paquetes país no se sustituyen automáticamente" },
+    'map.policy.countryNative': { en: "Country package original (country_native) — may differ from global overview policy", zh: "国家包原件（country_native）— 可能与全球总览制图口径不同", ja: "国別パッケージ原件（country_native）— 世界概略の基準と異なる場合があります", fr: "Original du paquet pays (country_native) — peut différer du référentiel mondial", ko: "국가 패키지 원본(country_native) — 세계 개요 기준과 다를 수 있음", pt: "Original do pacote do país (country_native) — pode diferir da referência global", de: "Original aus dem Länderpaket (country_native) — kann von der globalen Übersichtsreferenz abweichen", hi: "मूल देश पैकेज (country_native) — वैश्विक अवलोकन मानक से भिन्न हो सकता है", es: "Original del paquete país (country_native) — puede diferir de la referencia global" },
+    'map.toast.policyPreview': { en: "Policy-sensitive feature: showing/exporting the global overview preview. Use “View original country package geometry” to load the original explicitly.", zh: "政策敏感要素：当前显示/导出为全球总览概化预览。如需原件，请点击“查看国家包原始几何”显式加载。", ja: "政策的に敏感な要素：世界概略のプレビューを表示・書き出しします。原件は「国別パッケージの元ジオメトリを表示」で明示的に読み込んでください。", fr: "Entité sensible : affichage/export de l’aperçu mondial. Utilisez « Voir la géométrie originale du paquet pays » pour charger l’original explicitement.", ko: "정책 민감 요소: 세계 개요 미리보기를 표시/내보냅니다. 원본은 “국가 패키지 원본 지오메트리 보기”로 명시적으로 불러오세요.", pt: "Feição sensível: exibindo/exportando a prévia da visão global. Use “Ver geometria original do pacote do país” para carregar o original explicitamente.", de: "Politisch sensibles Objekt: globale Übersichtsvorschau wird angezeigt/exportiert. Original über „Originalgeometrie aus dem Länderpaket anzeigen“ explizit laden.", hi: "नीति-संवेदनशील फ़ीचर: वैश्विक अवलोकन पूर्वावलोकन दिखाया/निर्यात किया जा रहा है। मूल स्पष्ट रूप से लोड करने के लिए “मूल देश पैकेज ज्यामिति देखें” चुनें।", es: "Entidad sensible: se muestra/exporta la vista previa global. Use “Ver geometría original del paquete del país” para cargar el original explícitamente." }
   };
 
   function tr(key, fallback, params) {
@@ -204,6 +247,108 @@
     var key = CONTINENT_KEYS[String(code || '').toLowerCase()];
     var fallback = String(code || '').replace(/_/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
     return key ? tr(key, fallback) : fallback;
+  }
+
+  /* --------------------------------------------------------------------
+     九语国家名（/assets/data/country-names-i18n.json）：只读展示与搜索，不改原始数据
+     -------------------------------------------------------------------- */
+  var COUNTRY_NAMES_URL = '/assets/data/country-names-i18n.json';
+  var countryNameState = { names: null, pending: null, failed: false };
+
+  function currentUiLang() {
+    var code = '';
+    try { if (window.GTAMAP_I18N && typeof window.GTAMAP_I18N.getLang === 'function') code = window.GTAMAP_I18N.getLang(); } catch (e) { /* ignore */ }
+    if (!code) code = String((document.documentElement && document.documentElement.lang) || 'en');
+    code = String(code || 'en').toLowerCase().split('-')[0];
+    return /^(en|zh|ja|fr|ko|pt|de|hi|es)$/.test(code) ? code : 'en';
+  }
+
+  function loadCountryNames() {
+    if (countryNameState.names) return Promise.resolve(countryNameState.names);
+    if (countryNameState.failed) return Promise.resolve(null);
+    if (countryNameState.pending) return countryNameState.pending;
+    countryNameState.pending = fetch(COUNTRY_NAMES_URL, { cache: 'no-cache' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status + ' · ' + COUNTRY_NAMES_URL);
+      return res.json();
+    }).then(function (json) {
+      if (!json || !json.names || typeof json.names !== 'object') throw new Error('invalid country names · ' + COUNTRY_NAMES_URL);
+      countryNameState.names = json.names;
+      countryNameState.pending = null;
+      if (el.search && el.search.value.trim() && el.searchResults && !el.searchResults.hidden) {
+        var q = el.search.value.trim();
+        renderSearchResults(searchAll(q), q);
+      }
+      if (currentPanel && normalizeRawLevel(currentPanel.level) === 'adm0') {
+        var panel = currentPanel;
+        showFeaturePanel(panel.props, panel.level, panel.year, panel.feature, {
+          quality: panel.quality, source: panel.source, sourceYear: panel.sourceYear,
+          token: panel.token, policySensitive: panel.policySensitive, explicitOriginal: panel.explicitOriginal
+        });
+      }
+      if (state.degraded && !state.mapReady) {
+        svgView.year = null; // 强制用九语规范名重绘 SVG 标题
+        updateDegradedStatus();
+      }
+      return countryNameState.names;
+    }).catch(function (err) {
+      countryNameState.pending = null;
+      countryNameState.failed = true;
+      console.warn('[GTAmap map] country names unavailable:', err);
+      if (el.search && el.search.value.trim() && el.searchResults && !el.searchResults.hidden) {
+        var q2 = el.search.value.trim();
+        renderSearchResults(searchAll(q2), q2);
+      }
+      return null;
+    });
+    return countryNameState.pending;
+  }
+
+  function localizedCountryName(iso3, lang) {
+    var iso = String(iso3 || '').trim().toUpperCase();
+    if (!iso || !countryNameState.names) return '';
+    var row = countryNameState.names[iso];
+    if (!row) return '';
+    var l = lang || currentUiLang();
+    return String(row[l] || row.en || '').trim();
+  }
+
+  function localizedFeatureName(props, level) {
+    props = props || {};
+    var lv = normalizeRawLevel(level);
+    if (lv === 'adm0') {
+      var loc = localizedCountryName(props.iso3, currentUiLang());
+      if (loc) return loc;
+    }
+    return String(props.name || props.iso3 || '');
+  }
+
+  function matchCountryNameQuery(qLower, iso3) {
+    if (!qLower || !iso3) return -1;
+    var iso = String(iso3).trim().toUpperCase();
+    if (!iso) return -1;
+    if (qLower === iso.toLowerCase()) return 3.2;
+    var row = countryNameState.names && countryNameState.names[iso];
+    if (!row) return -1;
+    var best = -1;
+    for (var k in row) {
+      if (!Object.prototype.hasOwnProperty.call(row, k)) continue;
+      var n = String(row[k] || '').trim().toLowerCase();
+      if (!n) continue;
+      if (n === qLower) return 3.2;
+      if (n.indexOf(qLower) === 0) best = Math.max(best, 2);
+      else if (qLower.length > 3 && n.indexOf(qLower) !== -1) best = Math.max(best, 1);
+    }
+    return best;
+  }
+
+  function searchDisplayName(it) {
+    if (!it) return '';
+    var lv = normalizeRawLevel(it.level);
+    if (lv === 'adm0') {
+      var loc = localizedCountryName(it.iso3, currentUiLang());
+      if (loc) return loc;
+    }
+    return String(it.name || it.iso3 || '');
   }
 
   function isKnownReadonlyFeature(props, feature) {
@@ -291,7 +436,21 @@
     missingContinents: {}, // PMTiles 下未就绪（缺失）的大洲
     basemapAdded: false,
     adm0Fallback: false, // GeoJSON 回退中高一级不可用，正显示同年 ADM0（保留原层级选择）
-    vectorUrls: {}       // PMTiles sourceId → 当前 URL（自行记账，判断是否需要 setUrl）
+    vectorUrls: {},      // PMTiles sourceId → 当前 URL（自行记账，判断是否需要 setUrl）
+    epoch: 0,            // 选择/年份代次：快速切换时丢弃过期异步回调
+    basemapModule: false,
+    basemapController: null,
+    overviewStatus: null, // 总览状态 {kind,text,retry}，供细节质量提示追加
+    selectionSeq: 0,
+    selectionAbort: null,
+    svgBasemap: null,
+    rawCache: {},
+    rawCacheBytes: 0,
+    detail: {
+      active: false, pending: false, error: false, policyBlocked: false, tooDense: false,
+      level: null, year: null, key: '', bbox: null, count: 0,
+      controller: null, token: 0, timer: null
+    }
   };
   var fatalKey = '';
   var currentPanel = null;
@@ -314,6 +473,585 @@
   /** 实际显示的数据层级：高一级 GeoJSON 不可用而回退同年 ADM0 时仍明确为 ADM0 */
   function displayedLevel() {
     return state.adm0Fallback ? 'adm0' : state.level;
+  }
+
+  /* --------------------------------------------------------------------
+     原始精度几何：GTAMAP_RAW_GEOMETRY 外部加载器契约
+     queryViewport({level, year, bbox, iso3?, signal?}) -> {type:'FeatureCollection', features, quality:'full', complete?}
+     getFeature({unit_id?, iso3?, level, year, signal?}) -> {feature, quality:'full', source}
+     level 小写 adm0/adm1/adm2，year 数字，bbox=[west,south,east,north]；
+     只有 quality==='full' 才视为发布包原坐标，前端不做任何二次简化/裁剪。
+     -------------------------------------------------------------------- */
+  function rawLoader() {
+    var loader = window.GTAMAP_RAW_GEOMETRY;
+    if (!loader || typeof loader.queryViewport !== 'function' || typeof loader.getFeature !== 'function') return null;
+    return loader;
+  }
+
+  function normalizeRawLevel(level) {
+    var lv = String(level || 'adm0').toLowerCase();
+    return LEVELS.indexOf(lv) !== -1 ? lv : 'adm0';
+  }
+
+  function rawYearFor(level, year) {
+    var lv = normalizeRawLevel(level);
+    return Number(lv === 'adm2' ? ADM2_ONLY_YEAR : year);
+  }
+
+  function isFilteredOverviewUnit(level, props) {
+    if (normalizeRawLevel(level) !== 'adm1' || !props) return false;
+    return !!FILTERED_OVERVIEW_UNIT_IDS[String(props.unit_id || '').trim()];
+  }
+
+  function unitHasNoOriginal(level, year, props) {
+    if (normalizeRawLevel(level) !== 'adm1' || !props) return false;
+    var rule = NO_ORIGINAL_UNIT_YEARS[String(props.unit_id || '').trim()];
+    return !!(rule && rule[String(rawYearFor('adm1', year))]);
+  }
+
+  function rawCacheKey(level, year) {
+    var lv = normalizeRawLevel(level);
+    return lv + '|' + rawYearFor(lv, year);
+  }
+
+  function detailMinZoomFor(level) {
+    var lv = normalizeRawLevel(level);
+    return DETAIL_MIN_ZOOM_BY_LEVEL[lv] || DETAIL_MIN_ZOOM;
+  }
+
+  function detailMaxFeaturesFor(level) {
+    var lv = normalizeRawLevel(level);
+    return DETAIL_MAX_FEATURES[lv] || 600;
+  }
+
+  function isPolygonGeometry(geom) {
+    return !!(geom && (geom.type === 'Polygon' || geom.type === 'MultiPolygon'));
+  }
+
+  /** 全球总览制图口径敏感要素：不自动用国家包原件替换（可显式查看/导出） */
+  function isPolicySensitive(props) {
+    if (!props) return false;
+    var iso = String(props.iso3 || '').trim().toUpperCase();
+    if (iso === 'CHN' || iso === 'TWN' || iso === 'IND' || iso === 'JPN') return true;
+    var d = props.disputed;
+    if (d === true || d === 1 || d === '1' || String(d || '').trim().toLowerCase() === 'true' || String(d || '').trim().toLowerCase() === 'yes') return true;
+    var pv = String(props.political_view || props.boundary_view || '').trim().toLowerCase();
+    if (pv === 'country_native' || pv === 'country-native' || props.country_native === true) return true;
+    return false;
+  }
+
+  function makeFullFeature(f) {
+    if (!f || !isPolygonGeometry(f.geometry)) return null;
+    var props = Object.assign({}, f.properties || {}, { geometry_quality: 'full' });
+    var out = { type: 'Feature', properties: props, geometry: f.geometry };
+    if (f.id !== undefined) out.id = f.id;
+    return out;
+  }
+
+  function normalizeViewportResult(res) {
+    if (!res || res.quality !== 'full') return null;
+    var fc = null;
+    if (Array.isArray(res.features)) fc = res;
+    else if (res.data && res.data.type === 'FeatureCollection' && Array.isArray(res.data.features)) fc = res.data;
+    else if (res.collection && res.collection.type === 'FeatureCollection' && Array.isArray(res.collection.features)) fc = res.collection;
+    if (!fc) return null;
+    var out = [];
+    for (var i = 0; i < fc.features.length; i++) {
+      var nf = makeFullFeature(fc.features[i]);
+      if (nf) out.push(nf);
+    }
+    return { type: 'FeatureCollection', features: out };
+  }
+
+  function validYearValue(v) {
+    var n = Number(v);
+    return (isFinite(n) && n >= 1800 && n <= 2200) ? Math.round(n) : null;
+  }
+
+  /** 国家包快照年份（sourceYear）仅来自结果 sourceYear 或 properties.snapshot_year；不混同 src_vintage 实际来源年。 */
+  function featureSourceYear(feature, requestedYear) {
+    var p = (feature && feature.properties) || {};
+    return validYearValue(p.snapshot_year) || validYearValue(requestedYear);
+  }
+
+  function normalizeFeatureResult(res, requestedYear) {
+    if (!res) return null;
+    var quality = res.quality;
+    if (quality === undefined && res.feature && res.feature.properties && res.feature.properties.geometry_quality === 'full') quality = 'full';
+    if (quality !== 'full') return null;
+    var rawFeature = res.type === 'Feature' ? res : res.feature;
+    var nf = makeFullFeature(rawFeature);
+    if (!nf) return null;
+    var reqYr = validYearValue(requestedYear);
+    var srcYr = validYearValue(res.sourceYear) || validYearValue(res.source_year) ||
+      validYearValue(res.feature && res.feature.properties && res.feature.properties.source_year) ||
+      featureSourceYear(nf, reqYr);
+    return {
+      feature: nf,
+      quality: 'full',
+      source: res.source || res.geometry_source || res.geometrySource || 'release-package',
+      requestedYear: reqYr,
+      sourceYear: srcYr || reqYr
+    };
+  }
+
+  function estimateFeatureBytes(feature) {
+    var count = 0;
+    function walk(c) {
+      if (!c) return;
+      if (typeof c[0] === 'number') { count++; return; }
+      for (var i = 0; i < c.length; i++) walk(c[i]);
+    }
+    try { walk(feature && feature.geometry && feature.geometry.coordinates); } catch (e) { /* ignore */ }
+    var propLen = 0;
+    try { propLen = JSON.stringify((feature && feature.properties) || {}).length * 2; } catch (e) { propLen = 256; }
+    return count * 16 + propLen + 96;
+  }
+
+  function removeRawCacheEntry(c, entry) {
+    if (!c || !entry) return;
+    var idx = c.list.indexOf(entry);
+    if (idx !== -1) c.list.splice(idx, 1);
+    if (entry.unitId && c.byUnit[entry.unitId] === entry) delete c.byUnit[entry.unitId];
+    var b = entry.bytes || 0;
+    c.bytes = Math.max(0, (c.bytes || 0) - b);
+    state.rawCacheBytes = Math.max(0, (state.rawCacheBytes || 0) - b);
+  }
+
+  function pruneRawCache() {
+    var guard = 0;
+    while (state.rawCacheBytes > RAW_CACHE_MAX_BYTES && guard++ < 10000) {
+      var oldestKey = null, oldest = null, oldestAt = null;
+      var keys = Object.keys(state.rawCache);
+      for (var i = 0; i < keys.length; i++) {
+        var c = state.rawCache[keys[i]];
+        if (!c || !c.list || !c.list.length) continue;
+        var first = c.list[0];
+        if (!oldest) { oldestKey = keys[i]; oldest = first; }
+        // lists preserve insertion order; prune globally by scanning first entries round-robin
+        removeRawCacheEntry(c, first);
+        break;
+      }
+      if (!oldest) break;
+    }
+  }
+
+  function clearViewportRawCache() {
+    var keys = Object.keys(state.rawCache);
+    for (var k = 0; k < keys.length; k++) {
+      var c = state.rawCache[keys[k]];
+      if (!c || !c.list || !c.list.length) continue;
+      for (var i = c.list.length - 1; i >= 0; i--) {
+        if (c.list[i] && c.list[i].scope === 'viewport') removeRawCacheEntry(c, c.list[i]);
+      }
+    }
+  }
+
+  function cacheRawFeatures(level, year, features, opts) {
+    opts = opts || {};
+    var lv = normalizeRawLevel(level);
+    var ry = rawYearFor(lv, year);
+    var key = rawCacheKey(lv, ry);
+    var c = state.rawCache[key];
+    if (!c) c = state.rawCache[key] = { byUnit: {}, list: [], bytes: 0 };
+    var scope = opts.scope || 'selection';
+    var source = opts.source || null;
+    for (var i = 0; i < (features || []).length; i++) {
+      var f = features[i];
+      if (!f || !f.geometry) continue;
+      var p = f.properties || {};
+      var uid = p.unit_id ? String(p.unit_id) : '';
+      var iso = String(p.iso3 || '').trim().toUpperCase();
+      var srcYear = validYearValue(opts.sourceYear);
+      if (srcYear === null) srcYear = featureSourceYear(f, ry);
+      var bytes = estimateFeatureBytes(f);
+      if (bytes > RAW_CACHE_MAX_BYTES) continue;
+      if (uid && c.byUnit[uid]) removeRawCacheEntry(c, c.byUnit[uid]);
+      var entry = {
+        feature: f,
+        scope: scope,
+        level: lv,
+        requestedYear: ry,
+        sourceYear: srcYear,
+        source: source || p.geometry_source || null,
+        unitId: uid,
+        iso3: iso,
+        name: String(p.name || '').trim(),
+        bytes: bytes
+      };
+      c.list.push(entry);
+      c.bytes += bytes;
+      state.rawCacheBytes += bytes;
+      if (uid) c.byUnit[uid] = entry;
+    }
+    pruneRawCache();
+  }
+
+  function findRawCachedEntry(level, year, props) {
+    if (!props) return null;
+    var lv = normalizeRawLevel(level);
+    var ry = rawYearFor(lv, year);
+    var c = state.rawCache[rawCacheKey(lv, ry)];
+    if (!c) return null;
+    var reqIso = String(props.iso3 || '').trim().toUpperCase();
+    var reqUid = (props.unit_id !== undefined && props.unit_id !== null) ? String(props.unit_id).trim() : '';
+    var reqExplicit = validYearValue(props.requested_year);
+    var reqSpecific = validYearValue(props.geom_year);
+    if (reqSpecific === null) reqSpecific = validYearValue(props.vintage_year);
+    if (reqSpecific === null) reqSpecific = validYearValue(props.snapshot_year);
+
+    function matches(entry) {
+      if (!entry || !entry.feature) return false;
+      if (entry.level !== lv) return false;
+      if (entry.requestedYear !== ry) return false;
+      if (reqExplicit !== null && Number(entry.requestedYear) !== Number(reqExplicit)) return false;
+      if (reqIso && String(entry.iso3 || '').toUpperCase() !== reqIso) return false;
+      if (reqSpecific !== null && Number(entry.sourceYear) !== Number(reqSpecific)) return false;
+      return true;
+    }
+
+    if (reqUid) {
+      // 有 unit_id 的请求严格只命中同 uid + 同 iso3 + 同显式年份，绝不回退到国家名匹配
+      var e = c.byUnit[reqUid];
+      return (e && e.unitId === reqUid && matches(e)) ? e : null;
+    }
+    if (!reqIso) return null;
+    var nm = String(props.name || '').trim();
+    if (!nm) return null; // 无 uid 且无名称：不回退，避免空名称误命中
+    var found = null;
+    for (var i = 0; i < c.list.length; i++) {
+      var ent = c.list[i];
+      if (!matches(ent)) continue;
+      var ep = (ent.feature && ent.feature.properties) || {};
+      if (String(ep.name || '').trim() !== nm) continue;
+      if (found && found !== ent) return null; // 歧义不命中
+      found = ent;
+    }
+    return found;
+  }
+
+  function findRawCached(level, year, props) {
+    var entry = findRawCachedEntry(level, year, props);
+    return entry ? entry.feature : null;
+  }
+
+  function validateGlobalAdm0Result(res, iso, uid, year) {
+    if (!res || typeof res !== 'object') return null;
+    if (res.quality !== 'full' || res.scope !== 'CN_standard') return null;
+    if (res.exactYear !== true) return null; // 严格：只接受同年全球核准原件
+    var f = res.feature;
+    if (!f || !isPolygonGeometry(f.geometry)) return null;
+    var p = f.properties || {};
+    var fIso = String(p.iso3 || '').trim().toUpperCase();
+    var fUid = String(p.unit_id || f.id || '').trim();
+    if (!fIso || !fUid || fIso !== iso || fUid !== uid) return null;
+    var reqYr = Number(year);
+    var rReq = validYearValue(res.requestedYear);
+    var rSrc = validYearValue(res.sourceYear);
+    if (rReq === null || Number(rReq) !== reqYr || rSrc === null || Number(rSrc) !== reqYr) return null;
+    var nf = makeFullFeature(f);
+    if (!nf) return null;
+    nf.properties.unit_id = uid;
+    nf.properties.iso3 = iso;
+    return {
+      feature: nf,
+      quality: 'full',
+      source: res.source || res.file || res.path || 'global-adm0-CN_standard',
+      scope: 'CN_standard',
+      globalFile: true,
+      exactYear: true,
+      requestedYear: reqYr,
+      sourceYear: rSrc
+    };
+  }
+
+  function resolveGlobalAdm0Feature(lv, yr, props, opts) {
+    return Promise.resolve().then(function () {
+      var glob = window.GTAMAP_GLOBAL_ADM0;
+      if (!glob || typeof glob.getFeature !== 'function') return null;
+      var iso = String((props && props.iso3) || '').trim().toUpperCase();
+      var uid = String((props && props.unit_id) || '').trim();
+      if (!iso || !uid) return null;
+      var req = { iso3: iso, unit_id: uid, year: Number(yr) };
+      if (opts && opts.signal) req.signal = opts.signal;
+      return Promise.resolve(glob.getFeature(req)).then(function (res) {
+        return validateGlobalAdm0Result(res, iso, uid, yr);
+      }).catch(function (err) {
+        if (err && err.name === 'AbortError') return null;
+        return null;
+      });
+    });
+  }
+
+  function resolveRawFeature(level, year, props, opts) {
+    return Promise.resolve().then(function () {
+      var lv = normalizeRawLevel(level);
+      var yr = rawYearFor(lv, year);
+      var countryPackage = !!(opts && opts.countryPackage);
+      // 全球 ADM0 默认使用全球核准 CN_standard 原件；不自动错绑国家包
+      if (lv === 'adm0' && !countryPackage) {
+        return resolveGlobalAdm0Feature(lv, yr, props, opts);
+      }
+      var loader = rawLoader();
+      if (!loader) return null;
+      if (unitHasNoOriginal(lv, yr, props)) return null; // 2000/2010 明确无原件，不自动填
+      var cached = findRawCachedEntry(lv, yr, props);
+      if (cached) {
+        return {
+          feature: cached.feature,
+          quality: 'full',
+          source: cached.source || (cached.feature.properties && cached.feature.properties.geometry_source) || 'release-package',
+          scope: 'country_native',
+          globalFile: false,
+          requestedYear: cached.requestedYear,
+          sourceYear: cached.sourceYear,
+          cached: true
+        };
+      }
+      var req = { level: lv, year: yr };
+      if (props && props.unit_id) req.unit_id = String(props.unit_id);
+      if (props && props.iso3) req.iso3 = String(props.iso3);
+      if (props && props.geom_year !== undefined && props.geom_year !== null && props.geom_year !== '') req.geom_year = props.geom_year;
+      if (props && props.vintage_year !== undefined && props.vintage_year !== null && props.vintage_year !== '') req.vintage_year = props.vintage_year;
+      if (opts && opts.signal) req.signal = opts.signal;
+      return Promise.resolve(loader.getFeature(req)).then(function (res) {
+        var out = normalizeFeatureResult(res, yr);
+        if (!out) return null;
+        // 严格身份校验：返回要素必须匹配请求的 unit_id / iso3
+        var op = out.feature.properties || {};
+        if (props && props.unit_id && op.unit_id && String(op.unit_id) !== String(props.unit_id)) return null;
+        if (props && props.iso3 && op.iso3 && String(op.iso3).toUpperCase() !== String(props.iso3).toUpperCase()) return null;
+        out.scope = 'country_native';
+        out.globalFile = false;
+        cacheRawFeatures(lv, yr, [out.feature], { scope: 'selection', source: out.source, sourceYear: out.sourceYear });
+        return out;
+      }).catch(function (err) {
+        if (err && err.name === 'AbortError') return null;
+        return null;
+      });
+    });
+  }
+
+  function currentRawBBox(map) {
+    try {
+      var b = map.getBounds();
+      var west = Number(b.getWest()), south = Number(b.getSouth());
+      var east = Number(b.getEast()), north = Number(b.getNorth());
+      if (![west, south, east, north].every(isFinite)) return null;
+      var span = east - west;
+      if (span >= 360 - 1e-6) {
+        // 真正跨全球（或等于/超过一圈）才返回全世界
+        return [-180, Math.max(-90, Math.min(90, south)), 180, Math.max(-90, Math.min(90, north))];
+      }
+      if (span < 0) span = ((span % 360) + 360) % 360;
+      if (span >= 360 - 1e-6) {
+        return [-180, Math.max(-90, Math.min(90, south)), 180, Math.max(-90, Math.min(90, north))];
+      }
+      // 归一化越界经度（如 170…190、-190…-170），保留跨日界线 west > east
+      var wNorm = ((west + 180) % 360 + 360) % 360 - 180;
+      var eNorm = wNorm + span;
+      if (eNorm > 180) eNorm -= 360;
+      if (eNorm < -180) eNorm += 360;
+      if (wNorm <= -180 + 1e-9) wNorm = -180;
+      if (eNorm >= 180 - 1e-9) eNorm = 180;
+      return [
+        wNorm,
+        Math.max(-90, Math.min(90, south)),
+        eNorm,
+        Math.max(-90, Math.min(90, north))
+      ];
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function sameRawBBox(a, b) {
+    if (!a || !b || a.length !== 4 || b.length !== 4) return false;
+    for (var i = 0; i < 4; i++) {
+      if (Math.abs(Number(a[i]) - Number(b[i])) > 1e-4) return false;
+    }
+    return true;
+  }
+
+  function setDetailData(fc) {
+    if (!state.map || !state.mapReady) return;
+    try {
+      var src = state.map.getSource(DETAIL_SRC);
+      if (src && typeof src.setData === 'function') src.setData(fc || EMPTY_FC);
+    } catch (e) { /* ignore */ }
+  }
+
+  function cancelDetailTimer() {
+    if (state.detail.timer) {
+      clearTimeout(state.detail.timer);
+      state.detail.timer = null;
+    }
+  }
+
+  function resetDetail() {
+    var d = state.detail;
+    cancelDetailTimer();
+    if (d.controller) { try { d.controller.abort(); } catch (e) { /* ignore */ } d.controller = null; }
+    clearViewportRawCache();
+    d.token++;
+    d.pending = false;
+    d.active = false;
+    d.error = false;
+    d.policyBlocked = false;
+    d.tooDense = false;
+    d.level = null;
+    d.year = null;
+    d.key = '';
+    d.bbox = null;
+    d.count = 0;
+    setDetailData(EMPTY_FC);
+    applyVisibility();
+    refreshStatusQuality();
+  }
+
+  function scheduleDetailRefresh(delayMs) {
+    if (!state.mapReady || state.degraded) return;
+    cancelDetailTimer();
+    var ms = typeof delayMs === 'number' ? delayMs : DETAIL_DEBOUNCE_MS;
+    state.detail.timer = setTimeout(function () {
+      state.detail.timer = null;
+      requestDetailForViewport();
+    }, Math.max(0, ms));
+  }
+
+  function requestDetailForViewport() {
+    var map = state.map;
+    if (!map || !state.mapReady || state.degraded) return;
+    var level = displayedLevel();
+    var year = rawYearFor(level, state.year);
+    var loader = rawLoader();
+    var d = state.detail;
+    if (!loader) {
+      if (d.active || d.pending || d.error || d.policyBlocked || d.tooDense) resetDetail();
+      return;
+    }
+    if (typeof map.getZoom === 'function' && map.getZoom() < detailMinZoomFor(level)) {
+      if (d.active || d.pending || d.error || d.policyBlocked || d.tooDense) resetDetail();
+      return;
+    }
+    var bbox = currentRawBBox(map);
+    if (!bbox) return;
+    var key = rawCacheKey(level, year);
+    if ((d.active || d.policyBlocked || d.tooDense) && !d.error && d.key === key && d.bbox && sameRawBBox(d.bbox, bbox)) return;
+    cancelDetailTimer();
+    if (d.controller) { try { d.controller.abort(); } catch (e) { /* ignore */ } d.controller = null; }
+    var token = ++d.token;
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    d.controller = ctrl;
+    d.pending = true;
+    d.error = false;
+    d.policyBlocked = false;
+    d.tooDense = false;
+    d.key = key;
+    // 新视口请求前清空旧细节数据并恢复总览，避免跨视口残留/空白等待期
+    d.active = false;
+    setDetailData(EMPTY_FC);
+    applyVisibility();
+    clearViewportRawCache(); // 不跨视口保留旧原始精度缓存
+    var req = {
+      level: level,
+      year: year,
+      bbox: bbox,
+      maxFeatures: detailMaxFeaturesFor(level),
+      maxBytes: DETAIL_QUERY_MAX_BYTES,
+      excludeIso3: DETAIL_EXCLUDE_ISO3.slice(),
+      globalView: true
+    };
+    if (ctrl) req.signal = ctrl.signal;
+    refreshStatusQuality();
+    function markDetailDense() {
+      d.active = false; d.error = false; d.policyBlocked = false; d.tooDense = true;
+      d.level = level; d.year = year; d.bbox = bbox; d.key = key; d.count = 0;
+      setDetailData(EMPTY_FC);
+      applyVisibility();
+      refreshStatusQuality();
+    }
+    function markDetailPolicyBlocked() {
+      d.active = false; d.error = false; d.policyBlocked = true; d.tooDense = false;
+      d.level = level; d.year = year; d.bbox = bbox; d.key = key; d.count = 0;
+      setDetailData(EMPTY_FC);
+      applyVisibility();
+      refreshStatusQuality();
+    }
+    function markDetailIncomplete() {
+      // complete:false / 部分失败：不覆盖总览，也不得标记为全精度
+      d.active = false; d.error = true; d.policyBlocked = false; d.tooDense = false;
+      d.level = null; d.year = null; d.bbox = null; d.key = ''; d.count = 0;
+      setDetailData(EMPTY_FC);
+      applyVisibility();
+      refreshStatusQuality();
+    }
+    Promise.resolve().then(function () {
+      return loader.queryViewport(req);
+    }).then(function (res) {
+      if (token !== state.detail.token) return;
+      d.controller = null;
+      d.pending = false;
+      var curLevel = displayedLevel();
+      if (normalizeRawLevel(curLevel) !== level || rawYearFor(curLevel, state.year) !== year) return;
+      if (!res || typeof res !== 'object') throw new Error('invalid full-resolution viewport result');
+      // 先识别底层预检结果，再解析 features
+      if (res.tooDense === true) { markDetailDense(); return; }
+      if (res.policyBlocked === true) { markDetailPolicyBlocked(); return; }
+      if (res.complete === false || res.partial === true || res.truncated === true ||
+          (Array.isArray(res.errors) && res.errors.length) ||
+          (Array.isArray(res.decodeFailures) && res.decodeFailures.length) ||
+          (res.coverage && res.coverage.complete === false)) {
+        markDetailIncomplete();
+        return;
+      }
+      var fc = normalizeViewportResult(res);
+      if (!fc) throw new Error('invalid full-resolution viewport result');
+      fc.features = fc.features.filter(function (f) { return !isFilteredOverviewUnit(level, f && f.properties); });
+      if (!fc.features.length) {
+        d.active = false; d.error = false; d.policyBlocked = false; d.tooDense = false; d.level = null; d.year = null;
+        d.bbox = null; d.key = ''; d.count = 0;
+        setDetailData(EMPTY_FC);
+        applyVisibility();
+        refreshStatusQuality();
+        return;
+      }
+      // 单视口要素过多（尤其 ADM2）不渲染细节层，保留总览并提示放大，控制内存
+      if (fc.features.length > detailMaxFeaturesFor(level)) { markDetailDense(); return; }
+      // 政策敏感区域（CHN/TWN/IND/JPN/ disputed / country_native）不自动用国家包原件替换全球总览
+      var containsSensitive = level !== 'adm0' && fc.features.some(function (f) { return isPolicySensitive(f && f.properties); });
+      if (containsSensitive) { markDetailPolicyBlocked(); return; }
+      cacheRawFeatures(level, year, fc.features, { scope: 'viewport' });
+      d.active = true;
+      d.policyBlocked = false;
+      d.tooDense = false;
+      d.error = false;
+      d.level = level;
+      d.year = year;
+      d.bbox = bbox;
+      d.key = key;
+      d.count = fc.features.length;
+      setDetailData(fc);
+      applyVisibility();
+      refreshStatusQuality();
+    }).catch(function (err) {
+      if (token !== state.detail.token) return;
+      if (err && err.name === 'AbortError') return;
+      d.controller = null;
+      d.pending = false;
+      d.error = true;
+      d.active = false;
+      d.policyBlocked = false;
+      d.tooDense = false;
+      d.level = null;
+      d.year = null;
+      d.bbox = null;
+      d.key = '';
+      d.count = 0;
+      setDetailData(EMPTY_FC);
+      applyVisibility();
+      refreshStatusQuality();
+    });
   }
 
   /* --------------------------------------------------------------------
@@ -429,6 +1167,25 @@
     if (el.retry) el.retry.hidden = !showRetry;
   }
 
+  /** 总览状态存储 + 追加诚实几何质量后缀（概化总览 / 原始精度(可见区域) / 不可用） */
+  function setOverviewStatus(kind, text, showRetry) {
+    state.overviewStatus = { kind: kind, text: text, retry: !!showRetry };
+    refreshStatusQuality();
+  }
+
+  function refreshStatusQuality() {
+    var ov = state.overviewStatus;
+    if (!ov) return;
+    var suffix;
+    if (state.detail.active) suffix = tr('map.quality.full', 'Full resolution (in view)');
+    else if (state.detail.pending) suffix = tr('map.quality.loading', 'Resolving full-resolution geometry…');
+    else if (state.detail.policyBlocked) suffix = tr('map.quality.policyKept', 'Global overview kept for policy-sensitive areas — select a unit to view the original package');
+    else if (state.detail.tooDense) suffix = tr('map.quality.tooDense', 'Zoom in to load full-resolution geometry for this area (overview shown)');
+    else if (state.detail.error) suffix = tr('map.quality.unavailable', 'Full-resolution geometry unavailable — overview shown');
+    else suffix = tr('map.quality.overview', 'Generalized overview');
+    setStatus(ov.kind, ov.text + ' · ' + suffix, ov.retry);
+  }
+
   var toastTimer = null;
   function showToast(text) {
     if (!el.toast) return;
@@ -467,20 +1224,22 @@
     if (g && !g.length) {
       clearDegradedSvg();
       setStatus('error', tr('map.msg.localFailed',
-        'Basemap unavailable and {year} ADM0 data could not be loaded ({msg}).',
+        'Map rendering unavailable and {year} ADM0 data could not be loaded ({msg}).',
         { year: state.year, msg: gazetteerErrors[state.year] || 'ADM0' }), false);
       return;
     }
     clearDegradedSvg();
-    setStatus('loading', tr('map.msg.localLoading', 'Basemap unavailable — loading {year} ADM0 boundaries…',
+    setStatus('loading', tr('map.msg.localLoading', 'Map rendering unavailable — loading {year} ADM0 boundaries…',
       { year: state.year }), false);
   }
 
   /* ----------------------------------------------------------------------
-     ADM0 GeoJSON（本站优先，R2 后备）→ 可点选 SVG 降级渲染（MapLibre/WebGL 不可用时）
-     仅绘制对应年份 ADM0；所有交互与详情面板保持不变。
+     ADM0 GeoJSON（本站 → 同源社区基线 → R2 后备）→ 可点选 SVG 降级渲染
+     仅绘制对应年份 ADM0；Web Mercator 投影，与 SVG 底图模块同 viewBox。
      ---------------------------------------------------------------------- */
-  var svgView = { year: null, items: null };
+  var SVG_VIEW = 1000;
+  var SVG_LAT_MAX = 85.05112878;
+  var svgView = { year: null, items: null, lang: '', namesReady: false };
 
   function svgHost() {
     var host = document.getElementById('map-svg-fallback');
@@ -499,15 +1258,34 @@
     return host ? host.querySelector('svg.map-svg') : null;
   }
 
-  function clearDegradedSvg() {
-    var host = document.getElementById('map-svg-fallback');
-    if (host) { host.innerHTML = ''; host.hidden = true; }
-    if (svgView.year !== null) { svgView.year = null; svgView.items = null; }
+  function destroySvgBasemap() {
+    if (state.svgBasemap && typeof state.svgBasemap.destroy === 'function') {
+      try { state.svgBasemap.destroy(); } catch (e) { /* ignore */ }
+    }
+    state.svgBasemap = null;
   }
 
+  function clearDegradedSvg() {
+    destroySvgBasemap();
+    var host = document.getElementById('map-svg-fallback');
+    if (host) { host.innerHTML = ''; host.hidden = true; }
+    svgView.year = null;
+    svgView.items = null;
+    svgView.lang = '';
+    svgView.namesReady = false;
+    if (state.degraded) syncBasemapUiAvailability();
+  }
+
+  /** Web Mercator (EPSG:3857) projection into 1000×1000 viewBox; lat clamped ±85.05112878。 */
   function svgProject(lon, lat) {
-    var x = (Number(lon) + 180) / 360 * 1000;
-    var y = (90 - Number(lat)) / 180 * 500;
+    var x0 = Number(lon);
+    var y0 = Number(lat);
+    if (!isFinite(x0) || !isFinite(y0)) return [0, 0];
+    var lonN = Math.max(-180, Math.min(180, x0));
+    var latN = Math.max(-SVG_LAT_MAX, Math.min(SVG_LAT_MAX, y0));
+    var x = (lonN + 180) / 360 * SVG_VIEW;
+    var sin = Math.sin(latN * Math.PI / 180);
+    var y = (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * SVG_VIEW;
     return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
   }
 
@@ -547,16 +1325,48 @@
     return out.join(' ');
   }
 
+  function mountSvgBasemap(host, svgEl) {
+    destroySvgBasemap();
+    var mod = window.GTAMAP_SVG_BASEMAP;
+    if (!mod || typeof mod.mount !== 'function' || !host || !svgEl) {
+      if (state.degraded) syncBasemapUiAvailability();
+      return;
+    }
+    var target = $('map-basemap-ui');
+    var attr = $('map-basemap-attribution');
+    try {
+      if (target) {
+        target.hidden = false;
+        target.setAttribute('aria-label', tr('map.basemap.aria', 'Basemap'));
+      }
+      if (attr) attr.hidden = false;
+      state.svgBasemap = mod.mount({
+        host: host,
+        svg: svgEl,
+        target: target || null,
+        attributionTarget: attr || null
+      });
+    } catch (err) {
+      state.svgBasemap = null;
+      console.warn('[GTAmap map] SVG basemap mount failed; keeping boundaries and search:', err);
+      if (state.degraded) syncBasemapUiAvailability();
+    }
+  }
+
   function renderDegradedSvg(items, year) {
     var host = svgHost();
     if (!host || !items || !items.length) return;
-    if (svgView.year === year && svgView.items === items && svgRoot()) return;
+    var uiLang = currentUiLang();
+    var namesReady = !!countryNameState.names;
+    if (svgView.year === year && svgView.items === items &&
+        svgView.lang === uiLang && svgView.namesReady === namesReady && svgRoot()) return;
+    destroySvgBasemap();
     var parts = [];
     var label = 'ADM0 · ' + year + ' — GTAmap administrative boundaries';
     parts.push('<svg class="map-svg' + (state.colorMode === 'grade' ? ' is-grade' : '') +
-      '" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' +
+      '" viewBox="0 0 ' + SVG_VIEW + ' ' + SVG_VIEW + '" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' +
       escapeHtml(label) + '">');
-    parts.push('<rect class="map-svg-bg" x="0" y="0" width="1000" height="500"></rect>');
+    parts.push('<rect class="map-svg-bg" x="0" y="0" width="' + SVG_VIEW + '" height="' + SVG_VIEW + '"></rect>');
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       var f = it && it.feature;
@@ -565,21 +1375,28 @@
       if (!d) continue;
       var p = f.properties || {};
       var grade = normGrade(p.conf_grade);
+      var displayName = localizedFeatureName(p, 'adm0') || p.name || p.iso3 || '';
       var attrs = ' data-idx="' + i + '"';
       if (p.unit_id) attrs += ' data-unit-id="' + escapeHtml(p.unit_id) + '"';
       if (p.iso3) attrs += ' data-iso3="' + escapeHtml(p.iso3) + '"';
       if (p.name) attrs += ' data-name="' + escapeHtml(p.name) + '"';
+      if (displayName) attrs += ' data-display-name="' + escapeHtml(displayName) + '"';
       if (grade) attrs += ' data-grade="' + grade + '"';
       parts.push('<path class="map-svg-country" fill-rule="evenodd"' + attrs + ' d="' + d + '"><title>' +
-        escapeHtml(p.name || p.iso3 || '') + '</title></path>');
+        escapeHtml(displayName) + '</title></path>');
     }
     parts.push('</svg>');
     host.innerHTML = parts.join('');
     host.hidden = false;
     svgView.year = year;
     svgView.items = items;
+    svgView.lang = uiLang;
+    svgView.namesReady = namesReady;
     if (el.shell) el.shell.setAttribute('data-map-state', 'degraded');
     updateSvgColorMode();
+    var svgEl = svgRoot();
+    if (svgEl) mountSvgBasemap(host, svgEl);
+    else if (state.degraded) syncBasemapUiAvailability();
   }
 
   function updateSvgColorMode() {
@@ -624,7 +1441,8 @@
       if (!it || !it.feature) return;
       clearSvgSelection();
       t.classList.add('is-selected');
-      showFeaturePanel(it.props || it.feature.properties || {}, 'adm0', svgView.year || state.year, it.feature);
+      // 无 WebGL 降级路径同样按 ADM0 请求原始精度并派发 selectionchange（供 raw-svg-detail 绘制真实形状）
+      openSelection(it.props || it.feature.properties || {}, 'adm0', svgView.year || state.year, it.feature, 'preview');
     });
   }
 
@@ -635,6 +1453,7 @@
       el.shell.classList.remove('has-map');
       el.shell.setAttribute('data-map-state', 'degraded');
     }
+    syncBasemapUiAvailability();
     if (reason) console.warn('[GTAmap map] entering local search mode:', reason);
     // 降级只加载小体积 ADM0 地名册（~1 MB），不自动下载 ADM1/ADM2 全量 GeoJSON。
     ensureGazetteer(state.year);
@@ -643,18 +1462,19 @@
 
   /** 高一层按需查询：SVG 降级或 WebGL GeoJSON 的 ADM0 兜底均保留按需查询/编辑入口 */
   function needsOnDemandSearch(level) {
-    return level !== 'adm0' && (state.degraded || state.adm0Fallback);
+    return level !== 'adm0'; // 正常与降级模式都按当前层级查询后端单元，避免层级缺结果
   }
 
-  /* 降级时更高层按需查询轻量后端（失败/静态站点静默回退到 ADM0 地名册与编辑器链接） */
-  var apiSearch = { reqId: 0, key: '', q: '', items: [] };
+  /* 更高层按需查询轻量后端（失败/静态站点静默回退到 ADM0 地名册与编辑器链接） */
+  var apiSearch = { reqId: 0, key: '', q: '', items: [], pending: false };
   function requestCommunitySearch(level, year, q) {
     if (!q || level === 'adm0') return Promise.resolve([]);
     var rid = ++apiSearch.reqId;
     var apiLevel = level === 'adm1' ? 1 : level === 'adm2' ? 2 : 0;
     var key = level + '|' + year;
+    apiSearch.key = key; apiSearch.q = q; apiSearch.items = []; apiSearch.pending = true;
     var url = '/api/community/units?year=' + encodeURIComponent(String(year)) +
-      '&level=' + apiLevel + '&q=' + encodeURIComponent(q) + '&limit=12';
+      '&level=' + apiLevel + '&q=' + encodeURIComponent(q) + '&limit=50';
     return fetch(url, { headers: { 'Accept': 'application/json' } })
       .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
       .then(function (json) {
@@ -663,6 +1483,7 @@
         for (var i = 0; i < rows.length; i++) {
           var row = rows[i] || {};
           if (!row.unit_id) continue;
+          if (isFilteredOverviewUnit(level, { unit_id: row.unit_id })) continue;
           var props = {
             unit_id: row.unit_id, iso3: row.iso3 || '', name: row.name || '',
             snapshot_year: row.snapshot_year != null ? row.snapshot_year : year,
@@ -677,12 +1498,12 @@
           });
         }
         if (rid === apiSearch.reqId) {
-          apiSearch.key = key; apiSearch.q = q; apiSearch.items = items;
+          apiSearch.key = key; apiSearch.q = q; apiSearch.items = items; apiSearch.pending = false;
         }
         return items;
       })
       .catch(function () {
-        if (rid === apiSearch.reqId) { apiSearch.key = key; apiSearch.q = q; apiSearch.items = []; }
+        if (rid === apiSearch.reqId) { apiSearch.key = key; apiSearch.q = q; apiSearch.items = []; apiSearch.pending = false; }
         return [];
       });
   }
@@ -690,10 +1511,14 @@
   /* ======================================================================
      三、GeoJSON 数据加载（回退路径，原逻辑完整保留）
      ====================================================================== */
-  /** ADM0 GeoJSON：始终优先本站 data/web/，R2 仅作后备（搜索与回退共用） */
+  /** ADM0 GeoJSON：本站 data/web/ → 同源社区基线 context → R2 后备（搜索与回退共用） */
   function adm0UrlsFor(year) {
     var file = 'global_adm0_' + year + '.geojson';
-    return [LOCAL_GEOJSON_BASE + file, R2_GEOJSON_BASE + file];
+    return [
+      LOCAL_GEOJSON_BASE + file,
+      '/api/community/context?year=' + encodeURIComponent(String(year)),
+      R2_GEOJSON_BASE + file
+    ];
   }
 
   function urlsFor(level, year) {
@@ -810,10 +1635,55 @@
   /* ======================================================================
      四、地图初始化
      ====================================================================== */
-  /** 参考底图（Esri）只作可选增强：在 map load 后叠加，失败/被阻断不影响行政层与交互 */
+  /** 底图控件可见性：无可用 MapLibre 地图时隐藏空容器，并避免显示未翻译的 key */
+  function syncBasemapUiAvailability() {
+    var ui = $('map-basemap-ui');
+    var attr = $('map-basemap-attribution');
+    if (ui) ui.setAttribute('aria-label', tr('map.basemap.aria', 'Basemap'));
+    var show = !!((state.mapReady && !state.degraded) || (state.degraded && state.svgBasemap));
+    if (!show) {
+      if (ui) ui.hidden = true;
+      if (attr) attr.hidden = true;
+    }
+  }
+
+  /** 参考底图：优先使用共享底图模块 GTamapBasemaps（maplibre 模式）；模块缺失时回退旧 Esri 栅格 */
   function ensureBasemap(map) {
     if (!map || state.basemapAdded) return;
     state.basemapAdded = true;
+    var target = $('map-basemap-ui');
+    var attr = $('map-basemap-attribution');
+    if (target) target.setAttribute('aria-label', tr('map.basemap.aria', 'Basemap'));
+    if (target && window.GTamapBasemaps && typeof window.GTamapBasemaps.createController === 'function') {
+      try {
+        state.basemapModule = true;
+        if (target) target.hidden = false;
+        if (attr) attr.hidden = false;
+        state.basemapController = window.GTamapBasemaps.createController({
+          map: map,
+          mode: 'maplibre',
+          target: target,
+          attributionTarget: attr || null,
+          value: 'streets',
+          theme: 'auto',
+          lang: 'auto',
+          storageKey: 'gtamap-basemap-v1',
+          onStatus: function (st) {
+            var status = (st && st.status) || 'idle';
+            if (el.shell) el.shell.setAttribute('data-basemap-status', status);
+            if (status === 'error') console.warn('[GTAmap map] basemap:', (st && st.error) || 'error');
+          }
+        });
+        if (el.shell) el.shell.setAttribute('data-basemap-status', 'loading');
+        return;
+      } catch (err) {
+        state.basemapModule = false;
+        state.basemapController = null;
+        console.warn('[GTAmap map] GTamapBasemaps 初始化失败，回退旧底图 / basemap fallback:', err);
+      }
+    }
+    if (target) target.hidden = true;
+    if (attr) attr.hidden = true;
     try {
       map.addSource('esri', {
         type: 'raster',
@@ -847,12 +1717,20 @@
         center: [30, 28],
         zoom: 1.4,
         minZoom: 0.8,
-        maxZoom: 12,
+        maxZoom: MAP_MAX_ZOOM,
         attributionControl: { compact: true },
         hash: false
       });
       state.map = map;
       window.GTAMAP_MAP = map; // 调试/自动化测试句柄
+      try {
+        map.getMapSelection = function () { return selectionPayload(); };
+        map.resolveSelectedFeature = function (ctx) {
+          if (ctx && ctx.unit_id) return resolveRawFeature(ctx.level || state.level, ctx.year || state.year, ctx, {});
+          if (!currentPanel) return Promise.resolve(null);
+          return resolveRawFeature(currentPanel.level, currentPanel.year, currentPanel.props || {}, {});
+        };
+      } catch (e) { /* ignore */ }
       if (basemapWatchdog) clearTimeout(basemapWatchdog);
       basemapWatchdog = setTimeout(function () {
         basemapWatchdog = null;
@@ -865,7 +1743,7 @@
         if (msg) console.warn('[GTAmap map] runtime:', msg);
         // 矢量瓦片出错（404 / 服务端不支持 Range 等）→ 加速看门狗判定，尽早回退
         if (state.mode === 'pmtiles' && vectorWatchdog && looksLikePmtilesError(msg)) {
-          armVectorWatchdog(VECTOR_ERROR_GRACE_MS);
+          armVectorWatchdog(VECTOR_ERROR_GRACE_MS, state.epoch);
         }
       });
 
@@ -905,7 +1783,7 @@
   /* ======================================================================
      五、启动数据：优先 PMTiles，失败回退 GeoJSON
      ====================================================================== */
-  var layersBuilt = { data: false, highlight: false, labels: false };
+  var layersBuilt = { data: false, highlight: false, labels: false, detail: false };
 
   function bootstrapData() {
     if (pmtilesLibOk && !state.fallbackDone) {
@@ -914,6 +1792,7 @@
       loadPmtilesIndex().then(function () {
         buildDataLayers(state.map);
         ensureHighlightLayers(state.map);
+        ensureDetailLayers(state.map);
         ensureLabelOverlay(state.map);
         selectVector(state.level, state.year);
       }).catch(function (err) {
@@ -934,6 +1813,7 @@
     try {
       buildDataLayers(state.map);
       ensureHighlightLayers(state.map);
+      ensureDetailLayers(state.map);
       ensureLabelOverlay(state.map);
     } catch (err) {
       console.warn('[GTAmap map] GeoJSON 建层失败:', err);
@@ -1019,11 +1899,23 @@
     } catch (e) { /* ignore */ }
   }
 
+  function lineWidthExpr() {
+    return ['interpolate', ['linear'], ['zoom'], 1, 0.4, 5, 0.8, 9, 1.4, 14, 2.1, 18, 3.0];
+  }
+
+  function lineColorExpr() {
+    return state.colorMode === 'grade' ? 'rgba(22, 34, 48, 0.55)' : 'rgba(12, 34, 40, 0.45)';
+  }
+
   /**
    * 建一组 fill + line 图层。
    * sourceLayer：PMTiles 矢量源必填（adm0/adm1/adm2）；GeoJSON 源传 null。
+   * GeoJSON source 显式 tolerance:0，避免 MapLibre 二次简化原始/简化几何。
    */
   function addDataLayerPair(map, sourceId, sourceDef, sourceLayer) {
+    if (!sourceLayer && sourceDef && sourceDef.type === 'geojson') {
+      sourceDef = Object.assign({}, sourceDef, { tolerance: 0 });
+    }
     map.addSource(sourceId, sourceDef);
     var fill = {
       id: sourceId + '-fill',
@@ -1039,15 +1931,50 @@
       type: 'line',
       source: sourceId,
       paint: {
-        'line-color': state.colorMode === 'grade' ? 'rgba(22, 34, 48, 0.55)' : 'rgba(12, 34, 40, 0.45)',
-        'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.4, 5, 0.8, 9, 1.4]
+        'line-color': lineColorExpr(),
+        'line-width': lineWidthExpr()
       }
     };
     if (sourceLayer) { fill['source-layer'] = sourceLayer; line['source-layer'] = sourceLayer; }
+    var lvlForSrc = sourceLayer || (sourceId === 'gta-adm1' ? 'adm1' : null);
+    if (lvlForSrc === 'adm1') {
+      var adm1Filter = ['!=', ['get', 'unit_id'], 'u_90e016649460'];
+      fill.filter = adm1Filter;
+      line.filter = adm1Filter;
+    }
     map.addLayer(fill);
     map.addLayer(line);
     moveBelowHighlight(map, fill.id);
     moveBelowHighlight(map, line.id);
+  }
+
+  /** 原始精度细节层：GeoJSON source tolerance:0 + maxzoom 18，叠在总览之上、高亮之下 */
+  function ensureDetailLayers(map) {
+    if (layersBuilt.detail) return;
+    map.addSource(DETAIL_SRC, {
+      type: 'geojson',
+      data: EMPTY_FC,
+      tolerance: 0,
+      maxzoom: DETAIL_SOURCE_MAXZOOM,
+      buffer: 128
+    });
+    map.addLayer({
+      id: DETAIL_SRC + '-fill',
+      type: 'fill',
+      source: DETAIL_SRC,
+      layout: { visibility: 'none' },
+      paint: { 'fill-color': fillColorExpr(), 'fill-opacity': fillOpacityExpr() }
+    });
+    map.addLayer({
+      id: DETAIL_SRC + '-line',
+      type: 'line',
+      source: DETAIL_SRC,
+      layout: { visibility: 'none' },
+      paint: { 'line-color': lineColorExpr(), 'line-width': lineWidthExpr() }
+    });
+    moveBelowHighlight(map, DETAIL_SRC + '-fill');
+    moveBelowHighlight(map, DETAIL_SRC + '-line');
+    layersBuilt.detail = true;
   }
 
   /** 按当前模式建数据层 */
@@ -1078,7 +2005,7 @@
   /** 选中高亮（独立空 source，点击时写入完整要素几何） */
   function ensureHighlightLayers(map) {
     if (layersBuilt.highlight) return;
-    map.addSource('gta-highlight', { type: 'geojson', data: EMPTY_FC });
+    map.addSource('gta-highlight', { type: 'geojson', data: EMPTY_FC, tolerance: 0 });
     map.addLayer({
       id: 'gta-highlight-fill',
       type: 'fill',
@@ -1097,6 +2024,7 @@
   /** 在数据层之上再叠一层地名注记，保证可读性（Esri Light Gray Reference） */
   function ensureLabelOverlay(map) {
     if (layersBuilt.labels) return;
+    if (state.basemapModule) { layersBuilt.labels = true; return; }
     map.addSource('esri-labels', {
       type: 'raster',
       tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}'],
@@ -1107,15 +2035,24 @@
     layersBuilt.labels = true;
   }
 
-  /** 层级可见性（PMTiles 下 ADM2 需同时切换 7 组层） */
+  function detailMatches(level) {
+    return !!(state.detail.active && state.detail.level === level &&
+      state.detail.year === rawYearFor(level, state.year));
+  }
+
+  /** 层级可见性（PMTiles 下 ADM2 需同时切换 7 组层；细节层就绪时隐藏总览轮廓） */
   function applyVisibility() {
     if (!state.map || !state.mapReady) return;
     var shown = displayedLevel();
+    var detailOn = detailMatches(shown);
     LEVELS.forEach(function (lvl) {
-      var v = lvl === shown ? 'visible' : 'none';
+      var v = (lvl === shown && !detailOn) ? 'visible' : 'none';
       layerIds(lvl).forEach(function (id) {
         try { state.map.setLayoutProperty(id, 'visibility', v); } catch (e) { /* 层未就绪时忽略 */ }
       });
+    });
+    [DETAIL_SRC + '-fill', DETAIL_SRC + '-line'].forEach(function (id) {
+      try { state.map.setLayoutProperty(id, 'visibility', detailOn ? 'visible' : 'none'); } catch (e) { /* ignore */ }
     });
   }
 
@@ -1130,12 +2067,14 @@
         } catch (e) { /* ignore */ }
       });
       lineIds(lvl).forEach(function (id) {
-        try {
-          state.map.setPaintProperty(id, 'line-color',
-            state.colorMode === 'grade' ? 'rgba(22, 34, 48, 0.55)' : 'rgba(12, 34, 40, 0.45)');
-        } catch (e) { /* ignore */ }
+        try { state.map.setPaintProperty(id, 'line-color', lineColorExpr()); } catch (e) { /* ignore */ }
       });
     });
+    try {
+      state.map.setPaintProperty(DETAIL_SRC + '-fill', 'fill-color', fillColorExpr());
+      state.map.setPaintProperty(DETAIL_SRC + '-fill', 'fill-opacity', fillOpacityExpr());
+      state.map.setPaintProperty(DETAIL_SRC + '-line', 'line-color', lineColorExpr());
+    } catch (e) { /* ignore */ }
     refreshLegend();
   }
 
@@ -1151,20 +2090,23 @@
     if (vectorWatchdog) { clearTimeout(vectorWatchdog); vectorWatchdog = null; }
   }
 
-  function armVectorWatchdog(ms) {
+  function armVectorWatchdog(ms, epoch) {
     disarmVectorWatchdog();
+    var guardEpoch = (epoch === undefined) ? state.epoch : epoch;
+    var level = state.level;
+    var year = state.year;
     vectorWatchdog = setTimeout(function () {
       vectorWatchdog = null;
       if (state.mode !== 'pmtiles' || !state.map || !state.mapReady) return;
-      var level = state.level;
+      if (guardEpoch !== state.epoch) return;              // 过期年份/层级切换，忽略
       var ids = sourceIds(level);
       var notReady = ids.filter(function (id) { return !isSourceReady(id); });
-      if (!notReady.length) { onVectorReady(level, state.year); return; }
+      if (!notReady.length) { onVectorReady(level, year, guardEpoch); return; }
       if (level === 'adm2' && notReady.length < ids.length) {
         // 部分分洲不可用：沿用 GeoJSON 版语义（提示缺失大洲，显示其余大洲）
         state.missingContinents = {};
         notReady.forEach(function (id) { state.missingContinents[id.slice(ADM2_SRC.length)] = true; });
-        onVectorReady(level, state.year);
+        onVectorReady(level, year, guardEpoch);
         return;
       }
       // ADM0/ADM1 不可用，或 ADM2 全部分片失败 → 回退 GeoJSON
@@ -1230,6 +2172,9 @@
   /** 重试：强制重新加载当前层级的矢量源 */
   function forceReloadVector() {
     var level = state.level;
+    state.epoch++;
+    state.overviewStatus = null;
+    resetDetail();
     state.missingContinents = {};
     if (level !== 'adm2') {
       var sid = 'gta-' + level;
@@ -1249,6 +2194,9 @@
   /** 切换/加载矢量数据集（PMTiles 路径） */
   function selectVector(level, year) {
     if (state.mode !== 'pmtiles' || !state.map || !state.mapReady) return;
+    var epoch = state.epoch;
+    state.overviewStatus = null;
+    resetDetail();
     updateVectorUrl(level, year);
     applyVisibility();
     clearHighlight();
@@ -1256,22 +2204,23 @@
     var name = LEVEL_NAMES[level];
     setStatus('loading', tr('map.msg.loadingTiles', 'Loading vector tiles · {tag} · {year}…',
       { tag: name.tag, year: year }), false);
-    armVectorWatchdog(VECTOR_LOAD_TIMEOUT_MS);
+    armVectorWatchdog(VECTOR_LOAD_TIMEOUT_MS, epoch);
     refreshLegend();
 
     whenSourcesReady(sourceIds(level), 8000, function (ok) {
-      if (!ok || state.mode !== 'pmtiles') return;   // 超时交由看门狗统一处理（含部分缺失）
+      if (!ok || state.mode !== 'pmtiles' || epoch !== state.epoch) return;   // 超时交由看门狗统一处理（含部分缺失）
       // 元数据就绪后再等瓦片画出来，状态条才从「加载中」转为「就绪」
       whenTilesReady(sourceIds(level), 6000, function () {
-        if (state.mode !== 'pmtiles') return;
-        onVectorReady(level, year);
+        if (state.mode !== 'pmtiles' || epoch !== state.epoch) return;
+        onVectorReady(level, year, epoch);
       });
     });
   }
 
   /** 矢量源就绪：写状态条（单元数取 index.json 预生成值）+ 刷新图例 */
-  function onVectorReady(level, year) {
+  function onVectorReady(level, year, epoch) {
     if (state.mode !== 'pmtiles') return;
+    if (epoch !== undefined && epoch !== state.epoch) return;
     disarmVectorWatchdog();
     if (level === 'adm2') {
       var missing = {};
@@ -1285,13 +2234,14 @@
     });
     var miss = Object.keys(state.missingContinents);
     if (level === 'adm2' && miss.length) {
-      setStatus('error', msg + ' · ' + tr('map.msg.missing', 'missing: {list}', {
+      setOverviewStatus('error', msg + ' · ' + tr('map.msg.missing', 'missing: {list}', {
         list: miss.map(localizeContinent).join(', ')
       }) + ' ' + tr('map.msg.partial', '(Some files are unavailable; remaining areas are shown.)'), true);
     } else {
-      setStatus('ok', msg + ' · ' + tr('map.msg.clickHint', 'click for details'), false);
+      setOverviewStatus('ok', msg + ' · ' + tr('map.msg.clickHint', 'click for details'), false);
     }
     refreshLegend();
+    scheduleDetailRefresh(0);
   }
 
   /* ======================================================================
@@ -1310,7 +2260,7 @@
     var count = entry.fc.features ? entry.fc.features.length : 0;
     if (state.adm0Fallback && state.level !== 'adm0') {
       var reqName = LEVEL_NAMES[state.level];
-      setStatus('error', tr('map.msg.adm0Fallback',
+      setOverviewStatus('error', tr('map.msg.adm0Fallback',
         '{tag} unavailable — falling back to {year} ADM0 boundaries ({count} countries/regions). Search {tag} units on demand or open the community editor.',
         { tag: reqName.tag, year: year, count: fmtInt(count) }), false);
       return;
@@ -1322,9 +2272,9 @@
       msg += ' · ' + tr('map.msg.missing', 'missing: {list}', {
         list: entry.missing.map(localizeContinent).join(', ')
       });
-      setStatus('error', msg + ' ' + tr('map.msg.partial', '(Some files are unavailable; remaining areas are shown.)'), false);
+      setOverviewStatus('error', msg + ' ' + tr('map.msg.partial', '(Some files are unavailable; remaining areas are shown.)'), false);
     } else {
-      setStatus('ok', msg + ' · ' + tr('map.msg.clickHint', 'click for details'), false);
+      setOverviewStatus('ok', msg + ' · ' + tr('map.msg.clickHint', 'click for details'), false);
     }
   }
 
@@ -1355,6 +2305,8 @@
       updateDegradedStatus();
       return;
     }
+    state.overviewStatus = null;
+    resetDetail();
     if (state.mode === 'pmtiles') { selectVector(state.level, state.year); return; }
 
     var level = state.level, year = state.year;
@@ -1398,6 +2350,7 @@
       // 保持 state.level 为原选择层级（按需查询/编辑入口仍指向它），图层与状态明确显示 ADM0 兜底
       state.adm0Fallback = result.level !== level;
       applyDataset(result.level, year, result.entry);
+      scheduleDetailRefresh(0);
     }).catch(function (err) {
       if (id !== state.reqId) return;
       state.adm0Fallback = false;
@@ -1522,7 +2475,13 @@
 
   function queryVisible(point) {
     if (!state.map || !state.mapReady) return [];
-    var layers = fillIds(displayedLevel()).filter(function (id) { return !!state.map.getLayer(id); });
+    var shown = displayedLevel();
+    var layers;
+    if (detailMatches(shown) && state.map.getLayer(DETAIL_SRC + '-fill')) {
+      layers = [DETAIL_SRC + '-fill'];
+    } else {
+      layers = fillIds(shown).filter(function (id) { return !!state.map.getLayer(id); });
+    }
     if (!layers.length) return [];
     try {
       return state.map.queryRenderedFeatures(point, { layers: layers });
@@ -1534,6 +2493,9 @@
   /** 地图事件只绑定一次（层重建不影响） */
   function bindMapEvents(map) {
     map.on('click', onMapClick);
+    map.on('moveend', function () {
+      scheduleDetailRefresh(DETAIL_DEBOUNCE_MS);
+    });
     var rafId = null;
     map.on('mousemove', function (e) {
       if (rafId) return;                     // 逐帧节流：ADM2 有 7 组层，避免每次移动都全量查询
@@ -1594,8 +2556,13 @@
     return { type: 'Feature', properties: props || (fallback && fallback.properties) || {}, geometry: geometry };
   }
 
-  /** Prefer full GeoJSON already loaded; otherwise export available PMTiles geometry. */
-  function featureForSelection(level, props, fallback) {
+  /** Prefer raw-geometry cache, then loaded GeoJSON, otherwise available PMTiles preview geometry. */
+  function featureForSelection(level, props, fallback, year) {
+    var yr = rawYearFor(level, year === undefined ? state.year : year);
+    if (rawLoader() && normalizeRawLevel(level) !== 'adm0' && !isPolicySensitive(props) && !isFilteredOverviewUnit(level, props)) {
+      var cachedRaw = findRawCached(level, yr, props);
+      if (cachedRaw) return cleanFeature(cachedRaw);
+    }
     var exact = findFeatureByUnitId(currentEntry(), props && props.unit_id);
     if (exact) return cleanFeature(exact);
     if (state.mode === 'pmtiles' && props) {
@@ -1614,19 +2581,96 @@
   }
 
   async function downloadSelectedFeature(panel, format, button) {
-    if (!panel || !panel.feature || !panel.feature.geometry) {
+    if (!panel || (!panel.feature && !(panel.props && (panel.props.unit_id || panel.props.iso3 || panel.props.name)))) {
       showToast(tr('map.feature.downloadError', 'The selected feature could not be downloaded.'));
       return;
     }
     try {
-      var feature = cleanFeature(panel.feature);
-      feature.properties = Object.assign({}, panel.feature.properties || panel.props || {});
-      feature.properties.snapshot_year = panel.year;
+      var feature = panel.feature ? cleanFeature(panel.feature) : {
+        type: 'Feature', properties: Object.assign({}, panel.props || {}), geometry: null
+      };
+      var quality = panel.quality || 'preview';
+      var source = panel.source || null;
+      var sourceYear = quality === 'full' ? (validYearValue(panel.sourceYear) || featureSourceYear(feature, panel.year)) : null;
+      var policySensitive = !!panel.policySensitive;
+      var explicitOriginal = !!panel.explicitOriginal;
+      var panelLevel = normalizeRawLevel(panel.level);
+      var globalDefault = panelLevel === 'adm0' && !explicitOriginal;
+      var scope = panel.scope || (quality === 'full' ? (globalDefault ? 'CN_standard' : 'country_native') : null);
+      if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+      if (quality !== 'full' && (rawLoader() || globalDefault)) {
+        if (policySensitive && !explicitOriginal && panelLevel !== 'adm0') {
+          // 政策敏感要素不静默用 country_native 导出；需先显式查看国家包原件
+          showToast(tr('map.toast.policyPreview', 'Policy-sensitive feature: showing/exporting the global overview preview. Use “View original country package geometry” to load the original explicitly.'));
+        } else {
+          showToast(tr('map.feature.preparing', 'Preparing {format}…', { format: format.toUpperCase() }));
+          var res = await resolveRawFeature(panel.level, panel.year, panel.props || (feature && feature.properties) || {}, {
+            countryPackage: panelLevel === 'adm0' && explicitOriginal
+          });
+          if (res && res.feature) {
+            var merged = Object.assign({}, (feature && feature.properties) || {}, panel.props || {}, res.feature.properties || {});
+            merged.geometry_quality = 'full';
+            feature = cleanFeature(res.feature);
+            feature.properties = merged;
+            quality = 'full';
+            source = res.source || null;
+            sourceYear = validYearValue(res.sourceYear) || featureSourceYear(feature, panel.year);
+            scope = res.scope || (globalDefault ? 'CN_standard' : 'country_native');
+            if (currentPanel && currentPanel.token === panel.token) {
+              showFeaturePanel(merged, panel.level, panel.year, feature, {
+                quality: 'full', source: source, sourceYear: sourceYear, token: panel.token,
+                scope: scope, globalFile: !!res.globalFile,
+                policySensitive: policySensitive || isPolicySensitive(merged), explicitOriginal: explicitOriginal
+              });
+              setHighlight(feature);
+              dispatchSelectionEvent('select');
+            }
+          } else {
+            if (quality === 'loading') quality = 'preview';
+            if (globalDefault) {
+              showToast(tr('map.toast.globalAdm0Fallback', 'Global CN_standard ADM0 original is unavailable or failed strict validation — showing global overview preview (not a country package).'));
+            } else {
+              showToast(tr('map.toast.rawFallback', 'Full-resolution geometry is unavailable for this feature; showing/exporting the generalized preview.'));
+            }
+            if (currentPanel && currentPanel.token === panel.token) {
+              showFeaturePanel(currentPanel.props, currentPanel.level, currentPanel.year, currentPanel.feature, {
+                quality: 'preview', source: null, token: panel.token,
+                policySensitive: policySensitive, explicitOriginal: false
+              });
+              dispatchSelectionEvent('preview');
+            }
+          }
+        }
+      }
+      if (!feature || !feature.geometry) throw new Error('Empty geometry');
+      if (quality === 'full') {
+        // 原件属性优先，绝不被概览属性覆盖；仅补充概览中缺失字段
+        feature.properties = Object.assign({}, panel.props || {}, feature.properties || {});
+        // 不覆盖原件 snapshot_year；如原值缺失或仅被默认成请求年，采用明确的国家包快照年
+        var existingSnapshot = feature.properties.snapshot_year;
+        if (existingSnapshot === undefined || existingSnapshot === null || existingSnapshot === '') {
+          feature.properties.snapshot_year = sourceYear || panel.year;
+        } else if (sourceYear && Number(sourceYear) !== Number(panel.year) && Number(existingSnapshot) === Number(panel.year)) {
+          feature.properties.snapshot_year = sourceYear;
+        }
+        feature.properties.requested_year = panel.year;
+      } else {
+        feature.properties = Object.assign({}, feature.properties || {}, panel.props || {});
+        feature.properties.snapshot_year = panel.year;
+        feature.properties.requested_year = panel.year;
+      }
       feature.properties.level = panel.level;
+      feature.properties.geometry_quality = quality === 'full' ? 'full' : 'preview';
+      feature.properties.geometry_source = quality === 'full' ? (source || 'release-package') : 'web-map-generalized';
+      if (quality === 'full') {
+        feature.properties.geometry_scope = (panelLevel === 'adm0' && scope === 'CN_standard') ? 'global_adm0' : 'country_package';
+        feature.properties.boundary_view = scope === 'CN_standard' ? 'CN_standard' : 'country_native';
+      } else {
+        feature.properties.boundary_view = 'CN_standard';
+      }
       var idPart = safeFilenamePart(panel.props && (panel.props.unit_id || panel.props.iso3 || panel.props.name)) || 'feature';
       var basename = 'gtamap_' + idPart + '_' + panel.level + '_' + panel.year;
       var filename = basename + (format === 'shp' ? '_shp.zip' : '.' + format);
-      if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
       showToast(tr('map.feature.preparing', 'Preparing {format}…', { format: format.toUpperCase() }));
       var blob = await window.GTAMAP_FEATURE_EXPORT.create(feature, format, basename);
       var url = URL.createObjectURL(blob);
@@ -1686,9 +2730,30 @@
     return parentNames;
   }
 
-  function showFeaturePanel(props, level, year, feature) {
+  function showFeaturePanel(props, level, year, feature, meta) {
     if (!el.panel || !el.panelBody) return;
-    currentPanel = { props: props, level: level, year: year, feature: cleanFeature(feature) };
+    meta = meta || {};
+    var panelToken = (meta.token !== undefined) ? meta.token : (++state.selectionSeq);
+    var featureQuality = (feature && feature.properties && feature.properties.geometry_quality) || '';
+    var quality = meta.quality || (featureQuality === 'full' ? 'full' : 'preview');
+    var geomSource = meta.source || (feature && feature.properties && feature.properties.geometry_source) || null;
+    var srcYear = validYearValue(meta.sourceYear) || featureSourceYear(feature, year);
+    var policySensitive = (meta.policySensitive !== undefined) ? !!meta.policySensitive : isPolicySensitive(props);
+    currentPanel = {
+      props: props,
+      level: level,
+      year: year,
+      sourceYear: srcYear,
+      feature: cleanFeature(feature),
+      quality: quality,
+      source: geomSource,
+      token: panelToken,
+      hydrating: !!meta.hydrating,
+      policySensitive: policySensitive,
+      explicitOriginal: !!meta.explicitOriginal,
+      scope: meta.scope || ((normalizeRawLevel(level) === 'adm0' && quality === 'full') ? 'CN_standard' : (quality === 'full' ? 'country_native' : null)),
+      globalFile: !!meta.globalFile
+    };
     var name = LEVEL_NAMES[level] || LEVEL_NAMES[state.level];
     var rows = '';
 
@@ -1696,9 +2761,10 @@
       rows += '<div class="map-prop"><dt>' + label + '</dt><dd>' + valueHtml + '</dd></div>';
     }
 
-    el.panelTitle.textContent = props.name || tr('map.panel.unnamed', '(未命名 / unnamed)');
+    var displayName = localizedFeatureName(props, level);
+    el.panelTitle.textContent = displayName || tr('map.panel.unnamed', '(未命名 / unnamed)');
 
-    row(tr('map.row.name', '名称 / Name'), '<strong>' + escapeHtml(props.name || '—') + '</strong>');
+    row(tr('map.row.name', '名称 / Name'), '<strong>' + escapeHtml(displayName || '—') + '</strong>');
     if (props.iso3) row('ISO3', '<span class="tag">' + escapeHtml(props.iso3) + '</span>');
     row(tr('map.row.level', 'Level'), name.tag + ' · ' + tr(name.key, name.tag));
     row(tr('map.row.year', 'Year'), String(year));
@@ -1732,6 +2798,38 @@
 
     row(tr('map.row.grade', '置信度 / Grade'), gradeBadgeHtml(props.conf_grade));
 
+    var qualityCls = quality === 'full' ? 'is-full' : (quality === 'loading' ? 'is-loading' : 'is-preview');
+    var crossYear = quality === 'full' && srcYear && Number(srcYear) !== Number(year);
+    var qualityText = quality === 'full'
+      ? (crossYear
+        ? tr('map.quality.crossYear', 'Full resolution · source {sourceYear} (requested {year})', { sourceYear: srcYear, year: year })
+        : tr('map.quality.fullSelected', 'Full resolution · selected feature'))
+      : (quality === 'loading' ? tr('map.quality.loading', 'Resolving full-resolution geometry…') : tr('map.quality.preview', 'Generalized preview'));
+    row(tr('map.row.geometry', 'Geometry'), '<span class="map-quality-badge ' + qualityCls + '" data-geometry-quality="' + escapeHtml(quality) + '"' +
+      (srcYear ? ' data-source-year="' + escapeHtml(String(srcYear)) + '"' : '') + '>' + escapeHtml(qualityText) + '</span>');
+    if (quality === 'full' && srcYear) {
+      var srcYearHtml = '<span class="num" data-source-year-value="' + escapeHtml(String(srcYear)) + '">' + escapeHtml(String(srcYear)) + '</span>';
+      if (crossYear) srcYearHtml += ' · <span class="map-year-hint">' + escapeHtml(tr('map.year.sourceYearHint',
+        'Requested year {year}; original geometry source year {sourceYear} (not a same-year snapshot).',
+        { year: year, sourceYear: srcYear })) + '</span>';
+      row(tr('map.row.sourceYear', 'Source year'), srcYearHtml);
+    }
+    if (geomSource) {
+      row(tr('map.row.geometrySource', 'Geometry source'), '<span class="mono">' + escapeHtml(String(geomSource)) + '</span>');
+    }
+    var lvlNormForPolicy = normalizeRawLevel(level);
+    if (policySensitive || (lvlNormForPolicy === 'adm0' && quality === 'full')) {
+      var viewText;
+      if (quality === 'full') {
+        viewText = currentPanel.scope === 'CN_standard'
+          ? tr('map.policy.globalAdm0', 'Global CN_standard original (global ADM0 file)')
+          : tr('map.policy.countryNative', 'Country package original (country_native) — may differ from global overview policy');
+      } else {
+        viewText = tr('map.policy.globalOverview', 'Global overview policy (CN_standard); country package originals are not auto-substituted');
+      }
+      row(tr('map.row.policy', 'Boundary view'), escapeHtml(viewText));
+    }
+
     if (props.parent_unit_id) {
       var names = getParentNames(currentEntry(), cacheKey(displayedLevel(), state.year));
       var pn = names[props.parent_unit_id];
@@ -1739,6 +2837,22 @@
     }
 
     if (props.unit_id) row('unit_id', '<span class="tag">' + escapeHtml(props.unit_id) + '</span>');
+    var srcVintage = String(props.src_vintage == null ? '' : props.src_vintage).trim();
+    if (srcVintage) row(tr('map.row.srcVintage', 'Actual source year'), escapeHtml(srcVintage));
+    var geomOrigin = String(props.geom_origin == null ? '' : props.geom_origin).trim();
+    if (geomOrigin) row(tr('map.row.geomOrigin', 'Geometry origin'), escapeHtml(geomOrigin));
+    var srcLicense = String(props.src_license == null ? '' : props.src_license).trim();
+    if (srcLicense) {
+      var shownLicense = srcLicense;
+      if (window.GTAMAP_SOURCE_I18N && typeof window.GTAMAP_SOURCE_I18N.license === 'function') {
+        try {
+          var licLang = (window.GTAMAP_I18N && typeof window.GTAMAP_I18N.getLang === 'function' && window.GTAMAP_I18N.getLang()) ||
+            String(document.documentElement.lang || 'en').split('-')[0].toLowerCase();
+          shownLicense = window.GTAMAP_SOURCE_I18N.license(srcLicense, licLang) || srcLicense;
+        } catch (e) { shownLicense = srcLicense; }
+      }
+      row(tr('map.row.srcLicense', 'Source licence'), escapeHtml(shownLicense));
+    }
 
     var detailRows = rows;
     el.panelBody.innerHTML = mainRows;
@@ -1751,6 +2865,7 @@
       link.href = url;
       link.textContent = label;
       actions.appendChild(link);
+      return link;
     }
     if (entryInfo.mode === 'edit') {
       action(entryInfo.url, tr('simple.map.edit', 'Edit'), true);
@@ -1763,6 +2878,26 @@
     var iso = String(props.iso3 || '').trim().toUpperCase();
     if (/^[A-Z]{3}$/.test(iso)) {
       action('download.html?iso3=' + encodeURIComponent(iso) + '#countries', tr('simple.map.countryPackage', 'Download country package'), false);
+    }
+    var feedbackParams = new URLSearchParams();
+    if (/^[A-Z]{3}$/.test(iso)) feedbackParams.set('iso3', iso);
+    feedbackParams.set('year', String(year));
+    feedbackParams.set('level', String(level || '').toLowerCase());
+    var feedbackUrl = '/feedback?' + feedbackParams.toString();
+    var feedbackLink = action(feedbackUrl, tr('map.panel.feedback', 'Report / submit a clue'), false);
+    feedbackLink.id = 'map-feedback-link';
+    feedbackLink.dataset.feedbackContext = feedbackParams.toString();
+    var canExplicitCountry = !!rawLoader() && quality !== 'loading' && (
+      (policySensitive && quality !== 'full' && normalizeRawLevel(level) !== 'adm0') ||
+      (normalizeRawLevel(level) === 'adm0' && !(quality === 'full' && currentPanel.scope === 'country_native'))
+    );
+    if (canExplicitCountry) {
+      var viewOriginalLink = action('#map-panel', tr('map.action.viewOriginal', 'View original country package geometry'), true);
+      viewOriginalLink.id = 'map-view-original';
+      viewOriginalLink.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        requestExplicitOriginal(currentPanel);
+      });
     }
     el.panelBody.appendChild(actions);
     if (currentPanel.feature) {
@@ -1785,11 +2920,16 @@
       });
       exportDetails.appendChild(buttons);
       var downloadNote = document.createElement('p');
-      downloadNote.className = 'map-feature-download-note';
-      downloadNote.textContent = tr('map.feature.downloadNote', 'Export uses web-map geometry. In vector-tile mode it is generalized and may be clipped to loaded tiles; use the country package for full-resolution data.');
+      var noteCls = quality === 'full' ? ' is-full' : (quality === 'loading' ? '' : ' is-preview');
+      downloadNote.className = 'map-feature-download-note' + noteCls;
+      downloadNote.textContent = quality === 'full'
+        ? tr('map.feature.downloadNoteFull', 'Export uses full-resolution release-package geometry (original coordinates, not clipped).')
+        : (quality === 'loading'
+          ? tr('map.feature.downloadNoteLoading', 'Resolving full-resolution geometry for export… If unavailable, the generalized preview is used and labeled.')
+          : tr('map.feature.downloadNotePreview', 'Export uses generalized web-map geometry (not full resolution).'));
       exportDetails.appendChild(downloadNote);
       el.panelBody.appendChild(exportDetails);
-      window.GTAMAP_FEATURE_EXPORT.warmup();
+      try { if (window.GTAMAP_FEATURE_EXPORT && typeof window.GTAMAP_FEATURE_EXPORT.warmup === 'function') window.GTAMAP_FEATURE_EXPORT.warmup(); } catch (e) { /* ignore */ }
     }
     var details = document.createElement('details');
     details.className = 'map-feature-details';
@@ -1802,10 +2942,208 @@
     el.panel.hidden = false;
   }
 
+  function selectionPayload() {
+    if (!currentPanel) return null;
+    var p = currentPanel.props || {};
+    var f = currentPanel.feature ? cleanFeature(currentPanel.feature) : null;
+    if (f) f.properties = Object.assign({}, f.properties || {}, p);
+    var q = currentPanel.quality || 'preview';
+    var srcYear = q === 'full' ? (validYearValue(currentPanel.sourceYear) || featureSourceYear(f, currentPanel.year)) : null;
+    return {
+      unit_id: p.unit_id || (f && f.properties && f.properties.unit_id) || null,
+      iso3: p.iso3 || (f && f.properties && f.properties.iso3) || '',
+      level: currentPanel.level,
+      year: currentPanel.year,
+      requested_year: currentPanel.year,
+      source_year: srcYear,
+      geometry_quality: q,
+      geometry_source: currentPanel.source || null,
+      geometry_scope: currentPanel.scope || null,
+      policy_sensitive: !!currentPanel.policySensitive,
+      explicit_original: !!currentPanel.explicitOriginal,
+      degraded: !!state.degraded,
+      map_ready: !!state.mapReady,
+      view_mode: state.degraded ? 'svg' : (state.mapReady ? 'maplibre' : 'initializing'),
+      feature: f,
+      props: p
+    };
+  }
+
+  function dispatchSelectionEvent(reason) {
+    var payload = selectionPayload();
+    var detail = payload ? Object.assign({ reason: reason }, payload) : { reason: reason, selection: null };
+    try {
+      if (typeof CustomEvent === 'function') {
+        document.dispatchEvent(new CustomEvent('gtamap:selectionchange', { detail: detail, bubbles: true }));
+        if (!payload) document.dispatchEvent(new CustomEvent('gtamap:selectionclear', { detail: detail, bubbles: true }));
+      }
+    } catch (e) { /* ignore */ }
+  }
+
+  function requestExplicitOriginal(panel) {
+    if (!panel || !rawLoader()) return;
+    var token = ++state.selectionSeq;
+    if (state.selectionAbort) { try { state.selectionAbort.abort(); } catch (e) { /* ignore */ } state.selectionAbort = null; }
+    showFeaturePanel(panel.props, panel.level, panel.year, panel.feature, {
+      quality: 'loading', source: null, token: token,
+      policySensitive: !!panel.policySensitive, explicitOriginal: true
+    });
+    dispatchSelectionEvent('loading');
+    hydratePanel(token, panel.props, panel.level, panel.year, { countryPackage: true });
+  }
+
+  function fetchBaselinePreviewFeature(level, year, props) {
+    return Promise.resolve().then(function () {
+      if (!props || !props.unit_id) return null;
+      var lv = normalizeRawLevel(level);
+      var yr = rawYearFor(lv, year);
+      var apiLevel = lv === 'adm1' ? 1 : lv === 'adm2' ? 2 : 0;
+      var url = '/api/community/unit?year=' + encodeURIComponent(String(yr)) +
+        '&level=' + apiLevel + '&id=' + encodeURIComponent(String(props.unit_id));
+      return fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store' }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      }).then(function (json) {
+        var f = json && json.feature;
+        if (!f || !f.geometry || !isPolygonGeometry(f.geometry)) return null;
+        var nf = cleanFeature(f);
+        if (!nf) return null;
+        nf.properties = Object.assign({}, props || {}, nf.properties || {}, { geometry_quality: 'preview' });
+        return {
+          feature: nf,
+          quality: 'preview',
+          source: 'community-baseline-preview',
+          requestedYear: yr,
+          sourceYear: featureSourceYear(nf, yr)
+        };
+      }).catch(function () { return null; });
+    });
+  }
+
+  function applyBaselinePreviewFallback(token, props, level, year, sensitive) {
+    var cur = currentPanel;
+    if (!cur || cur.token !== token) return;
+    if (cur.feature && cur.feature.geometry) {
+      showFeaturePanel(cur.props, cur.level, cur.year, cur.feature, {
+        quality: 'preview', source: cur.source || null, token: token,
+        policySensitive: sensitive, explicitOriginal: false
+      });
+      dispatchSelectionEvent('preview');
+      return;
+    }
+    fetchBaselinePreviewFeature(level, year, props).then(function (preview) {
+      if (token !== state.selectionSeq || !currentPanel || currentPanel.token !== token) return;
+      if (!preview || !preview.feature) {
+        showFeaturePanel(currentPanel.props, currentPanel.level, currentPanel.year, currentPanel.feature, {
+          quality: 'preview', source: null, token: token,
+          policySensitive: sensitive, explicitOriginal: false
+        });
+        dispatchSelectionEvent('preview');
+        return;
+      }
+      var merged = Object.assign({}, currentPanel.props || {}, preview.feature.properties || {});
+      showFeaturePanel(merged, currentPanel.level, currentPanel.year, preview.feature, {
+        quality: 'preview', source: preview.source, sourceYear: preview.sourceYear, token: token,
+        policySensitive: sensitive, explicitOriginal: false
+      });
+      setHighlight(preview.feature);
+      dispatchSelectionEvent('preview');
+    });
+  }
+
+  function hydratePanel(token, props, level, year, opts) {
+    opts = opts || {};
+    var lv = normalizeRawLevel(level);
+    var countryPackage = !!(opts && opts.countryPackage);
+    var globalDefault = lv === 'adm0' && !countryPackage;
+    var loader = rawLoader();
+    var globalMod = (globalDefault && window.GTAMAP_GLOBAL_ADM0 && typeof window.GTAMAP_GLOBAL_ADM0.getFeature === 'function');
+    if (!loader && !globalMod) {
+      if (globalDefault) showToast(tr('map.toast.globalAdm0Fallback', 'Global CN_standard ADM0 original is unavailable or failed strict validation — showing global overview preview (not a country package).'));
+      var sensitiveNoLoader = !!(currentPanel && currentPanel.policySensitive);
+      applyBaselinePreviewFallback(token, props, level, year, sensitiveNoLoader);
+      return;
+    }
+    var explicit = !!(currentPanel && currentPanel.explicitOriginal);
+    var sensitive = !!(currentPanel && currentPanel.policySensitive);
+    if (state.selectionAbort) { try { state.selectionAbort.abort(); } catch (e) { /* ignore */ } state.selectionAbort = null; }
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    state.selectionAbort = ctrl;
+    var rawOpts = { countryPackage: countryPackage };
+    if (ctrl) rawOpts.signal = ctrl.signal;
+    resolveRawFeature(level, year, props || {}, rawOpts).then(function (res) {
+      if (token !== state.selectionSeq) return;
+      if (!currentPanel || currentPanel.token !== token) return;
+      state.selectionAbort = null;
+      if (!res || !res.feature) {
+        if (globalDefault) {
+          showToast(tr('map.toast.globalAdm0Fallback', 'Global CN_standard ADM0 original is unavailable or failed strict validation — showing global overview preview (not a country package).'));
+        }
+        if (currentPanel && currentPanel.token === token) {
+          applyBaselinePreviewFallback(token, props, level, year, sensitive);
+        }
+        return;
+      }
+      var resScope = res.scope || (globalDefault ? 'CN_standard' : 'country_native');
+      var merged = Object.assign({}, currentPanel.props || {}, res.feature.properties || {});
+      merged.geometry_quality = 'full';
+      var f = {
+        type: 'Feature',
+        properties: Object.assign({}, merged, { geometry_quality: 'full' }),
+        geometry: res.feature.geometry
+      };
+      if (res.feature.id !== undefined) f.id = res.feature.id;
+      showFeaturePanel(merged, currentPanel.level, currentPanel.year, f, {
+        quality: 'full', source: res.source || null,
+        sourceYear: validYearValue(res.sourceYear) || featureSourceYear(res.feature, currentPanel.year),
+        token: token,
+        scope: resScope,
+        globalFile: !!res.globalFile,
+        policySensitive: sensitive || isPolicySensitive(merged),
+        explicitOriginal: explicit
+      });
+      setHighlight(f);
+      dispatchSelectionEvent('full');
+    });
+  }
+
+  function openSelection(props, level, year, feature, initialQuality, explicitOriginal) {
+    var token = ++state.selectionSeq;
+    if (state.selectionAbort) { try { state.selectionAbort.abort(); } catch (e) { /* ignore */ } state.selectionAbort = null; }
+    var loader = rawLoader();
+    var lv = normalizeRawLevel(level);
+    var sensitive = isPolicySensitive(props) || isPolicySensitive(feature && feature.properties);
+    var explicit = !!explicitOriginal;
+    var globalDefault = lv === 'adm0' && !explicit;
+    var globalReady = !!(window.GTAMAP_GLOBAL_ADM0 && typeof window.GTAMAP_GLOBAL_ADM0.getFeature === 'function');
+    var fq = (feature && feature.properties && feature.properties.geometry_quality) || '';
+    var quality = initialQuality || (fq === 'full' ? 'full' : 'preview');
+    if (lv === 'adm0' && !explicit) quality = 'preview'; // ADM0 始终走全球核准原件路径
+    if (sensitive && quality === 'full' && !explicit && lv !== 'adm0') quality = 'preview';
+    var allowAuto = !sensitive || explicit || globalDefault;
+    var canAttempt = allowAuto && (!!loader || (globalDefault && globalReady) || globalDefault);
+    if (canAttempt && quality !== 'full') quality = 'loading';
+    showFeaturePanel(props, level, year, feature, {
+      quality: quality,
+      source: (feature && feature.properties && feature.properties.geometry_source) || null,
+      token: token,
+      hydrating: !!(canAttempt && quality === 'loading'),
+      policySensitive: sensitive,
+      explicitOriginal: explicit
+    });
+    if (feature) setHighlight(feature);
+    dispatchSelectionEvent(quality === 'loading' ? 'loading' : quality);
+    if (canAttempt && quality !== 'full') hydratePanel(token, props, level, year, { countryPackage: explicit && lv === 'adm0' });
+    else if (!loader && (!feature || !feature.geometry)) applyBaselinePreviewFallback(token, props, level, year, sensitive);
+  }
+
   function closePanel() {
     currentPanel = null;
+    state.selectionSeq++;
+    if (state.selectionAbort) { try { state.selectionAbort.abort(); } catch (e) { /* ignore */ } state.selectionAbort = null; }
     if (el.panel) el.panel.hidden = true;
     clearHighlight();
+    dispatchSelectionEvent('clear');
   }
 
   function onMapClick(e) {
@@ -1815,12 +3153,10 @@
     var hit = feats[0];
     var props = hit.properties || {};
     var level = displayedLevel();
-    var year = level === 'adm2' ? ADM2_ONLY_YEAR : state.year;
-
-    // queryRenderedFeatures 返回的是瓦片裁剪几何；优先用完整要素做高亮
-    var full = featureForSelection(level, props, hit);
-    setHighlight(full);
-    showFeaturePanel(props, level, year, full);
+    var year = rawYearFor(level, state.year);
+    // 总览/瓦片命中先即时显示，再异步解析原始精度完整几何（失败诚实标注 preview）
+    var full = featureForSelection(level, props, hit, year);
+    openSelection(props, level, year, full, (props.geometry_quality === 'full' ? 'full' : 'preview'));
   }
 
   /* ======================================================================
@@ -1891,7 +3227,7 @@
       gazetteerPending[year] = null;
       if (state.degraded && !state.mapReady) updateDegradedStatus();
       // 底册到位后若搜索框仍有内容，刷新一次结果
-      if (el.search && el.search.value.trim()) {
+      if (el.search && el.search.value.trim() && el.searchResults && !el.searchResults.hidden) {
         var q = el.search.value.trim();
         renderSearchResults(searchAll(q), q);
       }
@@ -1902,7 +3238,7 @@
       gazetteer[year] = [];
       gazetteerPending[year] = null;
       if (state.degraded && !state.mapReady) updateDegradedStatus();
-      if (el.search && el.search.value.trim()) {
+      if (el.search && el.search.value.trim() && el.searchResults && !el.searchResults.hidden) {
         var q = el.search.value.trim();
         renderSearchResults(searchAll(q), q);
       }
@@ -1935,34 +3271,47 @@
 
   function rankSearch(items, q) {
     var qL = String(q || '').toLowerCase();
+    var qIso = /^[a-z]{3}$/.test(qL) ? qL.toUpperCase() : '';
+    var exactIso = !!qIso && items.some(function (it) { return it && it.iso3 && String(it.iso3).toUpperCase() === qIso; });
     var seen = {};
     var out = [];
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
-      var uid = it.props.unit_id || (it.name + '|' + it.iso3);
+      if (!it) continue;
+      if (isFilteredOverviewUnit(it.level, it.props)) continue;
+      if (exactIso && String(it.iso3 || '').toUpperCase() !== qIso) continue;
+      var uid = (it.props && it.props.unit_id) || it.unit_id || (it.name + '|' + it.iso3);
       if (seen[uid]) continue;
       seen[uid] = true;
-      var nL = it.name.toLowerCase();
+      var nL = String(it.name || '').toLowerCase();
       var score = -1;
       if (it.iso3 && it.iso3.toLowerCase() === qL) score = 3;
       else if (qL && nL.indexOf(qL) === 0) score = 2;
       else if (qL && nL.indexOf(qL) !== -1) score = 1;
       else if (it.iso3 && it.iso3.toLowerCase().indexOf(qL) === 0) score = 1;
+      var countryScore = matchCountryNameQuery(qL, it.iso3);
+      if (countryScore > score) score = countryScore;
       if (score < 0) continue;
       it._score = score + (it.level === state.level ? 0.5 : 0); // 当前层级微加权
       out.push(it);
     }
     out.sort(function (a, b) { return b._score - a._score; });
-    return out.slice(0, 12);
+    return out;
   }
 
-  /** 跨数据集搜索：当前层级优先，ADM0 兜底 */
+  /** 跨数据集搜索：当前层级优先；当前层级有结果时不混入低层级；无结果才回退 ADM0 定位国家 */
   function searchAll(q) {
     var items = state.mode === 'pmtiles' ? vectorSearchCandidates() : geojsonSearchCandidates();
     if (apiSearch.key === state.level + '|' + state.year && apiSearch.q === q && apiSearch.items.length) {
       items = items.concat(apiSearch.items);
     }
-    return rankSearch(items, q);
+    var ranked = rankSearch(items, q);
+    if (state.level !== 'adm0') {
+      var same = ranked.filter(function (it) { return it.level === state.level; });
+      if (same.length) return same.slice(0, 50);
+      return ranked.filter(function (it) { return it.level === 'adm0'; }).slice(0, 50);
+    }
+    return ranked.slice(0, 50);
   }
 
   function renderSearchResults(items, q) {
@@ -1977,8 +3326,9 @@
     var html = '';
     items.forEach(function (it, i) {
       var meta = LEVEL_NAMES[it.level];
+      var shownName = searchDisplayName(it) || it.iso3 || '';
       html += '<button type="button" class="map-search-item' + (i === 0 ? ' is-active' : '') + '" data-idx="' + i + '">' +
-        '<span class="s-name">' + escapeHtml(it.name || it.iso3) + '</span>' +
+        '<span class="s-name">' + escapeHtml(shownName) + '</span>' +
         '<span class="s-tags">' +
         (it.iso3 ? '<span class="s-tag">' + escapeHtml(it.iso3) + '</span>' : '') +
         '<span class="s-tag">' + meta.tag + ' · ' + it.year + '</span>' +
@@ -2000,7 +3350,7 @@
     if (el.searchResults) el.searchResults.hidden = true;
 
     var b = it.bbox || bboxOfFeature(it.feature);
-    var maxZoom = it.level === 'adm0' ? 7 : it.level === 'adm1' ? 9 : 11;
+    var maxZoom = it.level === 'adm0' ? 9 : it.level === 'adm1' ? 12 : 13;
     if (state.map && state.mapReady) {
       try {
         if (b) {
@@ -2014,10 +3364,15 @@
       } catch (e) { /* ignore */ }
     }
 
-    // 若该单元恰好在当前显示的数据集中，顺便高亮（PMTiles 下用瓦片里的碎片几何）
-    var full = featureForSelection(it.level, it.props, it.feature);
-    showFeaturePanel(it.props, it.level, it.year, full || it.feature);
-    if (full) setHighlight(full);
+    // 严格身份选中：补齐 unit_id / iso3 / name / snapshot_year 后再查询原件
+    var selProps = Object.assign({}, (it && it.props) || {}, {
+      unit_id: (it && it.props && it.props.unit_id) || (it && it.unit_id) || null,
+      iso3: (it && it.props && it.props.iso3) || (it && it.iso3) || '',
+      name: (it && it.props && it.props.name) || (it && it.name) || ''
+    });
+    if (selProps.snapshot_year === undefined || selProps.snapshot_year === null || selProps.snapshot_year === '') selProps.snapshot_year = it.year;
+    var full = featureForSelection(it.level, selProps, it.feature, it.year);
+    openSelection(selProps, it.level, it.year, full || it.feature, 'preview');
   }
 
   function bindSearch() {
@@ -2031,15 +3386,28 @@
         if (!q) { renderSearchResults([], ''); return; }
         var reqLevel = state.level, reqYear = state.year;
         ensureGazetteer(state.year); // 始终独立加载本地 ADM0 搜索底册（不依赖 WebGL/瓦片）
+        loadCountryNames(); // 九语国家名匹配（未加载时显示“搜索中”，不误报无结果）
         if (needsOnDemandSearch(reqLevel)) {
           requestCommunitySearch(reqLevel, reqYear, q).then(function () {
-            if (el.search && el.search.value.trim() === q && state.level === reqLevel && state.year === reqYear) {
-              renderSearchResults(searchAll(q), q);
+            if (el.search && el.search.value.trim() === q && state.level === reqLevel && state.year === reqYear &&
+                el.searchResults && !el.searchResults.hidden) {
+              var got = searchAll(q);
+              var namesPending2 = !countryNameState.names && !countryNameState.failed && !!countryNameState.pending;
+              if (!got.length && (gazetteerPending[state.year] || namesPending2)) {
+                el.searchResults.innerHTML = '<div class="map-search-empty">' +
+                  escapeHtml(tr('map.search.loading', 'Searching…')) + '</div>';
+                el.searchResults.hidden = false;
+                return;
+              }
+              renderSearchResults(got, q);
             }
           });
         }
+        var namesPending = !countryNameState.names && !countryNameState.failed && !!countryNameState.pending;
         var items = searchAll(q);
-        if (!items.length && gazetteerPending[state.year]) {
+        var waitingApi = reqLevel !== 'adm0' && apiSearch.key === reqLevel + '|' + reqYear && apiSearch.q === q && apiSearch.pending;
+        var hasLevelItems = reqLevel === 'adm0' || items.some(function (it) { return it.level === reqLevel; });
+        if ((!items.length || (waitingApi && !hasLevelItems)) && (waitingApi || gazetteerPending[state.year] || namesPending)) {
           el.searchResults.innerHTML = '<div class="map-search-empty">' +
             escapeHtml(tr('map.search.loading', 'Searching…')) + '</div>';
           el.searchResults.hidden = false;
@@ -2059,7 +3427,7 @@
           selectSearchResult(available[0]);
           return;
         }
-        var pending = ensureGazetteer(state.year);
+        var pending = Promise.all([ensureGazetteer(state.year), loadCountryNames()]);
         if (needsOnDemandSearch(state.level)) {
           pending = Promise.all([pending, requestCommunitySearch(state.level, state.year, q)]);
         }
@@ -2106,9 +3474,16 @@
       }));
       level = 'adm1';
     }
+    state.epoch++;
     state.level = level;
     state.year = year;
     state.adm0Fallback = false;
+    state.overviewStatus = null;
+    apiSearch.key = ''; apiSearch.q = ''; apiSearch.items = []; apiSearch.pending = false; apiSearch.reqId++;
+    if (el.searchResults) { el.searchResults.hidden = true; el.searchResults.innerHTML = ''; }
+    if (el.search && el.search.value.trim()) {
+      setTimeout(function () { el.search.dispatchEvent(new Event('input', { bubbles: true })); }, 0);
+    }
     syncButtons();
     updateCommunityEntry();
     ensureGazetteer(state.year);
@@ -2164,8 +3539,29 @@
   /* ======================================================================
      十四、启动
      ====================================================================== */
+  function exposeSelectionApi() {
+    window.GTAMAP_MAP_SELECTION = {
+      getSelection: function () { return selectionPayload(); },
+      getMapSelection: function () { return selectionPayload(); },
+      resolveFeature: function (ctx) {
+        ctx = ctx || {};
+        return resolveRawFeature(ctx.level || state.level, ctx.year || state.year, ctx, { countryPackage: ctx.countryPackage === true });
+      },
+      resolveSelectedFeature: function (ctx) {
+        if (ctx && ctx.unit_id) return resolveRawFeature(ctx.level || state.level, ctx.year || state.year, ctx, {});
+        if (!currentPanel) return Promise.resolve(null);
+        return resolveRawFeature(currentPanel.level, currentPanel.year, currentPanel.props || {}, {});
+      }
+    };
+    window.getMapSelection = window.GTAMAP_MAP_SELECTION.getSelection;
+    window.resolveMapSelectionFeature = window.GTAMAP_MAP_SELECTION.resolveSelectedFeature;
+  }
+
   function init() {
+    exposeSelectionApi();
     updateCommunityEntry();
+    syncBasemapUiAvailability();
+    setTimeout(syncBasemapUiAvailability, 0);
     if (location.protocol === 'file:') {
       showFatal('map.msg.fileProtocol');
       return; // file:// 下无法 fetch，直接降级
@@ -2175,8 +3571,9 @@
     bindSvgInteractions();
     syncButtons();
     if (el.shell) el.shell.setAttribute('data-map-state', 'initializing');
-    // 本地 ADM0 搜索底册独立于 WebGL/MapLibre/外部瓦片先启动
+    // 本地 ADM0 搜索底册与九语国家名独立于 WebGL/MapLibre/外部瓦片先启动
     ensureGazetteer(state.year);
+    loadCountryNames();
 
     // PMTiles 协议必须在创建地图/添加 source 之前注册
     pmtilesLibOk = pmtilesSupported() && registerPmtilesProtocol();
@@ -2188,6 +3585,7 @@
 
   if (window.GTAMAP_I18N && window.GTAMAP_I18N.onLangChange) {
     window.GTAMAP_I18N.onLangChange(function () {
+      syncBasemapUiAvailability();
       if (el.toolbarToggle && el.toolbarBody) {
         var isOpen = el.toolbarBody.classList.contains('is-open');
         el.toolbarToggle.textContent = isOpen
@@ -2203,7 +3601,10 @@
       else if (state.degraded) updateDegradedStatus();
       else if (fatalKey) showFatal(fatalKey);
       if (selectedPanel) {
-        showFeaturePanel(selectedPanel.props, selectedPanel.level, selectedPanel.year, selectedPanel.feature);
+        showFeaturePanel(selectedPanel.props, selectedPanel.level, selectedPanel.year, selectedPanel.feature, {
+          quality: selectedPanel.quality, source: selectedPanel.source,
+          sourceYear: selectedPanel.sourceYear, token: selectedPanel.token
+        });
         if (selectedPanel.feature) setHighlight(selectedPanel.feature);
       }
     });

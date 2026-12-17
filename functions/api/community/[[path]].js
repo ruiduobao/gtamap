@@ -7,7 +7,15 @@
 
 import { getBaseline } from "../../../cloudflare/community/baseline.mjs";
 import { handleCommunityRequest } from "../../../cloudflare/community/handler.js";
+import { handleFeedbackRequest } from "../../../cloudflare/community/feedback.js";
 
 export async function onRequest(context) {
+  // Feedback/clue routes live under /api/community/feedback* and must never
+  // fall through to the legacy community handler. Both the exact root and
+  // trailing-slash/subpaths are delegated to the dedicated router.
+  const pathname = new URL(context.request.url).pathname;
+  if (pathname === "/api/community/feedback" || pathname.startsWith("/api/community/feedback/")) {
+    return handleFeedbackRequest(context);
+  }
   return handleCommunityRequest(context, { getBaseline });
 }

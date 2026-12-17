@@ -624,13 +624,15 @@ def _render_batch_direct(tbl, keep_cols, tol, rp):
 
 def to_geojson_from_parquet(src, path, tol, keep_cols, min_area, rp=4,
                             small_area=None, small_tol=None, max_pts=None,
-                            batch_size=32, direct=False, temp_dir=None):
+                            batch_size=32, direct=False, temp_dir=None,
+                            level=None, anchor_year=None):
     """Stream GeoParquet in bounded batches and atomically publish GeoJSON."""
     import pyarrow as pa
     import pyarrow.parquet as pq
 
     if temp_dir is None:
         raise ValueError("temp_dir is required")
+    validate_global_web_source(src, level=level, anchor_year=anchor_year)
     t0 = time.time()
     cols = list(dict.fromkeys(keep_cols + ["geometry"]))
     pf = pq.ParquetFile(src, pre_buffer=False) if direct else pq.ParquetFile(src)
@@ -681,6 +683,7 @@ def to_geojson_by_continent(src, out_dir, year, tol, keep_cols, min_area, rp=4,
 
     if temp_dir is None:
         raise ValueError("temp_dir is required")
+    validate_global_web_source(src, level="adm2", anchor_year=year)
     if selected_continents is not None:
         unknown = [c for c in selected_continents if c not in CONT_ORDER]
         if unknown:
@@ -770,6 +773,185 @@ def parse_web_selector(only):
         f"unknown web selector {only!r}; expected adm0|adm1|adm2|adm0_YYYY|adm1_YYYY|adm2_2025_<continent>")
 
 
+GLOBAL_ANCHOR_KEY_COLUMNS = ("snapshot_year", "iso3", "unit_id")
+GLOBAL_IDENTITY_COLUMNS = ("iso3", "unit_id")
+# Columns present in the full research global schema that are dropped by the
+# legacy web/PMTiles derived cache. Their presence without snapshot_year means
+# a raw research input missing its required temporal column -> reject.
+GLOBAL_RAW_RESEARCH_MARKERS = ("geom_year", "vintage_year", "std_level",
+                               "shape_id", "src_vintage")
+
+
+def _infer_global_anchor_context(src, level=None, anchor_year=None):
+    """Infer (level, anchor_year) for standard global/<year>/gtamap_*.geoparquet paths."""
+    base = os.path.basename(str(src))
+    m = re.search(r"(adm[012])[_-](\d{4})", base, re.I)
+    if level is None and m:
+        level = m.group(1).lower()
+    if anchor_year is None and m:
+        anchor_year = int(m.group(2))
+    if anchor_year is None:
+        parent = os.path.basename(os.path.dirname(str(src)))
+        if re.fullmatch(r"\d{4}", parent):
+            anchor_year = int(parent)
+    if level is None:
+        m2 = re.search(r"(adm[012])", base, re.I)
+        if m2:
+            level = m2.group(1).lower()
+    return (level, int(anchor_year) if anchor_year is not None else None)
+
+
+def _normalize_snapshot_year(value):
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return str(value)
+    text = str(value).strip()
+    return text if re.fullmatch(r"\d{4}", text) else None
+
+
+def _global_anchor_fix_hint(src, level, anchor_year):
+    target_year = anchor_year if anchor_year is not None else "<锚点年>"
+    target_level = level if level is not None else "<层>"
+    target = f"global/{target_year}/gtamap_{target_level}_{target_year}.geoparquet"
+    return (
+        f"修正提示: 从国家包按 (iso3, snapshot_year, unit_id) 重新生成 {target}，"
+        f"仅保留 snapshot_year=={target_year} 行，且同层同快照同国 unit_id 唯一且非空；"
+        f"不要原地修改既有发行/冻结包。已知 v1.1 PRI ADM1 缺陷可用独立修补器 "
+        f"scripts/site_data/correct_global_adm1.py 输出到新目录后重跑；"
+        f"复验: python -I scripts/site_data/test_global_anchor_validation.py"
+    )
+
+
+def validate_global_web_source(src, level=None, anchor_year=None):
+    """Validate one Global-staging GeoParquet before any Global→web conversion write.
+
+    Raw research global anchors must use the real schema with
+    ``snapshot_year``/``iso3``/``unit_id``/``geometry`` and every
+    ``snapshot_year`` must equal the anchor year. A column-reduced legacy
+    derived input (e.g. the 7-column web/PMTiles cache without
+    ``snapshot_year``) is accepted only when an anchor marker is available
+    (explicit level + anchor year or standard global/<year>/gtamap_*_<year>
+    path) and verifiable identity columns (``iso3``, ``unit_id``) exist.
+    In both cases a new build is rejected before any output/temp write when:
+      * raw research schema markers are present but snapshot_year is missing;
+      * any snapshot_year is missing/invalid or differs from the anchor year;
+      * unit_id (or iso3) is empty/null;
+      * the same unit_id repeats within one layer, snapshot and country
+        (``(iso3, unit_id)``). Reusing a unit_id across different layers is
+        allowed because validation is scoped to this layer+anchor file.
+    """
+    import pyarrow.parquet as pq
+
+    src = os.path.abspath(str(src))
+    if not os.path.isfile(src):
+        raise FileNotFoundError(f"global web source not found: {src}")
+    level, anchor_year = _infer_global_anchor_context(src, level, anchor_year)
+    pf = pq.ParquetFile(src, pre_buffer=False)
+    names = pf.schema_arrow.names
+    missing = [c for c in GLOBAL_IDENTITY_COLUMNS + ("geometry",) if c not in names]
+    has_snapshot_year = "snapshot_year" in names
+    raw_markers = [c for c in GLOBAL_RAW_RESEARCH_MARKERS if c in names]
+    if not has_snapshot_year:
+        if raw_markers:
+            missing.append("snapshot_year")
+        elif level not in ("adm0", "adm1", "adm2") or anchor_year is None:
+            # Reduced legacy inputs are only compatible when the anchor marker
+            # can be verified and identity columns are present.
+            missing.append("snapshot_year")
+    if missing:
+        raise ValueError(
+            f"global anchor schema invalid: {src} missing required column(s) {missing}; "
+            f"expected raw research schema snapshot_year/iso3/unit_id/geometry "
+            f"or anchor-marked derived schema with iso3/unit_id/geometry"
+            + (f" (raw markers present: {raw_markers})" if raw_markers else "")
+            + ". " + _global_anchor_fix_hint(src, level, anchor_year))
+    if int(pf.metadata.num_rows) <= 0:
+        raise ValueError(f"global anchor source is empty: {src}; "
+                         + _global_anchor_fix_hint(src, level, anchor_year))
+    read_cols = list(GLOBAL_IDENTITY_COLUMNS) + (["snapshot_year"] if has_snapshot_year else [])
+    seen = {}
+    years_seen = set()
+    total_rows = 0
+    bad_year = []
+    bad_year_count = 0
+    mismatch = []
+    mismatch_count = 0
+    empty_unit_count = 0
+    empty_unit_sample = []
+    empty_iso_count = 0
+    empty_iso_sample = []
+    for batch in pf.iter_batches(batch_size=65536,
+                                 columns=read_cols,
+                                 use_threads=False):
+        sy = batch.column("snapshot_year").to_pylist() if has_snapshot_year else None
+        isos = batch.column("iso3").to_pylist()
+        uids = batch.column("unit_id").to_pylist()
+        total_rows += len(isos)
+        for i, (raw_iso, raw_uid) in enumerate(zip(isos, uids)):
+            raw_year = sy[i] if sy is not None else anchor_year
+            iso = "" if raw_iso is None else str(raw_iso).strip()
+            uid = "" if raw_uid is None else str(raw_uid).strip()
+            yr = _normalize_snapshot_year(raw_year) if has_snapshot_year else None
+            if has_snapshot_year:
+                if yr is None:
+                    bad_year_count += 1
+                    if len(bad_year) < 5:
+                        bad_year.append((iso, uid, raw_year))
+                else:
+                    years_seen.add(yr)
+                    if anchor_year is not None and int(yr) != int(anchor_year):
+                        mismatch_count += 1
+                        if len(mismatch) < 5:
+                            mismatch.append((iso, uid, yr))
+            if not uid:
+                empty_unit_count += 1
+                if len(empty_unit_sample) < 5:
+                    empty_unit_sample.append(iso)
+                continue
+            if not iso:
+                empty_iso_count += 1
+                if len(empty_iso_sample) < 5:
+                    empty_iso_sample.append(uid)
+                continue
+            key = (iso, uid)
+            seen[key] = seen.get(key, 0) + 1
+    hint = _global_anchor_fix_hint(src, level, anchor_year)
+    if bad_year_count:
+        raise ValueError(
+            f"global anchor snapshot_year invalid/missing: {bad_year_count} row(s) "
+            f"in {src} (sample={bad_year[:3]}); expected one 4-digit year. " + hint)
+    if anchor_year is not None and mismatch_count:
+        raise ValueError(
+            f"global anchor snapshot_year mismatch: expected {anchor_year}, found "
+            f"{mismatch_count} row(s) with other year(s) {sorted(years_seen)} in {src} "
+            f"(sample={mismatch[:3]}). " + hint)
+    if anchor_year is None and len(years_seen) > 1:
+        raise ValueError(
+            f"global anchor mixes snapshot_year values {sorted(years_seen)} in {src}; "
+            f"one file must be one anchor snapshot. " + hint)
+    if empty_unit_count:
+        raise ValueError(
+            f"global anchor has {empty_unit_count} empty/null unit_id row(s) in {src} "
+            f"(iso3 sample={empty_unit_sample[:3]}). " + hint)
+    if empty_iso_count:
+        raise ValueError(
+            f"global anchor has {empty_iso_count} empty/null iso3 row(s) in {src} "
+            f"(unit_id sample={empty_iso_sample[:3]}). " + hint)
+    dups = sorted(((k, v) for k, v in seen.items() if v > 1),
+                  key=lambda kv: (-kv[1], kv[0]))
+    if dups:
+        examples = ", ".join(f"{iso}/{uid} x{cnt}" for (iso, uid), cnt in dups[:5])
+        excess = sum(cnt - 1 for _, cnt in dups)
+        raise ValueError(
+            f"global anchor duplicate unit_id in same layer/snapshot/country: "
+            f"{len(dups)} group(s), {excess} excess row(s), e.g. {examples}; "
+            f"file={src} (level={level}, anchor={anchor_year}). " + hint)
+    return {"rows": total_rows, "unique_units": len(seen),
+            "anchor_year": anchor_year, "level": level,
+            "schema": "raw_research" if has_snapshot_year else "reduced_derived"}
+
+
 def _web_level_work(source_root, only):
     """List (level, year, source_path) for adm0/adm1 targets; strict on missing inputs."""
     if only is None:
@@ -798,11 +980,14 @@ def _web_level_work(source_root, only):
 def validate_web_inputs(source_root, only):
     """Preflight source inputs for the web phase (no writes)."""
     sel = parse_web_selector(only)
-    _web_level_work(source_root, sel)
+    level_work = _web_level_work(source_root, sel)
+    for lv, y, p in level_work:
+        validate_global_web_source(p, level=lv, anchor_year=y)
     if sel is None or sel == "adm2" or sel.startswith("adm2_2025_"):
         p = os.path.join(source_root, "global", "2025", "gtamap_adm2_2025.geoparquet")
         if not os.path.isfile(p):
             raise FileNotFoundError(f"missing source geoparquet for web: {p}")
+        validate_global_web_source(p, level="adm2", anchor_year=2025)
 
 
 def build_web(source_root, out_web, temp_dir, version="v1.1", only=None, force=False):
@@ -814,6 +999,13 @@ def build_web(source_root, out_web, temp_dir, version="v1.1", only=None, force=F
         if not os.path.isfile(p):
             raise FileNotFoundError(f"missing source geoparquet for web: {p}")
         adm2_work = p
+
+    # Validate every selected global anchor before creating output dirs or
+    # touching existing published GeoJSON (fail before any write).
+    for lv, y, p in level_work:
+        validate_global_web_source(p, level=lv, anchor_year=y)
+    if adm2_work:
+        validate_global_web_source(adm2_work, level="adm2", anchor_year=2025)
 
     os.makedirs(out_web, exist_ok=True)
     for lv, y, p in level_work:
@@ -827,7 +1019,8 @@ def build_web(source_root, out_web, temp_dir, version="v1.1", only=None, force=F
         to_geojson_from_parquet(
             p, out_path, pr["tol"], cols, pr["min_area"], pr["rp"],
             pr.get("small_area"), pr.get("small_tol"), pr.get("max_pts"),
-            batch_size=batch_size, direct=direct, temp_dir=temp_dir)
+            batch_size=batch_size, direct=direct, temp_dir=temp_dir,
+            level=lv, anchor_year=y)
 
     if adm2_work:
         pr = PARAMS["adm2"]
@@ -900,7 +1093,7 @@ def readme_txt(iso, files):
       src_vintage, src_type, conf_grade, conf_note, geometry
 说明: geom_origin=official_actual 为真实官方几何；conf_grade A/B/C/D 为置信度
       （A 官方直采 / B 官方经聚合器 / C OSM / D 派生）
-许可与引用: GTAmap 的 Zenodo 记录尚未发布；请访问 https://zenodo.org/ 与官网 about 页
+许可与引用: GTAmap 项目原创内容（文档、编排与代码）按 CC BY 4.0 许可（https://creativecommons.org/licenses/by/4.0/）；包内几何与事件等原始数据保留各自来源条款，见逐要素 src_id/src_name/src_url/src_license 与发行清单。GTAmap 尚无已分配 DOI；引用请注明版本与 https://gtamapdata.org/。
 """
 
 

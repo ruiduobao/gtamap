@@ -31,7 +31,8 @@
 <meta name="keywords" content="行政区划地图,全球边界,ADM0,ADM1,ADM2,置信度,GTAmap,map explorer">
 <meta name="author" content="GTAmap Project">
 <link rel="stylesheet" href="assets/css/style.css?v=20261217-r2">
-<link rel="stylesheet" href="assets/css/map.css?v=20261217-ui1">
+<link rel="stylesheet" href="assets/css/basemaps.css?release=20261217-real1">
+<link rel="stylesheet" href="assets/css/map.css?release=20261217-real1">
 <link rel="stylesheet" href="assets/vendor/maplibre-gl/maplibre-gl.css?v=4.7.1">
 <link rel="stylesheet" href="assets/css/polish.css?v=20260930-discovery4">
 <link rel="alternate" type="application/ld+json" href="dataset.json" data-discovery-meta=""><link rel="service-desc" type="application/json" href="openapi.json" data-discovery-meta=""><link rel="service-doc" type="text/markdown" href="api.md" data-discovery-meta=""><script type="application/ld+json" data-discovery-meta="">{"@context":"https://schema.org","@type":"WebPage","url":"https://gtamapdata.org/map","name":"Map explorer · GTAmap Global Administrative Divisions Dataset","isPartOf":{"@type":"WebSite","name":"GTAmap","url":"https://gtamapdata.org/"},"about":{"@id":"https://gtamapdata.org/#dataset"}}</script></head>
@@ -125,6 +126,8 @@
       <!-- 地图主体 -->
       <div class="map-shell" id="map-shell">
         <div class="map-canvas" id="map" role="application" data-i18n-attr="aria-label:map.canvas.aria" aria-label="GTAmap global administrative divisions map"></div>
+        <div class="map-basemap-ui" id="map-basemap-ui" role="group" data-i18n-attr="aria-label:map.basemap.aria" aria-label="Basemap"></div>
+        <div class="map-basemap-attribution" id="map-basemap-attribution"></div>
 
         <noscript>
           <div class="map-toast is-static" data-i18n="map.noscript">This page needs JavaScript to load the map and data.</div>
@@ -204,24 +207,30 @@
     </div>
     </details>
     <div class="footer-bottom">
-      <span>© <span data-year="">2026</span> GTAmap Project · <span data-i18n="footer.bottom.license.map">Code Apache-2.0 · original docs/catalog/coverage stats CC BY 4.0 · third-party data and geometry follow source terms (no blanket CC BY; GADM non-commercial, OSM ODbL)</span></span>
+      <span>© <span data-year="">2026</span> GTAmap Project · <span data-i18n="footer.bottom.license.map">Project content &amp; code <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · third-party data and geometry retain their source terms (GADM non-commercial; OSM ODbL)</span></span>
       <span data-i18n="footer.bottom.credits.map">Basemap © Esri · HERE · Garmin · © OpenStreetMap contributors · and the GIS user community · Credits: national statistical and mapping agencies, UN OCHA and GADM</span>
     </div>
   </div>
 </footer>
 
-  <script src="assets/js/i18n.js?v=20261217-r2"></script>
-<script src="assets/js/i18n-extra.js?v=20261217-r2"></script>
-<script src="assets/js/community-i18n.js?v=20261217-r2"></script>
-<script src="assets/js/main.js?v=20261217-ui1"></script>
+  <script src="assets/js/i18n.js?release=20261217-real1"></script>
+<script src="assets/js/i18n-extra.js?release=20261217-real1"></script>
+<script src="assets/js/community-i18n.js?release=20261217-real1"></script>
+<script src="assets/js/main.js?release=20261217-real1"></script>
 <script src="assets/vendor/maplibre-gl/maplibre-gl.js?v=4.7.1" onerror="window.__MAPLIBRE_LOAD_FAILED__=true"></script>
 <!-- PMTiles v3.2.0（锁定 3.x：v4 API 有变）；加载失败不影响页面，map.js 会自动回退 GeoJSON 数据源 -->
 <script src="assets/vendor/pmtiles/pmtiles.js?v=3.2.0" onerror="window.__PMTILES_LOAD_FAILED__=true"></script>
 <script>window.__PMTILES_LOAD_FAILED__ = window.__PMTILES_LOAD_FAILED__ || (typeof window.pmtiles === 'undefined');</script>
 <script defer src="assets/js/source-terms-i18n.js?v=20261217-r2"></script>
 <script defer src="assets/js/source-name-en.js?v=20261217-r2"></script>
-<script defer src="assets/js/feature-export.js?v=20261217-r2"></script>
-<script defer src="assets/js/map.js?v=20261217-r2"></script>
+<script defer src="assets/js/feature-export.js?release=20261217-real1"></script>
+<script defer src="assets/js/geo-parquet-reader.js?release=20261217-real1" onerror="window.__GTAMAP_PARQUET_READER_FAILED__=true"></script>
+<script defer src="assets/js/raw-geometry.js?release=20261217-real1" onerror="window.__GTAMAP_RAW_GEOMETRY_FAILED__=true"></script>
+<script defer src="assets/js/global-adm0-geometry.js?release=20261217-real1" onerror="window.__GTAMAP_GLOBAL_ADM0_FAILED__=true"></script>
+<script defer src="assets/js/basemaps.js?release=20261217-real1" onerror="window.__GTAMAP_BASEMAPS_FAILED__=true"></script>
+<script defer src="assets/js/svg-basemap.js?release=20261217-real1" onerror="window.__GTAMAP_SVG_BASEMAP_FAILED__=true"></script>
+<script defer src="assets/js/map.js?release=20261217-real1"></script>
+<script defer src="assets/js/raw-svg-detail.js?release=20261217-real1" onerror="window.__GTAMAP_RAW_SVG_DETAIL_FAILED__=true"></script>
 <!-- The optional claim-line overlay is intentionally not loaded on the public global map. -->
 
 

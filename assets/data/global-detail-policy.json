@@ -1,0 +1,4674 @@
+{
+  "v": 1,
+  "allowed": {
+    "adm0/2000": [
+      "DEU",
+      "EST",
+      "ISL"
+    ],
+    "adm0/2010": [
+      "DEU",
+      "EST",
+      "ISL",
+      "LVA",
+      "NLD"
+    ],
+    "adm0/2020": [
+      "AUT",
+      "BEL",
+      "BFA",
+      "BTN",
+      "CHE",
+      "DEU",
+      "EGY",
+      "ERI",
+      "EST",
+      "GBR",
+      "IDN",
+      "ISL",
+      "KEN",
+      "LTU",
+      "LVA",
+      "MNG",
+      "MRT",
+      "NAM",
+      "NLD",
+      "PER",
+      "ROU",
+      "SDN",
+      "SYR",
+      "TUR",
+      "UGA",
+      "URY",
+      "UZB",
+      "VNM",
+      "ZAF"
+    ],
+    "adm0/2025": [
+      "AFG",
+      "AUT",
+      "BEL",
+      "BFA",
+      "CHE",
+      "DEU",
+      "EST",
+      "ETH",
+      "GBR",
+      "GLP",
+      "GUF",
+      "ISL",
+      "LVA",
+      "MLI",
+      "MOZ",
+      "MTQ",
+      "NLD",
+      "SOM",
+      "SWE",
+      "TCD",
+      "VNM"
+    ],
+    "adm1/2000": [
+      "DEU",
+      "EST",
+      "ISL"
+    ],
+    "adm1/2010": [
+      "DEU",
+      "ESP",
+      "EST",
+      "ISL",
+      "ITA",
+      "LVA",
+      "NLD",
+      "SYC"
+    ],
+    "adm1/2020": [
+      "AUT",
+      "BEL",
+      "BFA",
+      "BTN",
+      "CHE",
+      "DEU",
+      "EGY",
+      "ERI",
+      "EST",
+      "FIN",
+      "GBR",
+      "IDN",
+      "ISL",
+      "ITA",
+      "KEN",
+      "LTU",
+      "LVA",
+      "MEX",
+      "MNG",
+      "MRT",
+      "MUS",
+      "NAM",
+      "NLD",
+      "PER",
+      "ROU",
+      "SDN",
+      "SYR",
+      "TLS",
+      "TUR",
+      "UGA",
+      "URY",
+      "UZB",
+      "VNM",
+      "ZAF"
+    ],
+    "adm1/2025": [
+      "AFG",
+      "AUS",
+      "AUT",
+      "BEL",
+      "BFA",
+      "BRA",
+      "CHE",
+      "COL",
+      "DEU",
+      "EST",
+      "ETH",
+      "FIN",
+      "GBR",
+      "GLP",
+      "GUF",
+      "ISL",
+      "ITA",
+      "LVA",
+      "MLI",
+      "MOZ",
+      "MTQ",
+      "NLD",
+      "PRT",
+      "SOM",
+      "TCD"
+    ],
+    "adm2/2025": [
+      "AFG",
+      "AUS",
+      "AUT",
+      "BEL",
+      "BFA",
+      "BRA",
+      "CHE",
+      "COL",
+      "DEU",
+      "EST",
+      "ETH",
+      "FIN",
+      "GBR",
+      "GLP",
+      "GUF",
+      "ISL",
+      "ITA",
+      "LVA",
+      "MLI",
+      "MOZ",
+      "MTQ",
+      "NLD",
+      "NZL",
+      "SOM",
+      "SWE",
+      "TCD"
+    ]
+  },
+  "audit": {
+    "criteria": {
+      "policy_version": 1,
+      "years": {
+        "adm0": [
+          2000,
+          2010,
+          2020,
+          2025
+        ],
+        "adm1": [
+          2000,
+          2010,
+          2020,
+          2025
+        ],
+        "adm2": [
+          2025
+        ]
+      },
+      "known_conflict_groups": [
+        [
+          "ARG",
+          "FLK",
+          "SGS"
+        ],
+        [
+          "ESH",
+          "MAR"
+        ],
+        [
+          "PRI",
+          "USA"
+        ],
+        [
+          "FRA"
+        ],
+        [
+          "CHN",
+          "IND",
+          "JPN",
+          "TWN"
+        ]
+      ],
+      "trusted_geom_origins": [
+        "dissolved_from_official",
+        "dissolved_from_official_simplified_1e-4deg",
+        "official_actual",
+        "official_actual_simplified_1e-4deg",
+        "official_via_gadm_anchor"
+      ],
+      "trusted_src_types": [
+        "official",
+        "official_mirror",
+        "official_via_aggregator",
+        "official_via_gadm",
+        "official_via_gov_partner",
+        "official_via_un",
+        "official_via_vendor"
+      ],
+      "trusted_conf_grades": [
+        "A",
+        "B"
+      ],
+      "area_rel_tol": 1e-06,
+      "area_abs_tol_km2": 0.001,
+      "bbox_max_delta_deg": 0.75,
+      "adm2_geometry_check": "parent_unit_id equality + bbox + provenance (global ADM2 has no area_km2 property)",
+      "requires_exact_native_year": true,
+      "requires_exact_uid_set_and_count": true,
+      "requires_international_default_and_not_disputed": true,
+      "requires_no_duplicate_uid": true,
+      "requires_vintage_eq_snapshot_year": true
+    },
+    "sticky_sensitive_isos": [
+      "ARG",
+      "ATF",
+      "CHN",
+      "ESH",
+      "FLK",
+      "FRA",
+      "IND",
+      "IOT",
+      "JPN",
+      "MAR",
+      "PRI",
+      "SGS",
+      "TWN",
+      "USA"
+    ],
+    "counts": {
+      "allowed_total": 154,
+      "by_key": {
+        "adm0/2000": 3,
+        "adm0/2010": 5,
+        "adm0/2020": 29,
+        "adm0/2025": 21,
+        "adm1/2000": 3,
+        "adm1/2010": 8,
+        "adm1/2020": 34,
+        "adm1/2025": 25,
+        "adm2/2025": 26
+      }
+    },
+    "rejected": {
+      "adm0/2000": {
+        "ABW": "no_native_exact_year_shard",
+        "AFG": "no_native_exact_year_shard",
+        "AGO": "no_native_exact_year_shard",
+        "AIA": "no_native_exact_year_shard",
+        "ALB": "no_native_exact_year_shard",
+        "AND": "no_native_exact_year_shard",
+        "ARE": "no_native_exact_year_shard",
+        "ARG": "known_conflict_or_claim_group",
+        "ARM": "no_native_exact_year_shard",
+        "ASM": "no_native_exact_year_shard",
+        "ATA": "no_native_exact_year_shard",
+        "ATF": "sticky_policy_or_duplicate_conflict",
+        "ATG": "no_native_exact_year_shard",
+        "AUS": "no_native_exact_year_shard",
+        "AUT": "no_native_exact_year_shard",
+        "AZE": "no_native_exact_year_shard",
+        "BDI": "no_native_exact_year_shard",
+        "BEL": "no_native_exact_year_shard",
+        "BEN": "no_native_exact_year_shard",
+        "BES": "no_native_exact_year_shard",
+        "BFA": "no_native_exact_year_shard",
+        "BGD": "no_native_exact_year_shard",
+        "BGR": "no_native_exact_year_shard",
+        "BHR": "no_native_exact_year_shard",
+        "BHS": "no_native_exact_year_shard",
+        "BIH": "no_native_exact_year_shard",
+        "BLM": "no_native_exact_year_shard",
+        "BLR": "no_native_exact_year_shard",
+        "BLZ": "no_native_exact_year_shard",
+        "BMU": "no_native_exact_year_shard",
+        "BOL": "no_native_exact_year_shard",
+        "BRA": "bbox_mismatch:delta=2.4014",
+        "BRB": "no_native_exact_year_shard",
+        "BRN": "no_native_exact_year_shard",
+        "BTN": "no_native_exact_year_shard",
+        "BVT": "untrusted_geom_origin:current_carried_back",
+        "BWA": "no_native_exact_year_shard",
+        "CAF": "no_native_exact_year_shard",
+        "CAN": "no_native_exact_year_shard",
+        "CHE": "no_native_exact_year_shard",
+        "CHL": "no_native_exact_year_shard",
+        "CHN": "known_conflict_or_claim_group",
+        "CIV": "no_native_exact_year_shard",
+        "CMR": "no_native_exact_year_shard",
+        "COD": "no_native_exact_year_shard",
+        "COG": "no_native_exact_year_shard",
+        "COK": "no_native_exact_year_shard",
+        "COL": "no_native_exact_year_shard",
+        "COM": "no_native_exact_year_shard",
+        "CPV": "no_native_exact_year_shard",
+        "CRI": "no_native_exact_year_shard",
+        "CUB": "no_native_exact_year_shard",
+        "CUW": "no_native_exact_year_shard",
+        "CYM": "no_native_exact_year_shard",
+        "CYP": "no_native_exact_year_shard",
+        "CZE": "no_native_exact_year_shard",
+        "DJI": "no_native_exact_year_shard",
+        "DMA": "no_native_exact_year_shard",
+        "DNK": "no_native_exact_year_shard",
+        "DOM": "no_native_exact_year_shard",
+        "DZA": "no_native_exact_year_shard",
+        "ECU": "no_native_exact_year_shard",
+        "EGY": "no_native_exact_year_shard",
+        "ERI": "no_native_exact_year_shard",
+        "ESH": "known_conflict_or_claim_group",
+        "ESP": "no_native_exact_year_shard",
+        "ETH": "no_native_exact_year_shard",
+        "FIN": "no_native_exact_year_shard",
+        "FJI": "no_native_exact_year_shard",
+        "FLK": "known_conflict_or_claim_group",
+        "FRA": "known_conflict_or_claim_group",
+        "FRO": "no_native_exact_year_shard",
+        "FSM": "no_native_exact_year_shard",
+        "GAB": "no_native_exact_year_shard",
+        "GBR": "no_native_exact_year_shard",
+        "GEO": "no_native_exact_year_shard",
+        "GGY": "no_native_exact_year_shard",
+        "GHA": "no_native_exact_year_shard",
+        "GIB": "no_native_exact_year_shard",
+        "GIN": "no_native_exact_year_shard",
+        "GLP": "no_native_exact_year_shard",
+        "GMB": "no_native_exact_year_shard",
+        "GNB": "no_native_exact_year_shard",
+        "GNQ": "no_native_exact_year_shard",
+        "GRC": "no_native_exact_year_shard",
+        "GRD": "no_native_exact_year_shard",
+        "GRL": "no_native_exact_year_shard",
+        "GTM": "no_native_exact_year_shard",
+        "GUF": "no_native_exact_year_shard",
+        "GUM": "no_native_exact_year_shard",
+        "GUY": "no_native_exact_year_shard",
+        "HMD": "untrusted_geom_origin:current_carried_back",
+        "HND": "no_native_exact_year_shard",
+        "HRV": "no_native_exact_year_shard",
+        "HTI": "no_native_exact_year_shard",
+        "HUN": "no_native_exact_year_shard",
+        "IDN": "no_native_exact_year_shard",
+        "IMN": "no_native_exact_year_shard",
+        "IND": "known_conflict_or_claim_group",
+        "IOT": "sticky_policy_or_duplicate_conflict",
+        "IRL": "no_native_exact_year_shard",
+        "IRN": "no_native_exact_year_shard",
+        "IRQ": "no_native_exact_year_shard",
+        "ISR": "no_native_exact_year_shard",
+        "ITA": "no_native_exact_year_shard",
+        "JAM": "no_native_exact_year_shard",
+        "JEY": "untrusted_geom_origin:current_carried_back",
+        "JOR": "no_native_exact_year_shard",
+        "JPN": "known_conflict_or_claim_group",
+        "KAZ": "no_native_exact_year_shard",
+        "KEN": "no_native_exact_year_shard",
+        "KGZ": "no_native_exact_year_shard",
+        "KHM": "no_native_exact_year_shard",
+        "KIR": "no_native_exact_year_shard",
+        "KNA": "no_native_exact_year_shard",
+        "KOR": "no_native_exact_year_shard",
+        "KWT": "no_native_exact_year_shard",
+        "LAO": "no_native_exact_year_shard",
+        "LBN": "no_native_exact_year_shard",
+        "LBR": "no_native_exact_year_shard",
+        "LBY": "no_native_exact_year_shard",
+        "LCA": "no_native_exact_year_shard",
+        "LIE": "no_native_exact_year_shard",
+        "LKA": "no_native_exact_year_shard",
+        "LSO": "no_native_exact_year_shard",
+        "LTU": "no_native_exact_year_shard",
+        "LUX": "no_native_exact_year_shard",
+        "LVA": "no_native_exact_year_shard",
+        "MAF": "untrusted_geom_origin:current_carried_back",
+        "MAR": "known_conflict_or_claim_group",
+        "MCO": "no_native_exact_year_shard",
+        "MDA": "no_native_exact_year_shard",
+        "MDG": "no_native_exact_year_shard",
+        "MDV": "no_native_exact_year_shard",
+        "MEX": "no_native_exact_year_shard",
+        "MHL": "no_native_exact_year_shard",
+        "MKD": "no_native_exact_year_shard",
+        "MLI": "no_native_exact_year_shard",
+        "MLT": "no_native_exact_year_shard",
+        "MMR": "no_native_exact_year_shard",
+        "MNE": "no_native_exact_year_shard",
+        "MNG": "no_native_exact_year_shard",
+        "MNP": "no_native_exact_year_shard",
+        "MOZ": "no_native_exact_year_shard",
+        "MRT": "no_native_exact_year_shard",
+        "MSR": "no_native_exact_year_shard",
+        "MTQ": "no_native_exact_year_shard",
+        "MUS": "no_native_exact_year_shard",
+        "MWI": "no_native_exact_year_shard",
+        "MYS": "no_native_exact_year_shard",
+        "MYT": "no_native_exact_year_shard",
+        "NAM": "no_native_exact_year_shard",
+        "NCL": "no_native_exact_year_shard",
+        "NER": "no_native_exact_year_shard",
+        "NGA": "no_native_exact_year_shard",
+        "NIC": "no_native_exact_year_shard",
+        "NIU": "no_native_exact_year_shard",
+        "NLD": "no_native_exact_year_shard",
+        "NOR": "area_mismatch:u_5df3b78f8f2b:469244.2996216029!=326696.6198867477",
+        "NPL": "no_native_exact_year_shard",
+        "NRU": "no_native_exact_year_shard",
+        "NZL": "no_native_exact_year_shard",
+        "OMN": "no_native_exact_year_shard",
+        "PAK": "no_native_exact_year_shard",
+        "PAN": "no_native_exact_year_shard",
+        "PCN": "no_native_exact_year_shard",
+        "PER": "no_native_exact_year_shard",
+        "PHL": "no_native_exact_year_shard",
+        "PLW": "no_native_exact_year_shard",
+        "PNG": "no_native_exact_year_shard",
+        "POL": "no_native_exact_year_shard",
+        "PRI": "known_conflict_or_claim_group",
+        "PRK": "no_native_exact_year_shard",
+        "PRT": "no_native_exact_year_shard",
+        "PRY": "no_native_exact_year_shard",
+        "PSE": "no_native_exact_year_shard",
+        "PYF": "no_native_exact_year_shard",
+        "QAT": "no_native_exact_year_shard",
+        "REU": "no_native_exact_year_shard",
+        "ROU": "no_native_exact_year_shard",
+        "RUS": "no_native_exact_year_shard",
+        "RWA": "no_native_exact_year_shard",
+        "SAU": "no_native_exact_year_shard",
+        "SDN": "no_native_exact_year_shard",
+        "SEN": "no_native_exact_year_shard",
+        "SGP": "no_native_exact_year_shard",
+        "SGS": "known_conflict_or_claim_group",
+        "SHN": "no_native_exact_year_shard",
+        "SJM": "untrusted_geom_origin:current_carried_back",
+        "SLB": "no_native_exact_year_shard",
+        "SLE": "no_native_exact_year_shard",
+        "SLV": "no_native_exact_year_shard",
+        "SMR": "no_native_exact_year_shard",
+        "SOM": "no_native_exact_year_shard",
+        "SPM": "untrusted_geom_origin:current_carried_back",
+        "SRB": "no_native_exact_year_shard",
+        "SSD": "no_native_exact_year_shard",
+        "STP": "no_native_exact_year_shard",
+        "SUR": "no_native_exact_year_shard",
+        "SVK": "no_native_exact_year_shard",
+        "SVN": "no_native_exact_year_shard",
+        "SWE": "no_native_exact_year_shard",
+        "SWZ": "no_native_exact_year_shard",
+        "SXM": "untrusted_geom_origin:current_carried_back",
+        "SYC": "no_native_exact_year_shard",
+        "SYR": "no_native_exact_year_shard",
+        "TCA": "no_native_exact_year_shard",
+        "TCD": "no_native_exact_year_shard",
+        "TGO": "no_native_exact_year_shard",
+        "THA": "no_native_exact_year_shard",
+        "TJK": "no_native_exact_year_shard",
+        "TKL": "no_native_exact_year_shard",
+        "TKM": "no_native_exact_year_shard",
+        "TLS": "no_native_exact_year_shard",
+        "TON": "no_native_exact_year_shard",
+        "TTO": "no_native_exact_year_shard",
+        "TUN": "no_native_exact_year_shard",
+        "TUR": "no_native_exact_year_shard",
+        "TUV": "no_native_exact_year_shard",
+        "TWN": "known_conflict_or_claim_group",
+        "TZA": "no_native_exact_year_shard",
+        "UGA": "no_native_exact_year_shard",
+        "UKR": "no_native_exact_year_shard",
+        "UMI": "untrusted_geom_origin:current_carried_back",
+        "URY": "no_native_exact_year_shard",
+        "USA": "known_conflict_or_claim_group",
+        "UZB": "no_native_exact_year_shard",
+        "VAT": "no_native_exact_year_shard",
+        "VCT": "no_native_exact_year_shard",
+        "VEN": "no_native_exact_year_shard",
+        "VGB": "no_native_exact_year_shard",
+        "VIR": "no_native_exact_year_shard",
+        "VNM": "no_native_exact_year_shard",
+        "VUT": "no_native_exact_year_shard",
+        "WLF": "no_native_exact_year_shard",
+        "WSM": "no_native_exact_year_shard",
+        "XKX": "no_native_exact_year_shard",
+        "YEM": "no_native_exact_year_shard",
+        "ZAF": "no_native_exact_year_shard",
+        "ZMB": "no_native_exact_year_shard",
+        "ZWE": "no_native_exact_year_shard"
+      },
+      "adm0/2010": {
+        "ABW": "no_native_exact_year_shard",
+        "AFG": "no_native_exact_year_shard",
+        "AGO": "no_native_exact_year_shard",
+        "AIA": "no_native_exact_year_shard",
+        "ALB": "no_native_exact_year_shard",
+        "AND": "no_native_exact_year_shard",
+        "ARE": "no_native_exact_year_shard",
+        "ARG": "known_conflict_or_claim_group",
+        "ARM": "no_native_exact_year_shard",
+        "ASM": "no_native_exact_year_shard",
+        "ATA": "no_native_exact_year_shard",
+        "ATF": "sticky_policy_or_duplicate_conflict",
+        "ATG": "no_native_exact_year_shard",
+        "AUS": "no_native_exact_year_shard",
+        "AUT": "no_native_exact_year_shard",
+        "AZE": "no_native_exact_year_shard",
+        "BDI": "no_native_exact_year_shard",
+        "BEL": "no_native_exact_year_shard",
+        "BEN": "no_native_exact_year_shard",
+        "BES": "no_native_exact_year_shard",
+        "BFA": "no_native_exact_year_shard",
+        "BGD": "no_native_exact_year_shard",
+        "BGR": "no_native_exact_year_shard",
+        "BHR": "no_native_exact_year_shard",
+        "BHS": "no_native_exact_year_shard",
+        "BIH": "no_native_exact_year_shard",
+        "BLM": "no_native_exact_year_shard",
+        "BLR": "no_native_exact_year_shard",
+        "BLZ": "no_native_exact_year_shard",
+        "BMU": "no_native_exact_year_shard",
+        "BOL": "no_native_exact_year_shard",
+        "BRA": "bbox_mismatch:delta=5.9571",
+        "BRB": "no_native_exact_year_shard",
+        "BRN": "no_native_exact_year_shard",
+        "BTN": "no_native_exact_year_shard",
+        "BVT": "untrusted_geom_origin:current_carried_back",
+        "BWA": "no_native_exact_year_shard",
+        "CAF": "no_native_exact_year_shard",
+        "CAN": "no_native_exact_year_shard",
+        "CHE": "no_native_exact_year_shard",
+        "CHL": "no_native_exact_year_shard",
+        "CHN": "known_conflict_or_claim_group",
+        "CIV": "no_native_exact_year_shard",
+        "CMR": "no_native_exact_year_shard",
+        "COD": "no_native_exact_year_shard",
+        "COG": "no_native_exact_year_shard",
+        "COK": "no_native_exact_year_shard",
+        "COL": "no_native_exact_year_shard",
+        "COM": "no_native_exact_year_shard",
+        "CPV": "no_native_exact_year_shard",
+        "CRI": "no_native_exact_year_shard",
+        "CUB": "no_native_exact_year_shard",
+        "CUW": "no_native_exact_year_shard",
+        "CYM": "no_native_exact_year_shard",
+        "CYP": "no_native_exact_year_shard",
+        "CZE": "no_native_exact_year_shard",
+        "DJI": "no_native_exact_year_shard",
+        "DMA": "no_native_exact_year_shard",
+        "DNK": "no_native_exact_year_shard",
+        "DOM": "no_native_exact_year_shard",
+        "DZA": "no_native_exact_year_shard",
+        "ECU": "no_native_exact_year_shard",
+        "EGY": "no_native_exact_year_shard",
+        "ERI": "no_native_exact_year_shard",
+        "ESH": "known_conflict_or_claim_group",
+        "ESP": "bbox_mismatch:delta=1.2378",
+        "ETH": "no_native_exact_year_shard",
+        "FIN": "no_native_exact_year_shard",
+        "FJI": "no_native_exact_year_shard",
+        "FLK": "known_conflict_or_claim_group",
+        "FRA": "known_conflict_or_claim_group",
+        "FRO": "no_native_exact_year_shard",
+        "FSM": "no_native_exact_year_shard",
+        "GAB": "no_native_exact_year_shard",
+        "GBR": "no_native_exact_year_shard",
+        "GEO": "no_native_exact_year_shard",
+        "GGY": "no_native_exact_year_shard",
+        "GHA": "no_native_exact_year_shard",
+        "GIB": "no_native_exact_year_shard",
+        "GIN": "no_native_exact_year_shard",
+        "GLP": "no_native_exact_year_shard",
+        "GMB": "no_native_exact_year_shard",
+        "GNB": "no_native_exact_year_shard",
+        "GNQ": "no_native_exact_year_shard",
+        "GRC": "no_native_exact_year_shard",
+        "GRD": "no_native_exact_year_shard",
+        "GRL": "no_native_exact_year_shard",
+        "GTM": "no_native_exact_year_shard",
+        "GUF": "no_native_exact_year_shard",
+        "GUM": "no_native_exact_year_shard",
+        "GUY": "no_native_exact_year_shard",
+        "HMD": "untrusted_geom_origin:current_carried_back",
+        "HND": "no_native_exact_year_shard",
+        "HRV": "no_native_exact_year_shard",
+        "HTI": "no_native_exact_year_shard",
+        "HUN": "no_native_exact_year_shard",
+        "IDN": "no_native_exact_year_shard",
+        "IMN": "no_native_exact_year_shard",
+        "IND": "known_conflict_or_claim_group",
+        "IOT": "sticky_policy_or_duplicate_conflict",
+        "IRL": "no_native_exact_year_shard",
+        "IRN": "no_native_exact_year_shard",
+        "IRQ": "no_native_exact_year_shard",
+        "ISR": "no_native_exact_year_shard",
+        "ITA": "bbox_mismatch:delta=1.1547",
+        "JAM": "no_native_exact_year_shard",
+        "JEY": "untrusted_geom_origin:current_carried_back",
+        "JOR": "no_native_exact_year_shard",
+        "JPN": "known_conflict_or_claim_group",
+        "KAZ": "no_native_exact_year_shard",
+        "KEN": "no_native_exact_year_shard",
+        "KGZ": "untrusted_geom_origin:dissolved_from_research",
+        "KHM": "no_native_exact_year_shard",
+        "KIR": "no_native_exact_year_shard",
+        "KNA": "no_native_exact_year_shard",
+        "KOR": "no_native_exact_year_shard",
+        "KWT": "no_native_exact_year_shard",
+        "LAO": "no_native_exact_year_shard",
+        "LBN": "no_native_exact_year_shard",
+        "LBR": "no_native_exact_year_shard",
+        "LBY": "no_native_exact_year_shard",
+        "LCA": "no_native_exact_year_shard",
+        "LIE": "no_native_exact_year_shard",
+        "LKA": "no_native_exact_year_shard",
+        "LSO": "no_native_exact_year_shard",
+        "LTU": "no_native_exact_year_shard",
+        "LUX": "no_native_exact_year_shard",
+        "MAF": "untrusted_geom_origin:current_carried_back",
+        "MAR": "known_conflict_or_claim_group",
+        "MCO": "no_native_exact_year_shard",
+        "MDA": "no_native_exact_year_shard",
+        "MDG": "no_native_exact_year_shard",
+        "MDV": "no_native_exact_year_shard",
+        "MEX": "no_native_exact_year_shard",
+        "MHL": "no_native_exact_year_shard",
+        "MKD": "no_native_exact_year_shard",
+        "MLI": "no_native_exact_year_shard",
+        "MLT": "no_native_exact_year_shard",
+        "MMR": "no_native_exact_year_shard",
+        "MNE": "no_native_exact_year_shard",
+        "MNG": "no_native_exact_year_shard",
+        "MNP": "no_native_exact_year_shard",
+        "MOZ": "no_native_exact_year_shard",
+        "MRT": "no_native_exact_year_shard",
+        "MSR": "no_native_exact_year_shard",
+        "MTQ": "no_native_exact_year_shard",
+        "MUS": "no_native_exact_year_shard",
+        "MWI": "no_native_exact_year_shard",
+        "MYS": "no_native_exact_year_shard",
+        "MYT": "no_native_exact_year_shard",
+        "NAM": "no_native_exact_year_shard",
+        "NCL": "no_native_exact_year_shard",
+        "NER": "no_native_exact_year_shard",
+        "NGA": "no_native_exact_year_shard",
+        "NIC": "no_native_exact_year_shard",
+        "NIU": "no_native_exact_year_shard",
+        "NOR": "area_mismatch:u_5df3b78f8f2b:469244.2996216029!=326696.6198867477",
+        "NPL": "no_native_exact_year_shard",
+        "NRU": "no_native_exact_year_shard",
+        "NZL": "area_mismatch:u_678e6588de42:428195.76!=268595.0314745375",
+        "OMN": "untrusted_geom_origin:dissolved_from_research",
+        "PAK": "no_native_exact_year_shard",
+        "PAN": "no_native_exact_year_shard",
+        "PCN": "no_native_exact_year_shard",
+        "PER": "no_native_exact_year_shard",
+        "PHL": "no_native_exact_year_shard",
+        "PLW": "no_native_exact_year_shard",
+        "PNG": "no_native_exact_year_shard",
+        "POL": "no_native_exact_year_shard",
+        "PRI": "known_conflict_or_claim_group",
+        "PRK": "no_native_exact_year_shard",
+        "PRT": "no_native_exact_year_shard",
+        "PRY": "no_native_exact_year_shard",
+        "PSE": "no_native_exact_year_shard",
+        "PYF": "no_native_exact_year_shard",
+        "QAT": "no_native_exact_year_shard",
+        "REU": "no_native_exact_year_shard",
+        "ROU": "no_native_exact_year_shard",
+        "RUS": "no_native_exact_year_shard",
+        "RWA": "no_native_exact_year_shard",
+        "SAU": "no_native_exact_year_shard",
+        "SDN": "no_native_exact_year_shard",
+        "SEN": "no_native_exact_year_shard",
+        "SGP": "no_native_exact_year_shard",
+        "SGS": "known_conflict_or_claim_group",
+        "SHN": "no_native_exact_year_shard",
+        "SJM": "untrusted_geom_origin:current_carried_back",
+        "SLB": "no_native_exact_year_shard",
+        "SLE": "no_native_exact_year_shard",
+        "SLV": "no_native_exact_year_shard",
+        "SMR": "no_native_exact_year_shard",
+        "SOM": "no_native_exact_year_shard",
+        "SPM": "untrusted_geom_origin:current_carried_back",
+        "SRB": "no_native_exact_year_shard",
+        "SSD": "no_native_exact_year_shard",
+        "STP": "no_native_exact_year_shard",
+        "SUR": "no_native_exact_year_shard",
+        "SVK": "no_native_exact_year_shard",
+        "SVN": "no_native_exact_year_shard",
+        "SWE": "no_native_exact_year_shard",
+        "SWZ": "no_native_exact_year_shard",
+        "SXM": "untrusted_geom_origin:current_carried_back",
+        "SYC": "bbox_mismatch:delta=9.1614",
+        "SYR": "no_native_exact_year_shard",
+        "TCA": "no_native_exact_year_shard",
+        "TCD": "no_native_exact_year_shard",
+        "TGO": "no_native_exact_year_shard",
+        "THA": "no_native_exact_year_shard",
+        "TJK": "no_native_exact_year_shard",
+        "TKL": "no_native_exact_year_shard",
+        "TKM": "no_native_exact_year_shard",
+        "TLS": "no_native_exact_year_shard",
+        "TON": "no_native_exact_year_shard",
+        "TTO": "no_native_exact_year_shard",
+        "TUN": "no_native_exact_year_shard",
+        "TUR": "no_native_exact_year_shard",
+        "TUV": "no_native_exact_year_shard",
+        "TWN": "known_conflict_or_claim_group",
+        "TZA": "no_native_exact_year_shard",
+        "UGA": "no_native_exact_year_shard",
+        "UKR": "no_native_exact_year_shard",
+        "UMI": "untrusted_geom_origin:current_carried_back",
+        "URY": "no_native_exact_year_shard",
+        "USA": "known_conflict_or_claim_group",
+        "UZB": "no_native_exact_year_shard",
+        "VAT": "no_native_exact_year_shard",
+        "VCT": "no_native_exact_year_shard",
+        "VEN": "no_native_exact_year_shard",
+        "VGB": "no_native_exact_year_shard",
+        "VIR": "no_native_exact_year_shard",
+        "VNM": "no_native_exact_year_shard",
+        "VUT": "no_native_exact_year_shard",
+        "WLF": "no_native_exact_year_shard",
+        "WSM": "no_native_exact_year_shard",
+        "XKX": "no_native_exact_year_shard",
+        "YEM": "no_native_exact_year_shard",
+        "ZAF": "no_native_exact_year_shard",
+        "ZMB": "no_native_exact_year_shard",
+        "ZWE": "no_native_exact_year_shard"
+      },
+      "adm0/2020": {
+        "ABW": "no_native_exact_year_shard",
+        "AFG": "no_native_exact_year_shard",
+        "AGO": "no_native_exact_year_shard",
+        "AIA": "no_native_exact_year_shard",
+        "ALB": "no_native_exact_year_shard",
+        "AND": "no_native_exact_year_shard",
+        "ARE": "no_native_exact_year_shard",
+        "ARG": "known_conflict_or_claim_group",
+        "ARM": "no_native_exact_year_shard",
+        "ASM": "area_mismatch:u_43ec8e1c1f77:1505.0031!=200.53777224602845",
+        "ATA": "no_native_exact_year_shard",
+        "ATF": "sticky_policy_or_duplicate_conflict",
+        "ATG": "no_native_exact_year_shard",
+        "AUS": "no_native_exact_year_shard",
+        "AZE": "no_native_exact_year_shard",
+        "BDI": "no_native_exact_year_shard",
+        "BEN": "no_native_exact_year_shard",
+        "BES": "no_native_exact_year_shard",
+        "BGD": "no_native_exact_year_shard",
+        "BGR": "no_native_exact_year_shard",
+        "BHR": "no_native_exact_year_shard",
+        "BHS": "no_native_exact_year_shard",
+        "BIH": "no_native_exact_year_shard",
+        "BLM": "no_native_exact_year_shard",
+        "BLR": "no_native_exact_year_shard",
+        "BLZ": "no_native_exact_year_shard",
+        "BMU": "no_native_exact_year_shard",
+        "BOL": "no_native_exact_year_shard",
+        "BRA": "bbox_mismatch:delta=5.9454",
+        "BRB": "no_native_exact_year_shard",
+        "BRN": "no_native_exact_year_shard",
+        "BVT": "untrusted_geom_origin:current_carried_back",
+        "BWA": "no_native_exact_year_shard",
+        "CAF": "no_native_exact_year_shard",
+        "CAN": "no_native_exact_year_shard",
+        "CHL": "no_native_exact_year_shard",
+        "CHN": "known_conflict_or_claim_group",
+        "CIV": "no_native_exact_year_shard",
+        "CMR": "no_native_exact_year_shard",
+        "COD": "no_native_exact_year_shard",
+        "COG": "no_native_exact_year_shard",
+        "COK": "no_native_exact_year_shard",
+        "COL": "no_native_exact_year_shard",
+        "COM": "no_native_exact_year_shard",
+        "CPV": "no_native_exact_year_shard",
+        "CRI": "no_native_exact_year_shard",
+        "CUB": "no_native_exact_year_shard",
+        "CUW": "no_native_exact_year_shard",
+        "CYM": "no_native_exact_year_shard",
+        "CYP": "no_native_exact_year_shard",
+        "CZE": "no_native_exact_year_shard",
+        "DJI": "no_native_exact_year_shard",
+        "DMA": "no_native_exact_year_shard",
+        "DNK": "no_native_exact_year_shard",
+        "DOM": "no_native_exact_year_shard",
+        "DZA": "no_native_exact_year_shard",
+        "ECU": "no_native_exact_year_shard",
+        "ESH": "known_conflict_or_claim_group",
+        "ESP": "no_native_exact_year_shard",
+        "ETH": "no_native_exact_year_shard",
+        "FIN": "bbox_mismatch:delta=1.2479",
+        "FJI": "no_native_exact_year_shard",
+        "FLK": "known_conflict_or_claim_group",
+        "FRA": "known_conflict_or_claim_group",
+        "FRO": "no_native_exact_year_shard",
+        "FSM": "no_native_exact_year_shard",
+        "GAB": "no_native_exact_year_shard",
+        "GEO": "no_native_exact_year_shard",
+        "GGY": "no_native_exact_year_shard",
+        "GHA": "no_native_exact_year_shard",
+        "GIB": "no_native_exact_year_shard",
+        "GIN": "no_native_exact_year_shard",
+        "GLP": "no_native_exact_year_shard",
+        "GMB": "no_native_exact_year_shard",
+        "GNB": "no_native_exact_year_shard",
+        "GNQ": "no_native_exact_year_shard",
+        "GRC": "no_native_exact_year_shard",
+        "GRD": "no_native_exact_year_shard",
+        "GRL": "no_native_exact_year_shard",
+        "GTM": "no_native_exact_year_shard",
+        "GUF": "no_native_exact_year_shard",
+        "GUM": "area_mismatch:u_72921ecdbae2:560.1965!=544.4332595457826",
+        "GUY": "no_native_exact_year_shard",
+        "HMD": "untrusted_geom_origin:current_carried_back",
+        "HND": "no_native_exact_year_shard",
+        "HRV": "no_native_exact_year_shard",
+        "HTI": "no_native_exact_year_shard",
+        "HUN": "no_native_exact_year_shard",
+        "IMN": "no_native_exact_year_shard",
+        "IND": "known_conflict_or_claim_group",
+        "IOT": "sticky_policy_or_duplicate_conflict",
+        "IRL": "no_native_exact_year_shard",
+        "IRN": "no_native_exact_year_shard",
+        "IRQ": "no_native_exact_year_shard",
+        "ISR": "no_native_exact_year_shard",
+        "ITA": "bbox_mismatch:delta=1.1533",
+        "JAM": "no_native_exact_year_shard",
+        "JEY": "untrusted_geom_origin:current_carried_back",
+        "JOR": "no_native_exact_year_shard",
+        "JPN": "known_conflict_or_claim_group",
+        "KAZ": "no_native_exact_year_shard",
+        "KGZ": "no_native_exact_year_shard",
+        "KHM": "no_native_exact_year_shard",
+        "KIR": "no_native_exact_year_shard",
+        "KNA": "no_native_exact_year_shard",
+        "KOR": "no_native_exact_year_shard",
+        "KWT": "no_native_exact_year_shard",
+        "LAO": "no_native_exact_year_shard",
+        "LBN": "no_native_exact_year_shard",
+        "LBR": "no_native_exact_year_shard",
+        "LBY": "no_native_exact_year_shard",
+        "LCA": "no_native_exact_year_shard",
+        "LIE": "no_native_exact_year_shard",
+        "LKA": "no_native_exact_year_shard",
+        "LSO": "no_native_exact_year_shard",
+        "LUX": "no_native_exact_year_shard",
+        "MAF": "untrusted_geom_origin:current_carried_back",
+        "MAR": "known_conflict_or_claim_group",
+        "MCO": "no_native_exact_year_shard",
+        "MDA": "no_native_exact_year_shard",
+        "MDG": "no_native_exact_year_shard",
+        "MDV": "no_native_exact_year_shard",
+        "MEX": "bbox_mismatch:delta=1.2421",
+        "MHL": "no_native_exact_year_shard",
+        "MKD": "no_native_exact_year_shard",
+        "MLI": "no_native_exact_year_shard",
+        "MLT": "no_native_exact_year_shard",
+        "MMR": "no_native_exact_year_shard",
+        "MNE": "no_native_exact_year_shard",
+        "MNP": "area_mismatch:u_893a610b0cce:5116.5437!=472.8423750067404",
+        "MOZ": "no_native_exact_year_shard",
+        "MSR": "no_native_exact_year_shard",
+        "MTQ": "no_native_exact_year_shard",
+        "MUS": "bbox_mismatch:delta=9.6449",
+        "MWI": "no_native_exact_year_shard",
+        "MYS": "no_native_exact_year_shard",
+        "MYT": "no_native_exact_year_shard",
+        "NCL": "no_native_exact_year_shard",
+        "NER": "no_native_exact_year_shard",
+        "NGA": "no_native_exact_year_shard",
+        "NIC": "no_native_exact_year_shard",
+        "NIU": "no_native_exact_year_shard",
+        "NOR": "no_native_exact_year_shard",
+        "NPL": "no_native_exact_year_shard",
+        "NRU": "no_native_exact_year_shard",
+        "NZL": "no_native_exact_year_shard",
+        "OMN": "untrusted_geom_origin:dissolved_from_research",
+        "PAK": "no_native_exact_year_shard",
+        "PAN": "no_native_exact_year_shard",
+        "PCN": "no_native_exact_year_shard",
+        "PHL": "bbox_mismatch:delta=2.8971",
+        "PLW": "no_native_exact_year_shard",
+        "PNG": "no_native_exact_year_shard",
+        "POL": "no_native_exact_year_shard",
+        "PRI": "known_conflict_or_claim_group",
+        "PRK": "no_native_exact_year_shard",
+        "PRT": "bbox_mismatch:delta=21.7688",
+        "PRY": "no_native_exact_year_shard",
+        "PSE": "no_native_exact_year_shard",
+        "PYF": "no_native_exact_year_shard",
+        "QAT": "no_native_exact_year_shard",
+        "REU": "no_native_exact_year_shard",
+        "RUS": "no_native_exact_year_shard",
+        "RWA": "no_native_exact_year_shard",
+        "SAU": "no_native_exact_year_shard",
+        "SEN": "no_native_exact_year_shard",
+        "SGP": "no_native_exact_year_shard",
+        "SGS": "known_conflict_or_claim_group",
+        "SHN": "no_native_exact_year_shard",
+        "SJM": "untrusted_geom_origin:current_carried_back",
+        "SLB": "no_native_exact_year_shard",
+        "SLE": "no_native_exact_year_shard",
+        "SLV": "no_native_exact_year_shard",
+        "SMR": "no_native_exact_year_shard",
+        "SOM": "no_native_exact_year_shard",
+        "SPM": "untrusted_geom_origin:current_carried_back",
+        "SRB": "no_native_exact_year_shard",
+        "SSD": "no_native_exact_year_shard",
+        "STP": "no_native_exact_year_shard",
+        "SUR": "no_native_exact_year_shard",
+        "SVK": "no_native_exact_year_shard",
+        "SVN": "no_native_exact_year_shard",
+        "SWE": "no_native_exact_year_shard",
+        "SWZ": "no_native_exact_year_shard",
+        "SXM": "untrusted_geom_origin:current_carried_back",
+        "SYC": "no_native_exact_year_shard",
+        "TCA": "no_native_exact_year_shard",
+        "TCD": "no_native_exact_year_shard",
+        "TGO": "no_native_exact_year_shard",
+        "THA": "no_native_exact_year_shard",
+        "TJK": "no_native_exact_year_shard",
+        "TKL": "no_native_exact_year_shard",
+        "TKM": "no_native_exact_year_shard",
+        "TLS": "bbox_mismatch:delta=0.8874",
+        "TON": "no_native_exact_year_shard",
+        "TTO": "no_native_exact_year_shard",
+        "TUN": "no_native_exact_year_shard",
+        "TUV": "no_native_exact_year_shard",
+        "TWN": "known_conflict_or_claim_group",
+        "TZA": "no_native_exact_year_shard",
+        "UKR": "no_native_exact_year_shard",
+        "UMI": "untrusted_geom_origin:current_carried_back",
+        "USA": "known_conflict_or_claim_group",
+        "VAT": "no_native_exact_year_shard",
+        "VCT": "no_native_exact_year_shard",
+        "VEN": "no_native_exact_year_shard",
+        "VGB": "no_native_exact_year_shard",
+        "VIR": "no_native_exact_year_shard",
+        "VUT": "no_native_exact_year_shard",
+        "WLF": "no_native_exact_year_shard",
+        "WSM": "no_native_exact_year_shard",
+        "XKX": "no_native_exact_year_shard",
+        "YEM": "no_native_exact_year_shard",
+        "ZMB": "no_native_exact_year_shard",
+        "ZWE": "no_native_exact_year_shard"
+      },
+      "adm0/2025": {
+        "ABW": "no_native_exact_year_shard",
+        "AGO": "no_native_exact_year_shard",
+        "AIA": "no_native_exact_year_shard",
+        "ALB": "no_native_exact_year_shard",
+        "AND": "no_native_exact_year_shard",
+        "ARE": "no_native_exact_year_shard",
+        "ARG": "known_conflict_or_claim_group",
+        "ARM": "no_native_exact_year_shard",
+        "ASM": "no_native_exact_year_shard",
+        "ATA": "no_native_exact_year_shard",
+        "ATF": "global_disputed",
+        "ATG": "no_native_exact_year_shard",
+        "AUS": "bbox_mismatch:delta=16.3390",
+        "AZE": "no_native_exact_year_shard",
+        "BDI": "no_native_exact_year_shard",
+        "BEN": "no_native_exact_year_shard",
+        "BES": "no_native_exact_year_shard",
+        "BGD": "no_native_exact_year_shard",
+        "BGR": "no_native_exact_year_shard",
+        "BHR": "no_native_exact_year_shard",
+        "BHS": "no_native_exact_year_shard",
+        "BIH": "no_native_exact_year_shard",
+        "BLM": "no_native_exact_year_shard",
+        "BLR": "no_native_exact_year_shard",
+        "BLZ": "no_native_exact_year_shard",
+        "BMU": "no_native_exact_year_shard",
+        "BOL": "no_native_exact_year_shard",
+        "BRA": "bbox_mismatch:delta=5.9454",
+        "BRB": "no_native_exact_year_shard",
+        "BRN": "no_native_exact_year_shard",
+        "BTN": "no_native_exact_year_shard",
+        "BVT": "vintage_not_exact_or_backfill:not_exact:2022",
+        "BWA": "no_native_exact_year_shard",
+        "CAF": "no_native_exact_year_shard",
+        "CAN": "no_native_exact_year_shard",
+        "CHL": "no_native_exact_year_shard",
+        "CHN": "known_conflict_or_claim_group",
+        "CIV": "no_native_exact_year_shard",
+        "CMR": "no_native_exact_year_shard",
+        "COD": "no_native_exact_year_shard",
+        "COG": "no_native_exact_year_shard",
+        "COK": "no_native_exact_year_shard",
+        "COL": "bbox_mismatch:delta=2.7256",
+        "COM": "no_native_exact_year_shard",
+        "CPV": "no_native_exact_year_shard",
+        "CRI": "no_native_exact_year_shard",
+        "CUB": "no_native_exact_year_shard",
+        "CUW": "no_native_exact_year_shard",
+        "CYM": "no_native_exact_year_shard",
+        "CYP": "no_native_exact_year_shard",
+        "CZE": "no_native_exact_year_shard",
+        "DJI": "no_native_exact_year_shard",
+        "DMA": "no_native_exact_year_shard",
+        "DNK": "no_native_exact_year_shard",
+        "DOM": "no_native_exact_year_shard",
+        "DZA": "no_native_exact_year_shard",
+        "ECU": "no_native_exact_year_shard",
+        "EGY": "no_native_exact_year_shard",
+        "ERI": "no_native_exact_year_shard",
+        "ESH": "known_conflict_or_claim_group",
+        "ESP": "no_native_exact_year_shard",
+        "FIN": "bbox_mismatch:delta=1.2479",
+        "FJI": "no_native_exact_year_shard",
+        "FLK": "known_conflict_or_claim_group",
+        "FRA": "known_conflict_or_claim_group",
+        "FRO": "no_native_exact_year_shard",
+        "FSM": "no_native_exact_year_shard",
+        "GAB": "no_native_exact_year_shard",
+        "GEO": "no_native_exact_year_shard",
+        "GGY": "no_native_exact_year_shard",
+        "GHA": "no_native_exact_year_shard",
+        "GIB": "no_native_exact_year_shard",
+        "GIN": "no_native_exact_year_shard",
+        "GMB": "no_native_exact_year_shard",
+        "GNB": "no_native_exact_year_shard",
+        "GNQ": "no_native_exact_year_shard",
+        "GRC": "no_native_exact_year_shard",
+        "GRD": "no_native_exact_year_shard",
+        "GRL": "no_native_exact_year_shard",
+        "GTM": "no_native_exact_year_shard",
+        "GUM": "no_native_exact_year_shard",
+        "GUY": "no_native_exact_year_shard",
+        "HMD": "vintage_not_exact_or_backfill:not_exact:2017",
+        "HND": "no_native_exact_year_shard",
+        "HRV": "no_native_exact_year_shard",
+        "HTI": "no_native_exact_year_shard",
+        "HUN": "no_native_exact_year_shard",
+        "IDN": "no_native_exact_year_shard",
+        "IMN": "no_native_exact_year_shard",
+        "IND": "known_conflict_or_claim_group",
+        "IOT": "global_disputed",
+        "IRL": "no_native_exact_year_shard",
+        "IRN": "no_native_exact_year_shard",
+        "IRQ": "no_native_exact_year_shard",
+        "ISR": "no_native_exact_year_shard",
+        "ITA": "bbox_mismatch:delta=1.1545",
+        "JAM": "no_native_exact_year_shard",
+        "JEY": "vintage_not_exact_or_backfill:not_exact:2022",
+        "JOR": "no_native_exact_year_shard",
+        "JPN": "known_conflict_or_claim_group",
+        "KAZ": "no_native_exact_year_shard",
+        "KEN": "no_native_exact_year_shard",
+        "KGZ": "no_native_exact_year_shard",
+        "KHM": "no_native_exact_year_shard",
+        "KIR": "no_native_exact_year_shard",
+        "KNA": "no_native_exact_year_shard",
+        "KOR": "no_native_exact_year_shard",
+        "KWT": "no_native_exact_year_shard",
+        "LAO": "no_native_exact_year_shard",
+        "LBN": "no_native_exact_year_shard",
+        "LBR": "no_native_exact_year_shard",
+        "LBY": "no_native_exact_year_shard",
+        "LCA": "no_native_exact_year_shard",
+        "LIE": "no_native_exact_year_shard",
+        "LKA": "no_native_exact_year_shard",
+        "LSO": "no_native_exact_year_shard",
+        "LTU": "no_native_exact_year_shard",
+        "LUX": "no_native_exact_year_shard",
+        "MAF": "vintage_not_exact_or_backfill:not_exact:2022",
+        "MAR": "known_conflict_or_claim_group",
+        "MCO": "no_native_exact_year_shard",
+        "MDA": "no_native_exact_year_shard",
+        "MDG": "no_native_exact_year_shard",
+        "MDV": "no_native_exact_year_shard",
+        "MEX": "no_native_exact_year_shard",
+        "MHL": "no_native_exact_year_shard",
+        "MKD": "no_native_exact_year_shard",
+        "MLT": "no_native_exact_year_shard",
+        "MMR": "no_native_exact_year_shard",
+        "MNE": "no_native_exact_year_shard",
+        "MNG": "no_native_exact_year_shard",
+        "MNP": "no_native_exact_year_shard",
+        "MRT": "no_native_exact_year_shard",
+        "MSR": "no_native_exact_year_shard",
+        "MUS": "no_native_exact_year_shard",
+        "MWI": "no_native_exact_year_shard",
+        "MYS": "no_native_exact_year_shard",
+        "MYT": "no_native_exact_year_shard",
+        "NAM": "no_native_exact_year_shard",
+        "NCL": "no_native_exact_year_shard",
+        "NER": "no_native_exact_year_shard",
+        "NGA": "no_native_exact_year_shard",
+        "NIC": "no_native_exact_year_shard",
+        "NIU": "no_native_exact_year_shard",
+        "NOR": "no_native_exact_year_shard",
+        "NPL": "no_native_exact_year_shard",
+        "NRU": "no_native_exact_year_shard",
+        "NZL": "bbox_mismatch:delta=343.3638",
+        "OMN": "no_native_exact_year_shard",
+        "PAK": "no_native_exact_year_shard",
+        "PAN": "no_native_exact_year_shard",
+        "PCN": "no_native_exact_year_shard",
+        "PER": "no_native_exact_year_shard",
+        "PHL": "no_native_exact_year_shard",
+        "PLW": "no_native_exact_year_shard",
+        "PNG": "no_native_exact_year_shard",
+        "POL": "no_native_exact_year_shard",
+        "PRI": "known_conflict_or_claim_group",
+        "PRK": "no_native_exact_year_shard",
+        "PRT": "bbox_mismatch:delta=21.7688",
+        "PRY": "no_native_exact_year_shard",
+        "PSE": "no_native_exact_year_shard",
+        "PYF": "no_native_exact_year_shard",
+        "QAT": "no_native_exact_year_shard",
+        "REU": "no_native_exact_year_shard",
+        "ROU": "no_native_exact_year_shard",
+        "RUS": "no_native_exact_year_shard",
+        "RWA": "no_native_exact_year_shard",
+        "SAU": "no_native_exact_year_shard",
+        "SDN": "no_native_exact_year_shard",
+        "SEN": "no_native_exact_year_shard",
+        "SGP": "no_native_exact_year_shard",
+        "SGS": "known_conflict_or_claim_group",
+        "SHN": "no_native_exact_year_shard",
+        "SJM": "vintage_not_exact_or_backfill:not_exact:2022",
+        "SLB": "no_native_exact_year_shard",
+        "SLE": "no_native_exact_year_shard",
+        "SLV": "no_native_exact_year_shard",
+        "SMR": "no_native_exact_year_shard",
+        "SPM": "vintage_not_exact_or_backfill:not_exact:2022",
+        "SRB": "no_native_exact_year_shard",
+        "SSD": "no_native_exact_year_shard",
+        "STP": "no_native_exact_year_shard",
+        "SUR": "no_native_exact_year_shard",
+        "SVK": "no_native_exact_year_shard",
+        "SVN": "no_native_exact_year_shard",
+        "SWZ": "no_native_exact_year_shard",
+        "SXM": "vintage_not_exact_or_backfill:not_exact:2022",
+        "SYC": "no_native_exact_year_shard",
+        "SYR": "no_native_exact_year_shard",
+        "TCA": "no_native_exact_year_shard",
+        "TGO": "no_native_exact_year_shard",
+        "THA": "no_native_exact_year_shard",
+        "TJK": "no_native_exact_year_shard",
+        "TKL": "no_native_exact_year_shard",
+        "TKM": "no_native_exact_year_shard",
+        "TLS": "no_native_exact_year_shard",
+        "TON": "no_native_exact_year_shard",
+        "TTO": "no_native_exact_year_shard",
+        "TUN": "no_native_exact_year_shard",
+        "TUR": "no_native_exact_year_shard",
+        "TUV": "no_native_exact_year_shard",
+        "TWN": "known_conflict_or_claim_group",
+        "TZA": "no_native_exact_year_shard",
+        "UGA": "no_native_exact_year_shard",
+        "UKR": "no_native_exact_year_shard",
+        "UMI": "vintage_not_exact_or_backfill:not_exact:2022",
+        "URY": "no_native_exact_year_shard",
+        "USA": "known_conflict_or_claim_group",
+        "UZB": "no_native_exact_year_shard",
+        "VAT": "no_native_exact_year_shard",
+        "VCT": "no_native_exact_year_shard",
+        "VEN": "no_native_exact_year_shard",
+        "VGB": "no_native_exact_year_shard",
+        "VIR": "no_native_exact_year_shard",
+        "VUT": "no_native_exact_year_shard",
+        "WLF": "no_native_exact_year_shard",
+        "WSM": "no_native_exact_year_shard",
+        "XKX": "no_native_exact_year_shard",
+        "YEM": "no_native_exact_year_shard",
+        "ZAF": "no_native_exact_year_shard",
+        "ZMB": "no_native_exact_year_shard",
+        "ZWE": "no_native_exact_year_shard"
+      },
+      "adm1/2000": {
+        "ABW": "no_global_anchor",
+        "AFG": "no_native_exact_year_shard",
+        "AGO": "no_native_exact_year_shard",
+        "AIA": "no_native_exact_year_shard",
+        "ALB": "no_native_exact_year_shard",
+        "AND": "no_native_exact_year_shard",
+        "ARE": "no_native_exact_year_shard",
+        "ARG": "known_conflict_or_claim_group",
+        "ARM": "no_native_exact_year_shard",
+        "ASM": "no_native_exact_year_shard",
+        "ATA": "no_global_anchor",
+        "ATF": "sticky_policy_or_duplicate_conflict",
+        "ATG": "no_native_exact_year_shard",
+        "AUS": "no_native_exact_year_shard",
+        "AUT": "no_native_exact_year_shard",
+        "AZE": "no_native_exact_year_shard",
+        "BDI": "no_native_exact_year_shard",
+        "BEL": "no_native_exact_year_shard",
+        "BEN": "no_native_exact_year_shard",
+        "BES": "no_native_exact_year_shard",
+        "BFA": "no_native_exact_year_shard",
+        "BGD": "no_native_exact_year_shard",
+        "BGR": "no_native_exact_year_shard",
+        "BHR": "no_native_exact_year_shard",
+        "BHS": "no_native_exact_year_shard",
+        "BIH": "no_native_exact_year_shard",
+        "BLM": "no_native_exact_year_shard",
+        "BLR": "no_native_exact_year_shard",
+        "BLZ": "no_native_exact_year_shard",
+        "BMU": "no_native_exact_year_shard",
+        "BOL": "no_native_exact_year_shard",
+        "BRA": "bbox_mismatch:delta=2.4017",
+        "BRB": "no_native_exact_year_shard",
+        "BRN": "no_native_exact_year_shard",
+        "BTN": "no_native_exact_year_shard",
+        "BVT": "no_global_anchor",
+        "BWA": "no_native_exact_year_shard",
+        "CAF": "no_native_exact_year_shard",
+        "CAN": "no_native_exact_year_shard",
+        "CHE": "no_native_exact_year_shard",
+        "CHL": "no_native_exact_year_shard",
+        "CHN": "known_conflict_or_claim_group",
+        "CIV": "no_native_exact_year_shard",
+        "CMR": "no_native_exact_year_shard",
+        "COD": "no_native_exact_year_shard",
+        "COG": "no_native_exact_year_shard",
+        "COK": "no_native_exact_year_shard",
+        "COL": "no_native_exact_year_shard",
+        "COM": "no_native_exact_year_shard",
+        "CPV": "no_native_exact_year_shard",
+        "CRI": "no_native_exact_year_shard",
+        "CUB": "no_native_exact_year_shard",
+        "CUW": "no_global_anchor",
+        "CYM": "no_native_exact_year_shard",
+        "CYP": "no_native_exact_year_shard",
+        "CZE": "no_native_exact_year_shard",
+        "DJI": "no_native_exact_year_shard",
+        "DMA": "no_native_exact_year_shard",
+        "DNK": "no_native_exact_year_shard",
+        "DOM": "no_native_exact_year_shard",
+        "DZA": "no_native_exact_year_shard",
+        "ECU": "no_native_exact_year_shard",
+        "EGY": "no_native_exact_year_shard",
+        "ERI": "no_native_exact_year_shard",
+        "ESH": "known_conflict_or_claim_group",
+        "ESP": "no_native_exact_year_shard",
+        "ETH": "no_native_exact_year_shard",
+        "FIN": "no_native_exact_year_shard",
+        "FJI": "no_native_exact_year_shard",
+        "FLK": "known_conflict_or_claim_group",
+        "FRA": "known_conflict_or_claim_group",
+        "FRO": "no_native_exact_year_shard",
+        "FSM": "no_native_exact_year_shard",
+        "GAB": "no_native_exact_year_shard",
+        "GBR": "no_native_exact_year_shard",
+        "GEO": "no_native_exact_year_shard",
+        "GGY": "no_native_exact_year_shard",
+        "GHA": "no_native_exact_year_shard",
+        "GIB": "no_global_anchor",
+        "GIN": "no_native_exact_year_shard",
+        "GLP": "no_native_exact_year_shard",
+        "GMB": "no_native_exact_year_shard",
+        "GNB": "no_native_exact_year_shard",
+        "GNQ": "no_native_exact_year_shard",
+        "GRC": "no_native_exact_year_shard",
+        "GRD": "no_native_exact_year_shard",
+        "GRL": "no_native_exact_year_shard",
+        "GTM": "no_native_exact_year_shard",
+        "GUF": "no_native_exact_year_shard",
+        "GUM": "no_native_exact_year_shard",
+        "GUY": "no_native_exact_year_shard",
+        "HMD": "no_global_anchor",
+        "HND": "no_native_exact_year_shard",
+        "HRV": "no_native_exact_year_shard",
+        "HTI": "no_native_exact_year_shard",
+        "HUN": "no_native_exact_year_shard",
+        "IDN": "no_native_exact_year_shard",
+        "IMN": "no_native_exact_year_shard",
+        "IND": "known_conflict_or_claim_group",
+        "IOT": "sticky_policy_or_duplicate_conflict",
+        "IRL": "no_native_exact_year_shard",
+        "IRN": "no_native_exact_year_shard",
+        "IRQ": "no_native_exact_year_shard",
+        "ISR": "no_native_exact_year_shard",
+        "ITA": "no_native_exact_year_shard",
+        "JAM": "no_native_exact_year_shard",
+        "JEY": "untrusted_geom_origin:current_carried_back",
+        "JOR": "no_native_exact_year_shard",
+        "JPN": "known_conflict_or_claim_group",
+        "KAZ": "no_native_exact_year_shard",
+        "KEN": "no_native_exact_year_shard",
+        "KGZ": "no_native_exact_year_shard",
+        "KHM": "no_native_exact_year_shard",
+        "KIR": "no_native_exact_year_shard",
+        "KNA": "no_native_exact_year_shard",
+        "KOR": "no_native_exact_year_shard",
+        "KWT": "no_native_exact_year_shard",
+        "LAO": "no_native_exact_year_shard",
+        "LBN": "no_native_exact_year_shard",
+        "LBR": "no_native_exact_year_shard",
+        "LBY": "no_native_exact_year_shard",
+        "LCA": "no_native_exact_year_shard",
+        "LIE": "no_native_exact_year_shard",
+        "LKA": "no_native_exact_year_shard",
+        "LSO": "no_native_exact_year_shard",
+        "LTU": "no_native_exact_year_shard",
+        "LUX": "no_native_exact_year_shard",
+        "LVA": "no_native_exact_year_shard",
+        "MAF": "no_global_anchor",
+        "MAR": "known_conflict_or_claim_group",
+        "MCO": "untrusted_geom_origin:current_carried_back",
+        "MDA": "no_native_exact_year_shard",
+        "MDG": "no_native_exact_year_shard",
+        "MDV": "no_native_exact_year_shard",
+        "MEX": "no_native_exact_year_shard",
+        "MHL": "no_native_exact_year_shard",
+        "MKD": "no_native_exact_year_shard",
+        "MLI": "no_native_exact_year_shard",
+        "MLT": "no_native_exact_year_shard",
+        "MMR": "no_native_exact_year_shard",
+        "MNE": "no_native_exact_year_shard",
+        "MNG": "no_native_exact_year_shard",
+        "MNP": "no_native_exact_year_shard",
+        "MOZ": "no_native_exact_year_shard",
+        "MRT": "no_native_exact_year_shard",
+        "MSR": "no_native_exact_year_shard",
+        "MTQ": "no_native_exact_year_shard",
+        "MUS": "no_native_exact_year_shard",
+        "MWI": "no_native_exact_year_shard",
+        "MYS": "no_native_exact_year_shard",
+        "MYT": "no_native_exact_year_shard",
+        "NAM": "no_native_exact_year_shard",
+        "NCL": "no_native_exact_year_shard",
+        "NER": "no_native_exact_year_shard",
+        "NGA": "no_native_exact_year_shard",
+        "NIC": "no_native_exact_year_shard",
+        "NIU": "untrusted_geom_origin:current_carried_back",
+        "NLD": "no_native_exact_year_shard",
+        "NOR": "area_mismatch:u_78172a82b8bb:5077.2652!=4205.133783517213;u_3996b39eb050:5084.3423!=4926.19233445392",
+        "NPL": "no_native_exact_year_shard",
+        "NRU": "no_native_exact_year_shard",
+        "NZL": "no_native_exact_year_shard",
+        "OMN": "no_native_exact_year_shard",
+        "PAK": "no_native_exact_year_shard",
+        "PAN": "no_native_exact_year_shard",
+        "PCN": "no_global_anchor",
+        "PER": "no_native_exact_year_shard",
+        "PHL": "no_native_exact_year_shard",
+        "PLW": "no_native_exact_year_shard",
+        "PNG": "no_native_exact_year_shard",
+        "POL": "no_native_exact_year_shard",
+        "PRI": "known_conflict_or_claim_group",
+        "PRK": "no_native_exact_year_shard",
+        "PRT": "no_native_exact_year_shard",
+        "PRY": "no_native_exact_year_shard",
+        "PSE": "no_native_exact_year_shard",
+        "PYF": "no_native_exact_year_shard",
+        "QAT": "no_native_exact_year_shard",
+        "REU": "no_native_exact_year_shard",
+        "ROU": "no_native_exact_year_shard",
+        "RUS": "no_native_exact_year_shard",
+        "RWA": "no_native_exact_year_shard",
+        "SAU": "no_native_exact_year_shard",
+        "SDN": "no_native_exact_year_shard",
+        "SEN": "no_native_exact_year_shard",
+        "SGP": "no_native_exact_year_shard",
+        "SGS": "known_conflict_or_claim_group",
+        "SHN": "no_native_exact_year_shard",
+        "SJM": "untrusted_geom_origin:current_carried_back",
+        "SLB": "no_native_exact_year_shard",
+        "SLE": "no_native_exact_year_shard",
+        "SLV": "no_native_exact_year_shard",
+        "SMR": "no_native_exact_year_shard",
+        "SOM": "no_native_exact_year_shard",
+        "SPM": "untrusted_geom_origin:current_carried_back",
+        "SRB": "no_native_exact_year_shard",
+        "SSD": "no_native_exact_year_shard",
+        "STP": "no_native_exact_year_shard",
+        "SUR": "no_native_exact_year_shard",
+        "SVK": "no_native_exact_year_shard",
+        "SVN": "no_native_exact_year_shard",
+        "SWE": "no_native_exact_year_shard",
+        "SWZ": "no_native_exact_year_shard",
+        "SXM": "no_global_anchor",
+        "SYC": "no_native_exact_year_shard",
+        "SYR": "no_native_exact_year_shard",
+        "TCA": "no_native_exact_year_shard",
+        "TCD": "no_native_exact_year_shard",
+        "TGO": "no_native_exact_year_shard",
+        "THA": "no_native_exact_year_shard",
+        "TJK": "no_native_exact_year_shard",
+        "TKL": "no_native_exact_year_shard",
+        "TKM": "no_native_exact_year_shard",
+        "TLS": "no_native_exact_year_shard",
+        "TON": "no_native_exact_year_shard",
+        "TTO": "no_native_exact_year_shard",
+        "TUN": "no_native_exact_year_shard",
+        "TUR": "no_native_exact_year_shard",
+        "TUV": "no_native_exact_year_shard",
+        "TWN": "known_conflict_or_claim_group",
+        "TZA": "no_native_exact_year_shard",
+        "UGA": "no_native_exact_year_shard",
+        "UKR": "no_native_exact_year_shard",
+        "UMI": "untrusted_geom_origin:current_carried_back",
+        "URY": "no_native_exact_year_shard",
+        "USA": "known_conflict_or_claim_group",
+        "UZB": "no_native_exact_year_shard",
+        "VAT": "no_global_anchor",
+        "VCT": "no_native_exact_year_shard",
+        "VEN": "no_native_exact_year_shard",
+        "VGB": "no_native_exact_year_shard",
+        "VIR": "no_native_exact_year_shard",
+        "VNM": "no_native_exact_year_shard",
+        "VUT": "no_native_exact_year_shard",
+        "WLF": "no_native_exact_year_shard",
+        "WSM": "no_native_exact_year_shard",
+        "XKX": "no_native_exact_year_shard",
+        "YEM": "no_native_exact_year_shard",
+        "ZAF": "no_native_exact_year_shard",
+        "ZMB": "no_native_exact_year_shard",
+        "ZWE": "no_native_exact_year_shard"
+      },
+      "adm1/2010": {
+        "ABW": "no_global_anchor",
+        "AFG": "no_native_exact_year_shard",
+        "AGO": "no_native_exact_year_shard",
+        "AIA": "no_native_exact_year_shard",
+        "ALB": "no_native_exact_year_shard",
+        "AND": "no_native_exact_year_shard",
+        "ARE": "no_native_exact_year_shard",
+        "ARG": "known_conflict_or_claim_group",
+        "ARM": "no_native_exact_year_shard",
+        "ASM": "no_native_exact_year_shard",
+        "ATA": "no_global_anchor",
+        "ATF": "sticky_policy_or_duplicate_conflict",
+        "ATG": "no_native_exact_year_shard",
+        "AUS": "no_native_exact_year_shard",
+        "AUT": "no_native_exact_year_shard",
+        "AZE": "no_native_exact_year_shard",
+        "BDI": "no_native_exact_year_shard",
+        "BEL": "no_native_exact_year_shard",
+        "BEN": "no_native_exact_year_shard",
+        "BES": "no_native_exact_year_shard",
+        "BFA": "no_native_exact_year_shard",
+        "BGD": "no_native_exact_year_shard",
+        "BGR": "no_native_exact_year_shard",
+        "BHR": "no_native_exact_year_shard",
+        "BHS": "no_native_exact_year_shard",
+        "BIH": "no_native_exact_year_shard",
+        "BLM": "no_native_exact_year_shard",
+        "BLR": "no_native_exact_year_shard",
+        "BLZ": "no_native_exact_year_shard",
+        "BMU": "no_native_exact_year_shard",
+        "BOL": "no_native_exact_year_shard",
+        "BRA": "bbox_mismatch:delta=5.9570",
+        "BRB": "no_native_exact_year_shard",
+        "BRN": "no_native_exact_year_shard",
+        "BTN": "no_native_exact_year_shard",
+        "BVT": "no_global_anchor",
+        "BWA": "no_native_exact_year_shard",
+        "CAF": "no_native_exact_year_shard",
+        "CAN": "no_native_exact_year_shard",
+        "CHE": "no_native_exact_year_shard",
+        "CHL": "no_native_exact_year_shard",
+        "CHN": "known_conflict_or_claim_group",
+        "CIV": "no_native_exact_year_shard",
+        "CMR": "no_native_exact_year_shard",
+        "COD": "no_native_exact_year_shard",
+        "COG": "no_native_exact_year_shard",
+        "COK": "no_native_exact_year_shard",
+        "COL": "no_native_exact_year_shard",
+        "COM": "no_native_exact_year_shard",
+        "CPV": "no_native_exact_year_shard",
+        "CRI": "no_native_exact_year_shard",
+        "CUB": "no_native_exact_year_shard",
+        "CUW": "no_global_anchor",
+        "CYM": "no_native_exact_year_shard",
+        "CYP": "no_native_exact_year_shard",
+        "CZE": "no_native_exact_year_shard",
+        "DJI": "no_native_exact_year_shard",
+        "DMA": "no_native_exact_year_shard",
+        "DNK": "no_native_exact_year_shard",
+        "DOM": "no_native_exact_year_shard",
+        "DZA": "no_native_exact_year_shard",
+        "ECU": "no_native_exact_year_shard",
+        "EGY": "no_native_exact_year_shard",
+        "ERI": "no_native_exact_year_shard",
+        "ESH": "known_conflict_or_claim_group",
+        "ETH": "no_native_exact_year_shard",
+        "FIN": "no_native_exact_year_shard",
+        "FJI": "no_native_exact_year_shard",
+        "FLK": "known_conflict_or_claim_group",
+        "FRA": "known_conflict_or_claim_group",
+        "FRO": "no_native_exact_year_shard",
+        "FSM": "no_native_exact_year_shard",
+        "GAB": "no_native_exact_year_shard",
+        "GBR": "no_native_exact_year_shard",
+        "GEO": "no_native_exact_year_shard",
+        "GGY": "no_native_exact_year_shard",
+        "GHA": "no_native_exact_year_shard",
+        "GIB": "no_global_anchor",
+        "GIN": "no_native_exact_year_shard",
+        "GLP": "no_native_exact_year_shard",
+        "GMB": "no_native_exact_year_shard",
+        "GNB": "no_native_exact_year_shard",
+        "GNQ": "no_native_exact_year_shard",
+        "GRC": "no_native_exact_year_shard",
+        "GRD": "no_native_exact_year_shard",
+        "GRL": "no_native_exact_year_shard",
+        "GTM": "no_native_exact_year_shard",
+        "GUF": "no_native_exact_year_shard",
+        "GUM": "no_native_exact_year_shard",
+        "GUY": "no_native_exact_year_shard",
+        "HMD": "no_global_anchor",
+        "HND": "no_native_exact_year_shard",
+        "HRV": "no_native_exact_year_shard",
+        "HTI": "no_native_exact_year_shard",
+        "HUN": "no_native_exact_year_shard",
+        "IDN": "no_native_exact_year_shard",
+        "IMN": "no_native_exact_year_shard",
+        "IND": "known_conflict_or_claim_group",
+        "IOT": "sticky_policy_or_duplicate_conflict",
+        "IRL": "no_native_exact_year_shard",
+        "IRN": "no_native_exact_year_shard",
+        "IRQ": "no_native_exact_year_shard",
+        "ISR": "no_native_exact_year_shard",
+        "JAM": "no_native_exact_year_shard",
+        "JEY": "untrusted_geom_origin:current_carried_back",
+        "JOR": "no_native_exact_year_shard",
+        "JPN": "known_conflict_or_claim_group",
+        "KAZ": "no_native_exact_year_shard",
+        "KEN": "no_native_exact_year_shard",
+        "KGZ": "untrusted_geom_origin:dissolved_from_research",
+        "KHM": "no_native_exact_year_shard",
+        "KIR": "no_native_exact_year_shard",
+        "KNA": "no_native_exact_year_shard",
+        "KOR": "no_native_exact_year_shard",
+        "KWT": "no_native_exact_year_shard",
+        "LAO": "no_native_exact_year_shard",
+        "LBN": "no_native_exact_year_shard",
+        "LBR": "no_native_exact_year_shard",
+        "LBY": "no_native_exact_year_shard",
+        "LCA": "no_native_exact_year_shard",
+        "LIE": "no_native_exact_year_shard",
+        "LKA": "no_native_exact_year_shard",
+        "LSO": "no_native_exact_year_shard",
+        "LTU": "no_native_exact_year_shard",
+        "LUX": "no_native_exact_year_shard",
+        "MAF": "no_global_anchor",
+        "MAR": "known_conflict_or_claim_group",
+        "MCO": "untrusted_geom_origin:current_carried_back",
+        "MDA": "no_native_exact_year_shard",
+        "MDG": "no_native_exact_year_shard",
+        "MDV": "no_native_exact_year_shard",
+        "MEX": "no_native_exact_year_shard",
+        "MHL": "no_native_exact_year_shard",
+        "MKD": "no_native_exact_year_shard",
+        "MLI": "no_native_exact_year_shard",
+        "MLT": "no_native_exact_year_shard",
+        "MMR": "no_native_exact_year_shard",
+        "MNE": "no_native_exact_year_shard",
+        "MNG": "no_native_exact_year_shard",
+        "MNP": "no_native_exact_year_shard",
+        "MOZ": "no_native_exact_year_shard",
+        "MRT": "no_native_exact_year_shard",
+        "MSR": "no_native_exact_year_shard",
+        "MTQ": "no_native_exact_year_shard",
+        "MUS": "no_native_exact_year_shard",
+        "MWI": "no_native_exact_year_shard",
+        "MYS": "no_native_exact_year_shard",
+        "MYT": "no_native_exact_year_shard",
+        "NAM": "no_native_exact_year_shard",
+        "NCL": "no_native_exact_year_shard",
+        "NER": "no_native_exact_year_shard",
+        "NGA": "no_native_exact_year_shard",
+        "NIC": "no_native_exact_year_shard",
+        "NIU": "untrusted_geom_origin:current_carried_back",
+        "NOR": "area_mismatch:u_78172a82b8bb:5077.2652!=4205.133783517213;u_3996b39eb050:5084.3423!=4926.192334498984",
+        "NPL": "no_native_exact_year_shard",
+        "NRU": "no_native_exact_year_shard",
+        "NZL": "area_mismatch:u_13918ef1fd23:13293.9395!=12506.24188148878;u_2b2d673f8171:4394.028!=4102.765755320996",
+        "OMN": "untrusted_geom_origin:research_actual",
+        "PAK": "no_native_exact_year_shard",
+        "PAN": "no_native_exact_year_shard",
+        "PCN": "no_global_anchor",
+        "PER": "no_native_exact_year_shard",
+        "PHL": "no_native_exact_year_shard",
+        "PLW": "no_native_exact_year_shard",
+        "PNG": "no_native_exact_year_shard",
+        "POL": "no_native_exact_year_shard",
+        "PRI": "known_conflict_or_claim_group",
+        "PRK": "no_native_exact_year_shard",
+        "PRT": "no_native_exact_year_shard",
+        "PRY": "no_native_exact_year_shard",
+        "PSE": "no_native_exact_year_shard",
+        "PYF": "no_native_exact_year_shard",
+        "QAT": "no_native_exact_year_shard",
+        "REU": "no_native_exact_year_shard",
+        "ROU": "no_native_exact_year_shard",
+        "RUS": "no_native_exact_year_shard",
+        "RWA": "no_native_exact_year_shard",
+        "SAU": "no_native_exact_year_shard",
+        "SDN": "no_native_exact_year_shard",
+        "SEN": "no_native_exact_year_shard",
+        "SGP": "no_native_exact_year_shard",
+        "SGS": "known_conflict_or_claim_group",
+        "SHN": "no_native_exact_year_shard",
+        "SJM": "untrusted_geom_origin:current_carried_back",
+        "SLB": "no_native_exact_year_shard",
+        "SLE": "no_native_exact_year_shard",
+        "SLV": "no_native_exact_year_shard",
+        "SMR": "no_native_exact_year_shard",
+        "SOM": "no_native_exact_year_shard",
+        "SPM": "untrusted_geom_origin:current_carried_back",
+        "SRB": "no_native_exact_year_shard",
+        "SSD": "no_native_exact_year_shard",
+        "STP": "no_native_exact_year_shard",
+        "SUR": "no_native_exact_year_shard",
+        "SVK": "no_native_exact_year_shard",
+        "SVN": "no_native_exact_year_shard",
+        "SWE": "no_native_exact_year_shard",
+        "SWZ": "no_native_exact_year_shard",
+        "SXM": "no_global_anchor",
+        "SYR": "no_native_exact_year_shard",
+        "TCA": "no_native_exact_year_shard",
+        "TCD": "no_native_exact_year_shard",
+        "TGO": "no_native_exact_year_shard",
+        "THA": "no_native_exact_year_shard",
+        "TJK": "no_native_exact_year_shard",
+        "TKL": "no_native_exact_year_shard",
+        "TKM": "no_native_exact_year_shard",
+        "TLS": "no_native_exact_year_shard",
+        "TON": "no_native_exact_year_shard",
+        "TTO": "no_native_exact_year_shard",
+        "TUN": "no_native_exact_year_shard",
+        "TUR": "no_native_exact_year_shard",
+        "TUV": "no_native_exact_year_shard",
+        "TWN": "known_conflict_or_claim_group",
+        "TZA": "no_native_exact_year_shard",
+        "UGA": "no_native_exact_year_shard",
+        "UKR": "no_native_exact_year_shard",
+        "UMI": "untrusted_geom_origin:current_carried_back",
+        "URY": "no_native_exact_year_shard",
+        "USA": "known_conflict_or_claim_group",
+        "UZB": "no_native_exact_year_shard",
+        "VAT": "no_global_anchor",
+        "VCT": "no_native_exact_year_shard",
+        "VEN": "no_native_exact_year_shard",
+        "VGB": "no_native_exact_year_shard",
+        "VIR": "no_native_exact_year_shard",
+        "VNM": "no_native_exact_year_shard",
+        "VUT": "no_native_exact_year_shard",
+        "WLF": "no_native_exact_year_shard",
+        "WSM": "no_native_exact_year_shard",
+        "XKX": "no_native_exact_year_shard",
+        "YEM": "no_native_exact_year_shard",
+        "ZAF": "no_native_exact_year_shard",
+        "ZMB": "no_native_exact_year_shard",
+        "ZWE": "no_native_exact_year_shard"
+      },
+      "adm1/2020": {
+        "ABW": "no_global_anchor",
+        "AFG": "no_native_exact_year_shard",
+        "AGO": "no_native_exact_year_shard",
+        "AIA": "no_native_exact_year_shard",
+        "ALB": "no_native_exact_year_shard",
+        "AND": "no_native_exact_year_shard",
+        "ARE": "no_native_exact_year_shard",
+        "ARG": "known_conflict_or_claim_group",
+        "ARM": "no_native_exact_year_shard",
+        "ASM": "area_mismatch:u_7b76e3b1a712:350.5183!=52.151183070502384;u_76fed176644a:521.859!=57.62100348765117",
+        "ATA": "no_global_anchor",
+        "ATF": "sticky_policy_or_duplicate_conflict",
+        "ATG": "no_native_exact_year_shard",
+        "AUS": "no_native_exact_year_shard",
+        "AZE": "no_native_exact_year_shard",
+        "BDI": "no_native_exact_year_shard",
+        "BEN": "no_native_exact_year_shard",
+        "BES": "no_native_exact_year_shard",
+        "BGD": "no_native_exact_year_shard",
+        "BGR": "no_native_exact_year_shard",
+        "BHR": "no_native_exact_year_shard",
+        "BHS": "no_native_exact_year_shard",
+        "BIH": "no_native_exact_year_shard",
+        "BLM": "no_native_exact_year_shard",
+        "BLR": "no_native_exact_year_shard",
+        "BLZ": "no_native_exact_year_shard",
+        "BMU": "no_native_exact_year_shard",
+        "BOL": "no_native_exact_year_shard",
+        "BRA": "bbox_mismatch:delta=5.9455",
+        "BRB": "no_native_exact_year_shard",
+        "BRN": "no_native_exact_year_shard",
+        "BVT": "no_global_anchor",
+        "BWA": "no_native_exact_year_shard",
+        "CAF": "no_native_exact_year_shard",
+        "CAN": "no_native_exact_year_shard",
+        "CHL": "no_native_exact_year_shard",
+        "CHN": "known_conflict_or_claim_group",
+        "CIV": "no_native_exact_year_shard",
+        "CMR": "no_native_exact_year_shard",
+        "COD": "no_native_exact_year_shard",
+        "COG": "no_native_exact_year_shard",
+        "COK": "no_native_exact_year_shard",
+        "COL": "no_native_exact_year_shard",
+        "COM": "no_native_exact_year_shard",
+        "CPV": "no_native_exact_year_shard",
+        "CRI": "no_native_exact_year_shard",
+        "CUB": "no_native_exact_year_shard",
+        "CUW": "no_global_anchor",
+        "CYM": "no_native_exact_year_shard",
+        "CYP": "no_native_exact_year_shard",
+        "CZE": "no_native_exact_year_shard",
+        "DJI": "no_native_exact_year_shard",
+        "DMA": "no_native_exact_year_shard",
+        "DNK": "no_native_exact_year_shard",
+        "DOM": "no_native_exact_year_shard",
+        "DZA": "no_native_exact_year_shard",
+        "ECU": "no_native_exact_year_shard",
+        "ESH": "known_conflict_or_claim_group",
+        "ESP": "no_native_exact_year_shard",
+        "ETH": "no_native_exact_year_shard",
+        "FJI": "no_native_exact_year_shard",
+        "FLK": "known_conflict_or_claim_group",
+        "FRA": "known_conflict_or_claim_group",
+        "FRO": "no_native_exact_year_shard",
+        "FSM": "no_native_exact_year_shard",
+        "GAB": "no_native_exact_year_shard",
+        "GEO": "no_native_exact_year_shard",
+        "GGY": "no_native_exact_year_shard",
+        "GHA": "no_native_exact_year_shard",
+        "GIB": "no_global_anchor",
+        "GIN": "no_native_exact_year_shard",
+        "GLP": "no_native_exact_year_shard",
+        "GMB": "no_native_exact_year_shard",
+        "GNB": "no_native_exact_year_shard",
+        "GNQ": "no_native_exact_year_shard",
+        "GRC": "no_native_exact_year_shard",
+        "GRD": "no_native_exact_year_shard",
+        "GRL": "no_native_exact_year_shard",
+        "GTM": "no_native_exact_year_shard",
+        "GUF": "no_native_exact_year_shard",
+        "GUM": "area_mismatch:u_7c7adad6d04f:27.2142!=27.211254488890464;u_148b4383d585:2.5912!=2.4536775254908787",
+        "GUY": "no_native_exact_year_shard",
+        "HMD": "no_global_anchor",
+        "HND": "no_native_exact_year_shard",
+        "HRV": "no_native_exact_year_shard",
+        "HTI": "no_native_exact_year_shard",
+        "HUN": "no_native_exact_year_shard",
+        "IMN": "no_native_exact_year_shard",
+        "IND": "known_conflict_or_claim_group",
+        "IOT": "sticky_policy_or_duplicate_conflict",
+        "IRL": "no_native_exact_year_shard",
+        "IRN": "no_native_exact_year_shard",
+        "IRQ": "no_native_exact_year_shard",
+        "ISR": "no_native_exact_year_shard",
+        "JAM": "no_native_exact_year_shard",
+        "JEY": "untrusted_geom_origin:current_carried_back",
+        "JOR": "no_native_exact_year_shard",
+        "JPN": "known_conflict_or_claim_group",
+        "KAZ": "no_native_exact_year_shard",
+        "KGZ": "no_native_exact_year_shard",
+        "KHM": "no_native_exact_year_shard",
+        "KIR": "bbox_mismatch:delta=7.3980",
+        "KNA": "no_native_exact_year_shard",
+        "KOR": "no_native_exact_year_shard",
+        "KWT": "no_native_exact_year_shard",
+        "LAO": "no_native_exact_year_shard",
+        "LBN": "no_native_exact_year_shard",
+        "LBR": "no_native_exact_year_shard",
+        "LBY": "no_native_exact_year_shard",
+        "LCA": "no_native_exact_year_shard",
+        "LIE": "no_native_exact_year_shard",
+        "LKA": "no_native_exact_year_shard",
+        "LSO": "no_native_exact_year_shard",
+        "LUX": "no_native_exact_year_shard",
+        "MAF": "no_global_anchor",
+        "MAR": "known_conflict_or_claim_group",
+        "MCO": "untrusted_geom_origin:current_carried_back",
+        "MDA": "no_native_exact_year_shard",
+        "MDG": "no_native_exact_year_shard",
+        "MDV": "no_native_exact_year_shard",
+        "MHL": "no_native_exact_year_shard",
+        "MKD": "no_native_exact_year_shard",
+        "MLI": "no_native_exact_year_shard",
+        "MLT": "no_native_exact_year_shard",
+        "MMR": "no_native_exact_year_shard",
+        "MNE": "no_native_exact_year_shard",
+        "MNP": "area_mismatch:u_a211caec3e6e:3099.5659!=160.40003296924445;u_2fc168e12143:624.1896!=85.09679923625067",
+        "MOZ": "no_native_exact_year_shard",
+        "MSR": "no_native_exact_year_shard",
+        "MTQ": "no_native_exact_year_shard",
+        "MWI": "no_native_exact_year_shard",
+        "MYS": "no_native_exact_year_shard",
+        "MYT": "no_native_exact_year_shard",
+        "NCL": "no_native_exact_year_shard",
+        "NER": "no_native_exact_year_shard",
+        "NGA": "no_native_exact_year_shard",
+        "NIC": "no_native_exact_year_shard",
+        "NIU": "untrusted_geom_origin:current_carried_back",
+        "NOR": "no_native_exact_year_shard",
+        "NPL": "no_native_exact_year_shard",
+        "NRU": "no_native_exact_year_shard",
+        "NZL": "no_native_exact_year_shard",
+        "OMN": "untrusted_geom_origin:dissolved_from_research",
+        "PAK": "no_native_exact_year_shard",
+        "PAN": "no_native_exact_year_shard",
+        "PCN": "no_global_anchor",
+        "PHL": "bbox_mismatch:delta=2.6510",
+        "PLW": "no_native_exact_year_shard",
+        "PNG": "no_native_exact_year_shard",
+        "POL": "no_native_exact_year_shard",
+        "PRI": "known_conflict_or_claim_group",
+        "PRK": "no_native_exact_year_shard",
+        "PRT": "bbox_mismatch:delta=2.6116",
+        "PRY": "no_native_exact_year_shard",
+        "PSE": "no_native_exact_year_shard",
+        "PYF": "no_native_exact_year_shard",
+        "QAT": "no_native_exact_year_shard",
+        "REU": "no_native_exact_year_shard",
+        "RUS": "no_native_exact_year_shard",
+        "RWA": "no_native_exact_year_shard",
+        "SAU": "no_native_exact_year_shard",
+        "SEN": "no_native_exact_year_shard",
+        "SGP": "no_native_exact_year_shard",
+        "SGS": "known_conflict_or_claim_group",
+        "SHN": "no_native_exact_year_shard",
+        "SJM": "untrusted_geom_origin:current_carried_back",
+        "SLB": "no_native_exact_year_shard",
+        "SLE": "no_native_exact_year_shard",
+        "SLV": "no_native_exact_year_shard",
+        "SMR": "no_native_exact_year_shard",
+        "SOM": "no_native_exact_year_shard",
+        "SPM": "untrusted_geom_origin:current_carried_back",
+        "SRB": "no_native_exact_year_shard",
+        "SSD": "no_native_exact_year_shard",
+        "STP": "no_native_exact_year_shard",
+        "SUR": "no_native_exact_year_shard",
+        "SVK": "no_native_exact_year_shard",
+        "SVN": "no_native_exact_year_shard",
+        "SWE": "no_native_exact_year_shard",
+        "SWZ": "no_native_exact_year_shard",
+        "SXM": "no_global_anchor",
+        "SYC": "no_native_exact_year_shard",
+        "TCA": "no_native_exact_year_shard",
+        "TCD": "no_native_exact_year_shard",
+        "TGO": "no_native_exact_year_shard",
+        "THA": "no_native_exact_year_shard",
+        "TJK": "no_native_exact_year_shard",
+        "TKL": "no_native_exact_year_shard",
+        "TKM": "no_native_exact_year_shard",
+        "TON": "no_native_exact_year_shard",
+        "TTO": "no_native_exact_year_shard",
+        "TUN": "no_native_exact_year_shard",
+        "TUV": "no_native_exact_year_shard",
+        "TWN": "known_conflict_or_claim_group",
+        "TZA": "no_native_exact_year_shard",
+        "UKR": "no_native_exact_year_shard",
+        "UMI": "untrusted_geom_origin:current_carried_back",
+        "USA": "known_conflict_or_claim_group",
+        "VAT": "no_global_anchor",
+        "VCT": "no_native_exact_year_shard",
+        "VEN": "no_native_exact_year_shard",
+        "VGB": "no_native_exact_year_shard",
+        "VIR": "no_native_exact_year_shard",
+        "VUT": "no_native_exact_year_shard",
+        "WLF": "no_native_exact_year_shard",
+        "WSM": "no_native_exact_year_shard",
+        "XKX": "no_native_exact_year_shard",
+        "YEM": "no_native_exact_year_shard",
+        "ZMB": "no_native_exact_year_shard",
+        "ZWE": "no_native_exact_year_shard"
+      },
+      "adm1/2025": {
+        "ABW": "no_global_anchor",
+        "AGO": "no_native_exact_year_shard",
+        "AIA": "no_native_exact_year_shard",
+        "ALB": "no_native_exact_year_shard",
+        "AND": "no_native_exact_year_shard",
+        "ARE": "no_native_exact_year_shard",
+        "ARG": "known_conflict_or_claim_group",
+        "ARM": "no_native_exact_year_shard",
+        "ASM": "no_native_exact_year_shard",
+        "ATA": "no_global_anchor",
+        "ATF": "sticky_policy_or_duplicate_conflict",
+        "ATG": "no_native_exact_year_shard",
+        "AZE": "no_native_exact_year_shard",
+        "BDI": "no_native_exact_year_shard",
+        "BEN": "no_native_exact_year_shard",
+        "BES": "no_native_exact_year_shard",
+        "BGD": "no_native_exact_year_shard",
+        "BGR": "no_native_exact_year_shard",
+        "BHR": "no_native_exact_year_shard",
+        "BHS": "no_native_exact_year_shard",
+        "BIH": "no_native_exact_year_shard",
+        "BLM": "no_native_exact_year_shard",
+        "BLR": "no_native_exact_year_shard",
+        "BLZ": "no_native_exact_year_shard",
+        "BMU": "no_native_exact_year_shard",
+        "BOL": "no_native_exact_year_shard",
+        "BRB": "no_native_exact_year_shard",
+        "BRN": "no_native_exact_year_shard",
+        "BTN": "no_native_exact_year_shard",
+        "BVT": "no_global_anchor",
+        "BWA": "no_native_exact_year_shard",
+        "CAF": "no_native_exact_year_shard",
+        "CAN": "no_native_exact_year_shard",
+        "CHL": "no_native_exact_year_shard",
+        "CHN": "known_conflict_or_claim_group",
+        "CIV": "no_native_exact_year_shard",
+        "CMR": "no_native_exact_year_shard",
+        "COD": "no_native_exact_year_shard",
+        "COG": "no_native_exact_year_shard",
+        "COK": "no_native_exact_year_shard",
+        "COM": "no_native_exact_year_shard",
+        "CPV": "no_native_exact_year_shard",
+        "CRI": "no_native_exact_year_shard",
+        "CUB": "no_native_exact_year_shard",
+        "CUW": "no_global_anchor",
+        "CYM": "no_native_exact_year_shard",
+        "CYP": "uid_set_mismatch:global=12,native=7:g_only=u_098ebda32bd6,u_1cc64796be1a,u_2866ef6a5a17:n_only=",
+        "CZE": "no_native_exact_year_shard",
+        "DJI": "no_native_exact_year_shard",
+        "DMA": "no_native_exact_year_shard",
+        "DNK": "no_native_exact_year_shard",
+        "DOM": "no_native_exact_year_shard",
+        "DZA": "no_native_exact_year_shard",
+        "ECU": "no_native_exact_year_shard",
+        "EGY": "no_native_exact_year_shard",
+        "ERI": "no_native_exact_year_shard",
+        "ESH": "known_conflict_or_claim_group",
+        "ESP": "no_native_exact_year_shard",
+        "FJI": "no_native_exact_year_shard",
+        "FLK": "known_conflict_or_claim_group",
+        "FRA": "known_conflict_or_claim_group",
+        "FRO": "no_native_exact_year_shard",
+        "FSM": "no_native_exact_year_shard",
+        "GAB": "no_native_exact_year_shard",
+        "GEO": "no_native_exact_year_shard",
+        "GGY": "no_native_exact_year_shard",
+        "GHA": "no_native_exact_year_shard",
+        "GIB": "no_global_anchor",
+        "GIN": "no_native_exact_year_shard",
+        "GMB": "no_native_exact_year_shard",
+        "GNB": "no_native_exact_year_shard",
+        "GNQ": "no_native_exact_year_shard",
+        "GRC": "no_native_exact_year_shard",
+        "GRD": "no_native_exact_year_shard",
+        "GRL": "no_native_exact_year_shard",
+        "GTM": "no_native_exact_year_shard",
+        "GUM": "no_native_exact_year_shard",
+        "GUY": "no_native_exact_year_shard",
+        "HMD": "no_global_anchor",
+        "HND": "no_native_exact_year_shard",
+        "HRV": "no_native_exact_year_shard",
+        "HTI": "no_native_exact_year_shard",
+        "HUN": "no_native_exact_year_shard",
+        "IDN": "no_native_exact_year_shard",
+        "IMN": "no_native_exact_year_shard",
+        "IND": "known_conflict_or_claim_group",
+        "IOT": "sticky_policy_or_duplicate_conflict",
+        "IRL": "no_native_exact_year_shard",
+        "IRN": "no_native_exact_year_shard",
+        "IRQ": "no_native_exact_year_shard",
+        "ISR": "no_native_exact_year_shard",
+        "JAM": "no_native_exact_year_shard",
+        "JEY": "vintage_not_exact_or_backfill:not_exact:2022",
+        "JOR": "no_native_exact_year_shard",
+        "JPN": "known_conflict_or_claim_group",
+        "KAZ": "no_native_exact_year_shard",
+        "KEN": "no_native_exact_year_shard",
+        "KGZ": "no_native_exact_year_shard",
+        "KHM": "no_native_exact_year_shard",
+        "KIR": "no_native_exact_year_shard",
+        "KNA": "no_native_exact_year_shard",
+        "KOR": "no_native_exact_year_shard",
+        "KWT": "no_native_exact_year_shard",
+        "LAO": "no_native_exact_year_shard",
+        "LBN": "no_native_exact_year_shard",
+        "LBR": "no_native_exact_year_shard",
+        "LBY": "no_native_exact_year_shard",
+        "LCA": "no_native_exact_year_shard",
+        "LIE": "no_native_exact_year_shard",
+        "LKA": "no_native_exact_year_shard",
+        "LSO": "no_native_exact_year_shard",
+        "LTU": "no_native_exact_year_shard",
+        "LUX": "no_native_exact_year_shard",
+        "MAF": "no_global_anchor",
+        "MAR": "known_conflict_or_claim_group",
+        "MCO": "untrusted_geom_origin:current_carried_back",
+        "MDA": "no_native_exact_year_shard",
+        "MDG": "no_native_exact_year_shard",
+        "MDV": "no_native_exact_year_shard",
+        "MEX": "no_native_exact_year_shard",
+        "MHL": "no_native_exact_year_shard",
+        "MKD": "no_native_exact_year_shard",
+        "MLT": "no_native_exact_year_shard",
+        "MMR": "no_native_exact_year_shard",
+        "MNE": "no_native_exact_year_shard",
+        "MNG": "no_native_exact_year_shard",
+        "MNP": "no_native_exact_year_shard",
+        "MRT": "no_native_exact_year_shard",
+        "MSR": "no_native_exact_year_shard",
+        "MUS": "no_native_exact_year_shard",
+        "MWI": "no_native_exact_year_shard",
+        "MYS": "no_native_exact_year_shard",
+        "MYT": "no_native_exact_year_shard",
+        "NAM": "no_native_exact_year_shard",
+        "NCL": "no_native_exact_year_shard",
+        "NER": "no_native_exact_year_shard",
+        "NGA": "no_native_exact_year_shard",
+        "NIC": "no_native_exact_year_shard",
+        "NIU": "untrusted_geom_origin:current_carried_back",
+        "NOR": "no_native_exact_year_shard",
+        "NPL": "no_native_exact_year_shard",
+        "NRU": "no_native_exact_year_shard",
+        "NZL": "area_mismatch:u_13918ef1fd23:13299.5041!=12511.670872341067;u_2b2d673f8171:16157.2142!=5034.326115152832",
+        "OMN": "no_native_exact_year_shard",
+        "PAK": "no_native_exact_year_shard",
+        "PAN": "no_native_exact_year_shard",
+        "PCN": "no_global_anchor",
+        "PER": "no_native_exact_year_shard",
+        "PHL": "no_native_exact_year_shard",
+        "PLW": "no_native_exact_year_shard",
+        "PNG": "no_native_exact_year_shard",
+        "POL": "no_native_exact_year_shard",
+        "PRI": "known_conflict_or_claim_group",
+        "PRK": "no_native_exact_year_shard",
+        "PRY": "no_native_exact_year_shard",
+        "PSE": "no_native_exact_year_shard",
+        "PYF": "no_native_exact_year_shard",
+        "QAT": "no_native_exact_year_shard",
+        "REU": "no_native_exact_year_shard",
+        "ROU": "no_native_exact_year_shard",
+        "RUS": "no_native_exact_year_shard",
+        "RWA": "no_native_exact_year_shard",
+        "SAU": "no_native_exact_year_shard",
+        "SDN": "no_native_exact_year_shard",
+        "SEN": "no_native_exact_year_shard",
+        "SGP": "no_native_exact_year_shard",
+        "SGS": "known_conflict_or_claim_group",
+        "SHN": "no_native_exact_year_shard",
+        "SJM": "vintage_not_exact_or_backfill:not_exact:2022",
+        "SLB": "no_native_exact_year_shard",
+        "SLE": "no_native_exact_year_shard",
+        "SLV": "no_native_exact_year_shard",
+        "SMR": "no_native_exact_year_shard",
+        "SPM": "vintage_not_exact_or_backfill:not_exact:2022",
+        "SRB": "no_native_exact_year_shard",
+        "SSD": "no_native_exact_year_shard",
+        "STP": "no_native_exact_year_shard",
+        "SUR": "no_native_exact_year_shard",
+        "SVK": "no_native_exact_year_shard",
+        "SVN": "no_native_exact_year_shard",
+        "SWE": "area_mismatch:u_d0eee1217cfd:16811.6249!=7517.812356923204;u_ad10bcc8fe3e:12241.0175!=8681.61916577188",
+        "SWZ": "no_native_exact_year_shard",
+        "SXM": "no_global_anchor",
+        "SYC": "no_native_exact_year_shard",
+        "SYR": "no_native_exact_year_shard",
+        "TCA": "no_native_exact_year_shard",
+        "TGO": "no_native_exact_year_shard",
+        "THA": "no_native_exact_year_shard",
+        "TJK": "no_native_exact_year_shard",
+        "TKL": "no_native_exact_year_shard",
+        "TKM": "no_native_exact_year_shard",
+        "TLS": "no_native_exact_year_shard",
+        "TON": "no_native_exact_year_shard",
+        "TTO": "no_native_exact_year_shard",
+        "TUN": "no_native_exact_year_shard",
+        "TUR": "no_native_exact_year_shard",
+        "TUV": "no_native_exact_year_shard",
+        "TWN": "known_conflict_or_claim_group",
+        "TZA": "no_native_exact_year_shard",
+        "UGA": "no_native_exact_year_shard",
+        "UKR": "no_native_exact_year_shard",
+        "UMI": "vintage_not_exact_or_backfill:not_exact:2022",
+        "URY": "no_native_exact_year_shard",
+        "USA": "known_conflict_or_claim_group",
+        "UZB": "no_native_exact_year_shard",
+        "VAT": "no_global_anchor",
+        "VCT": "no_native_exact_year_shard",
+        "VEN": "no_native_exact_year_shard",
+        "VGB": "no_native_exact_year_shard",
+        "VIR": "no_native_exact_year_shard",
+        "VNM": "untrusted_src_type:derived",
+        "VUT": "no_native_exact_year_shard",
+        "WLF": "no_native_exact_year_shard",
+        "WSM": "no_native_exact_year_shard",
+        "XKX": "no_native_exact_year_shard",
+        "YEM": "no_native_exact_year_shard",
+        "ZAF": "no_native_exact_year_shard",
+        "ZMB": "no_native_exact_year_shard",
+        "ZWE": "no_native_exact_year_shard"
+      },
+      "adm2/2025": {
+        "ABW": "no_global_anchor",
+        "AGO": "no_native_exact_year_shard",
+        "AIA": "no_global_anchor",
+        "ALB": "no_native_exact_year_shard",
+        "AND": "no_global_anchor",
+        "ARE": "no_global_anchor",
+        "ARG": "known_conflict_or_claim_group",
+        "ARM": "untrusted_geom_origin:current_carried_back",
+        "ASM": "no_native_exact_year_shard",
+        "ATA": "no_global_anchor",
+        "ATF": "sticky_policy_or_duplicate_conflict",
+        "ATG": "no_global_anchor",
+        "AZE": "no_native_exact_year_shard",
+        "BDI": "no_native_exact_year_shard",
+        "BEN": "no_native_exact_year_shard",
+        "BES": "no_global_anchor",
+        "BGD": "no_native_exact_year_shard",
+        "BGR": "no_native_exact_year_shard",
+        "BHR": "no_global_anchor",
+        "BHS": "no_native_exact_year_shard",
+        "BIH": "no_native_exact_year_shard",
+        "BLM": "no_native_exact_year_shard",
+        "BLR": "no_native_exact_year_shard",
+        "BLZ": "no_native_exact_year_shard",
+        "BMU": "no_global_anchor",
+        "BOL": "no_native_exact_year_shard",
+        "BRB": "no_global_anchor",
+        "BRN": "no_native_exact_year_shard",
+        "BTN": "no_native_exact_year_shard",
+        "BVT": "no_global_anchor",
+        "BWA": "no_native_exact_year_shard",
+        "CAF": "no_native_exact_year_shard",
+        "CAN": "no_native_exact_year_shard",
+        "CHL": "no_native_exact_year_shard",
+        "CHN": "known_conflict_or_claim_group",
+        "CIV": "no_native_exact_year_shard",
+        "CMR": "no_native_exact_year_shard",
+        "COD": "no_native_exact_year_shard",
+        "COG": "no_native_exact_year_shard",
+        "COK": "no_global_anchor",
+        "COM": "no_native_exact_year_shard",
+        "CPV": "no_native_exact_year_shard",
+        "CRI": "no_native_exact_year_shard",
+        "CUB": "no_native_exact_year_shard",
+        "CUW": "no_global_anchor",
+        "CYM": "no_global_anchor",
+        "CYP": "untrusted_geom_origin:current_carried_back",
+        "CZE": "no_native_exact_year_shard",
+        "DJI": "no_native_exact_year_shard",
+        "DMA": "no_global_anchor",
+        "DNK": "no_native_exact_year_shard",
+        "DOM": "no_native_exact_year_shard",
+        "DZA": "no_native_exact_year_shard",
+        "ECU": "no_native_exact_year_shard",
+        "EGY": "no_native_exact_year_shard",
+        "ERI": "no_native_exact_year_shard",
+        "ESH": "known_conflict_or_claim_group",
+        "ESP": "no_native_exact_year_shard",
+        "FJI": "no_native_exact_year_shard",
+        "FLK": "known_conflict_or_claim_group",
+        "FRA": "known_conflict_or_claim_group",
+        "FRO": "no_native_exact_year_shard",
+        "FSM": "no_native_exact_year_shard",
+        "GAB": "no_native_exact_year_shard",
+        "GEO": "no_native_exact_year_shard",
+        "GGY": "no_global_anchor",
+        "GHA": "no_native_exact_year_shard",
+        "GIB": "no_global_anchor",
+        "GIN": "no_native_exact_year_shard",
+        "GMB": "no_native_exact_year_shard",
+        "GNB": "no_native_exact_year_shard",
+        "GNQ": "no_native_exact_year_shard",
+        "GRC": "no_native_exact_year_shard",
+        "GRD": "no_global_anchor",
+        "GRL": "no_global_anchor",
+        "GTM": "no_native_exact_year_shard",
+        "GUM": "no_native_exact_year_shard",
+        "GUY": "no_native_exact_year_shard",
+        "HMD": "no_global_anchor",
+        "HND": "no_native_exact_year_shard",
+        "HRV": "no_native_exact_year_shard",
+        "HTI": "no_native_exact_year_shard",
+        "HUN": "no_native_exact_year_shard",
+        "IDN": "no_native_exact_year_shard",
+        "IMN": "no_native_exact_year_shard",
+        "IND": "known_conflict_or_claim_group",
+        "IOT": "sticky_policy_or_duplicate_conflict",
+        "IRL": "no_native_exact_year_shard",
+        "IRN": "no_native_exact_year_shard",
+        "IRQ": "no_native_exact_year_shard",
+        "ISR": "no_native_exact_year_shard",
+        "JAM": "no_native_exact_year_shard",
+        "JEY": "no_global_anchor",
+        "JOR": "no_native_exact_year_shard",
+        "JPN": "known_conflict_or_claim_group",
+        "KAZ": "no_native_exact_year_shard",
+        "KEN": "no_native_exact_year_shard",
+        "KGZ": "no_native_exact_year_shard",
+        "KHM": "no_native_exact_year_shard",
+        "KIR": "no_native_exact_year_shard",
+        "KNA": "no_global_anchor",
+        "KOR": "no_native_exact_year_shard",
+        "KWT": "no_native_exact_year_shard",
+        "LAO": "no_native_exact_year_shard",
+        "LBN": "no_native_exact_year_shard",
+        "LBR": "no_native_exact_year_shard",
+        "LBY": "no_global_anchor",
+        "LCA": "no_native_exact_year_shard",
+        "LIE": "no_global_anchor",
+        "LKA": "no_native_exact_year_shard",
+        "LSO": "no_native_exact_year_shard",
+        "LTU": "no_native_exact_year_shard",
+        "LUX": "no_native_exact_year_shard",
+        "MAF": "no_global_anchor",
+        "MAR": "known_conflict_or_claim_group",
+        "MCO": "untrusted_geom_origin:current_carried_back",
+        "MDA": "no_native_exact_year_shard",
+        "MDG": "no_native_exact_year_shard",
+        "MDV": "no_native_exact_year_shard",
+        "MEX": "no_native_exact_year_shard",
+        "MHL": "no_native_exact_year_shard",
+        "MKD": "untrusted_geom_origin:current_carried_back",
+        "MLT": "no_native_exact_year_shard",
+        "MMR": "no_native_exact_year_shard",
+        "MNE": "no_global_anchor",
+        "MNG": "no_native_exact_year_shard",
+        "MNP": "no_native_exact_year_shard",
+        "MRT": "no_native_exact_year_shard",
+        "MSR": "no_global_anchor",
+        "MUS": "no_global_anchor",
+        "MWI": "no_native_exact_year_shard",
+        "MYS": "no_native_exact_year_shard",
+        "MYT": "no_global_anchor",
+        "NAM": "no_native_exact_year_shard",
+        "NCL": "no_native_exact_year_shard",
+        "NER": "no_native_exact_year_shard",
+        "NGA": "no_native_exact_year_shard",
+        "NIC": "no_native_exact_year_shard",
+        "NIU": "no_global_anchor",
+        "NOR": "no_native_exact_year_shard",
+        "NPL": "no_native_exact_year_shard",
+        "NRU": "no_global_anchor",
+        "OMN": "no_native_exact_year_shard",
+        "PAK": "no_native_exact_year_shard",
+        "PAN": "no_native_exact_year_shard",
+        "PCN": "no_global_anchor",
+        "PER": "no_native_exact_year_shard",
+        "PHL": "no_native_exact_year_shard",
+        "PLW": "untrusted_geom_origin:current_carried_back",
+        "PNG": "no_native_exact_year_shard",
+        "POL": "no_native_exact_year_shard",
+        "PRI": "known_conflict_or_claim_group",
+        "PRK": "no_native_exact_year_shard",
+        "PRT": "bbox_mismatch:delta=2.4472",
+        "PRY": "no_native_exact_year_shard",
+        "PSE": "no_native_exact_year_shard",
+        "PYF": "no_native_exact_year_shard",
+        "QAT": "no_native_exact_year_shard",
+        "REU": "no_native_exact_year_shard",
+        "ROU": "no_native_exact_year_shard",
+        "RUS": "no_native_exact_year_shard",
+        "RWA": "no_native_exact_year_shard",
+        "SAU": "no_native_exact_year_shard",
+        "SDN": "no_native_exact_year_shard",
+        "SEN": "no_native_exact_year_shard",
+        "SGP": "untrusted_geom_origin:current_carried_back",
+        "SGS": "known_conflict_or_claim_group",
+        "SHN": "no_native_exact_year_shard",
+        "SJM": "no_global_anchor",
+        "SLB": "no_native_exact_year_shard",
+        "SLE": "no_native_exact_year_shard",
+        "SLV": "no_native_exact_year_shard",
+        "SMR": "no_global_anchor",
+        "SPM": "no_global_anchor",
+        "SRB": "no_native_exact_year_shard",
+        "SSD": "no_native_exact_year_shard",
+        "STP": "no_native_exact_year_shard",
+        "SUR": "no_native_exact_year_shard",
+        "SVK": "no_native_exact_year_shard",
+        "SVN": "no_native_exact_year_shard",
+        "SWZ": "no_native_exact_year_shard",
+        "SXM": "no_global_anchor",
+        "SYC": "no_native_exact_year_shard",
+        "SYR": "no_native_exact_year_shard",
+        "TCA": "no_global_anchor",
+        "TGO": "no_native_exact_year_shard",
+        "THA": "no_native_exact_year_shard",
+        "TJK": "no_native_exact_year_shard",
+        "TKL": "no_global_anchor",
+        "TKM": "no_native_exact_year_shard",
+        "TLS": "no_native_exact_year_shard",
+        "TON": "no_native_exact_year_shard",
+        "TTO": "no_global_anchor",
+        "TUN": "no_native_exact_year_shard",
+        "TUR": "no_native_exact_year_shard",
+        "TUV": "untrusted_geom_origin:current_carried_back",
+        "TWN": "known_conflict_or_claim_group",
+        "TZA": "no_native_exact_year_shard",
+        "UGA": "no_native_exact_year_shard",
+        "UKR": "no_native_exact_year_shard",
+        "UMI": "no_global_anchor",
+        "URY": "no_native_exact_year_shard",
+        "USA": "known_conflict_or_claim_group",
+        "UZB": "no_native_exact_year_shard",
+        "VAT": "no_global_anchor",
+        "VCT": "no_global_anchor",
+        "VEN": "no_native_exact_year_shard",
+        "VGB": "no_global_anchor",
+        "VIR": "no_native_exact_year_shard",
+        "VNM": "no_native_exact_year_shard",
+        "VUT": "no_native_exact_year_shard",
+        "WLF": "no_native_exact_year_shard",
+        "WSM": "no_native_exact_year_shard",
+        "XKX": "no_native_exact_year_shard",
+        "YEM": "no_native_exact_year_shard",
+        "ZAF": "no_native_exact_year_shard",
+        "ZMB": "no_native_exact_year_shard",
+        "ZWE": "no_native_exact_year_shard"
+      }
+    },
+    "allowed_evidence": {
+      "adm0/2000": {
+        "DEU": {
+          "units": 1,
+          "area_sum": 357798.1527,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.146302,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "EST": {
+          "units": 1,
+          "area_sum": 45313.7065,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.348159,
+          "geom_origins": [
+            "dissolved_from_official_simplified_1e-4deg"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "ISL": {
+          "units": 1,
+          "area_sum": 102725.6098,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.0982,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        }
+      },
+      "adm0/2010": {
+        "DEU": {
+          "units": 1,
+          "area_sum": 358151.8645,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.078521,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "EST": {
+          "units": 1,
+          "area_sum": 45348.841,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.250017,
+          "geom_origins": [
+            "dissolved_from_official_simplified_1e-4deg"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "ISL": {
+          "units": 1,
+          "area_sum": 102727.0617,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.0982,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "LVA": {
+          "units": 1,
+          "area_sum": 64595.4863,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.084981,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "NLD": {
+          "units": 1,
+          "area_sum": 41545.6877,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.038499,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        }
+      },
+      "adm0/2020": {
+        "AUT": {
+          "units": 1,
+          "area_sum": 83926.4605,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.031251,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "BEL": {
+          "units": 1,
+          "area_sum": 30691.2651,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.000329,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "BFA": {
+          "units": 1,
+          "area_sum": 273210.6654,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.095427,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "BTN": {
+          "units": 1,
+          "area_sum": 38763.0196,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.120345,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "CHE": {
+          "units": 1,
+          "area_sum": 41287.4915,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.154098,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "DEU": {
+          "units": 1,
+          "area_sum": 358065.3469,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.07875,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "EGY": {
+          "units": 1,
+          "area_sum": 998947.6245,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.003707,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "ERI": {
+          "units": 1,
+          "area_sum": 120457.5475,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.101638,
+          "geom_origins": [
+            "official_via_gadm_anchor"
+          ],
+          "src_types": [
+            "official_via_gadm"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "EST": {
+          "units": 1,
+          "area_sum": 45324.443,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.249982,
+          "geom_origins": [
+            "dissolved_from_official_simplified_1e-4deg"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "GBR": {
+          "units": 1,
+          "area_sum": 244396.7787,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.472706,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "IDN": {
+          "units": 1,
+          "area_sum": 1891077.2797,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.650615,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_aggregator"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "ISL": {
+          "units": 1,
+          "area_sum": 102721.6845,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.0982,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "KEN": {
+          "units": 1,
+          "area_sum": 586030.0626,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.073417,
+          "geom_origins": [
+            "official_via_gadm_anchor"
+          ],
+          "src_types": [
+            "official_via_gadm"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "LTU": {
+          "units": 1,
+          "area_sum": 65300.1861,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.003518,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_vendor"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "LVA": {
+          "units": 1,
+          "area_sum": 64602.6869,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.093881,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "MNG": {
+          "units": 1,
+          "area_sum": 1564876.7152,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.079598,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "MRT": {
+          "units": 1,
+          "area_sum": 1041172.6283,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.014521,
+          "geom_origins": [
+            "official_via_gadm_anchor"
+          ],
+          "src_types": [
+            "official_via_gadm"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "NAM": {
+          "units": 1,
+          "area_sum": 824038.9317,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.017138,
+          "geom_origins": [
+            "official_via_gadm_anchor"
+          ],
+          "src_types": [
+            "official_via_gadm"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "NLD": {
+          "units": 1,
+          "area_sum": 41548.3631,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.039498,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "PER": {
+          "units": 1,
+          "area_sum": 1295136.3493,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.071041,
+          "geom_origins": [
+            "official_via_gadm_anchor"
+          ],
+          "src_types": [
+            "official_via_gadm"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "ROU": {
+          "units": 1,
+          "area_sum": 238397.3816,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.068391,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "SDN": {
+          "units": 1,
+          "area_sum": 1872138.7427,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.267304,
+          "geom_origins": [
+            "official_via_gadm_anchor"
+          ],
+          "src_types": [
+            "official_via_gadm"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "SYR": {
+          "units": 1,
+          "area_sum": 186918.3616,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.091145,
+          "geom_origins": [
+            "official_via_gadm_anchor"
+          ],
+          "src_types": [
+            "official_via_gadm"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "TUR": {
+          "units": 1,
+          "area_sum": 780231.2998,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.366491,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "UGA": {
+          "units": 1,
+          "area_sum": 241745.2016,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.093474,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "URY": {
+          "units": 1,
+          "area_sum": 177465.5918,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.036029,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "UZB": {
+          "units": 1,
+          "area_sum": 448326.3877,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.049598,
+          "geom_origins": [
+            "official_via_gadm_anchor"
+          ],
+          "src_types": [
+            "official_via_gadm"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "VNM": {
+          "units": 1,
+          "area_sum": 329269.9668,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.220645,
+          "geom_origins": [
+            "official_via_gadm_anchor"
+          ],
+          "src_types": [
+            "official_via_gadm"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "ZAF": {
+          "units": 1,
+          "area_sum": 1220813.3281,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.09197,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        }
+      },
+      "adm0/2025": {
+        "AFG": {
+          "units": 1,
+          "area_sum": 641934.5318,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.012562,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "AUT": {
+          "units": 1,
+          "area_sum": 83926.5459,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.031251,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "BEL": {
+          "units": 1,
+          "area_sum": 30691.7279,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.000356,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "BFA": {
+          "units": 1,
+          "area_sum": 273210.6654,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.095427,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "CHE": {
+          "units": 1,
+          "area_sum": 41287.4522,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.021098,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "DEU": {
+          "units": 1,
+          "area_sum": 358065.3249,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.07875,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "EST": {
+          "units": 1,
+          "area_sum": 45323.6406,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.250014,
+          "geom_origins": [
+            "dissolved_from_official_simplified_1e-4deg"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "ETH": {
+          "units": 1,
+          "area_sum": 1129938.6189,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.00233,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "GBR": {
+          "units": 1,
+          "area_sum": 244429.9297,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.472997,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "GLP": {
+          "units": 1,
+          "area_sum": 1633.6098,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.540041,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "GUF": {
+          "units": 1,
+          "area_sum": 83128.8723,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.074927,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "ISL": {
+          "units": 1,
+          "area_sum": 102715.0501,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.0982,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "LVA": {
+          "units": 1,
+          "area_sum": 64602.6869,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.003319,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "MLI": {
+          "units": 1,
+          "area_sum": 1254305.4997,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.004629,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "MOZ": {
+          "units": 1,
+          "area_sum": 801172.2477,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.168306,
+          "geom_origins": [
+            "official_via_gadm_anchor"
+          ],
+          "src_types": [
+            "official_via_gadm"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "MTQ": {
+          "units": 1,
+          "area_sum": 1086.4685,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.071354,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "NLD": {
+          "units": 1,
+          "area_sum": 41548.3599,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.039498,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "SOM": {
+          "units": 1,
+          "area_sum": 633532.4882,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.008695,
+          "geom_origins": [
+            "official_via_gadm_anchor"
+          ],
+          "src_types": [
+            "official_via_gadm"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "SWE": {
+          "units": 1,
+          "area_sum": 451243.6746,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.126556,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "TCD": {
+          "units": 1,
+          "area_sum": 1265185.0138,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.052348,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "VNM": {
+          "units": 1,
+          "area_sum": 329269.9668,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.220645,
+          "geom_origins": [
+            "official_via_gadm_anchor"
+          ],
+          "src_types": [
+            "official_via_gadm"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        }
+      },
+      "adm1/2000": {
+        "DEU": {
+          "units": 16,
+          "area_sum": 357798.1528,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.005302,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "EST": {
+          "units": 15,
+          "area_sum": 45192.0186,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.150782,
+          "geom_origins": [
+            "dissolved_from_official_simplified_1e-4deg"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "ISL": {
+          "units": 8,
+          "area_sum": 102726.5283,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.1023,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        }
+      },
+      "adm1/2010": {
+        "DEU": {
+          "units": 16,
+          "area_sum": 358151.8645,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.000385,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "ESP": {
+          "units": 19,
+          "area_sum": 505378.2671,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.0033,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "EST": {
+          "units": 15,
+          "area_sum": 45027.7992,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.150782,
+          "geom_origins": [
+            "dissolved_from_official_simplified_1e-4deg"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "ISL": {
+          "units": 8,
+          "area_sum": 102727.8614,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.1023,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "ITA": {
+          "units": 20,
+          "area_sum": 301361.2115,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.009276,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "LVA": {
+          "units": 5,
+          "area_sum": 64595.4863,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.011681,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "NLD": {
+          "units": 12,
+          "area_sum": 41545.6877,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.003999,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "SYC": {
+          "units": 4,
+          "area_sum": 448.0694,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.712699,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        }
+      },
+      "adm1/2020": {
+        "AUT": {
+          "units": 9,
+          "area_sum": 83926.4604,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.005826,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "BEL": {
+          "units": 3,
+          "area_sum": 30691.265,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.001013,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "BFA": {
+          "units": 13,
+          "area_sum": 273209.2396,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.002255,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "BTN": {
+          "units": 20,
+          "area_sum": 38763.0196,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.022845,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "CHE": {
+          "units": 26,
+          "area_sum": 41287.4916,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.002941,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "DEU": {
+          "units": 16,
+          "area_sum": 358065.3467,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.005084,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "EGY": {
+          "units": 27,
+          "area_sum": 998947.2059,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.004207,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "ERI": {
+          "units": 6,
+          "area_sum": 120457.5475,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.000214,
+          "geom_origins": [
+            "official_via_gadm_anchor"
+          ],
+          "src_types": [
+            "official_via_gadm"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "EST": {
+          "units": 15,
+          "area_sum": 45324.4686,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.150782,
+          "geom_origins": [
+            "dissolved_from_official_simplified_1e-4deg"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "FIN": {
+          "units": 19,
+          "area_sum": 337905.6554,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.2098,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "GBR": {
+          "units": 4,
+          "area_sum": 244397.31,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.472206,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "IDN": {
+          "units": 34,
+          "area_sum": 1891077.6359,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.17093,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_aggregator"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "ISL": {
+          "units": 8,
+          "area_sum": 102722.1367,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.1023,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "ITA": {
+          "units": 20,
+          "area_sum": 301360.7537,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.009284,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "KEN": {
+          "units": 47,
+          "area_sum": 586030.0629,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.044617,
+          "geom_origins": [
+            "official_via_gadm_anchor"
+          ],
+          "src_types": [
+            "official_via_gadm"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "LTU": {
+          "units": 10,
+          "area_sum": 65300.1993,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.000507,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_vendor"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "LVA": {
+          "units": 5,
+          "area_sum": 64602.6869,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.003119,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "MEX": {
+          "units": 32,
+          "area_sum": 1965138.8629,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.024499,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "MNG": {
+          "units": 22,
+          "area_sum": 1564876.7154,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.005498,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "MRT": {
+          "units": 13,
+          "area_sum": 1041172.6282,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.000121,
+          "geom_origins": [
+            "official_via_gadm_anchor"
+          ],
+          "src_types": [
+            "official_via_gadm"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "MUS": {
+          "units": 12,
+          "area_sum": 2017.8163,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.028359,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "NAM": {
+          "units": 14,
+          "area_sum": 823568.9712,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.011386,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "NLD": {
+          "units": 12,
+          "area_sum": 41548.3631,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.010098,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "PER": {
+          "units": 25,
+          "area_sum": 1288890.8139,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.003518,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "ROU": {
+          "units": 42,
+          "area_sum": 238397.3815,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.002305,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "SDN": {
+          "units": 19,
+          "area_sum": 1869327.6306,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.000651,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "SYR": {
+          "units": 14,
+          "area_sum": 186677.6397,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.00034,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "TLS": {
+          "units": 13,
+          "area_sum": 14892.3304,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.044917,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "TUR": {
+          "units": 81,
+          "area_sum": 780231.2998,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.006786,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "UGA": {
+          "units": 4,
+          "area_sum": 241745.2016,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.009138,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "URY": {
+          "units": 19,
+          "area_sum": 177243.7386,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.013974,
+          "geom_origins": [
+            "official_via_gadm_anchor"
+          ],
+          "src_types": [
+            "official_via_gadm"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "UZB": {
+          "units": 14,
+          "area_sum": 448326.3877,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.007298,
+          "geom_origins": [
+            "official_via_gadm_anchor"
+          ],
+          "src_types": [
+            "official_via_gadm"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "VNM": {
+          "units": 64,
+          "area_sum": 424994.838,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.157142,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_aggregator"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "ZAF": {
+          "units": 9,
+          "area_sum": 1220813.328,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.00247,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        }
+      },
+      "adm1/2025": {
+        "AFG": {
+          "units": 34,
+          "area_sum": 641934.5315,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.001534,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "AUS": {
+          "units": 9,
+          "area_sum": 7688115.6535,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.002948,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "AUT": {
+          "units": 9,
+          "area_sum": 83926.5459,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.005826,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "BEL": {
+          "units": 3,
+          "area_sum": 30691.7365,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.001013,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "BFA": {
+          "units": 17,
+          "area_sum": 273210.6654,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.003327,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "BRA": {
+          "units": 27,
+          "area_sum": 8509519.6199,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.01802,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "CHE": {
+          "units": 26,
+          "area_sum": 41287.4523,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.017498,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "COL": {
+          "units": 33,
+          "area_sum": 1138276.4063,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.003385,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "DEU": {
+          "units": 16,
+          "area_sum": 358065.325,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.005478,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "EST": {
+          "units": 15,
+          "area_sum": 45323.3462,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.006887,
+          "geom_origins": [
+            "dissolved_from_official_simplified_1e-4deg"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "ETH": {
+          "units": 15,
+          "area_sum": 1129938.619,
+          "parent_uid_checked": false,
+          "bbox_delta": 4e-05,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "FIN": {
+          "units": 19,
+          "area_sum": 337905.6554,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.0011,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "GBR": {
+          "units": 4,
+          "area_sum": 244432.802,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.000182,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "GLP": {
+          "units": 2,
+          "area_sum": 1633.6098,
+          "parent_uid_checked": false,
+          "bbox_delta": 4.1e-05,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "GUF": {
+          "units": 3,
+          "area_sum": 83128.8723,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.037034,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "ISL": {
+          "units": 8,
+          "area_sum": 102715.0512,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.0036,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "ITA": {
+          "units": 20,
+          "area_sum": 301424.9682,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.008353,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "LVA": {
+          "units": 5,
+          "area_sum": 64602.6869,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.003119,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "MLI": {
+          "units": 20,
+          "area_sum": 1254305.4995,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.00187,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "MOZ": {
+          "units": 11,
+          "area_sum": 799664.554,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.010641,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "MTQ": {
+          "units": 4,
+          "area_sum": 1086.4685,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.016516,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "NLD": {
+          "units": 12,
+          "area_sum": 41548.3599,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.039898,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "PRT": {
+          "units": 20,
+          "area_sum": 92226.0497,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.013719,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "SOM": {
+          "units": 18,
+          "area_sum": 633532.4881,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.009195,
+          "geom_origins": [
+            "official_via_gadm_anchor"
+          ],
+          "src_types": [
+            "official_via_gadm"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "TCD": {
+          "units": 23,
+          "area_sum": 1265184.5939,
+          "parent_uid_checked": false,
+          "bbox_delta": 0.043348,
+          "geom_origins": [
+            "dissolved_from_official"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        }
+      },
+      "adm2/2025": {
+        "AFG": {
+          "units": 401,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.002234,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "AUS": {
+          "units": 548,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.101897,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "AUT": {
+          "units": 2114,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.010926,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "BEL": {
+          "units": 565,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.024544,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "BFA": {
+          "units": 47,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.031627,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "BRA": {
+          "units": 5573,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.45196,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "CHE": {
+          "units": 2134,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.004655,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "COL": {
+          "units": 1122,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.035828,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "DEU": {
+          "units": 400,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.02645,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "EST": {
+          "units": 79,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.152182,
+          "geom_origins": [
+            "official_actual_simplified_1e-4deg"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "ETH": {
+          "units": 107,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.005,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "FIN": {
+          "units": 308,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.1915,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "GBR": {
+          "units": 361,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.044482,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "GLP": {
+          "units": 32,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.007582,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "GUF": {
+          "units": 22,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.053515,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "ISL": {
+          "units": 62,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.1016,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "ITA": {
+          "units": 107,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.006782,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "LVA": {
+          "units": 42,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.036819,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "MLI": {
+          "units": 160,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.00137,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "MOZ": {
+          "units": 161,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.010841,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "MTQ": {
+          "units": 34,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.006254,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "NLD": {
+          "units": 343,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.066862,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "NZL": {
+          "units": 68,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.347122,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "SOM": {
+          "units": 74,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.046706,
+          "geom_origins": [
+            "official_via_gadm_anchor"
+          ],
+          "src_types": [
+            "official_via_gadm"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        },
+        "SWE": {
+          "units": 290,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.373944,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official"
+          ],
+          "conf_grades": [
+            "A"
+          ]
+        },
+        "TCD": {
+          "units": 70,
+          "area_sum": null,
+          "parent_uid_checked": true,
+          "bbox_delta": 0.007748,
+          "geom_origins": [
+            "official_actual"
+          ],
+          "src_types": [
+            "official_via_un"
+          ],
+          "conf_grades": [
+            "B"
+          ]
+        }
+      }
+    }
+  }
+}

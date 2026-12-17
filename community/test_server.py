@@ -2064,11 +2064,106 @@ class StaticAndCliTests(BaseServerTest):
                     "/community/server.py",
                     "/assets/vendor/sqljs/LICENSE.bak",
                     "/assets/vendor/sqljs/README",
+                    "/data/secret.txt",
+                    "/data/web/../../STATUS.md",
+                    "/assets/../STATUS.md",
                 ):
                     self.assertEqual(
                         self.raw_call("GET", path, port=node_port).status, 404,
                         "node " + path,
                     )
+
+                # The single reviewed fzstd ESM module is public with JS MIME;
+                # every other .mjs path stays rejected.
+                mjs_rel = "assets/vendor/geo-parquet/fzstd-0.1.1/esm/index.mjs"
+                mjs_expected = (SITE_ROOT / mjs_rel).read_bytes()
+                got = self.raw_call("GET", "/" + mjs_rel, port=node_port)
+                self.assertEqual(got.status, 200, "node " + mjs_rel)
+                self.assertEqual(
+                    got.headers["content-type"], "text/javascript; charset=utf-8",
+                    "node " + mjs_rel,
+                )
+                self.assertEqual(got.body, mjs_expected, "node " + mjs_rel)
+                head = self.raw_call("HEAD", "/" + mjs_rel, port=node_port)
+                self.assertEqual(head.status, 200, "node head " + mjs_rel)
+                self.assertEqual(head.body, b"", "node head " + mjs_rel)
+                self.assertEqual(
+                    head.headers["content-length"], str(len(mjs_expected)),
+                    "node head " + mjs_rel,
+                )
+                for path in (
+                    "/assets/vendor/geo-parquet/entry-1.0.0.mjs",
+                    "/assets/vendor/geo-parquet/fzstd-0.1.1/esm/other.mjs",
+                    "/assets/js/evil.mjs",
+                    "/assets/vendor/geo-parquet/fzstd-0.1.1/esm/index.mjs.bak",
+                ):
+                    self.assertEqual(
+                        self.raw_call("GET", path, port=node_port).status, 404,
+                        "node " + path,
+                    )
+
+                # Node preview maps /data/* to the real data root layout and
+                # implements the same single-range 206/416/HEAD contract.
+                usa_expected = (self.data_root / "countries" / "USA.zip").read_bytes()
+                got = self.raw_call("GET", "/data/countries/USA.zip", port=node_port)
+                self.assertEqual(got.status, 200)
+                self.assertEqual(got.body, usa_expected)
+                self.assertEqual(got.headers["accept-ranges"], "bytes")
+                pm_expected = (self.data_root / "pmtiles" / "map" / "sample.pmtiles").read_bytes()
+                pm_size = len(pm_expected)
+                pm_path = "/data/pmtiles/map/sample.pmtiles"
+                head = self.raw_call("HEAD", pm_path, port=node_port)
+                self.assertEqual(head.status, 200)
+                self.assertEqual(head.body, b"")
+                self.assertEqual(head.headers["content-length"], str(pm_size))
+                self.assertEqual(head.headers["accept-ranges"], "bytes")
+                for header, start, end in (
+                    ("bytes=0-9", 0, 9),
+                    ("bytes=100-199", 100, 199),
+                    ("bytes=9900-", 9900, pm_size - 1),
+                    ("bytes=-50", pm_size - 50, pm_size - 1),
+                    ("bytes=9900-999999", 9900, pm_size - 1),
+                ):
+                    rng = self.raw_call("GET", pm_path, headers={"Range": header}, port=node_port)
+                    self.assertEqual(rng.status, 206, f"node {header}")
+                    self.assertEqual(rng.body, pm_expected[start:end + 1], f"node {header}")
+                    self.assertEqual(
+                        rng.headers["content-range"], f"bytes {start}-{end}/{pm_size}",
+                        f"node {header}",
+                    )
+                    self.assertEqual(
+                        rng.headers["content-length"], str(end - start + 1),
+                        f"node {header}",
+                    )
+                    self.assertEqual(rng.headers["accept-ranges"], "bytes")
+                head_range = self.raw_call(
+                    "HEAD", pm_path, headers={"Range": "bytes=10-19"}, port=node_port
+                )
+                self.assertEqual(head_range.status, 206)
+                self.assertEqual(head_range.body, b"")
+                self.assertEqual(head_range.headers["content-range"], f"bytes 10-19/{pm_size}")
+                self.assertEqual(head_range.headers["content-length"], "10")
+                for header in (
+                    f"bytes={pm_size}-", "bytes=5-3", "bytes=0-1,3-4", "bytes=abc",
+                    "bytes=-0", "items=0-1", "bytes=-",
+                ):
+                    bad = self.raw_call("GET", pm_path, headers={"Range": header}, port=node_port)
+                    self.assertEqual(bad.status, 416, f"node {header}")
+                    self.assertEqual(bad.body, b"", f"node 416 body {header}")
+                    self.assertEqual(
+                        bad.headers.get("content-range"), f"bytes */{pm_size}",
+                        f"node {header}",
+                    )
+                    self.assertEqual(bad.headers.get("accept-ranges"), "bytes", f"node {header}")
+                self.assertEqual(
+                    self.raw_call("POST", "/data/countries/USA.zip", data=b"x", port=node_port).status,
+                    405,
+                    "node preview rejects writes",
+                )
+                self.assertEqual(
+                    self.raw_call("GET", "/data/countries/MISSING.zip", port=node_port).status,
+                    404,
+                )
             finally:
                 proc.terminate()
                 try:
@@ -2079,6 +2174,174 @@ class StaticAndCliTests(BaseServerTest):
 
         post_static = self.post("/data/stats.json", {})
         self.assertEqual(post_static.status, 405)
+
+    def test_node_preview_jpn_large_country_zip_offset(self):
+        node = shutil.which("node")
+        jpn = REAL_DATA_ROOT / "countries" / "JPN.zip"
+        if not node or not jpn.is_file():
+            self.skipTest("Node preview or real v1.1 country ZIPs are unavailable")
+        size = jpn.stat().st_size
+        offset = 5_000_000_000
+        if size <= offset:
+            self.skipTest("JPN.zip is too small for the >4 GiB offset check")
+        preview = SITE_ROOT / "scripts" / "preview_site.mjs"
+        with socket.socket() as probe_sock:
+            probe_sock.bind(("127.0.0.1", 0))
+            node_port = probe_sock.getsockname()[1]
+        env = os.environ.copy()
+        env["PORT"] = str(node_port)
+        env["GTAMAP_DATA_ROOT"] = str(REAL_DATA_ROOT)
+        proc = subprocess.Popen(
+            [node, str(preview)], cwd=str(SITE_ROOT), env=env,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        try:
+            deadline = time.time() + 10
+            while True:
+                try:
+                    if self.raw_call("GET", "/", port=node_port).status == 200:
+                        break
+                except OSError:
+                    pass
+                if time.time() > deadline:
+                    self.fail("Node preview did not start")
+                time.sleep(0.05)
+            path = "/data/countries/JPN.zip"
+            head = self.raw_call("HEAD", path, port=node_port)
+            self.assertEqual(head.status, 200)
+            self.assertEqual(head.headers["content-length"], str(size))
+            self.assertEqual(head.headers["accept-ranges"], "bytes")
+            length = 4096
+            with jpn.open("rb") as fh:
+                fh.seek(offset)
+                expected = fh.read(length)
+            rng = self.raw_call(
+                "GET", path,
+                headers={"Range": f"bytes={offset}-{offset + length - 1}"},
+                port=node_port,
+            )
+            self.assertEqual(rng.status, 206)
+            self.assertEqual(rng.headers["content-range"], f"bytes {offset}-{offset + length - 1}/{size}")
+            self.assertEqual(rng.headers["content-length"], str(length))
+            self.assertEqual(rng.body, expected)
+            with jpn.open("rb") as fh:
+                fh.seek(size - 17)
+                expected_tail = fh.read()
+            tail = self.raw_call(
+                "GET", path, headers={"Range": f"bytes={size - 17}-"}, port=node_port
+            )
+            self.assertEqual(tail.status, 206)
+            self.assertEqual(tail.body, expected_tail)
+            self.assertEqual(tail.headers["content-range"], f"bytes {size - 17}-{size - 1}/{size}")
+            oversize = self.raw_call(
+                "GET", path, headers={"Range": f"bytes={size}-"}, port=node_port
+            )
+            self.assertEqual(oversize.status, 416)
+            self.assertEqual(oversize.body, b"")
+            self.assertEqual(oversize.headers["content-range"], f"bytes */{size}")
+
+            # A plain GET must stream instead of buffering a multi-GB ZIP:
+            # first bytes arrive promptly and disconnecting leaves the server alive.
+            with jpn.open("rb") as fh:
+                expected_first = fh.read(1024)
+            started = time.monotonic()
+            conn = http.client.HTTPConnection("127.0.0.1", node_port, timeout=10)
+            try:
+                conn.request("GET", path)
+                resp = conn.getresponse()
+                self.assertEqual(resp.status, 200)
+                self.assertEqual(resp.getheader("content-length"), str(size))
+                first = resp.read(1024)
+            finally:
+                conn.close()
+            self.assertEqual(first, expected_first)
+            self.assertLess(time.monotonic() - started, 5.0)
+            time.sleep(0.05)
+            self.assertEqual(self.raw_call("HEAD", path, port=node_port).status, 200)
+        finally:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait(timeout=5)
+
+    def test_node_preview_missing_data_root_and_mjs_whitelist(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("Node is unavailable")
+        missing = self.tmp_path / "missing-data-root"
+        self.assertFalse(missing.exists())
+        preview = SITE_ROOT / "scripts" / "preview_site.mjs"
+        with socket.socket() as probe_sock:
+            probe_sock.bind(("127.0.0.1", 0))
+            node_port = probe_sock.getsockname()[1]
+        env = os.environ.copy()
+        env["PORT"] = str(node_port)
+        env["GTAMAP_DATA_ROOT"] = str(missing)
+        proc = subprocess.Popen(
+            [node, str(preview)], cwd=str(SITE_ROOT), env=env,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        try:
+            deadline = time.time() + 10
+            while True:
+                try:
+                    if self.raw_call("GET", "/", port=node_port).status == 200:
+                        break
+                except OSError:
+                    pass
+                if time.time() > deadline:
+                    self.fail("Node preview did not start")
+                time.sleep(0.05)
+            mjs_rel = "assets/vendor/geo-parquet/fzstd-0.1.1/esm/index.mjs"
+            expected = (SITE_ROOT / mjs_rel).read_bytes()
+            got = self.raw_call("GET", "/" + mjs_rel, port=node_port)
+            self.assertEqual(got.status, 200)
+            self.assertEqual(got.headers["content-type"], "text/javascript; charset=utf-8")
+            self.assertEqual(got.body, expected)
+            self.assertEqual(self.raw_call("HEAD", "/" + mjs_rel, port=node_port).status, 200)
+            for path in (
+                "/assets/vendor/geo-parquet/entry-1.0.0.mjs",
+                "/assets/vendor/geo-parquet/fzstd-0.1.1/esm/other.mjs",
+                "/assets/vendor/geo-parquet/fzstd-0.1.1/esm/index.mjs.bak",
+                "/assets/js/evil.mjs",
+                "/preview.mjs",
+            ):
+                self.assertEqual(
+                    self.raw_call("GET", path, port=node_port).status, 404, "node " + path
+                )
+                self.assertEqual(
+                    self.raw_call("HEAD", path, port=node_port).status, 404, "node head " + path
+                )
+            # With a missing data root every /data request is 404: never fall
+            # back to the checkout's data/ and never serve private files.
+            self.assertTrue((SITE_ROOT / "data" / "stats.json").is_file())
+            for path in (
+                "/data/stats.json",
+                "/data/countries/JPN.zip",
+                "/data/countries/USA.zip",
+                "/data/secret.txt",
+                "/data/../STATUS.md",
+                "/data/%2e%2e/STATUS.md",
+                "/assets/..%2fSTATUS.md",
+                "/scripts/preview_site.mjs",
+                "/community/server.py",
+            ):
+                self.assertEqual(
+                    self.raw_call("GET", path, port=node_port).status, 404, "node " + path
+                )
+            self.assertEqual(
+                self.raw_call("POST", "/data/stats.json", data=b"x", port=node_port).status,
+                405,
+            )
+        finally:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait(timeout=5)
 
     def test_data_mapping_head_range_206_and_416(self):
         stats = self.get("/data/stats.json")

@@ -47,6 +47,9 @@
     'community.map.zoomIn': 'Zoom in',
     'community.map.zoomOut': 'Zoom out',
     'community.map.fit': 'Fit view',
+    'community.map.basemap': 'Basemap',
+    'community.feedback': 'Feedback',
+    'community.license.contribution': 'Original contributions are offered under CC BY 4.0. Submit only content you have the right to provide, and keep each source’s original licence.',
     'community.legend.selected': 'Selected',
     'community.legend.draft': 'Unsaved draft',
     'community.legend.readonly': 'Read-only (CHN/TWN)',
@@ -77,12 +80,29 @@
     'community.auth.switchToRegister': 'New here? Create an account',
     'community.auth.switchToLogin': 'Already registered? Sign in',
     'community.auth.username': 'Username',
+    'community.auth.identifier': 'Email or username',
+    'community.auth.email': 'Email',
+    'community.auth.nickname': 'Display name (optional)',
     'community.auth.password': 'Password',
-    'community.auth.hint': 'Username: 3–32 letters, digits, _ . - · Password: 8–128 characters.',
+    'community.auth.hint': 'Sign in with your email, or with your existing username, and your password. New accounts use email and password.',
+    'community.auth.hintRegister': 'Email and password (8–128 characters). Creating an account signs you in immediately.',
+    'community.auth.nicknameHint': 'Optional. 3–32 letters, digits, _ . - · If blank, the server assigns a name.',
     'community.auth.close': 'Close',
     'community.auth.loginRequired': 'Sign in to edit attributes or geometry.',
     'community.auth.sessionExpired': 'Your session expired. Sign in again — your draft is kept.',
-    'community.auth.error': 'Sign-in failed. Check your username and password.',
+    'community.auth.error': 'Sign-in failed. Please try again.',
+    'community.auth.errorInvalidEmail': 'Enter a valid email address (name@example.org).',
+    'community.auth.errorInvalidUsername': 'Username: 3–32 letters, digits, _ . - (must start with a letter or digit).',
+    'community.auth.errorInvalidPassword': 'Password must be 8–128 characters and not easy to guess.',
+    'community.auth.errorIdentifierRequired': 'Enter your email or username.',
+    'community.auth.errorPasswordRequired': 'Enter your password.',
+    'community.auth.errorInvalidCredentials': 'Incorrect email/username or password.',
+    'community.auth.errorEmailTaken': 'That email is already registered. Sign in instead.',
+    'community.auth.errorUsernameTaken': 'That display name is already taken. Choose another.',
+    'community.auth.errorRequest': 'Check the form and try again.',
+    'community.auth.errorRateLimited': 'Too many attempts. Wait a moment and try again.',
+    'community.auth.errorUnavailable': 'Sign-in service is unavailable right now. Try again later.',
+    'community.auth.errorGeneric': 'Sign-in failed. Please try again.',
     'community.auth.busy': 'Please wait…',
     'community.auth.signedOut': 'Signed out.',
     'community.unit.version': 'Version {version}',
@@ -102,6 +122,13 @@
     'community.attr.nameRequired': 'Name is required.',
     'community.attr.iso3Invalid': 'ISO3 must be 3 letters (A–Z).',
     'community.geom.title': 'Geometry',
+    'community.geom.rawShort': 'Original vector',
+    'community.geom.rawLoad': 'Load original vector (read-only)',
+    'community.geom.rawHide': 'Hide original vector',
+    'community.geom.rawLoading': 'Loading original vector…',
+    'community.geom.rawUnavailable': 'Original vector is unavailable for this unit.',
+    'community.geom.source.baseline': 'Published baseline',
+    'community.geom.source.community': 'Community revision',
     'community.geom.previewWarning': 'Preview geometry (simplified or clipped) cannot be vertex-edited or saved. Redraw the complete polygon or import an exact boundary.',
     'community.geom.previewStatic': 'Preview geometry (simplified or clipped) is read-only in static mode: vertex drag, redraw and GeoJSON import require the editing backend. The published original remains v0.',
     'community.geom.editVertices': 'Edit vertices',
@@ -305,6 +332,15 @@
   function cacheEls() {
     el.mapWrap = $('cm-map-wrap');
     el.mapCanvas = $('cm-map-canvas');
+    el.basemapLayer = $('cm-basemap-layer');
+    el.basemapControl = $('cm-basemap-control');
+    el.basemapGroup = $('cm-basemap-group');
+    el.basemapAttribution = $('cm-basemap-attribution');
+    el.rawLayer = $('cm-raw-layer');
+    el.rawGroup = $('cm-raw-group');
+    el.rawToggle = $('cm-raw-toggle');
+    el.feedbackLink = $('cm-feedback-link');
+    el.geomPill = $('cm-geom-pill');
     el.svg = $('cm-map');
     el.world = $('cm-world');
     el.graticule = $('cm-graticule');
@@ -343,6 +379,10 @@
     el.authNotice = $('cm-auth-notice');
     el.authError = $('cm-auth-error');
     el.authUser = $('cm-auth-username');
+    el.authUserLabel = $('cm-auth-user-label');
+    el.authHint = $('cm-auth-hint');
+    el.authNicknameWrap = $('cm-auth-nickname-wrap');
+    el.authNickname = $('cm-auth-nickname');
     el.authPass = $('cm-auth-password');
     el.authSubmit = $('cm-auth-submit');
     el.authSwitch = $('cm-auth-switch');
@@ -369,6 +409,8 @@
     viewItems: [],
     locatorMode: false,
     contextLevels: {},
+    basemap: { controller: null, desc: null, activeId: 'none', status: 'idle', failedId: '', raf: null, loadTimer: null, tiles: {}, failedLayers: {}, readyMarked: false, lastError: '' },
+    raw: { toggle: false, token: 0, key: '', loading: false, error: '', feature: null, meta: null, abort: null },
     selected: null,
     create: null,
     mode: 'browse',
@@ -698,6 +740,8 @@
       if (q) out.q = q;
       if (isFinite(year) && year > 1800) out.year = year;
       if (level !== null && level !== '') out.level = normalizeLevel(level);
+      var next = sp.get('next') || sp.get('return') || '';
+      if (next) out.next = next;
       if (version !== null && /^\d+$/.test(version) && Number.isSafeInteger(Number(version))) {
         out.version = Number(version);
         revisionRequested = { id: id, year: out.year !== undefined ? out.year : 2025, level: out.level || 'adm0', version: out.version };
@@ -712,6 +756,7 @@
       var sp = new URLSearchParams();
       sp.set('year', String(state.year));
       sp.set('level', normalizeLevel(state.level));
+      if (state.deepLink && state.deepLink.next) sp.set('next', state.deepLink.next);
       if (!state.create && state.selected) {
         if (state.selected.unit_id) sp.set('id', state.selected.unit_id);
         if (state.selected.baseIso3) sp.set('iso3', String(state.selected.baseIso3).toUpperCase());
@@ -728,6 +773,18 @@
         history.replaceState(null, '', window.location.pathname + (q ? '?' + q : '') + window.location.hash);
       }
     } catch (e) { /* ignore */ }
+    updateFeedbackLink();
+  }
+  function updateFeedbackLink() {
+    if (!el.feedbackLink) return;
+    var iso = '';
+    if (state.selected) iso = String(state.selected.baseIso3 || state.selected.iso3 || '').trim().toUpperCase();
+    if (!/^[A-Z]{3}$/.test(iso)) iso = '';
+    var params = [];
+    if (iso) params.push('iso3=' + encodeURIComponent(iso));
+    params.push('year=' + encodeURIComponent(String(state.year)));
+    params.push('level=' + encodeURIComponent(normalizeLevel(state.level)));
+    el.feedbackLink.setAttribute('href', '/feedback?' + params.join('&'));
   }
 
   /* ----------------------------------------------------------------------
@@ -785,9 +842,22 @@
     } catch (e) { /* ignore */ }
     return n;
   }
+  function inspectImportMeta(meta, props) {
+    if (!props || typeof props !== 'object') return;
+    var q = typeof props.geometry_quality === 'string' ? props.geometry_quality.toLowerCase() : '';
+    if (q) meta.qualities[q] = true;
+    var simp = props.geometry_simplified === true || props.geometry_simplified === 'true' || q === 'preview';
+    if (props.geometry_simplification !== undefined && props.geometry_simplification !== null &&
+        props.geometry_simplification !== false && props.geometry_simplification !== '') simp = true;
+    if (simp) meta.simplified = true;
+    if (props.geometry_repaired === true) meta.repaired = true;
+    if (!meta.source && typeof props.geometry_source === 'string' && props.geometry_source) meta.source = props.geometry_source;
+    if (!meta.quality && q) meta.quality = q;
+  }
   function extractGeometryFromJson(obj) {
     if (!obj || typeof obj !== 'object') return geomFail('community.geom.errShape');
     var geom = obj;
+    var meta = { simplified: false, repaired: false, qualities: {}, quality: '', source: '' };
     if (obj.type === 'FeatureCollection') {
       if (!Array.isArray(obj.features) || !obj.features.length) return geomFail('community.geom.errEmpty');
       var polys = [];
@@ -795,6 +865,7 @@
       for (var i = 0; i < obj.features.length; i++) {
         var f = obj.features[i];
         if (!f || typeof f !== 'object' || !f.geometry) return geomFail('community.geom.errShape');
+        inspectImportMeta(meta, f.properties);
         var g = f.geometry;
         if (g.type === 'Polygon') {
           if (!Array.isArray(g.coordinates) || !g.coordinates.length) return geomFail('community.geom.errShape');
@@ -811,6 +882,7 @@
       geom = polys.length === 1 ? { type: 'Polygon', coordinates: polys[0] } : { type: 'MultiPolygon', coordinates: polys };
     } else if (obj.type === 'Feature') {
       if (!obj.geometry) return geomFail('community.geom.errShape');
+      inspectImportMeta(meta, obj.properties);
       geom = obj.geometry;
     } else if (obj.type === 'GeometryCollection') {
       return geomFail('community.geom.errType');
@@ -819,7 +891,7 @@
     }
     var v = validateGeometry(geom);
     if (!v.ok) return v;
-    return { ok: true, geometry: geom, type: v.type, vertices: v.vertices, message: T('community.geom.importOk', { type: v.type, vertices: v.vertices }) };
+    return { ok: true, geometry: geom, type: v.type, vertices: v.vertices, meta: meta, message: T('community.geom.importOk', { type: v.type, vertices: v.vertices }) };
   }
   function parseGeoJsonInput(text) {
     var raw = String(text || '').trim();
@@ -834,7 +906,7 @@
      ---------------------------------------------------------------------- */
   function lonToX(lon) { return (Number(lon) + 180) / 360; }
   function latToY(lat) {
-    var l = clamp(Number(lat), -85.0511, 85.0511);
+    var l = clamp(Number(lat), -85.05112878, 85.05112878);
     var s = Math.sin(l * Math.PI / 180);
     return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI);
   }
@@ -863,12 +935,20 @@
     function addRing(ring) {
       if (!Array.isArray(ring) || ring.length < 3) return;
       var started = false;
+      var anchorLon = null;
       for (var i = 0; i < ring.length; i++) {
         var pos = ring[i];
         if (!Array.isArray(pos) || pos.length < 2) continue;
         var lon = Number(pos[0]), lat = Number(pos[1]);
         if (!isFinite(lon) || !isFinite(lat)) continue;
-        var xn = lonToX(lon), yn = latToY(lat);
+        // Display-only antimeridian handling: keep each ring near its first
+        // longitude so a feature crossing +/-180 does not draw across the whole
+        // world. Source coordinates stored/drafted/sent are never modified.
+        if (anchorLon === null) anchorLon = lon;
+        var adjLon = lon;
+        while (adjLon - anchorLon > 180) adjLon -= 360;
+        while (adjLon - anchorLon < -180) adjLon += 360;
+        var xn = lonToX(adjLon), yn = latToY(lat);
         if (xn < minX) minX = xn;
         if (xn > maxX) maxX = xn;
         if (yn < minY) minY = yn;
@@ -929,12 +1009,286 @@
     renderOverlay();
     updateScaleBar();
   }
+  function isHttpsTileTemplate(tpl) {
+    return typeof tpl === 'string' && /^https:\/\//i.test(tpl) &&
+      /\{z\}/.test(tpl) && /\{x\}/.test(tpl) && /\{y\}/.test(tpl);
+  }
+  function clearBasemapTiles() {
+    if (state.basemap.raf) {
+      try { cancelAnimationFrame(state.basemap.raf); } catch (e) { /* ignore */ }
+      state.basemap.raf = null;
+    }
+    if (state.basemap.loadTimer) {
+      try { clearTimeout(state.basemap.loadTimer); } catch (e) { /* ignore */ }
+      state.basemap.loadTimer = null;
+    }
+    if (el.basemapLayer) el.basemapLayer.innerHTML = '';
+    if (el.mapCanvas) el.mapCanvas.classList.remove('is-basemap-active');
+    state.basemap.desc = null;
+    state.basemap.tiles = {};
+    state.basemap.failedLayers = {};
+    state.basemap.readyMarked = false;
+  }
+  function basemapZoomFor(desc) {
+    var ts = Number(desc.tileSize) || 256;
+    var minz = isFinite(Number(desc.minzoom)) ? Number(desc.minzoom) : 0;
+    var maxz = isFinite(Number(desc.maxzoom)) ? Number(desc.maxzoom) : 19;
+    if (maxz < minz) maxz = minz;
+    var z = Math.floor(Math.log(Math.max(1, view.scale) / ts) / Math.LN2);
+    return clamp(z, minz, maxz);
+  }
+  function scheduleBasemapTiles() {
+    if (!state.basemap.desc || !state.basemap.desc.tiles || !state.basemap.desc.tiles.length) return;
+    if (state.basemap.raf) return;
+    state.basemap.raf = requestAnimationFrame(function () {
+      state.basemap.raf = null;
+      renderBasemapTiles();
+    });
+  }
+  function markBasemapReady(desc) {
+    if (state.basemap.desc !== desc || state.basemap.readyMarked) return;
+    state.basemap.readyMarked = true;
+    if (state.basemap.loadTimer) {
+      try { clearTimeout(state.basemap.loadTimer); } catch (e) { /* ignore */ }
+      state.basemap.loadTimer = null;
+    }
+    state.basemap.status = 'ready';
+    var ctl = state.basemap.controller;
+    if (ctl && typeof ctl.setStatus === 'function') {
+      try { ctl.setStatus('ready', ''); } catch (e) { /* ignore */ }
+    }
+  }
+  function handleBasemapFailure(message) {
+    var failedId = (state.basemap.desc && state.basemap.desc.id) || state.basemap.activeId || '';
+    if (failedId && failedId !== 'none') state.basemap.failedId = failedId;
+    clearBasemapTiles();
+    state.basemap.activeId = 'none';
+    state.basemap.status = 'error';
+    state.basemap.lastError = message || 'basemap_error';
+    var ctl = state.basemap.controller;
+    if (ctl && typeof ctl.setStatus === 'function') {
+      try {
+        var offline = (typeof navigator !== 'undefined' && navigator.onLine === false);
+        ctl.setStatus(offline ? 'offline' : 'error', message || '');
+      } catch (e) { /* ignore */ }
+    }
+    updateGeometryPill();
+  }
+  function renderBasemapTiles() {
+    var desc = state.basemap.desc;
+    if (!desc || !el.basemapLayer) return;
+    var templates = desc.tiles || [];
+    if (!templates.length) return;
+    var z = basemapZoomFor(desc);
+    var scaleDiv = Math.pow(2, z);
+    var tilePx = view.scale / scaleDiv;
+    var minX = view.cx - (view.width / 2) / view.scale;
+    var maxX = view.cx + (view.width / 2) / view.scale;
+    var minY = view.cy - (view.height / 2) / view.scale;
+    var maxY = view.cy + (view.height / 2) / view.scale;
+    var x0 = Math.floor(clamp(minX, 0, 1) * scaleDiv);
+    var x1 = Math.floor(clamp(maxX, 0, 1) * scaleDiv - 1e-9);
+    var y0 = Math.floor(clamp(minY, 0, 1) * scaleDiv);
+    var y1 = Math.floor(clamp(maxY, 0, 1) * scaleDiv - 1e-9);
+    x0 = Math.max(0, Math.min(scaleDiv - 1, x0));
+    x1 = Math.max(0, Math.min(scaleDiv - 1, x1));
+    y0 = Math.max(0, Math.min(scaleDiv - 1, y0));
+    y1 = Math.max(0, Math.min(scaleDiv - 1, y1));
+    if (x1 < x0 || y1 < y0) return;
+    if ((x1 - x0 + 1) * (y1 - y0 + 1) > 96) return; // keep DOM bounded at extreme aspect ratios
+    if (!state.basemap.failedLayers) state.basemap.failedLayers = {};
+    var keep = {};
+    for (var ty = y0; ty <= y1; ty++) {
+      for (var tx = x0; tx <= x1; tx++) {
+        // Each template is a separate overlay layer for the same XYZ tile
+        // (e.g. base + reference labels), stacked in descriptor order.
+        for (var ti = 0; ti < templates.length; ti++) {
+          var key = z + '/' + tx + '/' + ty + '#' + ti;
+          if (state.basemap.failedLayers[key]) continue;
+          keep[key] = true;
+          var img = state.basemap.tiles[key];
+          if (!img) {
+            (function (tileKey, tileX, tileY, layerIndex, template) {
+              var elImg = document.createElement('img');
+              elImg.className = 'cm-basemap-tile' + (layerIndex > 0 ? ' is-overlay' : ' is-base');
+              elImg.alt = '';
+              elImg.decoding = 'async';
+              elImg.draggable = false;
+              elImg.referrerPolicy = 'no-referrer';
+              elImg.style.zIndex = String(layerIndex);
+              var url = template.replace(/\{z\}/g, String(z))
+                .replace(/\{x\}/g, String(tileX))
+                .replace(/\{y\}/g, String(tileY))
+                .replace(/\{-y\}/g, String(scaleDiv - 1 - tileY));
+              elImg.onload = function () {
+                if (state.basemap.desc !== desc || state.basemap.tiles[tileKey] !== elImg) return;
+                if (layerIndex === 0) markBasemapReady(desc);
+              };
+              elImg.onerror = function () {
+                if (state.basemap.desc !== desc || state.basemap.tiles[tileKey] !== elImg) return;
+                if (layerIndex === 0) {
+                  // Base layer failure hides the basemap; reference overlay
+                  // failures must never remove a working base layer.
+                  handleBasemapFailure('basemap tile failed to load');
+                } else {
+                  state.basemap.failedLayers[tileKey] = true;
+                  delete state.basemap.tiles[tileKey];
+                  if (elImg.parentNode) elImg.parentNode.removeChild(elImg);
+                }
+              };
+              elImg.src = url;
+              state.basemap.tiles[tileKey] = elImg;
+              el.basemapLayer.appendChild(elImg);
+            })(key, tx, ty, ti, templates[ti]);
+            img = state.basemap.tiles[key];
+          }
+          if (!img) continue;
+          img.style.left = ((tx / scaleDiv - view.cx) * view.scale + view.width / 2).toFixed(2) + 'px';
+          img.style.top = ((ty / scaleDiv - view.cy) * view.scale + view.height / 2).toFixed(2) + 'px';
+          img.style.width = (tilePx + 0.6).toFixed(2) + 'px';
+          img.style.height = (tilePx + 0.6).toFixed(2) + 'px';
+        }
+      }
+    }
+    Object.keys(state.basemap.tiles).forEach(function (k) {
+      if (keep[k]) return;
+      var stale = state.basemap.tiles[k];
+      if (stale && stale.parentNode) stale.parentNode.removeChild(stale);
+      delete state.basemap.tiles[k];
+    });
+  }
+  function applyBasemapChange(desc, hint) {
+    var id = (desc && desc.id) ? String(desc.id) : 'none';
+    var reason = hint && hint.reason ? String(hint.reason) : '';
+    state.basemap.changeSeen = true;
+    if (reason === 'user' || reason === 'retry' || reason === 'init' || reason === 'online') state.basemap.failedId = '';
+    if (!desc || id === 'none' || !Array.isArray(desc.tiles) || !desc.tiles.length) {
+      clearBasemapTiles();
+      state.basemap.activeId = 'none';
+      state.basemap.status = 'idle';
+      state.basemap.lastError = '';
+      updateGeometryPill();
+      return;
+    }
+    if (state.basemap.failedId && state.basemap.failedId === id) {
+      clearBasemapTiles();
+      state.basemap.activeId = 'none';
+      updateGeometryPill();
+      return;
+    }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      clearBasemapTiles();
+      state.basemap.activeId = 'none';
+      state.basemap.status = 'offline';
+      state.basemap.failedId = id;
+      var ctlOff = state.basemap.controller;
+      if (ctlOff && typeof ctlOff.setStatus === 'function') {
+        try { ctlOff.setStatus('offline', ''); } catch (e) { /* ignore */ }
+      }
+      updateGeometryPill();
+      return;
+    }
+    var cleanTiles = [];
+    for (var i = 0; i < desc.tiles.length; i++) {
+      if (isHttpsTileTemplate(desc.tiles[i])) cleanTiles.push(desc.tiles[i]);
+    }
+    if (!cleanTiles.length) {
+      state.basemap.desc = { id: id };
+      handleBasemapFailure('invalid basemap tiles');
+      return;
+    }
+    clearBasemapTiles();
+    state.basemap.desc = {
+      id: id,
+      tiles: cleanTiles,
+      tileSize: Number(desc.tileSize) || 256,
+      minzoom: isFinite(Number(desc.minzoom)) ? Number(desc.minzoom) : 0,
+      maxzoom: isFinite(Number(desc.maxzoom)) ? Number(desc.maxzoom) : 19,
+      attribution: desc.attribution || '',
+      attributionHtml: desc.attributionHtml || ''
+    };
+    state.basemap.activeId = id;
+    state.basemap.status = 'loading';
+    state.basemap.readyMarked = false;
+    state.basemap.lastError = '';
+    if (el.mapCanvas) el.mapCanvas.classList.add('is-basemap-active');
+    var currentDesc = state.basemap.desc;
+    state.basemap.loadTimer = setTimeout(function () {
+      state.basemap.loadTimer = null;
+      if (state.basemap.desc === currentDesc && state.basemap.status === 'loading' && !state.basemap.readyMarked) {
+        handleBasemapFailure('basemap load timeout');
+      }
+    }, 12000);
+    renderBasemapTiles();
+    updateGeometryPill();
+  }
+  function applyBasemapStatus(st) {
+    if (!st || typeof st !== 'object') return;
+    var status = String(st.status || '');
+    if (status) state.basemap.status = status;
+    if (status === 'error' || status === 'offline') {
+      if (state.basemap.desc) {
+        state.basemap.failedId = state.basemap.desc.id || state.basemap.failedId;
+        clearBasemapTiles();
+        state.basemap.activeId = 'none';
+      }
+    }
+    updateGeometryPill();
+  }
+  function initBasemap() {
+    var api = window.GTamapBasemaps;
+    if (!api || typeof api.createController !== 'function' || !el.basemapControl) return;
+    if (el.basemapGroup) el.basemapGroup.hidden = false;
+    try {
+      var lang = 'auto';
+      if (window.GTAMAP_I18N && typeof window.GTAMAP_I18N.getLang === 'function') {
+        var l = String(window.GTAMAP_I18N.getLang() || '');
+        if (l === 'zh' || l === 'en') lang = l;
+      }
+      var theme = document.documentElement.getAttribute('data-theme') || 'auto';
+      var ctl = api.createController({
+        mode: 'bridge',
+        target: el.basemapControl,
+        attributionTarget: el.basemapAttribution || null,
+        showLabel: false,
+        value: 'none',
+        theme: theme,
+        lang: lang,
+        storageKey: 'gtamap-basemap-v1',
+        onChange: function (desc, hint) { applyBasemapChange(desc, hint); },
+        onStatus: function (st) { applyBasemapStatus(st); }
+      });
+      state.basemap.controller = ctl;
+      if (ctl && typeof ctl.setTheme === 'function' && typeof MutationObserver !== 'undefined') {
+        try {
+          var obs = new MutationObserver(function () {
+            var th = document.documentElement.getAttribute('data-theme') || 'auto';
+            try { ctl.setTheme(th); } catch (e) { /* ignore */ }
+          });
+          obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        } catch (e) { /* ignore */ }
+      }
+      if (!state.basemap.changeSeen && ctl && typeof ctl.getBasemap === 'function' && typeof api.get === 'function') {
+        var cur = '';
+        try { cur = ctl.getBasemap() || 'none'; } catch (e) { cur = 'none'; }
+        if (cur && cur !== 'none') {
+          var d = null;
+          try { d = api.get(cur); } catch (e2) { d = null; }
+          if (d) applyBasemapChange(d, { reason: 'init', persist: false });
+        }
+      }
+    } catch (e) {
+      state.basemap.controller = null;
+      if (el.basemapGroup) el.basemapGroup.hidden = true;
+    }
+  }
   function applyViewNow() {
     if (!el.world) return;
     var k = view.scale / WORLD;
     var tx = view.width / 2 - view.cx * view.scale;
     var ty = view.height / 2 - view.cy * view.scale;
     el.world.setAttribute('transform', 'translate(' + tx.toFixed(3) + ' ' + ty.toFixed(3) + ') scale(' + k.toFixed(8) + ')');
+    scheduleBasemapTiles();
   }
   var viewRaf = null;
   function applyView() {
@@ -1125,6 +1479,7 @@
     renderLabels();
     updateDrawUI();
     updateMapCursor();
+    updateGeometryPill();
   }
   function renderHandles() {
     if (!el.handles) return;
@@ -1261,7 +1616,7 @@
   function renderContext(opts) {
     opts = opts || {};
     var data = state.context.data;
-    if (!data) { el.context.innerHTML = ''; state.viewItems = []; state.locatorMode = false; return; }
+    if (!data) { el.context.innerHTML = ''; state.viewItems = []; state.locatorMode = false; updateGeometryPill(); return; }
     if (data.year !== state.year) return;
     var reqLevel = state.level;
     var feats = featuresForLevel(data, reqLevel);
@@ -1575,7 +1930,8 @@
       }
       var ll = screenToLonLat(sx, sy);
       if (!isFinite(ll.lon) || !isFinite(ll.lat)) return;
-      pts.push([Math.round(ll.lon * 1e6) / 1e6, Math.round(ll.lat * 1e6) / 1e6]);
+      // Keep the computed double precision; display paths round separately.
+      pts.push([clamp(ll.lon, -180, 180), clamp(ll.lat, -85.05112878, 85.05112878)]);
       state.draw.error = '';
       updateDrawUI();
       renderDrawOverlay();
@@ -1663,8 +2019,10 @@
     var pt = eventPoint(e);
     var ll = screenToLonLat(pt.x, pt.y);
     if (!isFinite(ll.lon) || !isFinite(ll.lat)) return;
-    var lon = Math.round(clamp(ll.lon, -180, 180) * 1e6) / 1e6;
-    var lat = Math.round(clamp(ll.lat, -85.0511, 85.0511) * 1e6) / 1e6;
+    // Only the dragged vertex changes; keep full precision instead of quantizing
+    // to a fixed number of decimals, and never touch the other vertices.
+    var lon = clamp(ll.lon, -180, 180);
+    var lat = clamp(ll.lat, -85.05112878, 85.05112878);
     var ringArr = getRing(s.draftGeometry, dragState.poly, dragState.ring);
     if (!ringArr || !ringArr[dragState.vert]) return;
     var closed = ringArr.length > 1 && ringArr[0][0] === ringArr[ringArr.length - 1][0] && ringArr[0][1] === ringArr[ringArr.length - 1][1];
@@ -1945,7 +2303,7 @@
     if (!s || !s.draftGeometry) return null;
     if (s.geometryChange === 'redraw' || s.geometryChange === 'import' || s.geometryChange === 'draw') return s.draftGeometry;
     if (s.geometryChange === 'vertex' && s.vertexDirty) {
-      if (s.baseQuality === 'preview') return null;
+      if (s.baseQuality === 'preview' || s.geometry_quality === 'preview' || s.geometrySimplified) return null;
       return s.draftGeometry;
     }
     return null;
@@ -1988,6 +2346,7 @@
     state.ui.geometryOpen = false;
     state.history = { loading: false, items: [], error: null, unitId: '' };
     state.resetPanelScroll = true;
+    clearRawSelection();
   }
   function fitItem(item) {
     if (item && item.bbox) fitBBox(item.bbox);
@@ -2013,6 +2372,10 @@
       editableReason: state.backend === 'ok' ? 'readonly' : 'backend',
       restricted: restricted, geometry_quality: props.geometry_quality || 'preview',
       baseQuality: props.geometry_quality || 'preview',
+      geometrySource: props.geometry_source === 'community' ? 'community' : 'baseline',
+      geometrySimplified: (props.geometry_quality === 'preview' || props.geometry_simplified === true ||
+        (props.geometry_simplification !== undefined && props.geometry_simplification !== null &&
+         props.geometry_simplification !== false && props.geometry_simplification !== '')),
       feature: item.feature, props: props,
       committedSource: props.source_url || props.boundary_source_url || props.src_url || '', editing: false,
       baseName: item.name || '', baseIso3: iso3,
@@ -2030,6 +2393,7 @@
     hideHover();
     if (fit) fitItem(item);
     updateMapStatusForContext(state.viewItems, state.locatorMode);
+    resetRawForSelection();
     if (state.locatorMode) { /* not reached */ }
   }
   function loadUnit(unitId, opts) {
@@ -2037,6 +2401,7 @@
     if (!unitId) return;
     if (!opts.force && !guardSwitch()) return;
     if (state.backend !== 'ok') return;
+    clearRawSelection();
     var reqId = ++state.unitReqId;
     var params = { year: state.year, level: levelToApi(state.level), id: unitId };
     if (opts.version !== undefined && opts.version !== null) params.version = opts.version;
@@ -2090,6 +2455,12 @@
     var serverEditable = j.editable === true && j.frozen !== true;
     var built = buildPathAndBBox(feature.geometry);
     var unitId = String(props.unit_id || j.unit_id || fallbackId || '').trim();
+    var geomSource = j.geometry_source || props.geometry_source ||
+      ((version === 0 || j.has_baseline === true) ? 'baseline' : 'community');
+    if (geomSource !== 'community' && geomSource !== 'baseline') geomSource = version === 0 ? 'baseline' : 'community';
+    var geomSimplified = (gq === 'preview' || props.geometry_simplified === true ||
+      (props.geometry_simplification !== undefined && props.geometry_simplification !== null &&
+       props.geometry_simplification !== false && props.geometry_simplification !== ''));
     state.selected = {
       unit_id: unitId, iso3: iso3, name: props.name || '',
       version: version, currentVersion: currentVersion,
@@ -2097,6 +2468,9 @@
       hasBaseline: (j.has_baseline === true) ? true : ((j.has_baseline === false) ? false : undefined),
       editableReason: editableReason, restricted: restricted,
       geometry_quality: gq, baseQuality: gq,
+      geometrySource: geomSource, geometrySimplified: geomSimplified,
+      geometrySimplificationTolerance: props.geometry_simplification_tolerance !== undefined ? props.geometry_simplification_tolerance : null,
+      geometryRepaired: props.geometry_repaired === true,
       feature: feature, props: props,
       committedSource: j.source_url || props.source_url || props.boundary_source_url || props.src_url || '',
       committedSourceName: j.source_name || j.src_name || '', editing: false,
@@ -2132,6 +2506,7 @@
     hideHover();
     if (opts.fit && built) fitBBox(built.bbox);
     updateMapStatusForContext(state.viewItems, state.locatorMode);
+    resetRawForSelection();
     loadHistory(unitId);
   }
 
@@ -2152,6 +2527,232 @@
     if (kind === 'import') return T('community.geom.kind.import');
     if (kind === 'draw') return T('community.geom.kind.draw');
     return '';
+  }
+  function geometrySourceOf(s) {
+    if (!s) return '';
+    if (s.geometrySource === 'community' || s.geometrySource === 'baseline') return s.geometrySource;
+    return Number(s.version) > 0 ? 'community' : 'baseline';
+  }
+  function selectionKeyOf(s) {
+    if (!s || !s.unit_id) return '';
+    return String(state.year) + '|' + normalizeLevel(state.level) + '|' + String(s.unit_id);
+  }
+  function rawAvailable() {
+    var api = window.GTAMAP_RAW_GEOMETRY;
+    if (!api || typeof api.getFeature !== 'function') return false;
+    if (typeof api.capabilities === 'function') {
+      try {
+        var cap = api.capabilities();
+        if (cap && cap.available === false) return false;
+      } catch (e) { /* ignore capability probe errors */ }
+    }
+    return true;
+  }
+  function updateRawControl() {
+    if (!el.rawGroup || !el.rawToggle) return;
+    var s = state.selected;
+    var can = rawAvailable() && !!s && !!s.unit_id && !state.create;
+    el.rawGroup.hidden = !can;
+    el.rawToggle.disabled = !can || state.raw.loading;
+    el.rawToggle.setAttribute('aria-pressed', state.raw.toggle ? 'true' : 'false');
+    el.rawToggle.textContent = state.raw.toggle ? T('community.geom.rawHide') : T('community.geom.rawLoad');
+    el.rawToggle.title = T('community.geom.rawLoad');
+  }
+  function cancelRawLoad() {
+    if (state.raw.abort) {
+      try { state.raw.abort.abort(); } catch (e) { /* ignore */ }
+    }
+    state.raw.abort = null;
+    state.raw.token += 1;
+    state.raw.loading = false;
+  }
+  function clearRawSelection() {
+    cancelRawLoad();
+    state.raw.toggle = false;
+    state.raw.key = '';
+    state.raw.feature = null;
+    state.raw.meta = null;
+    state.raw.error = '';
+    if (el.rawLayer) el.rawLayer.innerHTML = '';
+    updateRawControl();
+    updateGeometryPill();
+  }
+  function renderRawLayer() {
+    if (!el.rawLayer) return;
+    var s = state.selected;
+    if (!state.raw.feature || !s || state.raw.key !== selectionKeyOf(s) || !isPolygonal(state.raw.feature.geometry)) {
+      el.rawLayer.innerHTML = '';
+      return;
+    }
+    var built = buildPathAndBBox(state.raw.feature.geometry);
+    if (!built || !built.d) { el.rawLayer.innerHTML = ''; return; }
+    el.rawLayer.innerHTML = '<path class="cm-raw-feature" d="' + built.d + '"></path>';
+  }
+  function resetRawForSelection() {
+    cancelRawLoad();
+    state.raw.toggle = false;
+    state.raw.key = selectionKeyOf(state.selected);
+    state.raw.feature = null;
+    state.raw.meta = null;
+    state.raw.error = '';
+    if (el.rawLayer) el.rawLayer.innerHTML = '';
+    updateRawControl();
+    updateGeometryPill();
+  }
+  function loadRawForSelection() {
+    if (!state.raw.toggle || !rawAvailable()) { updateRawControl(); return; }
+    var s = state.selected;
+    if (!s || !s.unit_id) { updateRawControl(); return; }
+    var key = selectionKeyOf(s);
+    if (state.raw.feature && state.raw.key === key) {
+      renderRawLayer(); updateRawControl(); updateGeometryPill();
+      return;
+    }
+    cancelRawLoad();
+    var token = state.raw.token;
+    var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    state.raw.abort = controller;
+    state.raw.loading = true;
+    state.raw.error = '';
+    state.raw.key = key;
+    state.raw.feature = null;
+    state.raw.meta = null;
+    if (el.rawLayer) el.rawLayer.innerHTML = '';
+    updateRawControl();
+    updateGeometryPill();
+    var wantedUnit = String(s.unit_id);
+    var wantedIso = String(s.baseIso3 || s.iso3 || '').trim().toUpperCase();
+    var rawProps = s.props || {};
+    var params = {
+      unit_id: wantedUnit,
+      level: normalizeLevel(state.level),
+      year: Number(state.year),
+      iso3: wantedIso,
+      signal: controller ? controller.signal : undefined
+    };
+    if (rawProps.geom_year !== undefined && rawProps.geom_year !== null) params.geom_year = rawProps.geom_year;
+    if (rawProps.vintage_year !== undefined && rawProps.vintage_year !== null) params.vintage_year = rawProps.vintage_year;
+    Promise.resolve().then(function () {
+      return window.GTAMAP_RAW_GEOMETRY.getFeature(params);
+    }).then(function (res) {
+      if (token !== state.raw.token) return;
+      var cur = state.selected;
+      if (!cur || selectionKeyOf(cur) !== key || String(cur.unit_id) !== wantedUnit) return;
+      var feat = res && res.feature;
+      if (!feat || !feat.geometry || !isPolygonal(feat.geometry)) throw new Error('invalid raw geometry');
+      var props = feat.properties || {};
+      var featUnit = String(props.unit_id || feat.id || '').trim();
+      if (featUnit && featUnit !== wantedUnit) throw new Error('raw unit mismatch');
+      var featIso = String(props.iso3 || '').trim().toUpperCase();
+      if (featIso && wantedIso && featIso !== wantedIso) throw new Error('raw iso mismatch');
+      state.raw.feature = feat;
+      var rawYear = null;
+      if (res && res.sourceYear !== undefined && res.sourceYear !== null && res.sourceYear !== '') rawYear = res.sourceYear;
+      else if (res && res.source_year !== undefined && res.source_year !== null && res.source_year !== '') rawYear = res.source_year;
+      else if (props.snapshot_year !== undefined && props.snapshot_year !== null && props.snapshot_year !== '') rawYear = props.snapshot_year;
+      else if (props.geom_year !== undefined && props.geom_year !== null && props.geom_year !== '') rawYear = props.geom_year;
+      else if (props.vintage_year !== undefined && props.vintage_year !== null && props.vintage_year !== '') rawYear = props.vintage_year;
+      state.raw.meta = {
+        quality: (res && res.quality) ? String(res.quality) : 'full',
+        source: (res && res.source) ? String(res.source) : '',
+        sourceYear: rawYear
+      };
+      state.raw.loading = false;
+      state.raw.abort = null;
+      state.raw.error = '';
+      renderRawLayer();
+      updateRawControl();
+      updateGeometryPill();
+    }).catch(function (err) {
+      if (token !== state.raw.token) return;
+      state.raw.loading = false;
+      state.raw.abort = null;
+      state.raw.feature = null;
+      state.raw.meta = null;
+      if (err && err.name === 'AbortError') {
+        renderRawLayer(); updateRawControl(); updateGeometryPill();
+        return;
+      }
+      state.raw.error = T('community.geom.rawUnavailable');
+      if (el.rawLayer) el.rawLayer.innerHTML = '';
+      updateRawControl();
+      updateGeometryPill();
+      toast(state.raw.error);
+    });
+  }
+  function toggleRawLayer() {
+    if (!rawAvailable() || !state.selected || !state.selected.unit_id) return;
+    state.raw.toggle = !state.raw.toggle;
+    if (!state.raw.toggle) {
+      cancelRawLoad();
+      state.raw.key = selectionKeyOf(state.selected);
+      state.raw.feature = null;
+      state.raw.meta = null;
+      state.raw.error = '';
+      if (el.rawLayer) el.rawLayer.innerHTML = '';
+      updateRawControl();
+      updateGeometryPill();
+      return;
+    }
+    loadRawForSelection();
+  }
+  function updateGeometryPill() {
+    if (!el.geomPill) return;
+    var parts = [];
+    var s = state.selected;
+    if (s) {
+      var q = s.geometry_quality || 'preview';
+      var src = geometrySourceOf(s) || 'baseline';
+      var items = [qualityLabel(q), src === 'community' ? T('community.geom.source.community') : T('community.geom.source.baseline'), T('community.unit.version', { version: s.version })];
+      if (s.viewingOld || s.restricted) items.push(T('community.unit.readonly'));
+      if (s.draftGeometry && s.geometryChange !== 'none') {
+        var kind = kindLabelFor(s.geometryChange);
+        items.push((kind ? kind + ' · ' : '') + T('community.geom.vertices', { n: fmtInt(vertexCountOf(s.draftGeometry)) }));
+      }
+      parts.push('<span class="cm-pill-main" data-geom-quality="' + escAttr(q) + '" data-geom-source="' + escAttr(src) + '" data-geom-version="' + escAttr(String(s.version)) + '">' + esc(items.join(' · ')) + '</span>');
+    } else if (state.viewItems && state.viewItems.length) {
+      var qs = {};
+      for (var i = 0; i < state.viewItems.length; i++) {
+        var iq = state.viewItems[i] && state.viewItems[i].quality;
+        if (iq) qs[iq] = 1;
+      }
+      var qkeys = Object.keys(qs);
+      if (qkeys.length === 1) {
+        parts.push('<span class="cm-pill-main" data-geom-quality="' + escAttr(qkeys[0]) + '" data-geom-source="context">' + esc(qualityLabel(qkeys[0])) + '</span>');
+      }
+    }
+    if (state.raw.loading) {
+      parts.push('<span class="cm-pill-raw">' + esc(T('community.geom.rawLoading')) + '</span>');
+    } else if (state.raw.error) {
+      parts.push('<span class="cm-pill-raw">' + esc(state.raw.error) + '</span>');
+    } else if (state.raw.feature && s && state.raw.key === selectionKeyOf(s)) {
+      var rq = (state.raw.meta && state.raw.meta.quality) ? state.raw.meta.quality : 'full';
+      var rawYearTxt = '';
+      if (state.raw.meta && state.raw.meta.sourceYear !== undefined && state.raw.meta.sourceYear !== null && state.raw.meta.sourceYear !== '') {
+        rawYearTxt = ' · ' + T('community.year.label') + ' ' + state.raw.meta.sourceYear;
+      }
+      var rawSourceFull = (state.raw.meta && state.raw.meta.source) ? String(state.raw.meta.source) : '';
+      var rawSourceName = rawSourceFull ? rawSourceFull.split('/').pop() : '';
+      var rsrc = rawSourceName ? ' · ' + rawSourceName : '';
+      parts.push('<span class="cm-pill-raw" data-raw-quality="' + escAttr(rq) + '" data-raw-year="' + escAttr(String((state.raw.meta && state.raw.meta.sourceYear) || '')) + '">' +
+        esc(T('community.geom.rawShort') + ' · ' + qualityLabel(rq) + ' · ' + T('community.unit.readonly') + rawYearTxt + rsrc) + '</span>');
+    }
+    if (!parts.length) {
+      el.geomPill.hidden = true;
+      el.geomPill.innerHTML = '';
+      el.geomPill.removeAttribute('title');
+      return;
+    }
+    el.geomPill.innerHTML = parts.join('<span class="cm-pill-sep" aria-hidden="true"> | </span>');
+    el.geomPill.hidden = false;
+    var tip = '';
+    if (s && (s.geometry_quality === 'preview' || s.geometrySimplified)) tip = T('community.geom.previewWarning');
+    if (state.raw.feature && s && state.raw.key === selectionKeyOf(s)) {
+      tip += (tip ? ' ' : '') + T('community.geom.rawShort') + ' · ' + T('community.geom.rawLoad');
+      if (state.raw.meta && state.raw.meta.source) tip += ' · ' + state.raw.meta.source;
+    }
+    if (tip) el.geomPill.title = tip;
+    else el.geomPill.removeAttribute('title');
   }
   function importDetailsHtml() {
     var status = '';
@@ -2356,6 +2957,11 @@
     html += '</div>';
     return html;
   }
+  function contributionLicenseHtml() {
+    return '<p class="cm-license-note" id="cm-license-note">' +
+      '<span>' + esc(T('community.license.contribution')) + '</span> ' +
+      '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener noreferrer">CC BY 4.0</a></p>';
+  }
   function reviewHtml(summary) {
     if (!summary) return '';
     function row(label, valHtml) {
@@ -2399,7 +3005,7 @@
     return '<div class="cm-review" id="cm-review">' +
       '<p class="cm-review-title">' + esc(T('community.save.title')) + '</p>' +
       '<p class="cm-field-hint" style="margin:0 0 .35rem">' + target + '</p>' +
-      '<dl class="cm-review-list">' + rows + '</dl>' + previewNote +
+      '<dl class="cm-review-list">' + rows + '</dl>' + previewNote + contributionLicenseHtml() +
       '<div class="cm-actions">' +
       '<button type="button" class="btn btn-primary" data-act="confirm-save"' + (state.saving ? ' disabled' : '') + '>' +
       esc(state.saving ? T('community.save.saving') : T('community.save.confirm')) + '</button>' +
@@ -2424,6 +3030,9 @@
     var badges = ['<span class="cm-badge is-version">v' + esc(s.version) + '</span>'];
     var qClass = s.geometry_quality === 'preview' ? 'is-preview' : (s.geometry_quality === 'full' ? 'is-full' : (s.geometry_quality === 'community' ? 'is-community' : ''));
     badges.push('<span class="cm-badge ' + qClass + '">' + esc(qualityLabel(s.geometry_quality)) + '</span>');
+    var srcKey = geometrySourceOf(s) || 'baseline';
+    badges.push('<span class="cm-badge cm-badge-source">' +
+      esc(srcKey === 'community' ? T('community.geom.source.community') : T('community.geom.source.baseline')) + '</span>');
     if (structural) badges.push('<span class="cm-badge is-editable">' + esc(T('community.unit.editable')) + '</span>');
     else badges.push('<span class="cm-badge is-readonly">' + esc(T('community.unit.readonly')) + '</span>');
     badges.push('<span class="cm-badge">' + esc(LEVEL_TAGS[state.level] || state.level) + ' · ' + esc(state.year) + '</span>');
@@ -2520,7 +3129,7 @@
     if (canEdit) {
       var actionBtns = [];
       if (state.mode !== 'draw') {
-        var canVertex = (s.geometry_quality !== 'preview' || s.geometryChange === 'import' || s.geometryChange === 'redraw' || !!s.draftGeometry);
+        var canVertex = ((s.geometry_quality !== 'preview' && !s.geometrySimplified) || s.geometryChange === 'import' || s.geometryChange === 'redraw' || !!s.draftGeometry);
         if (canVertex) {
           if (state.mode === 'vertex') {
             actionBtns.push('<button type="button" class="btn btn-sm btn-primary" data-act="stop-vertices">' + esc(T('community.geom.stopVertices')) + '</button>');
@@ -2568,7 +3177,7 @@
 
     var editActions = '<div class="cm-entry-actions"><button type="button" class="btn btn-sm" data-act="exit-edit"' +
       (state.saving ? ' disabled' : '') + '>' + esc(T('community.simple.exitEdit')) + '</button>' + historyAction + '</div>';
-    return head + notes + summary + editActions + attrsHtml + evidenceHtml + geomSection + footer +
+    return head + notes + summary + editActions + attrsHtml + evidenceHtml + geomSection + contributionLicenseHtml() + footer +
       '<div id="cm-history-section">' + historySectionHtml() + '</div>' + recentSectionHtml();
   }
   function renderCreatePanel() {
@@ -2643,7 +3252,7 @@
     }
     return '<div class="cm-unit-head"><h2 class="cm-unit-name">' + esc(T('community.panel.new')) + '</h2>' +
       '<div class="cm-badges">' + badges + '</div></div>' +
-      notes + attrsHtml + geomSection + evidenceHtml + footer + recentSectionHtml();
+      notes + attrsHtml + geomSection + evidenceHtml + contributionLicenseHtml() + footer + recentSectionHtml();
   }
   function renderPanel() {
     if (!el.panelBody) return;
@@ -2810,9 +3419,11 @@
   function loadMe() {
     if (state.backend !== 'ok') return Promise.resolve();
     return apiFetch('GET', '/me', null, null, 8000).then(function (res) {
-      if (res.ok && res.json && typeof res.json === 'object') {
+      if (res.ok && res.json && typeof res.json === 'object' && !Array.isArray(res.json) &&
+          Object.prototype.hasOwnProperty.call(res.json, 'username')) {
         var prev = state.username;
-        state.username = res.json.username ? String(res.json.username) : null;
+        var raw = res.json.username;
+        state.username = (typeof raw === 'string' && raw.trim()) ? raw.trim() : null;
         renderAuth();
         if (prev !== state.username && (state.selected || state.create)) renderPanel();
       }
@@ -2870,6 +3481,7 @@
     if (lbl) lbl.textContent = T('community.level.label');
     var ylbl = document.getElementById('cm-year-label');
     if (ylbl) ylbl.textContent = T('community.year.label');
+    updateFeedbackLink();
     updateNewButton();
   }
   function resetTransientForScopeChange() {
@@ -2888,6 +3500,7 @@
     state.history = { loading: false, items: [], error: null, unitId: '' };
     state.recent = { loading: false, items: [], error: null, key: '' };
     state.resetPanelScroll = true;
+    clearRawSelection();
   }
   function setLevel(level) {
     level = normalizeLevel(level);
@@ -3250,6 +3863,7 @@
     state.importStatus = null;
     state.conflict = null;
     state.resetPanelScroll = true;
+    clearRawSelection();
     renderPanel();
     updateURL();
     renderOverlay();
@@ -3418,7 +4032,7 @@
     var s = state.selected;
     if (!s || !canEditSelected() || state.mode === 'draw') return;
     if (!s.draftGeometry) {
-      if (s.geometry_quality === 'preview' && s.geometryChange === 'none') {
+      if ((s.geometry_quality === 'preview' || s.geometrySimplified) && s.geometryChange === 'none') {
         state.actionError = T('community.error.previewBlocked');
         renderPanel();
         return;
@@ -3482,6 +4096,13 @@
     var res = parseGeoJsonInput(state.importText);
     if (!res.ok) {
       state.importStatus = { ok: false, message: res.message };
+      renderPanel();
+      return;
+    }
+    if (res.meta && res.meta.simplified) {
+      // Refuse to turn a simplified/clipped browse layer into an edit:
+      // import an authoritative unsimplified boundary instead.
+      state.importStatus = { ok: false, message: T('community.error.previewBlocked') };
       renderPanel();
       return;
     }
@@ -3593,7 +4214,8 @@
       geomToSend = changedGeometry(s);
       if (!nameChanged && !isoChanged && !geomToSend) return changeFail('community.save.nothing');
       if (geomToSend) {
-        if (s.baseQuality === 'preview' && s.geometryChange === 'vertex') return changeFail('community.error.previewBlocked');
+        if ((s.baseQuality === 'preview' || s.geometry_quality === 'preview' || s.geometrySimplified) &&
+            s.geometryChange === 'vertex') return changeFail('community.error.previewBlocked');
         var vg2 = validateGeometry(geomToSend);
         if (!vg2.ok) return { ok: false, key: vg2.key, params: vg2.params, message: vg2.message };
         if (s.geometryChange === 'import') kindKey = 'community.geom.kind.import';
@@ -3601,7 +4223,7 @@
         else if (s.geometryChange === 'draw') kindKey = 'community.geom.kind.draw';
         else kindKey = 'community.geom.kind.vertex';
       }
-      previewKept = (s.baseQuality === 'preview' && !geomToSend);
+      previewKept = ((s.baseQuality === 'preview' || s.geometrySimplified) && !geomToSend);
       baseVersion = Number(s.version);
       if (!isFinite(baseVersion)) baseVersion = 0;
       unitId = s.unit_id;
@@ -3800,6 +4422,10 @@
         s.baseBBox = geometryBBox(payload.geometry);
         s.geometry_quality = 'community';
         s.baseQuality = 'community';
+        s.geometrySource = 'community';
+        s.geometrySimplified = false;
+        s.geometrySimplificationTolerance = null;
+        s.geometryRepaired = false;
       }
       toast(T('community.save.success', { version: version }));
     }
@@ -3938,6 +4564,15 @@
       s.restricted = isoRestricted(iso3) || !isPolygonal(feature.geometry);
       s.geometry_quality = gq;
       s.baseQuality = gq;
+      var keptSource = j.geometry_source || props.geometry_source ||
+        ((newVersion === 0 || j.has_baseline === true) ? 'baseline' : 'community');
+      if (keptSource !== 'community' && keptSource !== 'baseline') keptSource = newVersion === 0 ? 'baseline' : 'community';
+      s.geometrySource = keptSource;
+      s.geometrySimplified = (gq === 'preview' || props.geometry_simplified === true ||
+        (props.geometry_simplification !== undefined && props.geometry_simplification !== null &&
+         props.geometry_simplification !== false && props.geometry_simplification !== ''));
+      s.geometrySimplificationTolerance = props.geometry_simplification_tolerance !== undefined ? props.geometry_simplification_tolerance : null;
+      s.geometryRepaired = props.geometry_repaired === true;
       s.feature = feature;
       s.props = props;
       s.committedSource = j.source_url || props.source_url || props.boundary_source_url || props.src_url || '';
@@ -4046,6 +4681,15 @@
       el.authSwitch.disabled = !!state.auth.busy;
     }
     if (el.authClose) el.authClose.setAttribute('aria-label', T('community.auth.close'));
+    if (el.authUserLabel) el.authUserLabel.textContent = isReg ? T('community.auth.email') : T('community.auth.identifier');
+    if (el.authHint) el.authHint.textContent = isReg ? T('community.auth.hintRegister') : T('community.auth.hint');
+    if (el.authUser) {
+      el.authUser.setAttribute('type', isReg ? 'email' : 'text');
+      el.authUser.setAttribute('name', isReg ? 'email' : 'identifier');
+      el.authUser.setAttribute('autocomplete', isReg ? 'email' : 'username');
+      el.authUser.setAttribute('inputmode', isReg ? 'email' : 'text');
+    }
+    if (el.authNicknameWrap) el.authNicknameWrap.hidden = !isReg;
     if (el.authPass) el.authPass.setAttribute('autocomplete', isReg ? 'new-password' : 'current-password');
     if (el.authNotice) {
       if (state.auth.notice) {
@@ -4108,27 +4752,32 @@
     if (state.auth.busy) return;
     var u = el.authUser ? el.authUser.value.trim() : '';
     var p = el.authPass ? el.authPass.value : '';
+    var nick = el.authNickname ? el.authNickname.value.trim() : '';
     var isReg = state.auth.mode === 'register';
+    var acct = window.GTAMAP_ACCOUNT;
+    var req;
     state.auth.error = '';
-    if (!u || !p) {
-      state.auth.error = T('community.auth.error');
-      renderAuthDialog();
-      return;
-    }
-    if (isReg) {
-      var okUser = /^[A-Za-z0-9][A-Za-z0-9_.-]{2,31}$/.test(u);
-      if (!okUser || p.length < 8 || p.length > 128 || !p.trim()) {
-        state.auth.error = T('community.auth.hint');
-        renderAuthDialog();
-        return;
-      }
-    }
     state.auth.busy = true;
     renderAuthDialog();
-    apiFetch('POST', isReg ? '/register' : '/login', null, { username: u, password: p }, 12000).then(function (res) {
+    if (acct && typeof acct.login === 'function' && typeof acct.register === 'function') {
+      try {
+        req = isReg ? acct.register({ email: u, password: p, username: nick }) : acct.login({ identifier: u, password: p });
+      } catch (err) {
+        req = Promise.resolve({ ok: false, message: T('community.auth.error') });
+      }
+    } else {
+      var body = isReg ? { email: u, password: p } : (u.indexOf('@') !== -1 ? { email: u, password: p } : { username: u, password: p });
+      if (isReg && nick) body.username = nick;
+      req = apiFetch('POST', isReg ? '/register' : '/login', null, body, 15000).then(function (res) {
+        if (res.network) return { ok: false, message: T('community.error.network') };
+        if (res.ok && res.json && res.json.username) return { ok: true, username: String(res.json.username) };
+        return { ok: false, message: extractServerMessage(res) || T('community.auth.error') };
+      });
+    }
+    req.then(function (result) {
       state.auth.busy = false;
-      if (res.ok && res.json && res.json.username) {
-        state.username = String(res.json.username);
+      if (result && result.ok && result.username) {
+        state.username = String(result.username);
         state.auth.notice = '';
         state.auth.error = '';
         closeAuthDialog();
@@ -4142,19 +4791,32 @@
         }
         return;
       }
-      if (res.network) {
-        state.auth.error = T('community.error.network');
-      } else {
-        var msg = extractServerMessage(res);
-        state.auth.error = msg || T('community.auth.error');
-      }
+      state.auth.error = (result && result.message) || T('community.auth.error');
       renderAuthDialog();
     });
   }
   function doLogout() {
     if (!state.username) return;
-    apiFetch('POST', '/logout', null, {}, 10000).then(function (res) {
-      if (res.network) { toast(T('community.error.network')); return; }
+    var acct = window.GTAMAP_ACCOUNT;
+    var req;
+    if (acct && typeof acct.logout === 'function') {
+      try {
+        req = acct.logout();
+      } catch (err) {
+        req = Promise.resolve({ ok: false, message: T('community.auth.error') });
+      }
+    } else {
+      req = apiFetch('POST', '/logout', null, {}, 10000).then(function (res) {
+        if (res.network) return { ok: false, message: T('community.error.network') };
+        if (!res.ok) return { ok: false, message: extractServerMessage(res) || T('community.auth.error') };
+        return { ok: true };
+      });
+    }
+    req.then(function (result) {
+      if (!result || !result.ok) {
+        toast((result && result.message) || T('community.auth.error'));
+        return;
+      }
       state.username = null;
       state.reviewOpen = false;
       state.pendingSummary = null;
@@ -4269,6 +4931,7 @@
       case 'zoom-in': zoomAt(view.width / 2, view.height / 2, 1.35); break;
       case 'zoom-out': zoomAt(view.width / 2, view.height / 2, 1 / 1.35); break;
       case 'fit-view': fitCurrentView(); break;
+      case 'toggle-raw': toggleRawLayer(); break;
       default: break;
     }
   }
@@ -4448,6 +5111,8 @@
     }
     updatePanelToggle();
     updateDrawUI();
+    updateRawControl();
+    updateGeometryPill();
   }
   function scheduleLangChange() {
     if (state.langTimer) clearTimeout(state.langTimer);
@@ -4458,6 +5123,12 @@
   }
   function onLangChange() {
     applyStatic();
+    if (state.basemap.controller && typeof state.basemap.controller.setLang === 'function') {
+      try {
+        var l = (window.GTAMAP_I18N && typeof window.GTAMAP_I18N.getLang === 'function') ? window.GTAMAP_I18N.getLang() : 'auto';
+        state.basemap.controller.setLang(l === 'zh' || l === 'en' ? l : 'auto');
+      } catch (e) { /* ignore */ }
+    }
     updateConnectionUI();
     updateBanner();
     updatePanelToggle();
@@ -4481,7 +5152,18 @@
     document.addEventListener('gtamap:langchange', scheduleLangChange);
     document.addEventListener('community:langchange', scheduleLangChange);
     window.addEventListener('online', function () { updateConnectionUI(); updateBanner(); if (state.backend === 'offline') retryConnection(); });
-    window.addEventListener('offline', function () { updateConnectionUI(); updateBanner(); });
+    window.addEventListener('offline', function () {
+      updateConnectionUI(); updateBanner();
+      if (state.basemap.desc) {
+        state.basemap.failedId = state.basemap.desc.id || state.basemap.failedId;
+        clearBasemapTiles();
+        state.basemap.activeId = 'none';
+        state.basemap.status = 'offline';
+        var bctl = state.basemap.controller;
+        if (bctl && typeof bctl.setStatus === 'function') { try { bctl.setStatus('offline', ''); } catch (e) { /* ignore */ } }
+        updateGeometryPill();
+      }
+    });
     window.addEventListener('resize', resizeMap);
     window.addEventListener('pointermove', windowPointerMove, { passive: true });
     window.addEventListener('pointerup', windowPointerUp);
@@ -4584,6 +5266,8 @@
     updatePanelToggle();
     bindEvents();
     applyStatic();
+    initBasemap();
+    updateRawControl();
     renderAuth();
     state.deepLink = parseUrlParams();
     var dl = state.deepLink;

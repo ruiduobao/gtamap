@@ -156,10 +156,26 @@
   position: absolute;
   inset: 0;
   z-index: 2;
+  overflow: hidden;
   background: #dfe6ec;
 }
 .map-svg-fallback[hidden] { display: none; }
-.map-svg { display: block; width: 100%; height: 100%; }
+.map-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+.map-svg-fallback > svg:not(.map-svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
 .map-svg-bg { fill: #dfe6ec; }
 .map-svg-country {
   fill: #0b6b6b;
@@ -432,4 +448,75 @@
 /* 减少动效 / Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .map-status[data-state="loading"] .map-status-dot { animation: none; }
+}
+
+/* --------------------------------------------------------------------------
+   11. 底图控制与原始精度状态 / Basemap controls & raw-geometry status
+   -------------------------------------------------------------------------- */
+.map-basemap-ui[hidden], .map-basemap-attribution[hidden] { display: none !important; }
+.map-basemap-ui {
+  position: absolute;
+  top: 3.15rem;
+  left: 0.75rem;
+  z-index: 12;
+  max-width: calc(100% - 1.5rem);
+}
+.map-basemap-attribution {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 2.15rem;
+  z-index: 11;
+  max-width: min(74%, 460px);
+  padding: 0.16rem 0.4rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  backdrop-filter: blur(4px);
+}
+.map-basemap-attribution:empty { display: none; }
+.map-basemap-attribution a { color: var(--text-muted); }
+@supports not (background: color-mix(in srgb, red 50%, blue)) {
+  .map-basemap-attribution { background: var(--surface); }
+}
+.map-quality-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.05rem 0.42rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.map-quality-badge.is-full {
+  border-color: var(--grade-a);
+  color: var(--grade-a);
+  background: color-mix(in srgb, var(--grade-a) 10%, var(--surface));
+}
+.map-quality-badge.is-loading {
+  border-color: var(--accent);
+  color: var(--text-muted);
+}
+.map-quality-badge.is-preview {
+  border-color: var(--grade-c);
+  color: var(--grade-c);
+}
+.map-feature-download-note.is-full { color: var(--grade-a); }
+.map-feature-download-note.is-preview { color: var(--text-muted); }
+.map-year-hint {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--text-faint);
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+.map-quality-badge[data-source-year] { white-space: normal; line-height: 1.35; }
+@media (max-width: 760px) {
+  .map-basemap-ui { top: 3rem; left: 0.5rem; max-width: calc(100% - 1rem); }
+  .map-basemap-attribution { bottom: 2rem; max-width: 66%; font-size: 0.64rem; }
 }

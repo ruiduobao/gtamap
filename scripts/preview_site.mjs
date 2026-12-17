@@ -1,6 +1,6 @@
 // Read-only local preview: public website files plus the configured v1.1 data root.
 import http from 'node:http';
-import { createReadStream, statSync, existsSync } from 'node:fs';
+import { createReadStream, statSync, existsSync, realpathSync } from 'node:fs';
 import { resolve, extname, sep, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const sourceRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -9,6 +9,7 @@ const data = resolve(process.env.GTAMAP_DATA_ROOT || process.argv[2] || resolve(
 const port = Number(process.env.PORT || 8099);
 const types = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
   '.geojson': 'application/geo+json; charset=utf-8', '.wasm': 'application/wasm',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon',
@@ -21,12 +22,13 @@ const types = {
   '.csv': 'text/csv; charset=utf-8', '.zip': 'application/zip',
   '.pmtiles': 'application/octet-stream', '.parquet': 'application/octet-stream',
 };
+const ALLOWED_MJS = 'assets/vendor/geo-parquet/fzstd-0.1.1/esm/index.mjs';
 const ROOT_FILES = new Set([
   'catalog.json', 'dataset.json', 'openapi.json', 'citation.bib', 'citation.ris', 'llms.txt',
   'robots.txt', 'sitemap.xml', 'favicon.ico', 'favicon.svg', 'CITATION.cff', 'LICENSE',
 ]);
 const ROOT_MD = new Set(['README.md', 'DATA_RIGHTS.md', 'THIRD_PARTY_NOTICES.md', 'api.md']);
-const VENDOR_FILES = new Set(['assets/vendor/sqljs/LICENSE']);
+const VENDOR_FILES = new Set(['assets/vendor/sqljs/LICENSE', ALLOWED_MJS]);
 const OPEN_DATA_EXTS = new Set(['.csv', '.json', '.md', '.parquet']);
 const ASSET_EXTS = new Set([
   '.js', '.css', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.ico',
@@ -54,6 +56,8 @@ function publicFile(urlPath, inData) {
     const data_parts = parts.slice(1);
     if (!data_parts.length) return null;
     if (data_parts.length === 1 ? !DATA_FILES.has(data_parts[0]) : !DATA_DIRS.has(data_parts[0])) return null;
+    if (data_parts[0] === 'countries'
+      && (data_parts.length !== 2 || !/^[A-Za-z0-9_-]+\.zip$/.test(data_parts[1]))) return null;
     if (!DATA_EXTS.has(extname(data_parts[data_parts.length - 1]).toLowerCase())) return null;
     return resolve(data, ...data_parts);
   }
@@ -83,7 +87,10 @@ function publicFile(urlPath, inData) {
     const last = parts[parts.length - 1];
     const rel = parts.join('/');
     if (last.toLowerCase().endsWith('.bak')) return null;
-    if (!ASSET_EXTS.has(extname(last).toLowerCase()) && !VENDOR_FILES.has(rel)) return null;
+    const ext = extname(last).toLowerCase();
+    // Only the single reviewed fzstd ESM module may be served as .mjs.
+    if (ext === '.mjs' && rel !== ALLOWED_MJS) return null;
+    if (!ASSET_EXTS.has(ext) && !VENDOR_FILES.has(rel)) return null;
     return resolve(root, ...parts);
   }
   if (first === 'docs') {
@@ -97,8 +104,54 @@ function publicFile(urlPath, inData) {
   return null;
 }
 
+function parseRange(header, size) {
+  if (typeof header !== 'string') return null;
+  const value = header.trim();
+  if (!value.toLowerCase().startsWith('bytes=')) return null;
+  const spec = value.slice('bytes='.length).trim();
+  if (spec.includes(',')) return null; // reject multi-range instead of downgrading
+  const match = /^([0-9]*)-([0-9]*)$/.exec(spec);
+  if (!match) return null;
+  if (size <= 0) return null;
+  const startText = match[1];
+  const endText = match[2];
+  if (startText === '' && endText === '') return null;
+  const sizeBig = BigInt(size);
+  if (startText === '') {
+    const suffix = BigInt(endText);
+    if (suffix <= 0n) return null;
+    let start = sizeBig - suffix;
+    if (start < 0n) start = 0n;
+    return [Number(start), size - 1];
+  }
+  const startBig = BigInt(startText);
+  if (startBig >= sizeBig) return null;
+  let endBig = endText === '' ? sizeBig - 1n : BigInt(endText);
+  if (endBig < startBig) return null;
+  if (endBig >= sizeBig) endBig = sizeBig - 1n;
+  return [Number(startBig), Number(endBig)];
+}
+
+function insideBase(baseReal, fileReal) {
+  if (fileReal === baseReal) return true;
+  if (process.platform === 'win32') {
+    return fileReal.toLowerCase().startsWith((baseReal + sep).toLowerCase());
+  }
+  return fileReal.startsWith(baseReal + sep);
+}
+
 http.createServer((req, res) => {
   try {
+    const method = req.method || 'GET';
+    if (method !== 'GET' && method !== 'HEAD') {
+      res.writeHead(405, {
+        'Allow': 'GET, HEAD',
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Content-Length': '0',
+      });
+      res.end();
+      return;
+    }
     const url = new URL(req.url, 'http://localhost');
     const inData = url.pathname.startsWith('/data/');
     const base = inData ? data : root;
@@ -106,9 +159,45 @@ http.createServer((req, res) => {
     if (!file || (file !== base && !file.startsWith(base + sep))) { res.writeHead(404); res.end('Not found'); return; }
     if (!existsSync(file) && !extname(file)) file += '.html';
     const stat = statSync(file); if (!stat.isFile()) throw new Error('Not a file');
+    // Resolve symlinks so public paths can never escape the selected tree.
+    const baseReal = realpathSync(base);
+    const fileReal = realpathSync(file);
+    if (!insideBase(baseReal, fileReal)) { res.writeHead(404); res.end('Not found'); return; }
+    const size = stat.size;
     const ext = extname(file).toLowerCase();
     const ctype = ext === '' ? 'text/plain; charset=utf-8' : (types[ext] || 'application/octet-stream');
-    res.writeHead(200, { 'Content-Type': ctype, 'Content-Length': stat.size });
-    if (req.method === 'HEAD') res.end(); else createReadStream(file).pipe(res);
+    let status = 200;
+    let start = 0;
+    let end = size - 1;
+    const rangeHeader = req.headers.range;
+    if (rangeHeader !== undefined) {
+      const parsed = parseRange(String(rangeHeader), size);
+      if (!parsed) {
+        res.writeHead(416, {
+          'Content-Length': '0',
+          'Content-Range': `bytes */${size}`,
+          'Accept-Ranges': 'bytes',
+          'Cache-Control': 'no-cache',
+        });
+        res.end();
+        return;
+      }
+      [start, end] = parsed;
+      status = 206;
+    }
+    const length = size === 0 ? 0 : end - start + 1;
+    const headers = {
+      'Content-Type': ctype,
+      'Content-Length': String(length),
+      'Accept-Ranges': 'bytes',
+      'Cache-Control': 'no-cache',
+    };
+    if (status === 206) headers['Content-Range'] = `bytes ${start}-${end}/${size}`;
+    res.writeHead(status, headers);
+    if (method === 'HEAD' || length === 0) { res.end(); return; }
+    const stream = createReadStream(file, { start, end, highWaterMark: 64 * 1024 });
+    stream.on('error', () => res.destroy());
+    res.on('close', () => stream.destroy());
+    stream.pipe(res);
   } catch { res.writeHead(404); res.end('Not found'); }
-}).listen(port, '127.0.0.1', () => console.log(`Preview http://127.0.0.1:${port} — site root: ${root}, data root: ${data}, no Range (GeoJSON fallback)`));
+}).listen(port, '127.0.0.1', () => console.log(`Preview http://127.0.0.1:${port} — site root: ${root}, data root: ${data}, read-only Range`));

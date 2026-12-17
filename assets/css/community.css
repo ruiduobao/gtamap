@@ -322,6 +322,23 @@ body.community-page [hidden] { display: none !important; }
 }
 .cm-search-empty, .cm-search-loading { padding: 0.5rem 0.6rem; color: var(--text-muted); font-size: 0.8rem; }
 .cm-new-btn { white-space: nowrap; flex: none; }
+.cm-feedback-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0.28rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  flex: none;
+}
+.cm-feedback-link:hover, .cm-feedback-link:focus-visible { color: var(--brand); border-color: var(--brand); text-decoration: none; }
 
 /* Map canvas */
 .cm-map-canvas {
@@ -331,9 +348,53 @@ body.community-page [hidden] { display: none !important; }
   overflow: hidden;
   background: var(--cm-ocean);
 }
+.cm-map-canvas.is-basemap-active { background: #dfe7eb; }
+:root[data-theme="dark"] .cm-map-canvas.is-basemap-active { background: #101820; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cm-map-canvas.is-basemap-active { background: #101820; }
+}
+.cm-basemap-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+}
+.cm-basemap-tile {
+  position: absolute;
+  display: block;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.cm-basemap-control { min-height: 32px; display: flex; align-items: center; }
+.cm-basemap-attribution {
+  position: absolute;
+  left: 0.65rem;
+  bottom: 3.2rem;
+  z-index: 11;
+  max-width: min(60%, 460px);
+  font-size: 0.64rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.12rem 0.35rem;
+}
+.cm-basemap-attribution:empty { display: none; }
+.cm-basemap-attribution:has(.gtamap-bm-attrib[hidden]) { display: none; }
+@supports not (background: color-mix(in srgb, red 50%, blue)) {
+  .cm-basemap-attribution { background: var(--surface); }
+}
+.cm-raw-btn[aria-pressed="true"] { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+.cm-raw-btn[disabled] { opacity: 0.55; cursor: default; }
 .cm-map {
   position: absolute;
   inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
   display: block;
@@ -350,6 +411,22 @@ body.community-page [hidden] { display: none !important; }
 .cm-map:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
 
 .cm-ocean { fill: var(--cm-ocean); }
+.cm-map-canvas.is-basemap-active .cm-ocean { fill: transparent; }
+.cm-map-canvas.is-basemap-active .cm-feature {
+  fill: rgba(245, 241, 232, 0.22);
+  stroke: var(--cm-boundary-hover);
+}
+:root[data-theme="dark"] .cm-map-canvas.is-basemap-active .cm-feature { fill: rgba(16, 24, 32, 0.18); }
+.cm-raw-layer .cm-raw-feature {
+  fill: rgba(14, 116, 144, 0.14);
+  stroke: #0e7490;
+  stroke-width: 1.8;
+  stroke-dasharray: 6 3;
+  fill-rule: evenodd;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+:root[data-theme="dark"] .cm-raw-layer .cm-raw-feature { stroke: #67e8f9; fill: rgba(103, 232, 249, 0.12); }
 .cm-graticule path { fill: none; stroke: var(--cm-grid); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .cm-graticule text { fill: var(--cm-grid-label); font-family: var(--font-sans); font-size: 10px; pointer-events: none; }
 .cm-feature {
@@ -432,6 +509,31 @@ body.community-page [hidden] { display: none !important; }
 }
 .cm-map-status[data-state="error"] { border-color: var(--grade-d); color: var(--text); }
 .cm-map-status .btn { padding: 0.14rem 0.5rem; font-size: 0.74rem; }
+
+.cm-geom-pill {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  z-index: 11;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.45rem;
+  max-width: min(70%, 600px);
+  padding: 0.24rem 0.48rem;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+@supports not (background: color-mix(in srgb, red 50%, blue)) { .cm-geom-pill { background: var(--surface); } }
+.cm-geom-pill .cm-pill-main { font-weight: 700; color: var(--text); }
+.cm-geom-pill .cm-pill-raw { color: #0e7490; font-weight: 600; }
+:root[data-theme="dark"] .cm-geom-pill .cm-pill-raw { color: #67e8f9; }
+.cm-geom-pill .cm-pill-sep { opacity: 0.55; }
 
 .cm-hover {
   position: absolute;
@@ -739,6 +841,10 @@ body.community-page [hidden] { display: none !important; }
 .cm-review-row code { font-family: var(--font-mono); font-size: 0.72rem; }
 .cm-review-row a { overflow-wrap: anywhere; }
 .cm-review .cm-note { margin: 0 0 0.45rem; background: var(--surface); border-color: var(--brand); color: var(--text); }
+.cm-license-note { margin: 0.45rem 0; font-size: 0.72rem; line-height: 1.45; color: var(--text-muted); }
+.cm-license-note a { color: var(--link); font-weight: 600; text-decoration: underline; text-underline-offset: 1px; overflow-wrap: anywhere; }
+.cm-license-note a:hover { color: var(--brand); }
+.cm-license-note a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 2px; }
 
 .cm-conflict {
   border: 1px solid var(--grade-d);
@@ -973,6 +1079,24 @@ body.community-page [hidden] { display: none !important; }
   }
   .cm-coords:empty { display: none; }
 
+  .cm-geom-pill {
+    position: static;
+    flex: 1 1 100%;
+    order: 1;
+    max-width: 100%;
+    font-size: 0.64rem;
+    line-height: 1.35;
+    pointer-events: none;
+  }
+  .cm-basemap-attribution {
+    position: static;
+    flex: 1 1 100%;
+    order: 2;
+    max-width: 100%;
+    font-size: 0.6rem;
+    line-height: 1.35;
+    pointer-events: auto;
+  }
   .cm-map-controls { right: 0.45rem; top: 0.45rem; gap: 5px; }
   .cm-map-btn { min-width: 40px; height: 40px; }
   .cm-map-status {
