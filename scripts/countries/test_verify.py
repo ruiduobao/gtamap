@@ -185,6 +185,91 @@ class I18nTests(unittest.TestCase):
             verify.validate_i18n(data)
 
 
+class LicenseTests(unittest.TestCase):
+    def valid_page(self):
+        return parse_html(
+            '<html><head><link rel="license" href="https://creativecommons.org/licenses/by/4.0/"></head>'
+            '<body><p>Project content is licensed under '
+            '<a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>.</p></body></html>')
+
+    def valid_json(self):
+        return {
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "license_id": "CC-BY-4.0",
+            "license_note": "Project content is CC BY 4.0; third-party data retains its original src_license.",
+            "attribution_url": "https://gtamapdata.org/docs/en/attribution",
+        }
+
+    def test_valid_license_metadata_passes(self):
+        verify.check_license_metadata(self.valid_page(), "https://gtamapdata.org/countries/", "page")
+
+    def test_missing_machine_readable_license_rejected(self):
+        page = parse_html(
+            '<html><head></head><body>'
+            '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></body></html>')
+        with self.assertRaisesRegex(verify.VerificationError, "machine-readable"):
+            verify.check_license_metadata(page, "https://gtamapdata.org/", "page")
+
+    def test_missing_clickable_license_rejected(self):
+        page = parse_html(
+            '<html><head><link rel="license" href="https://creativecommons.org/licenses/by/4.0/"></head>'
+            '<body><p>CC BY 4.0</p></body></html>')
+        with self.assertRaisesRegex(verify.VerificationError, "clickable"):
+            verify.check_license_metadata(page, "https://gtamapdata.org/", "page")
+
+    def test_wrong_machine_readable_license_rejected(self):
+        page = parse_html(
+            '<html><head><link rel="license" href="https://gtamapdata.org/docs/en/attribution"></head>'
+            '<body><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></body></html>')
+        with self.assertRaisesRegex(verify.VerificationError, "machine-readable"):
+            verify.check_license_metadata(page, "https://gtamapdata.org/", "page")
+
+    def test_valid_json_license_passes(self):
+        verify.validate_json_license(self.valid_json(), "profile")
+
+    def test_json_license_must_be_cc_by_url(self):
+        data = self.valid_json()
+        data["license"] = "https://gtamapdata.org/docs/en/attribution"
+        with self.assertRaisesRegex(verify.VerificationError, "license must be"):
+            verify.validate_json_license(data, "profile")
+
+    def test_json_license_note_must_preserve_src_license(self):
+        data = self.valid_json()
+        data["license_note"] = "All content is CC BY 4.0."
+        with self.assertRaisesRegex(verify.VerificationError, "license_note"):
+            verify.validate_json_license(data, "profile")
+
+
+class YearMetadataTests(unittest.TestCase):
+    def valid_json(self):
+        return {
+            "year_basis": ("Package snapshot years; may be backfilled (current_carried_back) and are not "
+                           "annual independent observations or legal effective dates."),
+            "year_provenance": "https://gtamapdata.org/open-data/v1.1-country-year-provenance.csv",
+        }
+
+    def test_valid_year_metadata_passes(self):
+        verify.validate_year_metadata(self.valid_json(), "profile")
+
+    def test_year_metadata_requires_package_snapshot_wording(self):
+        data = self.valid_json()
+        data["year_basis"] = "Observed snapshot years are not legal effective dates."
+        with self.assertRaisesRegex(verify.VerificationError, "year_basis"):
+            verify.validate_year_metadata(data, "profile")
+
+    def test_year_metadata_requires_backfill_warning(self):
+        data = self.valid_json()
+        data["year_basis"] = "Package snapshot years; not annual independent observations."
+        with self.assertRaisesRegex(verify.VerificationError, "year_basis"):
+            verify.validate_year_metadata(data, "profile")
+
+    def test_year_metadata_requires_provenance_table(self):
+        data = self.valid_json()
+        data["year_provenance"] = "https://gtamapdata.org/docs/en/attribution"
+        with self.assertRaisesRegex(verify.VerificationError, "year_provenance"):
+            verify.validate_year_metadata(data, "profile")
+
+
 class SitemapTests(unittest.TestCase):
     def write_source(self, root, body):
         root.mkdir(parents=True, exist_ok=True)
@@ -243,32 +328,32 @@ class CoverageYearTests(unittest.TestCase):
             "3": {"status": "no_file", "rows": None, "years": []},
         }
 
-    def rows_html(self, adm0="2 rows; observed snapshot years: 2010, 2020",
-                  adm1="3 rows; observed snapshot years: 2020"):
+    def rows_html(self, adm0="2 rows; package snapshot years: 2010, 2020",
+                  adm1="3 rows; package snapshot years: 2020"):
         return ("<table><tr><th>Level</th><th>Years</th></tr>"
                 "<tr><th>ADM0</th><td>{}</td></tr>"
                 "<tr><th>ADM1</th><td>{}</td></tr>"
-                "<tr><th>ADM2</th><td>No file; no observed years</td></tr>"
-                "<tr><th>ADM3</th><td>No file; no observed years</td></tr></table>").format(adm0, adm1)
+                "<tr><th>ADM2</th><td>No file; no package snapshot years</td></tr>"
+                "<tr><th>ADM3</th><td>No file; no package snapshot years</td></tr></table>").format(adm0, adm1)
 
     def test_valid_per_level_years_pass(self):
         verify.check_coverage_rows(parse_html(self.rows_html()), self.levels(), "page")
 
     def test_same_year_from_other_level_does_not_mask_missing_year(self):
-        page = parse_html(self.rows_html(adm1="No file; no observed years"))
+        page = parse_html(self.rows_html(adm1="No file; no package snapshot years"))
         with self.assertRaisesRegex(verify.VerificationError, "ADM1 coverage years"):
             verify.check_coverage_rows(page, self.levels(), "page")
 
     def test_missing_year_in_own_level_rejected(self):
-        page = parse_html(self.rows_html(adm0="2 rows; observed snapshot years: 2020"))
+        page = parse_html(self.rows_html(adm0="2 rows; package snapshot years: 2020"))
         with self.assertRaisesRegex(verify.VerificationError, "ADM0 coverage years"):
             verify.check_coverage_rows(page, self.levels(), "page")
 
     def test_row_count_equal_to_year_does_not_false_positive(self):
         levels = self.levels()
         levels["0"] = {"status": "features", "rows": 2020, "years": [2020]}
-        page = parse_html(self.rows_html(adm0="2020 rows; observed snapshot years: 2020",
-                                         adm1="3 rows; observed snapshot years: 2020"))
+        page = parse_html(self.rows_html(adm0="2020 rows; package snapshot years: 2020",
+                                         adm1="3 rows; package snapshot years: 2020"))
         verify.check_coverage_rows(page, levels, "page")
 
 

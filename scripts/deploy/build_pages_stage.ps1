@@ -12,11 +12,16 @@ param(
 # mutating the source work tree or copying untracked test/internal files.
 # Static files come only from the Git-tracked public allowlist (plus an
 # explicit release_include manifest for newly added vendor/app files).
+# Formal production builds must come from a clean reviewed commit; untracked
+# or uncommitted files never enter the package.
 $ErrorActionPreference = 'Stop'
 $scriptDir = $PSScriptRoot
 $ExtraPmtiles = @($ExtraPmtiles | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_.Length -gt 0 })
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $limit = 25 * 1024 * 1024
+# The only reviewed runtime .mjs that may ever enter dist. It is admitted only
+# through release_include.txt; verify_release.py enforces the same exact set.
+$reviewedAssetMjs = @('assets/vendor/geo-parquet/fzstd-0.1.1/esm/index.mjs')
 
 function Get-FullPath([string]$value) {
     if ([string]::IsNullOrWhiteSpace($value)) { return '' }
@@ -73,7 +78,7 @@ function Assert-SafeRel([string]$rel) {
     }
 }
 
-function Test-AllowedAssetPath([string]$rel) {
+function Test-AllowedAssetPath([string]$rel, [bool]$allowReviewedMjs = $false) {
     Assert-SafeRel $rel
     $parts = $rel -split '/'
     foreach ($part in $parts) {
@@ -85,6 +90,11 @@ function Test-AllowedAssetPath([string]$rel) {
     $name = $parts[$parts.Count - 1]
     $ext = [System.IO.Path]::GetExtension($name).ToLowerInvariant()
     if ($rel.StartsWith('assets/vendor/') -and $name -match '^LICENSE(\..*)?$') { return $true }
+    if ($allowReviewedMjs -and $ext -eq '.mjs') {
+        # Only the explicitly reviewed fzstd ESM dependency may pass; every
+        # other .mjs is rejected even when listed in a manifest.
+        return ($reviewedAssetMjs -contains $rel)
+    }
     $allowed = @('.js', '.css', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.ico', '.woff', '.woff2', '.ttf', '.otf', '.wasm', '.json', '.geojson', '.txt')
     return ($allowed -contains $ext)
 }
@@ -153,6 +163,125 @@ $null = New-Item -ItemType Directory -Path $distRoot -Force
 
 $tracked = @(Get-TrackedPaths $SourceRoot)
 if ($tracked.Count -eq 0) { throw "No Git-tracked files found under $SourceRoot" }
+$trackedSet = @{}
+foreach ($trackedRel in $tracked) { $trackedSet[$trackedRel] = $true }
+
+# Reviewed-feature manifest. A feature is "included" only when its canonical
+# new-runtime marker file is Git-tracked. Once included, every listed file is
+# mandatory: the build fails fast when one is missing from the tracked tree,
+# and verify_release.py fails when one is missing from the assembled dist.
+# Old production rollback rebuilds (trees without these markers) keep passing.
+$featuresIncluded = @()
+$requiredFeatureFiles = @()
+$rawGeometryRequired = $false
+$hasLoginFeature = $trackedSet.ContainsKey('assets/js/account.js')
+$hasFeedbackFeature = $trackedSet.ContainsKey('assets/js/feedback.js')
+$hasBasemapFeature = $trackedSet.ContainsKey('assets/js/basemaps.js')
+$hasRawVectorFeature = (
+    $trackedSet.ContainsKey('assets/js/raw-geometry.js') -or
+    $trackedSet.ContainsKey('assets/js/geo-parquet-reader.js') -or
+    $trackedSet.ContainsKey('assets/js/raw-svg-detail.js') -or
+    $trackedSet.ContainsKey('assets/vendor/geo-parquet/entry-1.0.0.js')
+)
+if ($hasLoginFeature) {
+    $featuresIncluded += 'login'
+    $requiredFeatureFiles += @(
+        'login.html',
+        'assets/js/account.js',
+        'assets/js/community-i18n.js',
+        'assets/js/i18n.js',
+        'assets/js/i18n-extra.js',
+        'assets/js/main.js',
+        'assets/css/account.css'
+    )
+}
+if ($hasFeedbackFeature) {
+    $featuresIncluded += 'feedback'
+    $requiredFeatureFiles += @(
+        'feedback.html',
+        'assets/js/feedback.js',
+        'assets/js/feedback-review.js',
+        'assets/js/i18n.js',
+        'assets/js/i18n-extra.js',
+        'assets/js/main.js',
+        'assets/data/country-names-i18n.json',
+        'assets/css/feedback.css'
+    )
+}
+if ($hasBasemapFeature) {
+    $featuresIncluded += 'basemap'
+    $requiredFeatureFiles += @(
+        'assets/js/basemaps.js',
+        'assets/js/svg-basemap.js',
+        'assets/js/map.js',
+        'assets/js/community.js',
+        'assets/css/basemaps.css',
+        'assets/vendor/maplibre-gl/maplibre-gl.js',
+        'assets/vendor/maplibre-gl/maplibre-gl.css',
+        'assets/vendor/maplibre-gl/LICENSE.txt',
+        'assets/vendor/pmtiles/pmtiles.js',
+        'assets/vendor/pmtiles/LICENSE'
+    )
+}
+if ($hasRawVectorFeature) {
+    $featuresIncluded += 'raw_vector'
+    $rawGeometryRequired = $true
+    $requiredFeatureFiles += @(
+        'assets/js/geo-parquet-reader.js',
+        'assets/js/raw-geometry.js',
+        'assets/js/raw-svg-detail.js',
+        'assets/js/map.js',
+        'assets/js/community.js',
+        'assets/js/global-adm0-geometry.js',
+        'assets/data/country-names-i18n.json',
+        'assets/data/global-adm0/v1/index.json',
+        'assets/data/global-detail-policy.json',
+        'open-data/v1.1-unit-identity-audit.csv',
+        'open-data/v1.1-geometry-quality.csv',
+        'open-data/v1.1-temporal-quality.csv',
+        'open-data/v1.1-global-adm1-corrections.csv',
+        'open-data/v1.1-global-overlap.csv',
+        'open-data/v1.1-parent-corrections.csv',
+        'open-data/coverage_latam2_addendum.csv',
+        'open-data/v1.1-pri-adm1-row-evidence.json',
+        'assets/vendor/geo-parquet/entry-1.0.0.js',
+        'assets/vendor/geo-parquet/package.json',
+        'assets/vendor/geo-parquet/fzstd-0.1.1/esm/index.mjs',
+        'assets/vendor/geo-parquet/LICENSE-fzstd-0.1.1.txt',
+        'assets/vendor/geo-parquet/LICENSE-hyparquet-1.35.2.txt',
+        'assets/vendor/geo-parquet/hyparquet-1.35.2/src/column.js',
+        'assets/vendor/geo-parquet/hyparquet-1.35.2/src/metadata.js',
+        'assets/vendor/geo-parquet/hyparquet-1.35.2/src/assemble.js',
+        'assets/vendor/geo-parquet/hyparquet-1.35.2/src/constants.js',
+        'assets/vendor/geo-parquet/hyparquet-1.35.2/src/convert.js',
+        'assets/vendor/geo-parquet/hyparquet-1.35.2/src/datapage.js',
+        'assets/vendor/geo-parquet/hyparquet-1.35.2/src/plain.js',
+        'assets/vendor/geo-parquet/hyparquet-1.35.2/src/schema.js',
+        'assets/vendor/geo-parquet/hyparquet-1.35.2/src/thrift.js',
+        'assets/vendor/geo-parquet/hyparquet-1.35.2/src/geoparquet.js',
+        'assets/vendor/geo-parquet/hyparquet-1.35.2/src/variant.js',
+        'assets/vendor/geo-parquet/hyparquet-1.35.2/src/wkb.js',
+        'assets/vendor/geo-parquet/hyparquet-1.35.2/src/alp.js',
+        'assets/vendor/geo-parquet/hyparquet-1.35.2/src/delta.js',
+        'assets/vendor/geo-parquet/hyparquet-1.35.2/src/encoding.js',
+        'assets/vendor/geo-parquet/hyparquet-1.35.2/src/snappy.js',
+        'assets/data/raw-geometry/v1/index.json',
+        'open-data/v1.1-country-year-coverage.csv',
+        'open-data/v1.1-country-year-provenance.csv'
+    )
+}
+if ($rawGeometryRequired) {
+    $trackedFeatureProvenance = @($tracked | Where-Object { $_ -match '^assets/data/feature-provenance/v1/[A-Z]{3}\.json$' })
+    if ($trackedFeatureProvenance.Count -ne 244) {
+        throw "Reviewed feature-provenance requires 244 Git-tracked ISO3 files, found $($trackedFeatureProvenance.Count)"
+    }
+}
+$requiredFeatureFiles = @($requiredFeatureFiles | Select-Object -Unique)
+foreach ($requiredRel in $requiredFeatureFiles) {
+    if (-not $trackedSet.ContainsKey($requiredRel)) {
+        throw "Reviewed feature file missing from Git-tracked source tree: $requiredRel"
+    }
+}
 
 $gitHead = Invoke-GitCapture $SourceRoot @('rev-parse', 'HEAD')
 $sourceCommit = if ($gitHead.ExitCode -eq 0) { $gitHead.Output.Trim() } else { '' }
@@ -193,6 +322,10 @@ foreach ($rawRel in $tracked) {
         continue
     }
     if ($rel.StartsWith('assets/')) {
+        # Public tracked .js (including optional assets/js/svg-basemap.js) enter
+        # through the static whitelist; optional JS is never manifest-forced.
+        # Public per-ISO3 feature provenance under
+        # assets/data/feature-provenance/v1/<ISO3>.json follows the same rule.
         if (Test-AllowedAssetPath $rel) { Copy-Relative $SourceRoot $rel $distRoot }
         continue
     }
@@ -205,6 +338,9 @@ foreach ($rawRel in $tracked) {
         continue
     }
     if ($rel.StartsWith('open-data/')) {
+        # Public tracked open-data text includes the base manifests, the annual
+        # CSVs and optional research audit CSVs (v1.1-unit-identity-audit.csv,
+        # v1.1-geometry-quality.csv, v1.1-temporal-quality.csv) when present.
         $ext = [System.IO.Path]::GetExtension($rel).ToLowerInvariant()
         if (@('.csv', '.json', '.md') -contains $ext) {
             Copy-Relative $SourceRoot $rel $distRoot
@@ -226,12 +362,24 @@ foreach ($rawRel in $tracked) {
 if ($docsHtmlTracked -lt 72) { throw "Expected at least 72 tracked HTML docs, found $docsHtmlTracked" }
 if ($docsMdTracked -lt 8) { throw "Expected at least 8 tracked Markdown docs, found $docsMdTracked" }
 
-# Verified _headers: source tree wins when present, otherwise the script-dir
-# copy lets older static-site fixtures be validated identically.
+# Verified _headers: use the Git-tracked source copy when present, otherwise
+# the reviewed script-dir template. -HeadersPath may only repeat one of those
+# two reviewed files; arbitrary untracked header files are rejected.
 $headersSource = ''
 if (-not [string]::IsNullOrWhiteSpace($HeadersPath)) {
     $headersSource = Get-FullPath $HeadersPath
-} elseif (Test-Path -LiteralPath (Join-Path $SourceRoot '_headers')) {
+    if (-not (Test-Path -LiteralPath $headersSource -PathType Leaf)) {
+        throw "Headers source not found: $headersSource"
+    }
+    $allowedHeadersHashes = @()
+    if ($trackedSet.ContainsKey('_headers')) {
+        $allowedHeadersHashes += (Get-Sha256 (Join-Path $SourceRoot '_headers'))
+    }
+    $allowedHeadersHashes += (Get-Sha256 (Join-Path $scriptDir '_headers'))
+    if (-not ($allowedHeadersHashes -contains (Get-Sha256 $headersSource))) {
+        throw "-HeadersPath must match the Git-tracked source _headers or the reviewed script template: $headersSource"
+    }
+} elseif ($trackedSet.ContainsKey('_headers')) {
     $headersSource = Join-Path $SourceRoot '_headers'
 } else {
     $headersSource = Join-Path $scriptDir '_headers'
@@ -245,6 +393,8 @@ $headersSha = Get-Sha256 (Join-Path $distRoot '_headers')
 $apiDiscoveryNames = @('openapi.json', 'api.md')
 $apiDiscoveryFiles = New-Object System.Collections.Generic.List[string]
 foreach ($optionalRoot in @('indexnow-key.txt') + $apiDiscoveryNames) {
+    # Reviewed-only packaging: untracked optional root files never enter dist.
+    if (-not $trackedSet.ContainsKey($optionalRoot)) { continue }
     $srcOptional = Join-Path $SourceRoot $optionalRoot
     if (Test-Path -LiteralPath $srcOptional -PathType Leaf) {
         $optionalSize = (Get-Item -LiteralPath $srcOptional).Length
@@ -407,6 +557,9 @@ if (-not [string]::IsNullOrWhiteSpace($manifestPath)) {
         $line = $lineRaw.Trim()
         if ($line.Length -eq 0 -or $line.StartsWith('#')) { continue }
         $rel = Normalize-Rel $line
+        if (-not $trackedSet.ContainsKey($rel)) {
+            throw "Release include file is not Git-tracked in the reviewed source tree: $rel"
+        }
         if ($rel.StartsWith('cloudflare/community/migrations/') -and $rel.EndsWith('.sql', [System.StringComparison]::OrdinalIgnoreCase)) {
             Assert-SafeRel $rel
             $migName = $rel.Substring('cloudflare/community/migrations/'.Length)
@@ -446,7 +599,9 @@ if (-not [string]::IsNullOrWhiteSpace($manifestPath)) {
             Copy-Relative $SourceRoot $rel $OutputRoot
             $appFiles.Add($rel)
         } elseif ($rel.StartsWith('assets/')) {
-            if (-not (Test-AllowedAssetPath $rel)) { throw "Asset file not allowed by static whitelist: $rel" }
+            # .mjs assets are admitted only when explicitly listed here (reviewed
+            # runtime dependency); the tracked asset whitelist alone excludes it.
+            if (-not (Test-AllowedAssetPath $rel $true)) { throw "Asset file not allowed by static whitelist: $rel" }
             Copy-Relative $SourceRoot $rel $distRoot
         } elseif ($rel.StartsWith('docs/')) {
             $ext = [System.IO.Path]::GetExtension($rel).ToLowerInvariant()
@@ -472,7 +627,7 @@ if (Test-Path -LiteralPath $sourceFunctionsDir -PathType Container) {
 $routesSource = ''
 $routesSha = ''
 if ($hasFunctions) {
-    if (Test-Path -LiteralPath (Join-Path $SourceRoot '_routes.json')) {
+    if ($trackedSet.ContainsKey('_routes.json')) {
         $routesSource = Join-Path $SourceRoot '_routes.json'
     } else {
         $routesSource = Join-Path $scriptDir '_routes.json'
@@ -526,6 +681,10 @@ $info = [ordered]@{
     functions_present_in_source = $functionsPresentInSource
     functions_included = $hasFunctions
     app_files = @($appFiles)
+    features_included = @($featuresIncluded)
+    required_feature_files = @($requiredFeatureFiles)
+    raw_geometry_required = $rawGeometryRequired
+    raw_geometry_index = $(if ($rawGeometryRequired) { 'assets/data/raw-geometry/v1/index.json' } else { '' })
     headers_source = $headersSource
     headers_sha256 = $headersSha
     routes_source = $routesSource
@@ -550,5 +709,6 @@ Write-Output "Static dist: $distRoot"
 Write-Output "Files: $($distFiles.Count) ($distBytes bytes); docs HTML=$docsHtmlCount MD=$docsMdCount"
 Write-Output ("Baseline: " + $(if ($baselineIncluded) { "included layers=$($baselineSummary.layer_count) files=$($baselineSummary.files)" } else { 'not included' }))
 Write-Output ("Functions: " + $(if ($hasFunctions) { "included app_files=$($appFiles.Count)" } else { 'not included (explicit manifest required)' }))
+Write-Output ("Reviewed features: " + $(if ($featuresIncluded.Count -gt 0) { ($featuresIncluded -join ',') } else { 'none (legacy rollback build)' }))
 if ($skippedOversizedWeb.Count -gt 0) { Write-Output ("Skipped >25MiB web: " + ($skippedOversizedWeb -join ', ')) }
 Write-Output "Release info: $infoPath"

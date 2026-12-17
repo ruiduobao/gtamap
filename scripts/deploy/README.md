@@ -13,7 +13,7 @@
 | `verify_release.py` | 发布目录校验：必需静态路径、文档/open-data、data 路径、路由隔离、基线、审计一致性、SHA-256 清单 |
 | `wrangler.pages.template.json` | 独立 Pages 配置模板（不含账号、ID 或密钥） |
 | `_headers` / `_routes.json` | 已验证 `_headers` 模板与仅匹配 `/api/community/*` 的路由模板 |
-| `release_include.txt` | 未入库/应用新文件的显式清单；本目录不按目录递归抓取未跟踪文件 |
+| `release_include.txt` | 显式应用/迁移与已审核运行时资产清单（需存在于已提交源码树，缺失即失败）；不递归抓取未跟踪文件 |
 
 `build_pages_stage.ps1` 输出结构（整个目录可复制到另一个临时目录后继续使用）：
 
@@ -32,9 +32,9 @@
 
 - 静态文件只来自 Git 跟踪的公开白名单：
   - 根级 `*.html` 与公开元数据/许可/发现文件（`index.html`…、`catalog.json`、`dataset.json`、`citation.*`、`CITATION.cff`、`LICENSE`、`README.md`、`DATA_RIGHTS.md`、`THIRD_PARTY_NOTICES.md`、`robots.txt`、`sitemap.xml`、`llms.txt`、`favicon.*`、`_headers`）；
-  - `assets/**` 中的公开扩展名（`.js .css .svg .png .jpg .jpeg .webp .gif .ico .woff .woff2 .ttf .otf .wasm .json .geojson .txt` 与 `assets/vendor/**` 下的 LICENSE 文件）；`.map`、`.bak*`、隐藏文件和源脚本一律不进入 dist；地图新增的同源 vendored 文件（`assets/vendor/maplibre-gl/*`、`assets/vendor/pmtiles/*`）由同一条资产白名单规则接收，显式清单可用于尚未提交入 Git 的同一批文件；
+  - `assets/**` 中的公开扩展名（`.js .css .svg .png .jpg .jpeg .webp .gif .ico .woff .woff2 .ttf .otf .wasm .json .geojson .txt` 与 `assets/vendor/**` 下的 LICENSE 文件）；`.map`、`.bak*`、隐藏文件和源脚本一律不进入 dist；地图新增的同源 vendored 文件（`assets/vendor/maplibre-gl/*`、`assets/vendor/pmtiles/*`）、可选公开脚本 `assets/js/svg-basemap.js` / `assets/js/global-adm0-geometry.js`、`assets/data/raw-geometry/v1/*.json`、`assets/data/feature-provenance/v1/<ISO3>.json`、`assets/data/global-adm0/v1/*.json`、`assets/data/global-detail-policy.json` 等已提交公开资产由同一条资产白名单规则接收；`assets/**.mjs` 不在自动扩展名白名单内，只有作为已审核的必要运行时文件显式列入 `release_include.txt` 时才进入 dist；
   - `docs/**` 的 72 个 HTML 静态文档与 8 个 Markdown（含 `制图标准与边界政策.md`）；
-  - `open-data/` 的公开清单（`v1.1-assets.csv`、`v1.1-country-packages.csv`、`v1.1-release-members.csv`、`v1.1-source-terms.csv` 及 `us-census/README.md`、`MANIFEST.csv`；`open-data/us-census` 的 40 MB 研究数据包不进入 Pages，避免突破 25 MiB 单文件限制）；
+  - `open-data/` 的公开清单（`v1.1-assets.csv`、`v1.1-country-packages.csv`、`v1.1-release-members.csv`、`v1.1-source-terms.csv`、年度两份 `v1.1-country-year-coverage.csv` 与 `v1.1-country-year-provenance.csv`、可选研究审计 `v1.1-unit-identity-audit.csv` / `v1.1-geometry-quality.csv` / `v1.1-temporal-quality.csv`、可选 `v1.1-global-adm1-corrections.csv`（存在且被 Git 跟踪时纳入）及 `us-census/README.md`、`MANIFEST.csv`；`open-data/us-census` 的 40 MB 研究数据包不进入 Pages，避免突破 25 MiB 单文件限制）；
   - 根级 `data/` 六个轻量元数据（`stats.json`、`index.json`、`manifest.csv`、`country_manifest.csv`、`country_zip_contents.json`、`events_summary.csv`）。
   - 根级 API 发现文件 `openapi.json` 与 `api.md` 在存在时纳入静态白名单（旧发行缺失二者仍可通过校验）；`_headers` 为其设置 `application/json` / `text/markdown`、匿名 CORS，并在既有 `Link` 头加入 `rel="service-desc"` / `rel="service-doc"`。
 - `scripts/`、`community/`、`cloudflare/`、`functions/` 在源码树内不进入 `dist/`；SQLite、`.sql`、`.env`、`.key`、`.pem`、`credentials*`、`.bak`、`.map`、日志/临时目录由校验器拒绝。
@@ -116,7 +116,7 @@ $PreviewConfig = '<已下载的当前项目 wrangler.toml 路径>'
   -ExistingConfig "${PreviewConfig}" -ApproveProduction -DryRun
 ```
 
-`-DryRun` 只做校验、生成 `wrangler.json` 并打印将要运行的 Wrangler 命令，不调用云 API。`-Mode preview` / `production` 在生成配置前还会调用 `verify_release.py`；生产模式额外要求 `-ApproveProduction`、分支为 `main`、源码工作树干净（或显式 `-AllowDirtySource`）、完整基线、Functions 与生产/预览两个不同 D1 ID。`-StaticOnly` 仅用于不含 Functions 的静态 release 应急/夹具，release 内含 Functions 时直接拒绝。
+`-DryRun` 只做校验、生成 `wrangler.json` 并打印将要运行的 Wrangler 命令，不调用云 API。`-Mode preview` / `production` 在生成配置前还会调用 `verify_release.py`；生产模式额外要求 `-ApproveProduction`、分支为 `main`、源码工作树干净（必须由已审查的干净提交构建；未提交/未跟踪文件不进入生产包，`-AllowDirtySource` 不豁免生产）、完整基线、Functions 与生产/预览两个不同 D1 ID。`-StaticOnly` 仅用于不含 Functions 的静态 release 应急/夹具，release 内含 Functions 时直接拒绝。
 
 ## 从现有项目保留设置并生成配置
 
@@ -158,13 +158,13 @@ wrangler pages download config gtamap
 ## 预览 / 生产 D1 绑定隔离
 
 - `-Mode local`、`-Mode preview`：要求预览 D1 (`PreviewD1Id` 或现有 `env.preview` 配置)；部署 branch 不能等于项目 `production_branch`（`main`），默认 `community-online-preview`。配置的 `env.preview.COMMUNITY_DB` 指向独立预览库。若同时传生产 ID，生成器仍拒绝两者相同。
-- `-Mode production`：分支必须是 `main`，必须显式 `-ApproveProduction`；要求顶层生产绑定与 `env.preview` 预览绑定都存在且 ID 不同；`-AllowPartialBaseline` 默认关闭，即要求完整基线；`-AllowDirtySource` 默认关闭。
+- `-Mode production`：分支必须是 `main`，必须显式 `-ApproveProduction`；要求顶层生产绑定与 `env.preview` 预览绑定都存在且 ID 不同；`-AllowPartialBaseline` 默认关闭，即要求完整基线；源码工作树必须干净（仅从已审查的干净提交构建，未跟踪/未提交文件不入包）。`-AllowDirtySource` 保留兼容但不再绕过生产干净源码检查。
 - 本地预览请求只命中本地测试 D1；**所有会写数据库的 API 测试仅限本机本地 D1 或远端隔离的 preview 部署**（`community-online-preview` 分支 → `env.preview` 独立预览库）。**生产部署仅做只读巡查**（GET / 静态路径 / `/api/community/status` 等只读入口），不在生产或生产 D1 上执行写入/注册/编辑操作；生产写入 API 不做“最终发布核验”。本脚本本身不执行写 API。
 - 预览与生产 D1 不得共用：`pages_config.py` 与 `deploy_pages.ps1` 拒绝两端 database_id 相同；预览分支不得等于 `main`；远端预览/生产绑定由主审提供并复核，本地临时 UUID 不复用。
 
 ## Functions / D1 必要配置（Cloudflare 官方文档核对）
 
-- 使用 Wrangler 4.x（本机已安装并验证版本 `4.173.1`）。Direct Upload 的 Functions 必须由 Wrangler 部署（Dashboard 拖拽不编译 `functions/`）；`functions/` 必须位于执行 `wrangler pages deploy` 的当前工作目录根，本脚本从 release 根运行，并只复制显式清单内的 `functions/api/community/...` 与 `cloudflare/community/...`（测试、SQL 迁移仅保留在 release 根供迁移命令，不进 `dist/`）。
+- 使用 Wrangler 4.x（本机已安装并验证版本 `4.173.1`）。Direct Upload 的 Functions 必须由 Wrangler 部署（Dashboard 拖拽不编译 `functions/`）；`functions/` 必须位于执行 `wrangler pages deploy` 的当前工作目录根，本脚本从 release 根运行，并只复制 `release_include.txt` 显式列出的 `functions/api/community/...` 与 `cloudflare/community/...`（含新增 feedback/github 路由、`schema-init.js`、`feedback_files.js` 及 `0001`–`0004` 迁移；测试文件不进入包；SQL 迁移仅保留在 release 根供迁移命令使用，绝不进入 `dist/`）。未提交/未跟踪文件不会进入正式构建；正式构建只从已提交的干净提交生成。
 - Pages 配置必须包含顶层 `name`、`pages_build_output_dir`、`compatibility_date`；本项目使用 `2026-09-27`。JSON/JSONC 与 TOML 均受支持（Wrangler 3.91+）；生成 `wrangler.json` 可被 Wrangler 发现并优先读取。Pages 配置文件不支持 `--env` 部署：
   - production 分支：`wrangler pages deploy ./dist --project-name gtamap --branch main` → 项目 top-level 配置；
   - preview 分支：`--branch community-online-preview` → `env.preview` 配置。
@@ -174,9 +174,9 @@ wrangler pages download config gtamap
 - 基线静态文件由 Functions 通过 `env.ASSETS.fetch` 读取 `dist/data/community-baseline/v1.1/`；发布器只在基线通过 `availability.json`/`manifest.json`/`SHA256SUMS`/版本准入后复制。
 - 预览/生产部署需要操作者的 Cloudflare 鉴权。当前本机在未登录 shell 下实测 `wrangler whoami` 返回“You are not authenticated. Please run `wrangler login`.”（退出码 0，未读取/输出任何凭据）。安全复用入口：主审在有授权的终端执行 `wrangler login` 或提供临时授权环境后运行本脚本；脚本本身不读取或保存凭据。不要创建额外账号，不更改计费方案（Pages/Workers Free + D1 免费路径）。
 - D1 迁移由主审在 release 根按确认后的配置执行，例如：
-  - 本地：`wrangler d1 migrations apply COMMUNITY_DB --local --persist-to <PersistTo> --force`；
-  - 预览：`wrangler d1 migrations apply COMMUNITY_DB --remote --env preview`（具体由主审复核绑定与迁移文件后执行）；
-  - 生产：待主审确认生产 D1 与迁移后再执行 `--remote`。本脚本不自动执行任何远端迁移。
+  - 本地：`wrangler d1 migrations apply COMMUNITY_DB --local --persist-to <PersistTo> --force`（`-Mode local` 自动执行；按 0001→0004 顺序对本地 SQLite 增量应用 release 根内已列出的全部迁移，SQL 文件不在 `dist/`，不公开）；
+  - 预览：`wrangler d1 migrations apply COMMUNITY_DB --remote --env preview`（具体由主审复核绑定与迁移文件后执行，仅指向独立预览 D1，禁止对生产 D1 做测试写）；
+  - 生产：待主审确认生产 D1 与迁移后再执行 `--remote`；正式部署仅从干净已审查提交构建，生产只做只读巡验，测试写仅限本地或隔离 preview D1。本脚本不自动执行任何远端迁移。
 
 ## 回滚到已知上一版本
 

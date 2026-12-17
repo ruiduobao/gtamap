@@ -5,7 +5,8 @@ import json
 import re
 from urllib.parse import urlsplit
 
-from country_i18n import HTML_LANG, LANGS, LANG_NAMES, SITE, UI, directory_url, page_url
+from country_i18n import (HTML_LANG, LANGS, LANG_NAMES, LICENSE_NAME, LICENSE_URL, SITE, UI,
+                          YEAR_PROVENANCE_PATH, directory_url, page_url)
 from country_names import display_lang as localized_lang
 from country_names import display_name as localized_name
 from source_terms_i18n import localize_license, localize_name
@@ -47,6 +48,11 @@ def _api_url(value):
 
 def _fmt(locale, key, **fields):
     return UI[locale][key].format(**fields)
+
+
+def _license_html(locale):
+    anchor = '<a href="{}" rel="license">{}</a>'.format(_escape(LICENSE_URL), _escape(LICENSE_NAME))
+    return _escape(UI[locale]["project_license"]).replace("{license}", anchor)
 
 
 def _alternates(iso):
@@ -138,7 +144,8 @@ def render_country(profile: dict, locale: str = "en") -> str:
         "inLanguage": HTML_LANG[locale],
         "creator": {"@type": "Organization", "name": "GTAmap Project", "url": SITE + "/"},
         "isPartOf": {"@id": SITE + "/#dataset"}, "spatialCoverage": {"@type": "Place", "name": local_name},
-        "license": SITE + attribution_path,
+        "license": LICENSE_URL,
+        "usageInfo": SITE + attribution_path,
     }
     if version:
         dataset["version"] = version
@@ -192,15 +199,16 @@ def render_country(profile: dict, locale: str = "en") -> str:
 <html lang="{html_lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{meta_description}">
 <link rel="canonical" href="{canonical}">{alternates}{alternate}
+<link rel="license" href="{license_url}">
 <link rel="stylesheet" href="/assets/css/style.css?v=20261217-r2"><link rel="stylesheet" href="/assets/css/country-pages.css?v=20261217-r2">
 <script type="application/ld+json">{json_ld}</script></head>
 <body><main class="country-page container" lang="{html_lang}">
 <nav aria-label="{breadcrumb}"><a href="/">GTAmap</a> / <a href="{dir_url}">{countries_label}</a> / {_iso}</nav>
 {language_nav}
 <header><h1><span lang="{display_lang}">{display_name}</span> {boundary_suffix}</h1><p>{entity_label} · {_iso} · GTAmap {version}</p></header>
-<section class="country-actions" aria-label="{download}">{action}{package_html}<p>{api_link}<a href="{dir_url}">{browse}</a></p></section>
-<section class="country-cover"><h2>{coverage}</h2><p>{coverage_note}</p><table><thead><tr><th scope="col">{level}</th><th scope="col">{coverage_years}</th></tr></thead><tbody>{level_rows}</tbody></table></section>
-<section class="country-sources compact"><h2>{sources}</h2>{sources_html}<p>v1.1 <a href="/open-data/v1.1-source-terms.csv">{source_terms}</a> · <a href="{attribution_path}">{attribution}</a>{sentence_end}{terms_space}{terms_note}</p></section>
+<section class="country-actions" aria-label="{download}">{action}{package_html}<p>{api_link}<a href="{dir_url}">{browse}</a> · <a href="/feedback?iso3={_iso}">{feedback}</a></p></section>
+<section class="country-cover"><h2>{coverage}</h2><p>{coverage_note}</p><p class="year-provenance">{year_note} <a href="{year_provenance_path}">{year_provenance_label}</a></p><table><thead><tr><th scope="col">{level}</th><th scope="col">{coverage_years}</th></tr></thead><tbody>{level_rows}</tbody></table></section>
+<section class="country-sources compact"><h2>{sources}</h2>{sources_html}<p class="project-license">{license_html}</p><p>v1.1 <a href="/open-data/v1.1-source-terms.csv">{source_terms}</a> · <a href="{attribution_path}">{attribution}</a>{sentence_end}{terms_space}{terms_note}</p></section>
 </main></body></html>'''.format(
         html_lang=HTML_LANG[locale], title=_escape(title), meta_description=_escape(meta_description),
         canonical=_escape(canonical), alternates=_alternates(iso), alternate=alternate,
@@ -209,9 +217,13 @@ def render_country(profile: dict, locale: str = "en") -> str:
         display_lang=_escape(display_lang_tag), display_name=display_name_html, boundary_suffix=_escape(boundary_suffix),
         entity_label=_escape(entity_label), version=_escape(version), download=_escape(UI[locale]["download"]),
         action=action, package_html=package_html, api_link=api_link, browse=_escape(UI[locale]["browse"]),
+        feedback=_escape(UI[locale]["feedback"]),
         coverage=_escape(UI[locale]["coverage"]), coverage_note=_escape(UI[locale]["coverage_note"]),
+        year_note=_escape(UI[locale]["year_note"]), year_provenance_path=_escape(YEAR_PROVENANCE_PATH),
+        year_provenance_label=_escape(UI[locale]["year_provenance"]),
         level=_escape(UI[locale]["level"]), coverage_years=_escape(UI[locale]["coverage_years"]),
         level_rows="".join(level_rows), sources=_escape(UI[locale]["sources"]), sources_html=sources_html,
         source_terms=_escape(UI[locale]["source_terms"]), attribution=_escape(UI[locale]["attribution"]),
+        license_url=_escape(LICENSE_URL), license_html=_license_html(locale),
         attribution_path=_escape(attribution_path), sentence_end=_escape(sentence_end),
         terms_space=terms_space, terms_note=_escape(UI[locale]["terms_note"]))

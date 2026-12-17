@@ -1,6 +1,21 @@
-# Explicit allowlist for release files that are not yet Git-tracked (or app modules
-# that must be admitted separately from untracked tests/tools). Paths are relative
-# to the source work tree. Comments and blank lines are ignored.
+# Explicit allowlist for app files and pinned public vendor assets.
+#
+# Static public files (root *.html such as login.html, assets/** public
+# extensions, docs/**, open-data/**, data metadata) come from the Git-tracked
+# whitelist in the build script. Do NOT build a formal production release from
+# uncommitted/untracked files: commit reviewed static files first so they are
+# tracked, reproducible, and audited by the staged SHA-256 manifest.
+# assets/**.mjs is excluded from the automatic static extension whitelist and
+# is admitted only when explicitly listed below as a reviewed runtime file.
+# The verifier accepts exactly the .mjs path listed here and rejects every
+# other .mjs under assets/.
+# Optional public assets (assets/js/svg-basemap.js and the research audit CSVs
+# under open-data/) are NOT listed here so their absence never breaks a build;
+# when present and Git-tracked they enter dist through the public extension
+# whitelist with the CORS/Content-Type blocks in _headers.
+#
+# Paths are relative to the source work tree. Comments and blank lines are
+# ignored. Listed files must exist in the source tree (fail fast otherwise).
 #
 # Static same-origin vendor assets (map seam). Once committed, the Git-tracked
 # static allowlist also picks these up; duplicates are harmless.
@@ -10,13 +25,18 @@ assets/vendor/maplibre-gl/maplibre-gl.js
 assets/vendor/pmtiles/LICENSE
 assets/vendor/pmtiles/pmtiles.js
 #
-# Cloudflare Pages Functions production entry and shared backend modules.
+# Reviewed runtime .mjs dependency: assets/vendor/geo-parquet/entry-1.0.0.js
+# imports exactly this fzstd ESM file. This is the only assets/**.mjs allowed
+# in dist; do not add further .mjs entries without a new review round.
+assets/vendor/geo-parquet/fzstd-0.1.1/esm/index.mjs
+#
+# Cloudflare Pages Functions production entries and shared backend modules.
 # Static dist policy: tests, source maps, local runtime files and all *.sql are
-# excluded from dist/ and rejected by the static allowlist. One migration SQL
-# is explicitly listed below; it is copied only to the release project root
-# (outside dist/, under cloudflare/community/migrations/), matching
-# migrations_dir in the generated wrangler config, so Wrangler/D1 migration
-# commands can run. Any other .sql entry is rejected.
+# excluded from dist/ and rejected by the static allowlist. Migration SQL is
+# copied only to the release project root (outside dist/, under
+# cloudflare/community/migrations/), matching migrations_dir in the generated
+# wrangler config, so reviewed Wrangler/D1 migration commands (including
+# incremental local preview migration apply) can run. SQL never enters dist/.
 functions/api/community/[[path]].js
 cloudflare/community/auth.js
 cloudflare/community/baseline.mjs
@@ -30,3 +50,16 @@ cloudflare/community/service.js
 cloudflare/community/util.js
 cloudflare/community/validate.js
 cloudflare/community/migrations/0001_init.sql
+#
+# Additional reviewed Functions routes, shared modules and D1 migrations.
+functions/api/community/feedback/[[path]].js
+cloudflare/community/feedback.js
+cloudflare/community/feedback_files.js
+cloudflare/community/schema-init.js
+functions/api/community/github/start.js
+functions/api/community/github/callback.js
+functions/api/community/github/status.js
+cloudflare/community/github.js
+cloudflare/community/migrations/0002_email_identity.sql
+cloudflare/community/migrations/0003_feedback.sql
+cloudflare/community/migrations/0004_github_oauth.sql

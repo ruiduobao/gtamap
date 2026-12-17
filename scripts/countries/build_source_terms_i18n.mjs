@@ -137,7 +137,7 @@ Object.assign(PHRASES, {
   '数据': p8('data', 'データ', 'données', '데이터', 'dados', 'Daten', 'डेटा', 'datos'),
   '海岸线': p8('coastline', '海岸線', 'trait de côte', '해안선', 'linha de costa', 'Küstenlinie', 'तटरेखा', 'línea de costa'),
   '全国': p8('national', '全国', 'national', '전국', 'nacional', 'national', 'राष्ट्रीय', 'nacional'),
-  '印度尼西亚中央统计局': p8('Statistics Indonesia (BPS)', 'インドネシア中央統計局', 'Statistics Indonesia (BPS)', '인도네시아 중앙통계청', 'Statistics Indonesia (BPS)', 'Statistikbehörde Indonesiens (BPS)', 'सांख्यिकी इंडोनेशिया (BPS)', 'Statistics Indonesia (BPS)'),
+  '印度尼西亚中央统计局': p8('Statistics Indonesia', 'インドネシア中央統計局', 'Statistics Indonesia', '인도네시아 중앙통계청', 'Statistics Indonesia', 'Statistikbehörde Indonesiens', 'सांख्यिकी इंडोनेशिया', 'Statistics Indonesia'),
   '民政部沿革重建': p8('Ministry of Civil Affairs historical reconstruction', '民政部の沿革再構築', 'reconstruction historique du ministère des Affaires civiles', '민정부 연혁 재구성', 'reconstrução histórica do Ministério de Assuntos Civis', 'historische Rekonstruktion des Ministeriums für zivile Angelegenheiten', 'नागरिक मामलों के मंत्रालय का ऐतिहासिक पुनर्निर्माण', 'reconstrucción histórica del Ministerio de Asuntos Civiles'),
   '哥伦比亚': p8('Colombia', 'コロンビア', 'Colombie', '콜롬비아', 'Colômbia', 'Kolumbien', 'कोलंबिया', 'Colombia'),
   '托管层': p8('custodian layer', '管理レイヤー', 'couche de dépôt', '보관 레이어', 'camada de custódia', 'Verwahrungsebene', 'संरक्षक परत', 'capa de custodia'),
@@ -225,29 +225,233 @@ function untranslatedHan(raw) {
   return HAN.test(v);
 }
 
+const NAME_OVERRIDES = {};
+Object.assign(NAME_OVERRIDES, {
+  'GADM 4.1（西撒哈拉独立单元，ADM0/ADM1）': k(
+    'GADM 4.1 (Western Sahara, separate unit, ADM0/ADM1)',
+    'GADM 4.1 (西サハラ独立単位, ADM0/ADM1)',
+    'GADM 4.1 (Sahara occidental, unité indépendante, ADM0/ADM1)',
+    'GADM 4.1 (서사하라, 독립 단위, ADM0/ADM1)',
+    'GADM 4.1 (Sara Ocidental, unidade independente, ADM0/ADM1)',
+    'GADM 4.1 (Westsahara, eigenständige Einheit, ADM0/ADM1)',
+    'GADM 4.1 (पश्चिमी सहारा, स्वतंत्र इकाई, ADM0/ADM1)',
+    'GADM 4.1 (Sahara Occidental, unidad independiente, ADM0/ADM1)'
+  ),
+  'US Census TIGER/Line（Guam county subdivisions）': k(
+    'US Census TIGER/Line (Guam county subdivisions)',
+    'US Census TIGER/Line (Guam county subdivisions)',
+    'US Census TIGER/Line (Guam county subdivisions)',
+    'US Census TIGER/Line (Guam county subdivisions)',
+    'US Census TIGER/Line (Guam county subdivisions)',
+    'US Census TIGER/Line (Guam county subdivisions)',
+    'US Census TIGER/Line (Guam county subdivisions)',
+    'US Census TIGER/Line (Guam county subdivisions)'
+  ),
+  'BIG Ina-GeoPortal 全国行政区划 Kabupaten/Kota（edisi Juni 2026，官方直采）': k(
+    'BIG Ina-GeoPortal national administrative divisions Kabupaten/Kota (edisi Juni 2026, directly sourced from the official provider)',
+    'BIG Ina-GeoPortal 全国行政区画 Kabupaten/Kota (edisi Juni 2026, 公式提供元から直接取得)',
+    'BIG Ina-GeoPortal divisions administratives nationales Kabupaten/Kota (edisi Juni 2026, issu directement de la source officielle)',
+    'BIG Ina-GeoPortal 전국 행정구역 Kabupaten/Kota (edisi Juni 2026, 공식 제공처에서 직접 수집)',
+    'BIG Ina-GeoPortal divisões administrativas nacionais Kabupaten/Kota (edisi Juni 2026, obtido diretamente da fonte oficial)',
+    'BIG Ina-GeoPortal nationale Verwaltungsgliederungen Kabupaten/Kota (edisi Juni 2026, direkt von der offiziellen Quelle)',
+    'BIG Ina-GeoPortal राष्ट्रीय प्रशासनिक प्रभाग Kabupaten/Kota (edisi Juni 2026, आधिकारिक प्रदाता से सीधे प्राप्त)',
+    'BIG Ina-GeoPortal divisiones administrativas nacionales Kabupaten/Kota (edisi Juni 2026, obtenido directamente de la fuente oficial)'
+  ),
+  '以色列区/分区（geoBoundaries gbOpen 2021，Wikimedia 源）': k(
+    'Israel districts/subdistricts (geoBoundaries gbOpen 2021, Wikimedia source)',
+    'イスラエルの郡/分区 (geoBoundaries gbOpen 2021, Wikimedia 出典)',
+    'districts israéliens/sous-districts (geoBoundaries gbOpen 2021, source Wikimedia)',
+    '이스라엘 구/분구 (geoBoundaries gbOpen 2021, Wikimedia 출처)',
+    'distritos de Israel/subdistritos (geoBoundaries gbOpen 2021, fonte Wikimedia)',
+    'israelische Bezirke/Unterbezirke (geoBoundaries gbOpen 2021, Wikimedia-Quelle)',
+    'इज़राइल के ज़िले/उप-ज़िले (geoBoundaries gbOpen 2021, Wikimedia स्रोत)',
+    'distritos de Israel/subdistritos (geoBoundaries gbOpen 2021, fuente Wikimedia)'
+  ),
+  'ISTAT Confini delle unità amministrative a fini statistici（意大利国家统计局官方边界）': k(
+    'ISTAT Statistical Administrative Unit Boundaries (official boundaries from the Italian National Institute of Statistics)',
+    'ISTAT Confini delle unità amministrative a fini statistici (イタリア国立統計研究所の公式境界)',
+    'ISTAT Confini delle unità amministrative a fini statistici (limites officielles de l’Institut national de la statistique italien)',
+    'ISTAT Confini delle unità amministrative a fini statistici (이탈리아 국가통계연구소 공식 경계)',
+    'ISTAT Confini delle unità amministrative a fini statistici (limites oficiais do Instituto Nacional de Estatística Italiano)',
+    'ISTAT Confini delle unità amministrative a fini statistici (offizielle Grenzen des Italienischen Nationalen Statistikinstituts)',
+    'ISTAT Confini delle unità amministrative a fini statistici (इतालवी राष्ट्रीय सांख्यिकी संस्थान की आधिकारिक सीमाएँ)',
+    'ISTAT Confini delle unità amministrative a fini statistici (límites oficiales del Instituto Nacional de Estadística de Italia)'
+  ),
+  'IEBC 县/副县边界（OCHA ROSEA / HDX，gbHumanitarian 2018）': k(
+    'IEBC county/sub-county boundaries (OCHA ROSEA / HDX, gbHumanitarian 2018)',
+    'IEBC 郡/副郡境界 (OCHA ROSEA / HDX, gbHumanitarian 2018)',
+    'IEBC limites de district/sous-comté (OCHA ROSEA / HDX, gbHumanitarian 2018)',
+    'IEBC 군/부군 경계 (OCHA ROSEA / HDX, gbHumanitarian 2018)',
+    'IEBC limites de distrito/subcondado (OCHA ROSEA / HDX, gbHumanitarian 2018)',
+    'IEBC Bezirks-/Unterbezirksgrenzen (OCHA ROSEA / HDX, gbHumanitarian 2018)',
+    'IEBC ज़िला/उप-काउंटी सीमाएँ (OCHA ROSEA / HDX, gbHumanitarian 2018)',
+    'IEBC límites de distrito/subcondado (OCHA ROSEA / HDX, gbHumanitarian 2018)'
+  ),
+  'IEBC 副县边界（OCHA ROSEA）+ RCMRD 县界（gbOpen 2020）': k(
+    'IEBC sub-county boundaries (OCHA ROSEA) + RCMRD county boundaries (gbOpen 2020)',
+    'IEBC 副郡境界 (OCHA ROSEA) + RCMRD 郡境 (gbOpen 2020)',
+    'IEBC limites de sous-comté (OCHA ROSEA) + RCMRD limites de comté (gbOpen 2020)',
+    'IEBC 부군 경계 (OCHA ROSEA) + RCMRD 카운티 경계 (gbOpen 2020)',
+    'IEBC limites de subcondado (OCHA ROSEA) + RCMRD limites de condado (gbOpen 2020)',
+    'IEBC Unterbezirksgrenzen (OCHA ROSEA) + RCMRD County-Grenzen (gbOpen 2020)',
+    'IEBC उप-काउंटी सीमाएँ (OCHA ROSEA) + RCMRD काउंटी सीमाएँ (gbOpen 2020)',
+    'IEBC límites de subcondado (OCHA ROSEA) + RCMRD límites de condado (gbOpen 2020)'
+  ),
+  '马来西亚政府开放数据 data.gov.my 行政区划边界 admin_2_district（DOSM 行政区划）': k(
+    'Malaysian government open data data.gov.my administrative boundaries admin_2_district (DOSM administrative divisions)',
+    'マレーシア政府オープンデータ data.gov.my 行政区画の境界 admin_2_district (DOSM 行政区画)',
+    'Gouvernement malaisien – données ouvertes data.gov.my limites administratives admin_2_district (DOSM divisions administratives)',
+    '말레이시아 정부 오픈 데이터 data.gov.my 행정구역 경계 admin_2_district (DOSM 행정구역)',
+    'Governo da Malásia – dados abertos data.gov.my limites administrativos admin_2_district (DOSM divisões administrativas)',
+    'Regierung Malaysias – offene Daten data.gov.my Verwaltungsgrenzen admin_2_district (DOSM Verwaltungsgliederungen)',
+    'मलेशिया सरकार खुला डेटा data.gov.my प्रशासनिक सीमाएँ admin_2_district (DOSM प्रशासनिक प्रभाग)',
+    'Gobierno de Malasia – datos abiertos data.gov.my límites administrativos admin_2_district (DOSM divisiones administrativas)'
+  ),
+  '尼泊尔 77 县边界（npl_bnd_political_admin2，源：尼泊尔政府）': k(
+    'Nepal 77 district boundaries (npl_bnd_political_admin2; source: Government of Nepal)',
+    'ネパール 77 郡境界 (npl_bnd_political_admin2, 出典: ネパール政府)',
+    'Népal 77 limites de district (npl_bnd_political_admin2, source : Gouvernement du Népal)',
+    '네팔 77 군 경계 (npl_bnd_political_admin2, 출처: 네팔 정부)',
+    'Nepal 77 limites de distrito (npl_bnd_political_admin2, fonte: Governo do Nepal)',
+    'Nepal 77 Bezirksgrenzen (npl_bnd_political_admin2, Quelle: Regierung Nepals)',
+    'नेपाल 77 ज़िला सीमाएँ (npl_bnd_political_admin2, स्रोत: नेपाल सरकार)',
+    'Nepal 77 límites de distrito (npl_bnd_political_admin2, fuente: Gobierno de Nepal)'
+  ),
+  '菲律宾行政区划边界（OCHA COD-AB，上游=NAMRIA + PSA）': k(
+    'Philippine administrative boundaries (OCHA COD-AB, upstream: NAMRIA + PSA)',
+    'フィリピン行政区画の境界 (OCHA COD-AB, 上流: NAMRIA + PSA)',
+    'Limites administratives des Philippines (OCHA COD-AB, amont : NAMRIA + PSA)',
+    '필리핀 행정구역 경계 (OCHA COD-AB, 상류: NAMRIA + PSA)',
+    'Limites administrativos das Filipinas (OCHA COD-AB, a montante: NAMRIA + PSA)',
+    'Verwaltungsgrenzen der Philippinen (OCHA COD-AB, vorgelagert: NAMRIA + PSA)',
+    'फ़िलीपींस की प्रशासनिक सीमाएँ (OCHA COD-AB, अपस्ट्रीम: NAMRIA + PSA)',
+    'Límites administrativos de Filipinas (OCHA COD-AB, aguas arriba: NAMRIA + PSA)'
+  ),
+  '菲律宾行政区划边界（OCHA COD-AB: phl_admbnda_adm2_psa_namria_20231106，上游=NAMRIA + PSA）': k(
+    'Philippine administrative boundaries (OCHA COD-AB: phl_admbnda_adm2_psa_namria_20231106, upstream: NAMRIA + PSA)',
+    'フィリピン行政区画の境界 (OCHA COD-AB: phl_admbnda_adm2_psa_namria_20231106, 上流: NAMRIA + PSA)',
+    'Limites administratives des Philippines (OCHA COD-AB: phl_admbnda_adm2_psa_namria_20231106, amont : NAMRIA + PSA)',
+    '필리핀 행정구역 경계 (OCHA COD-AB: phl_admbnda_adm2_psa_namria_20231106, 상류: NAMRIA + PSA)',
+    'Limites administrativos das Filipinas (OCHA COD-AB: phl_admbnda_adm2_psa_namria_20231106, a montante: NAMRIA + PSA)',
+    'Verwaltungsgrenzen der Philippinen (OCHA COD-AB: phl_admbnda_adm2_psa_namria_20231106, vorgelagert: NAMRIA + PSA)',
+    'फ़िलीपींस की प्रशासनिक सीमाएँ (OCHA COD-AB: phl_admbnda_adm2_psa_namria_20231106, अपस्ट्रीम: NAMRIA + PSA)',
+    'Límites administrativos de Filipinas (OCHA COD-AB: phl_admbnda_adm2_psa_namria_20231106, aguas arriba: NAMRIA + PSA)'
+  ),
+  '泰国行政区划边界（OCHA COD-AB: tha_admbnda_adm2_rtsd_20190221，上游=Royal Thai Survey Department）': k(
+    'Thailand administrative boundaries (OCHA COD-AB: tha_admbnda_adm2_rtsd_20190221, upstream: Royal Thai Survey Department)',
+    'タイ行政区画の境界 (OCHA COD-AB: tha_admbnda_adm2_rtsd_20190221, 上流: Royal Thai Survey Department)',
+    'Limites administratives de Thaïlande (OCHA COD-AB: tha_admbnda_adm2_rtsd_20190221, amont : Royal Thai Survey Department)',
+    '태국 행정구역 경계 (OCHA COD-AB: tha_admbnda_adm2_rtsd_20190221, 상류: Royal Thai Survey Department)',
+    'Limites administrativos da Tailândia (OCHA COD-AB: tha_admbnda_adm2_rtsd_20190221, a montante: Royal Thai Survey Department)',
+    'Verwaltungsgrenzen Thailands (OCHA COD-AB: tha_admbnda_adm2_rtsd_20190221, vorgelagert: Royal Thai Survey Department)',
+    'थाईलैंड की प्रशासनिक सीमाएँ (OCHA COD-AB: tha_admbnda_adm2_rtsd_20190221, अपस्ट्रीम: Royal Thai Survey Department)',
+    'Límites administrativos de Tailandia (OCHA COD-AB: tha_admbnda_adm2_rtsd_20190221, aguas arriba: Royal Thai Survey Department)'
+  ),
+  '越南行政区划边界（OCHA COD-AB，上游=OCHA ROAP + 越南政府）': k(
+    'Vietnam administrative boundaries (OCHA COD-AB, upstream: OCHA ROAP + Government of Vietnam)',
+    'ベトナム行政区画の境界 (OCHA COD-AB, 上流: OCHA ROAP + ベトナム政府)',
+    'Limites administratives du Viêt Nam (OCHA COD-AB, amont : OCHA ROAP + Gouvernement du Viet Nam)',
+    '베트남 행정구역 경계 (OCHA COD-AB, 상류: OCHA ROAP + 베트남 정부)',
+    'Limites administrativos do Vietnã (OCHA COD-AB, a montante: OCHA ROAP + Governo do Vietnã)',
+    'Verwaltungsgrenzen Vietnams (OCHA COD-AB, vorgelagert: OCHA ROAP + Regierung Vietnams)',
+    'वियतनाम की प्रशासनिक सीमाएँ (OCHA COD-AB, अपस्ट्रीम: OCHA ROAP + वियतनाम सरकार)',
+    'Límites administrativos de Vietnam (OCHA COD-AB, aguas arriba: OCHA ROAP + Gobierno de Vietnam)'
+  ),
+  'BPS 行政区划边界（OCHA COD-AB: idn_admbnda_adm2_bps_20200401，上游=印度尼西亚中央统计局 BPS）': k(
+    'BPS administrative boundaries (OCHA COD-AB: idn_admbnda_adm2_bps_20200401, upstream: Statistics Indonesia BPS)',
+    'BPS 行政区画の境界 (OCHA COD-AB: idn_admbnda_adm2_bps_20200401, 上流: インドネシア中央統計局 BPS)',
+    'BPS limites administratives (OCHA COD-AB: idn_admbnda_adm2_bps_20200401, amont : Statistics Indonesia BPS)',
+    'BPS 행정구역 경계 (OCHA COD-AB: idn_admbnda_adm2_bps_20200401, 상류: 인도네시아 중앙통계청 BPS)',
+    'BPS limites administrativos (OCHA COD-AB: idn_admbnda_adm2_bps_20200401, a montante: Statistics Indonesia BPS)',
+    'BPS Verwaltungsgrenzen (OCHA COD-AB: idn_admbnda_adm2_bps_20200401, vorgelagert: Statistikbehörde Indonesiens BPS)',
+    'BPS प्रशासनिक सीमाएँ (OCHA COD-AB: idn_admbnda_adm2_bps_20200401, अपस्ट्रीम: सांख्यिकी इंडोनेशिया BPS)',
+    'BPS límites administrativos (OCHA COD-AB: idn_admbnda_adm2_bps_20200401, aguas arriba: Statistics Indonesia BPS)'
+  )
+});
+for (const ver of ['2014-03-06','2015-06-08','2016-07-07','2018-06-08','2020-07-27','2024-03-07']) {
+  NAME_OVERRIDES[`ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) ${ver}`] = k(
+    `ANCPI Romanian administrative units (INSPIRE AdministrativeUnit) ${ver}`,
+    `ANCPI ルーマニア行政単位 (INSPIRE AdministrativeUnit) ${ver}`,
+    `ANCPI unités administratives roumaines (INSPIRE AdministrativeUnit) ${ver}`,
+    `ANCPI 루마니아 행정 단위 (INSPIRE AdministrativeUnit) ${ver}`,
+    `ANCPI unidades administrativas da Roménia (INSPIRE AdministrativeUnit) ${ver}`,
+    `ANCPI rumänische Verwaltungseinheiten (INSPIRE AdministrativeUnit) ${ver}`,
+    `ANCPI रोमानिया की प्रशासनिक इकाइयाँ (INSPIRE AdministrativeUnit) ${ver}`,
+    `ANCPI unidades administrativas de Rumanía (INSPIRE AdministrativeUnit) ${ver}`
+  );
+}
+function normalizeNameSpacing(s, l) {
+  if (l === 'zh') return s;
+  return String(s)
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/([^\s(])\(/g, '$1 (')
+    .replace(/\)(?=[^\s,.;:)\]])/g, ') ')
+    .replace(/\)\s*\+\s*/g, ') + ')
+    .replace(/([^\s(])"/g, '$1 "')
+    .replace(/"([^\s,.;:)])/g, '" $1')
+    .replace(/\s+([,.;:])/g, '$1')
+    .replace(/\(\s+/g, '(')
+    .replace(/\s+\)/g, ')')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+function appendTranslated(out, piece, l) {
+  if (!piece) return out;
+  const prev = out.length ? out[out.length - 1] : '';
+  const next = piece[0];
+  const isWord = ch => /[A-Za-zÀ-ÿ0-9\u0400-\u04ff\u0900-\u097f\uac00-\ud7af]/.test(ch) || HAN.test(ch);
+  let sep = '';
+  if (prev && isWord(prev) && isWord(next)) {
+    if (l === 'ja') {
+      if (/[A-Za-zÀ-ÿ0-9]/.test(prev) || /[A-Za-zÀ-ÿ0-9]/.test(next)) sep = ' ';
+    } else {
+      sep = ' ';
+    }
+  }
+  return out + sep + piece;
+}
 function generic(raw, l) {
   if (l === 'en') return raw;
   const i = LOC.indexOf(l);
   if (i < 0) throw new Error(`unknown locale ${l}`);
-  let v = raw;
-  for (const key of PKEYS) if (v.includes(key)) v = v.split(key).join(PHRASES[key][i]);
-  v = v.replace(/（/g, '(').replace(/）/g, ')').replace(/，/g, ', ').replace(/：/g, ': ').replace(/《/g, '"').replace(/》/g, '"');
+  let v = '';
+  for (let pos = 0; pos < raw.length;) {
+    let matched = '';
+    for (const key of PKEYS) {
+      if (raw.startsWith(key, pos)) { matched = key; break; }
+    }
+    if (matched) {
+      v = appendTranslated(v, PHRASES[matched][i], l);
+      pos += matched.length;
+      continue;
+    }
+    const ch = raw[pos++];
+    if (ch === '（') v += '(';
+    else if (ch === '）') v += ')';
+    else if (ch === '，') v += ', ';
+    else if (ch === '：') v += ': ';
+    else if (ch === '《') v += '"';
+    else if (ch === '》') v += '"';
+    else v += ch;
+  }
   v = v.replace(/(\d{4})\s*年版/g, (_, y) => l === 'ja' ? y + '年版' : y + ' ' + W.edition[l]);
   v = v.replace(/(\d{4})\s*版/g, (_, y) => l === 'ja' ? y + '年版' : y + ' ' + W.edition[l]);
-  v = v.replace(/\s+/g, ' ').replace(/\s+([,.;:)])/g, '$1').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').trim();
-  return v;
+  return normalizeNameSpacing(v, l);
 }
 
 function displayName(raw, l, enCanonical) {
   if (l === 'zh') return raw;
-  if (l === 'en') return enCanonical;
+  const override = NAME_OVERRIDES[raw];
+  if (override) return normalizeNameSpacing(override[l], l);
+  if (l === 'en') return normalizeNameSpacing(enCanonical, l);
   const p = patterned(raw, l);
-  if (p) return p;
+  if (p) return normalizeNameSpacing(p, l);
   if (HAN.test(raw)) {
     const g = generic(raw, l);
-    if (g && !untranslatedHan(raw)) return g;
+    if (g && !untranslatedHan(raw)) return normalizeNameSpacing(g, l);
   }
-  return enCanonical;
+  return normalizeNameSpacing(enCanonical, l);
 }
 
 const LICENSES = {
@@ -347,6 +551,86 @@ for (const [phrasesKey, w] of [['官方直采', W.direct], ['替代源', W.fallb
     if (got !== w[l]) throw new Error(`locale drift for ${phrasesKey} [${l}]: ${got} != ${w[l]}`);
   }
 }
+
+function assertSourceTermsRegression() {
+  const fail = msg => { throw new Error(`source-terms regression: ${msg}`); };
+  const examples = {
+    'GADM 4.1（西撒哈拉独立单元，ADM0/ADM1）': [['fr', 'Sahara occidental, unité indépendante'], ['pt', 'Sara Ocidental, unidade independente'], ['de', 'Westsahara, eigenständige Einheit'], ['es', 'Sahara Occidental, unidad independiente'], ['hi', 'पश्चिमी सहारा, स्वतंत्र इकाई'], ['ko', '서사하라, 독립 단위']],
+    'US Census TIGER/Line（Guam county subdivisions）': [['en', 'US Census TIGER/Line (Guam county subdivisions)'], ['fr', 'US Census TIGER/Line (Guam county subdivisions)'], ['ja', 'US Census TIGER/Line (Guam county subdivisions)']],
+    'BIG Ina-GeoPortal 全国行政区划 Kabupaten/Kota（edisi Juni 2026，官方直采）': [['fr', 'divisions administratives nationales'], ['pt', 'divisões administrativas nacionais'], ['de', 'nationale Verwaltungsgliederungen'], ['es', 'divisiones administrativas nacionales']],
+    '以色列区/分区（geoBoundaries gbOpen 2021，Wikimedia 源）': [['fr', 'districts israéliens/sous-districts ('], ['pt', 'distritos de Israel/subdistritos (']],
+    'ISTAT Confini delle unità amministrative a fini statistici（意大利国家统计局官方边界）': [['fr', 'limites officielles de l’Institut national de la statistique italien'], ['pt', 'limites oficiais do Instituto Nacional de Estatística Italiano'], ['de', 'offizielle Grenzen des Italienischen Nationalen Statistikinstituts'], ['es', 'límites oficiales del Instituto Nacional de Estadística de Italia'], ['ko', '이탈리아 국가통계연구소 공식 경계'], ['hi', 'इतालवी राष्ट्रीय सांख्यिकी संस्थान की आधिकारिक सीमाएँ']],
+    'IEBC 县/副县边界（OCHA ROSEA / HDX，gbHumanitarian 2018）': [['fr', 'limites de district/sous-comté'], ['pt', 'limites de distrito/subcondado'], ['de', 'Bezirks-/Unterbezirksgrenzen'], ['es', 'límites de distrito/subcondado']],
+    'IEBC 副县边界（OCHA ROSEA）+ RCMRD 县界（gbOpen 2020）': [['fr', 'limites de sous-comté'], ['pt', 'limites de subcondado'], ['de', 'Unterbezirksgrenzen'], ['es', 'límites de subcondado']],
+    '马来西亚政府开放数据 data.gov.my 行政区划边界 admin_2_district（DOSM 行政区划）': [['fr', 'Gouvernement malaisien – données ouvertes'], ['pt', 'Governo da Malásia – dados abertos'], ['de', 'Regierung Malaysias – offene Daten'], ['es', 'Gobierno de Malasia – datos abiertos']],
+    '尼泊尔 77 县边界（npl_bnd_political_admin2，源：尼泊尔政府）': [['fr', 'Népal 77 limites de district'], ['pt', 'Nepal 77 limites de distrito'], ['de', 'Nepal 77 Bezirksgrenzen'], ['es', 'Nepal 77 límites de distrito']],
+    '菲律宾行政区划边界（OCHA COD-AB，上游=NAMRIA + PSA）': [['fr', 'Limites administratives des Philippines'], ['pt', 'Limites administrativos das Filipinas'], ['de', 'Verwaltungsgrenzen der Philippinen'], ['es', 'Límites administrativos de Filipinas']],
+    '菲律宾行政区划边界（OCHA COD-AB: phl_admbnda_adm2_psa_namria_20231106，上游=NAMRIA + PSA）': [['fr', 'phl_admbnda_adm2_psa_namria_20231106'], ['de', 'Verwaltungsgrenzen der Philippinen'], ['es', 'Límites administrativos de Filipinas']],
+    '泰国行政区划边界（OCHA COD-AB: tha_admbnda_adm2_rtsd_20190221，上游=Royal Thai Survey Department）': [['fr', 'Limites administratives de Thaïlande'], ['pt', 'Limites administrativos da Tailândia'], ['de', 'Verwaltungsgrenzen Thailands'], ['es', 'Límites administrativos de Tailandia']],
+    '越南行政区划边界（OCHA COD-AB，上游=OCHA ROAP + 越南政府）': [['fr', 'Limites administratives du Viêt Nam'], ['pt', 'Limites administrativos do Vietnã'], ['de', 'Verwaltungsgrenzen Vietnams'], ['es', 'Límites administrativos de Vietnam']]
+  };
+  for (const ver of ['2014-03-06','2015-06-08','2016-07-07','2018-06-08','2020-07-27','2024-03-07']) {
+    examples[`ANCPI 罗马尼亚行政单元 (INSPIRE AdministrativeUnit) ${ver}`] = [
+      ['fr', `ANCPI unités administratives roumaines (INSPIRE AdministrativeUnit) ${ver}`],
+      ['pt', `ANCPI unidades administrativas da Roménia (INSPIRE AdministrativeUnit) ${ver}`],
+      ['de', `ANCPI rumänische Verwaltungseinheiten (INSPIRE AdministrativeUnit) ${ver}`],
+      ['es', `ANCPI unidades administrativas de Rumanía (INSPIRE AdministrativeUnit) ${ver}`],
+      ['hi', `ANCPI रोमानिया की प्रशासनिक इकाइयाँ (INSPIRE AdministrativeUnit) ${ver}`]
+    ];
+  }
+  if (Object.keys(examples).length !== 19) fail('expected 19 confirmed examples');
+  for (const [raw, rows] of Object.entries(examples)) {
+    const vals = sourceNames[raw];
+    if (!vals) fail(`missing 19-example key: ${raw}`);
+    for (const [l, expected] of rows) {
+      const v = vals[LANGS.indexOf(l)];
+      if (!v || !v.includes(expected)) fail(`19-example mismatch ${raw} [${l}]: ${v}`);
+    }
+  }
+  const saharaGlue = /occidentalunité|Ocidentalunidade|Westsaharaeigenständige|Occidentalunidad|सहारास्वतंत्र|서사하라독립/;
+  const yearRe = /\d{4}-\d{2}-\d{2}|\d{4}/g;
+  for (const [raw, vals] of Object.entries(sourceNames)) {
+    for (const l of LANGS) {
+      if (l === 'zh') continue;
+      const v = vals[LANGS.indexOf(l)];
+      if (/[A-Za-zÀ-ÿ0-9]\(/.test(v)) fail(`missing space before "(": ${raw} [${l}] => ${v}`);
+      if (saharaGlue.test(v)) fail(`glued Sahara label: ${raw} [${l}] => ${v}`);
+      for (const y of new Set(raw.match(yearRe) || [])) if (!v.includes(y)) fail(`year/date token lost: ${raw} [${l}] missing ${y}`);
+    }
+  }
+  const ibgeKeys = Object.keys(sourceNames).filter(k => /^IBGE Malha Municipal \d{4}（官方直采）$/.test(k));
+  if (!ibgeKeys.length) fail('IBGE Malha Municipal labels missing');
+  for (const raw of ibgeKeys) {
+    const y = raw.match(/\d{4}/)[0];
+    for (const l of LANGS) {
+      const v = sourceNames[raw][LANGS.indexOf(l)];
+      if (!v.includes(`IBGE Malha Municipal ${y}`)) fail(`IBGE brand/year lost: ${raw} [${l}] => ${v}`);
+      if (l !== 'zh' && !v.includes(`IBGE Malha Municipal ${y} (`)) fail(`IBGE parentheses spacing: ${raw} [${l}] => ${v}`);
+    }
+  }
+  const ibgeLic = sourceLicenses['IBGE 开放数据（署名）'];
+  if (!ibgeLic || ibgeLic.length !== LANGS.length || ibgeLic.some(v => !v.includes('IBGE'))) fail('IBGE license keyword missing');
+  const bpsRaw = 'BPS 行政区划边界（OCHA COD-AB: idn_admbnda_adm2_bps_20200401，上游=印度尼西亚中央统计局 BPS）';
+  if (!sourceNames[bpsRaw]) fail('BPS key missing');
+  for (const l of LANGS) {
+    const v = sourceNames[bpsRaw][LANGS.indexOf(l)];
+    if (/BPS\)\s*BPS/.test(v) || (v.match(/\bBPS\b/g) || []).length !== 2) fail(`BPS duplicate/missing [${l}] => ${v}`);
+  }
+  const cc = sourceLicenses['CC BY 4.0'];
+  if (!cc || cc.length !== LANGS.length || cc.some(v => v !== 'CC BY 4.0')) fail('CC BY 4.0 license keyword must be exact in nine locales');
+  const licKeyword = /CC BY(?:-IGO)?(?: 4\.0| 3\.0 IGO| 3\.0)?|CC0(?: 1\.0)?|ODbL(?: 1\.0)?|GADM(?: 4\.1)?|OGL-ROU-1\.0/g;
+  for (const [raw, vals] of Object.entries(sourceLicenses)) {
+    const tokens = raw.match(licKeyword) || [];
+    for (const l of LANGS) {
+      const v = vals[LANGS.indexOf(l)];
+      for (const token of tokens) {
+        if (['CC BY', 'CC0', 'ODbL', 'GADM'].includes(token)) continue;
+        if (!v.includes(token)) fail(`license keyword lost: ${raw} [${l}] missing ${token}`);
+      }
+    }
+  }
+}
+assertSourceTermsRegression();
 
 const data = { schema_version: 1, languages: LANGS, source_names: sourceNames, source_licenses: sourceLicenses, phrases: PHRASES9 };
 const out = resolve(root, 'assets/data/source-terms-i18n.json');

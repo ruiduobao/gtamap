@@ -1,10 +1,12 @@
 """Render the static country and territory directory for one locale."""
 
 from html import escape
+import json
 import re
 import unicodedata
 
-from country_i18n import HTML_LANG, LANGS, LANG_NAMES, SITE, UI, directory_url, page_url
+from country_i18n import (HTML_LANG, LANGS, LANG_NAMES, LICENSE_NAME, LICENSE_URL, SITE, UI,
+                          attribution_url, directory_url, page_url)
 from country_names import display_lang, display_name
 
 try:
@@ -86,6 +88,11 @@ def _group_key(profile, locale: str, name: str) -> str:
     return _zh_initial(profile, name) if locale == "zh" else _letter(name)
 
 
+def _license_html(locale):
+    anchor = '<a href="{}" rel="license">{}</a>'.format(escape(LICENSE_URL, quote=True), escape(LICENSE_NAME))
+    return escape(UI[locale]["project_license"]).replace("{license}", anchor)
+
+
 def render_directory(release_version: str, profiles: list[dict], locale: str = "en") -> str:
     """Return a crawlable directory of country and territory pages."""
     if locale not in LANGS:
@@ -128,6 +135,15 @@ def render_directory(release_version: str, profiles: list[dict], locale: str = "
     version, count = escape(str(release_version)), len(entries)
     ui = UI[locale]
     canonical = SITE + directory_url(locale)
+    attribution_path = attribution_url(locale)
+    json_ld = {
+        "@context": "https://schema.org", "@type": "CollectionPage",
+        "url": canonical, "name": ui["dir_title"], "inLanguage": HTML_LANG[locale],
+        "license": LICENSE_URL, "isPartOf": {"@id": SITE + "/#dataset"},
+        "about": {"@id": SITE + "/#dataset"},
+    }
+    json_ld_text = json.dumps(json_ld, ensure_ascii=False, separators=(",", ":"))
+    json_ld_text = json_ld_text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     return '''<!doctype html>
 <html lang="{html_lang}">
 <head>
@@ -136,8 +152,10 @@ def render_directory(release_version: str, profiles: list[dict], locale: str = "
   <title>{title}</title>
   <meta name="description" content="{desc}">
   <link rel="canonical" href="{canonical}">{alternates}
+  <link rel="license" href="{license_url}">
   <link rel="stylesheet" href="/assets/css/style.css?v=20261217-r2">
   <link rel="stylesheet" href="/assets/css/country-pages.css?v=20261217-r2">
+  <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
   <main class="country-page container" id="main" lang="{html_lang}">
@@ -152,6 +170,10 @@ def render_directory(release_version: str, profiles: list[dict], locale: str = "
       {nav}
     </nav>
 {body}
+    <footer class="country-license">
+      <p class="project-license">{license_html}</p>
+      <p><a href="{attribution_path}">{attribution}</a></p>
+    </footer>
   </main>
 </body>
 </html>'''.format(
@@ -159,4 +181,6 @@ def render_directory(release_version: str, profiles: list[dict], locale: str = "
         canonical=escape(canonical), alternates=_alternates(), breadcrumb=escape(ui["breadcrumb"]),
         home=escape(ui["dir_home"]), api=escape(ui["dir_api"]), language_nav=_language_nav(locale),
         heading=escape(ui["browse"]), intro=escape(ui["dir_intro"].format(count=count, version=version)),
-        jump=escape(ui["dir_jump"]), nav=nav, body=body)
+        jump=escape(ui["dir_jump"]), nav=nav, body=body, license_url=escape(LICENSE_URL, quote=True),
+        json_ld=json_ld_text, license_html=_license_html(locale),
+        attribution_path=escape(attribution_path, quote=True), attribution=escape(ui["attribution"]))

@@ -21,6 +21,36 @@
   Content-Type: application/wasm
   Cache-Control: public, max-age=86400
 
+/assets/vendor/geo-parquet/fzstd-0.1.1/esm/index.mjs
+  Content-Type: text/javascript; charset=utf-8
+  Cache-Control: public, max-age=86400
+
+/assets/js/svg-basemap.js
+  Content-Type: text/javascript; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400
+
+/assets/data/raw-geometry/v1/*
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/assets/data/feature-provenance/v1/*
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/assets/data/global-detail-policy.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/assets/data/global-adm0/v1/*
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/assets/js/global-adm0-geometry.js
+  Content-Type: text/javascript; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400
+
 /catalog.json
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
@@ -59,6 +89,46 @@
 
 /open-data/v1.1-source-terms.csv
   Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/v1.1-country-year-coverage.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/v1.1-country-year-provenance.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/v1.1-unit-identity-audit.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/v1.1-geometry-quality.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/v1.1-temporal-quality.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/v1.1-global-adm1-corrections.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/v1.1-global-overlap.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/v1.1-parent-corrections.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/coverage_latam2_addendum.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/v1.1-pri-adm1-row-evidence.json
+  Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
 
 /data/stats.json

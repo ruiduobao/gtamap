@@ -9,7 +9,8 @@ import directory
 import profiles as profile_loader
 import render
 import sitemap
-from country_i18n import LANGS, directory_url, page_url
+from country_i18n import (LANGS, LICENSE_ID, LICENSE_NOTE, LICENSE_URL, SITE, YEAR_BASIS_NOTE,
+                          YEAR_PROVENANCE_URL, directory_url, page_url)
 
 
 def main():
@@ -63,6 +64,17 @@ def main():
             write(page_url(profile['iso3'], locale).lstrip('/') + 'index.html',
                   render.render_country(profile, locale))
 
+    license_fields = {
+        'license': LICENSE_URL,
+        'license_id': LICENSE_ID,
+        'license_note': LICENSE_NOTE,
+        'attribution_url': SITE + '/docs/en/attribution',
+    }
+    year_fields = {
+        'year_basis': YEAR_BASIS_NOTE,
+        'year_provenance': YEAR_PROVENANCE_URL,
+    }
+
     countries = []
     for slug, profile in entries:
         countries.append({
@@ -70,9 +82,11 @@ def main():
             'name_zh': profile['name_zh'], 'entity_type': profile['entity_type'],
             'page_url': profile['page_url'], 'api_url': profile['api_url'],
         })
-        write(f'api/v1/countries/{slug}.json', json_text({'schema_version': '1.0', **profile}))
+        write(f'api/v1/countries/{slug}.json',
+              json_text({'schema_version': '1.0', **profile, **license_fields, **year_fields}))
     write('api/v1/countries.json', json_text({
         'schema_version': '1.0', 'release_version': release_version,
+        **license_fields, **year_fields,
         'count': len(countries), 'countries': countries,
     }))
     sitemap.write_sitemap(source, output, profiles)

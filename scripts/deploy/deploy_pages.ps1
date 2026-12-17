@@ -288,8 +288,8 @@ if ($Mode -eq 'production') {
     if (-not $ApproveProduction) {
         throw 'Production deploy requires explicit -ApproveProduction after main-review approval.'
     }
-    if ([bool]$info.source_dirty -and (-not $AllowDirtySource)) {
-        throw 'Release was built from a dirty source tree; commit the release source or pass -AllowDirtySource only after review.'
+    if ([bool]$info.source_dirty) {
+        throw 'Production deploy requires a release built from a clean reviewed commit; dirty/untracked source trees are not allowed.'
     }
     if (-not [string]::IsNullOrWhiteSpace($PreviewD1Id) -and -not [string]::IsNullOrWhiteSpace($ProductionD1Id) -and $PreviewD1Id.ToLowerInvariant() -eq $ProductionD1Id.ToLowerInvariant()) {
         throw 'Preview and production D1 IDs must not be the same.'

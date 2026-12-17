@@ -21,6 +21,9 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 LANGS = ('en','zh','ja','fr','ko','pt','de','hi','es')
 HTML_LANG = {'en':'en','zh':'zh-CN','ja':'ja','fr':'fr','ko':'ko','pt':'pt-BR','de':'de','hi':'hi','es':'es'}
+LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
+LICENSE_ID = "CC-BY-4.0"
+YEAR_PROVENANCE_PATH = "/open-data/v1.1-country-year-provenance.csv"
 # Han ideographs, including extensions B-H and compatibility supplements.
 HAN_RE = re.compile(
     "[\u3005\u3007\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff"
@@ -63,6 +66,41 @@ def check_no_han(page, path_label):
     for value in candidates:
         if HAN_RE.search(value):
             raise VerificationError(f"{path_label}: untranslated Han characters in visible/attribute/JSON-LD text")
+
+
+def check_license_metadata(page, base_url, path_label):
+    license_links = {urljoin(base_url, href) for href in page.license_links}
+    require(license_links == {LICENSE_URL},
+            f"{path_label}: expected exactly one machine-readable CC BY 4.0 license link, got {sorted(license_links)}")
+    anchor_links = {urljoin(base_url, href) for href in page.links}
+    require(LICENSE_URL in anchor_links, f"{path_label}: clickable CC BY 4.0 license link missing")
+    visible = norm_text(" ".join(page.text))
+    require("CC BY 4.0" in visible, f"{path_label}: visible CC BY 4.0 licence text missing")
+
+
+def validate_json_license(document, path_label):
+    require(isinstance(document, dict), f"{path_label}: expected an object")
+    require(document.get("license") == LICENSE_URL,
+            f"{path_label}: license must be {LICENSE_URL}")
+    require(document.get("license_id") == LICENSE_ID,
+            f"{path_label}: license_id must be {LICENSE_ID}")
+    note = document.get("license_note")
+    require(isinstance(note, str) and note.strip() and "src_license" in note and "third-party" in note.lower(),
+            f"{path_label}: license_note must explain that third-party data retains src_license")
+    attribution = document.get("attribution_url")
+    require(isinstance(attribution, str) and attribution.endswith("/docs/en/attribution"),
+            f"{path_label}: attribution_url must point to the English attribution document")
+
+
+def validate_year_metadata(document, path_label):
+    require(isinstance(document, dict), f"{path_label}: expected an object")
+    basis = document.get("year_basis")
+    require(isinstance(basis, str) and "Package snapshot years" in basis
+            and "backfill" in basis.lower() and "not annual independent observations" in basis.lower(),
+            f"{path_label}: year_basis must describe package snapshot years, backfill and non-independent observations")
+    provenance = document.get("year_provenance")
+    require(isinstance(provenance, str) and provenance.endswith(YEAR_PROVENANCE_PATH),
+            f"{path_label}: year_provenance must point to {YEAR_PROVENANCE_PATH}")
 
 
 def check_hreflangs(page, expected, path_label):
@@ -198,6 +236,7 @@ class Page(HTMLParser):
         self.links = []
         self.anchors = []
         self.canonicals = []
+        self.license_links = []
         self.jsonld = []
         self.text = []
         self.attrs_text = []
@@ -238,6 +277,8 @@ class Page(HTMLParser):
         rel = attrs.get("rel", "").lower().split()
         if tag == "link" and "canonical" in rel:
             self.canonicals.append(attrs.get("href", ""))
+        if tag == "link" and "license" in rel:
+            self.license_links.append(attrs.get("href", ""))
         if tag == "link" and "alternate" in rel and attrs.get("hreflang"):
             self.hreflangs.append((attrs["hreflang"], attrs.get("href", "")))
         if tag in ("script", "style", "template"):
@@ -376,6 +417,7 @@ def read_inputs(root):
 def check_page(path, expected_url, origin, root, levels=None, download=None, sha256=None, fallback=None):
     page = parse_page(path)
     require(page.canonicals == [expected_url], f"{path}: expected exactly one canonical {expected_url!r}, got {page.canonicals!r}")
+    check_license_metadata(page, expected_url, str(path))
     for link in page.links:
         absolute = urljoin(expected_url, link)
         parsed = urlsplit(absolute)
@@ -420,6 +462,8 @@ def verify(source, root, allow_source_fallback=False):
     fallback = source if allow_source_fallback else None
     directory = load_json(root / "api/v1/countries.json")
     require(isinstance(directory, dict) and directory.get("schema_version") and directory.get("release_version") == version, "countries.json: missing schema_version or incorrect release_version")
+    validate_json_license(directory, "countries.json")
+    validate_year_metadata(directory, "countries.json")
     entries = directory.get("countries")
     expected_count = len(countries)
     require(isinstance(entries, list) and directory.get("count") == len(entries) == expected_count, f"countries.json: expected count and list of {expected_count}")
@@ -479,7 +523,12 @@ def verify(source, root, allow_source_fallback=False):
         for loc in LANGS:
             require(isinstance(row.get(loc), str) and row[loc].strip(), f"country-names-i18n.json: missing {loc} name for {iso}")
     for loc in LANGS:
-        local_file(root, origin_root + f"docs/{loc}/attribution", fallback)
+        attribution_url = origin_root + f"docs/{loc}/attribution"
+        attribution_path = local_file(root, attribution_url, fallback)
+        attribution_page = parse_page(attribution_path)
+        check_license_metadata(attribution_page, attribution_url, str(attribution_path))
+        require(any(isinstance(block, dict) and block.get("license") == LICENSE_URL for block in attribution_page.jsonld),
+                f"{attribution_path}: machine-readable JSON-LD license missing or not {LICENSE_URL}")
     term_rows = load_csv(source / "open-data/v1.1-source-terms.csv")
     for entry in term_rows:
         raw_name, raw_license = entry.get("src_name", "").strip(), entry.get("src_license", "").strip()
@@ -519,14 +568,24 @@ def verify(source, root, allow_source_fallback=False):
         visible = norm_text(" ".join(page.text))
         local_name = country_name_i18n[iso][loc]
         require(local_name in visible, f"{file_path}: localized country name missing: {local_name}")
+        provenance_url = origin_root + YEAR_PROVENANCE_PATH.lstrip("/")
+        require(provenance_url in {urljoin(expected_url, link) for link in page.links},
+                f"{file_path}: year provenance link missing: {provenance_url}")
+        require("current_carried_back" in visible,
+                f"{file_path}: backfill/provenance wording missing from visible content")
+        if loc == "en":
+            require("Package snapshot years" in visible,
+                    f"{file_path}: package snapshot years wording missing from visible content")
         dataset_items = [d for block in page.jsonld for d in datasets(block)]
         require(any(isinstance(d.get("spatialCoverage"), dict) and d["spatialCoverage"].get("name") == local_name
                     for d in dataset_items), f"{file_path}: localized JSON-LD spatialCoverage.name missing: {local_name}")
-        expected_license = origin_root + f"docs/{loc}/attribution"
-        require(any(d.get("license") == expected_license for d in dataset_items),
-                f"{file_path}: JSON-LD license does not match {expected_license}")
-        require(expected_license in {urljoin(expected_url, link) for link in page.links},
-                f"{file_path}: localized attribution link missing: {expected_license}")
+        attribution_url = origin_root + f"docs/{loc}/attribution"
+        require(any(d.get("license") == LICENSE_URL for d in dataset_items),
+                f"{file_path}: JSON-LD license does not match {LICENSE_URL}")
+        require(any(d.get("usageInfo") == attribution_url for d in dataset_items),
+                f"{file_path}: JSON-LD usageInfo does not match {attribution_url}")
+        require(attribution_url in {urljoin(expected_url, link) for link in page.links},
+                f"{file_path}: localized attribution link missing: {attribution_url}")
         for source in profile.get("sources", []):
             expected_name = norm_text(source_name_i18n[source["name"]][LANGS.index(loc)])
             require(expected_name in visible, f"{file_path}: localized source name missing: {expected_name[:80]}")
@@ -543,6 +602,9 @@ def verify(source, root, allow_source_fallback=False):
         check_language_nav(directory_page, loc_dir(loc), loc, {l: loc_dir(l) for l in LANGS}, str(rel_dir))
         expected_names = {iso: country_name_i18n[iso][loc] for iso in by_iso}
         check_directory_entries(directory_page, loc, loc_dir(loc), expected_names, str(rel_dir))
+        require(any(isinstance(block, dict) and block.get("@type") == "CollectionPage" and block.get("license") == LICENSE_URL
+                    for block in directory_page.jsonld),
+                f"{rel_dir}: CollectionPage JSON-LD license missing or not {LICENSE_URL}")
         if loc not in ("zh", "ja"):
             check_no_han(directory_page, str(rel_dir))
 
@@ -551,6 +613,8 @@ def verify(source, root, allow_source_fallback=False):
         require(urlsplit(api_url).netloc.lower() == origin, f"{iso}: profile API must be same-origin")
         profile = load_json(local_file(root, api_url))
         require(isinstance(profile, dict), f"{iso}: profile is not an object")
+        validate_json_license(profile, f"{iso}: profile")
+        validate_year_metadata(profile, f"{iso}: profile")
         for field in fields:
             require(profile.get(field) == item[field], f"{iso}: profile {field} differs from directory")
         require(profile.get("schema_version") == directory["schema_version"] and profile.get("release_version") == version, f"{iso}: profile version mismatch")
