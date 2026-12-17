@@ -31,7 +31,7 @@
 <meta name="keywords" content="行政区划地图,全球边界,ADM0,ADM1,ADM2,置信度,GTAmap,map explorer">
 <meta name="author" content="GTAmap Project">
 <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/map.css?v=20261216-map-local1">
+<link rel="stylesheet" href="assets/css/map.css?v=20261217-simple2">
 <link rel="stylesheet" href="assets/vendor/maplibre-gl/maplibre-gl.css?v=4.7.1">
 <link rel="stylesheet" href="assets/css/polish.css?v=20260930-discovery4">
 <link rel="alternate" type="application/ld+json" href="dataset.json" data-discovery-meta=""><link rel="service-desc" type="application/json" href="openapi.json" data-discovery-meta=""><link rel="service-doc" type="text/markdown" href="api.md" data-discovery-meta=""><script type="application/ld+json" data-discovery-meta="">{"@context":"https://schema.org","@type":"WebPage","url":"https://gtamapdata.org/map","name":"Map explorer · GTAmap Global Administrative Divisions Dataset","isPartOf":{"@type":"WebSite","name":"GTAmap","url":"https://gtamapdata.org/"},"about":{"@id":"https://gtamapdata.org/#dataset"}}</script></head>
@@ -68,9 +68,7 @@
   <!-- ============================ 页面标题 ============================ -->
   <section class="map-page-head">
     <div class="container">
-      <span class="eyebrow" data-i18n="map.hero.eyebrow">Map explorer</span>
-      <h1 data-i18n="map.hero.title">Browse global administrative boundaries online</h1>
-        <p class="lead" data-i18n="map.hero.lead">Pick a level (ADM0 / ADM1 / ADM2) and a year (2000 / 2010 / 2020 / 2025), click any unit on the map to see its name, source and confidence, or search a country name / ISO3 to locate it. Base map: Esri World Light Gray (© Esri · © OpenStreetMap contributors · and the GIS user community).</p>
+      <h1 data-i18n="map.hero.eyebrow">Map explorer</h1>
     </div>
   </section>
 
@@ -79,10 +77,6 @@
     <div class="container">
 
       <div class="map-toolbar card">
-        <div class="map-toolbar-head" style="display:flex;flex-wrap:wrap;gap:0.5rem 0.9rem;align-items:center;justify-content:space-between;margin-bottom:0.65rem">
-          <button class="map-toolbar-toggle btn btn-sm" type="button" data-toolbar-toggle="" data-i18n="map.toolbar.toggle" aria-expanded="false" aria-controls="map-toolbar-body">⚙ Layers &amp; filters ▾</button>
-          <a class="btn btn-sm btn-primary map-community-entry" id="map-community-entry" href="community.html?year=2025&amp;level=adm0" data-community-i18n="community.entry.map" data-community-i18n-fallback="Community map editor →">Community map editor →</a>
-        </div>
         <div class="map-toolbar-body" id="map-toolbar-body">
 
           <div class="map-ctrl-group">
@@ -161,19 +155,6 @@
         <div class="map-toast" id="map-toast" hidden="" role="alert"></div>
       </div>
 
-      <p class="small faint map-data-note" data-i18n-html="map.dataNote">Data: <code>data/pmtiles/map/*.pmtiles</code> (MapLibre vector tiles · PMTiles v3 · zoom 0–8, range requests on demand). If vector tiles are unavailable the page falls back automatically to <code>data/web/global_adm{0,1,2}_&lt;year&gt;.geojson</code> (WGS84 · EPSG:4326); the GeoJSON files are large, so the first load may take tens of seconds.</p>
-    </div>
-  </section>
-
-  <!-- ============================ 使用说明 ============================ -->
-  <section class="section section-tight" aria-labelledby="h-map-notes">
-    <div class="container">
-      <h2 id="h-map-notes" class="visually-hidden" data-i18n="map.notes.heading">How to use</h2>
-      <div class="grid grid-3">
-        <div class="card" data-i18n="map.notes.inspect.body" data-i18n-auto="1">Click an administrative unit, then choose SHP, GPKG, SVG or GeoJSON to download it.</div>
-        <div class="card" data-i18n-html="map.notes.color.body" data-i18n-auto="1">A official direct (green) · B official via aggregator (blue) · C OSM/third party (orange) · D derived (red). See the <a href="about.html">about page</a> for what the grades mean.</div>
-        <div class="card" data-i18n="map.notes.years.body" data-i18n-auto="1">ADM0 / ADM1 cover all four anchor years; ADM2 is available for the 2025 snapshot only (split into files by continent), so choosing another year automatically falls back to ADM1.</div>
-      </div>
     </div>
   </section>
 
@@ -234,7 +215,7 @@
 <script>window.__PMTILES_LOAD_FAILED__ = window.__PMTILES_LOAD_FAILED__ || (typeof window.pmtiles === 'undefined');</script>
 <script src="assets/js/source-name-en.js?v=20260928-source-en1"></script>
 <script src="assets/js/feature-export.js?v=20260930-feature-formats3"></script>
-<script src="assets/js/map.js?v=20261216-map-local2"></script>
+<script src="assets/js/map.js?v=20261217-simple4"></script>
 <!-- The optional claim-line overlay is intentionally not loaded on the public global map. -->
 
 
