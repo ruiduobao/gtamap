@@ -377,7 +377,7 @@
     search: { q: '', items: [], loading: false, error: null, active: -1, timer: null, reqId: 0, open: false },
     recent: { loading: false, items: [], error: null, key: '' },
     history: { loading: false, items: [], error: null, unitId: '' },
-    ui: { recentOpen: true, historyOpen: true, importOpen: false, geometryOpen: false },
+    ui: { recentOpen: false, historyOpen: false, importOpen: false, geometryOpen: false },
     auth: { mode: 'login', notice: '', error: '', busy: false },
     conflict: null,
     reviewOpen: false,
@@ -2373,10 +2373,9 @@
     if (state.level !== 'adm0' && state.locatorMode && state.context.data && state.context.data.source === 'api') {
       notes += '<div class="cm-note">' + esc(T('community.map.selectedNote', { version: s.version })) + '</div>';
     }
-    if (s.geometry_quality === 'preview' && !s.viewingOld) {
-      notes += '<div class="cm-note cm-note-warn">' +
-        esc(T(structural ? 'community.geom.previewWarning' : 'community.geom.previewStatic')) + '</div>';
-    }
+    var previewNote = s.geometry_quality === 'preview' && !s.viewingOld
+      ? '<div class="cm-note cm-note-warn">' +
+        esc(T(structural ? 'community.geom.previewWarning' : 'community.geom.previewStatic')) + '</div>' : '';
     if (s.remoteGeomWarn && !state.conflict) {
       notes += '<div class="cm-note cm-note-warn">' + esc(T('community.conflict.remoteGeom')) + '</div>';
     }
@@ -2399,7 +2398,11 @@
         esc(T('community.simple.edit')) + '</button>' : '') + historyAction + '</div>';
       var pending = state.actionError ? '<p class="cm-form-error" role="alert">' + esc(state.actionError) + '</p>' : '';
       if (state.conflict) pending += conflictHtml();
-      return head + notes + summary + entry + pending +
+      var readonlyGeometry = !structural && previewNote
+        ? '<details class="cm-details cm-geometry-options" id="cm-geometry-options"' +
+          (state.ui.geometryOpen ? ' open' : '') + '><summary>' + esc(T('community.simple.geometry')) +
+          '</summary><div class="cm-details-body">' + previewNote + '</div></details>' : '';
+      return head + notes + summary + entry + pending + readonlyGeometry +
         '<div id="cm-history-section">' + historySectionHtml() + '</div>' + recentSectionHtml();
     }
 
@@ -2410,7 +2413,7 @@
       '<input class="input" id="cm-attr-iso3" data-field="iso3" type="text" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" value="' + escAttr(s.attrIso3) + '"' + disabledAttr + '></div>' +
       '</div>';
 
-    var geomHtml = '';
+    var geomHtml = previewNote;
     if (s.draftGeometry) {
       var gType = s.draftGeometry.type || 'Polygon';
       var gVerts = vertexCountOf(s.draftGeometry);
