@@ -15,6 +15,7 @@
 // Every error carries {status, code, message} on a BaselineError instance.
 
 const DEFAULT_BASE_PATH = "/data/community-baseline/v1.1/";
+const COUNTRY_NAMES_PATH = "/assets/data/country-names-i18n.json";
 const HASH_FNV_OFFSET = 2166136261;
 const HASH_FNV_PRIME = 16777619;
 const META_CHUNK = 256;
@@ -113,11 +114,18 @@ function matchRank(qNorm, qFold, qTokens, name, iso3, unitId) {
   return null;
 }
 
-function summaryFromRow(row, level, year) {
+function summaryFromRow(row, level, year, countryInfo = null) {
   const [unitId, name, iso3, parentUnitId, confGrade, disputed] = row;
+  let displayName = name;
+  if (level === 0 && countryInfo) {
+    const canonical = countryInfo.nameByIso.get(
+      String(iso3 || "").trim().toUpperCase()
+    );
+    if (canonical) displayName = canonical;
+  }
   return {
     unit_id: unitId,
-    name,
+    name: displayName,
     iso3,
     version: 0,
     level,
@@ -168,6 +176,85 @@ function codepointLength(text) {
   return Array.from(text).length;
 }
 
+// Public country display names and exact search aliases, keyed by ISO3.  Only
+// the read-only baseline adapter uses this; stored baseline metadata is never
+// modified.  Display names stay on the English/Primary contract ("name" from
+// country-names-i18n.json) while every published language name plus the ISO3
+// code is an EXACT search alias.  No prefix/substring alias matching is done:
+// short codes such as "per"/"and" or generic words must not pull in unrelated
+// countries (e.g. "per" in German "Zypern", "and" in "Finland", "fra" in
+// German "Französisch-Guayana").
+function parseCountryNames(data) {
+  if (
+    !data ||
+    typeof data !== "object" ||
+    !data.names ||
+    typeof data.names !== "object" ||
+    Array.isArray(data.names)
+  ) {
+    return null;
+  }
+  const langs = Array.isArray(data.languages)
+    ? data.languages.filter((lang) => typeof lang === "string" && lang)
+    : [];
+  const nameByIso = new Map();
+  const aliasByNorm = new Map();
+  const aliasByFold = new Map();
+  const addAlias = (map, key, iso) => {
+    if (!key) return;
+    if (!map.has(key)) map.set(key, new Set());
+    map.get(key).add(iso);
+  };
+  for (const [rawIso, row] of Object.entries(data.names)) {
+    if (!row || typeof row !== "object" || Array.isArray(row)) continue;
+    const iso = String(rawIso).trim().toUpperCase();
+    if (!/^[A-Z]{3}$/.test(iso)) continue;
+    const rawNames = [];
+    if (langs.length > 0) {
+      for (const lang of langs) {
+        if (typeof row[lang] === "string") rawNames.push(row[lang]);
+      }
+    } else {
+      for (const value of Object.values(row)) {
+        if (typeof value === "string") rawNames.push(value);
+      }
+    }
+    const en = typeof row.en === "string" ? row.en.trim() : "";
+    const canonical =
+      en || (rawNames.find((value) => value && value.trim()) || "").trim();
+    if (canonical) nameByIso.set(iso, canonical);
+    rawNames.push(iso);
+    const seen = new Set();
+    for (const raw of rawNames) {
+      const norm = normalizeText(raw);
+      if (!norm || seen.has(norm)) continue;
+      seen.add(norm);
+      addAlias(aliasByNorm, norm, iso);
+      addAlias(aliasByFold, stripAccents(norm), iso);
+    }
+  }
+  if (nameByIso.size === 0 && aliasByNorm.size === 0) return null;
+  return { nameByIso, aliasByNorm, aliasByFold };
+}
+
+// Resolve a complete ISO3 code or a unique exact country name (any of the
+// nine languages, accent-insensitive exact fallback) to one ISO3.  Returns
+// null for everything else, so partial words and ordinary administrative unit
+// names keep using the normal baseline search path.
+function resolveCountryIso3(countryInfo, qNorm, qFold) {
+  if (!countryInfo || !qNorm) return null;
+  const pickUnique = (map, key) => {
+    if (!key) return null;
+    const set = map.get(key);
+    if (!set || set.size !== 1) return null;
+    return set.values().next().value;
+  };
+  if (countryInfo.aliasByNorm.has(qNorm)) {
+    return pickUnique(countryInfo.aliasByNorm, qNorm);
+  }
+  return pickUnique(countryInfo.aliasByFold, qFold);
+}
+
 function intersectCandidateLists(lists) {
   if (lists.length === 0) return [];
   lists.sort((a, b) => a.length - b.length);
@@ -215,6 +302,7 @@ export async function getBaseline(env, request) {
   const jsonCache = new Map();
   const binCache = new Map();
   let availabilityPromise = null;
+  let countryNamesPromise = null;
 
   async function fetchAsset(relPath) {
     const url = new URL(relPath, baseUrl).href;
@@ -258,6 +346,30 @@ export async function getBaseline(env, request) {
     } catch (err) {
       jsonCache.delete(relPath);
       throw err;
+    }
+  }
+
+  // Same-origin public asset: /assets/data/country-names-i18n.json.  A missing
+  // or malformed file degrades gracefully to the original baseline names so a
+  // partial deployment never takes map search or unit reads down.
+  async function getCountryNames() {
+    if (!countryNamesPromise) {
+      countryNamesPromise = (async () => {
+        try {
+          const url = new URL(COUNTRY_NAMES_PATH, origin).href;
+          const response = await env.ASSETS.fetch(new Request(url, { method: "GET" }));
+          if (!response || !response.ok) return null;
+          return parseCountryNames(await response.json());
+        } catch (err) {
+          return null;
+        }
+      })();
+    }
+    try {
+      return await countryNamesPromise;
+    } catch (err) {
+      countryNamesPromise = null;
+      return null;
     }
   }
 
@@ -416,6 +528,43 @@ export async function getBaseline(env, request) {
     return ids.map((id) => all[id]);
   }
 
+  // Resolve country-name aliases to their ISO3 units.  The exact short index
+  // stores every unit whose normalized name/ISO3/unit_id equals a 3-letter
+  // value, so querying the alias's ISO3 finds that country's units at any
+  // level without loading the full metadata set.  Rows whose ISO3 does not
+  // match (e.g. a unit literally named "PER") are filtered out; ADM1/ADM2
+  // unit names stay untouched.
+  async function loadAliasRanked(key, info, aliasIsoMap, limit, level, year, countryInfo) {
+    const ranked = [];
+    for (const [iso, aliasRank] of aliasIsoMap.entries()) {
+      const isoNorm = normalizeText(iso);
+      if (!isoNorm || codepointLength(isoNorm) !== 3) continue;
+      const summaries = await shortSingleTokenSearch(
+        key,
+        info,
+        isoNorm,
+        isoNorm,
+        3,
+        limit,
+        level,
+        year,
+        countryInfo
+      );
+      if (!Array.isArray(summaries)) continue;
+      for (const summary of summaries) {
+        if (!summary || normalizeText(summary.iso3) !== isoNorm) continue;
+        ranked.push({
+          rank: aliasRank,
+          unitId: summary.unit_id,
+          iso3: summary.iso3,
+          name: summary.name,
+          summary,
+        });
+      }
+    }
+    return ranked;
+  }
+
   async function fetchPostingBuckets(key, grams) {
     const bucketSpecs = new Map();
     const specs = grams.map((item) => {
@@ -451,7 +600,8 @@ export async function getBaseline(env, request) {
     length,
     limit,
     level,
-    year
+    year,
+    countryInfo = null
   ) {
     const foldLength = qFold ? codepointLength(qFold) : 0;
     if (foldLength > 3) return null;
@@ -517,7 +667,7 @@ export async function getBaseline(env, request) {
     }
     if (orderedIds.length === 0) return [];
     const rows = await loadMetaRows(key, info, orderedIds);
-    return rows.map((row) => summaryFromRow(row, level, year));
+    return rows.map((row) => summaryFromRow(row, level, year, countryInfo));
   }
 
   async function search(year, level, q, limit = 50) {
@@ -537,6 +687,7 @@ export async function getBaseline(env, request) {
     const key = layerKeyFor(level, year);
     const info = await loadLayerInfo(key);
     const totalEntries = info.entries;
+    const countryInfo = await getCountryNames();
 
     const qNorm = normalizeText(query);
     if (!qNorm) {
@@ -545,12 +696,37 @@ export async function getBaseline(env, request) {
       const ids = [];
       for (let i = 0; i < count; i += 1) ids.push(i);
       const rows = await loadMetaRows(key, info, ids);
-      return rows.map((row) => summaryFromRow(row, level, year));
+      return rows.map((row) => summaryFromRow(row, level, year, countryInfo));
     }
 
     const qFold = stripAccents(qNorm);
     const qTokens = qNorm.split(/\s+/u).filter(Boolean);
     const qLength = codepointLength(qNorm);
+
+    // Complete ISO3 or unique exact country name: constrain the whole query
+    // to that ISO3, so unrelated countries and name-substring noise are never
+    // returned.  Anything else keeps the normal natural-search path below.
+    const strictIso = resolveCountryIso3(countryInfo, qNorm, qFold);
+    if (strictIso) {
+      const strictRanked = await loadAliasRanked(
+        key,
+        info,
+        new Map([[strictIso, 0]]),
+        limit,
+        level,
+        year,
+        countryInfo
+      );
+      strictRanked.sort((a, b) => {
+        let c = compareCodepoints(a.iso3, b.iso3);
+        if (c !== 0) return c;
+        c = compareCodepoints(a.name, b.name);
+        if (c !== 0) return c;
+        return compareCodepoints(a.unitId, b.unitId);
+      });
+      return strictRanked.slice(0, limit).map((item) => item.summary);
+    }
+
     if (qTokens.length === 1 && qLength >= 1 && qLength <= 3) {
       const fast = await shortSingleTokenSearch(
         key,
@@ -560,13 +736,13 @@ export async function getBaseline(env, request) {
         qLength,
         limit,
         level,
-        year
+        year,
+        countryInfo
       );
       if (fast !== null) return fast;
     }
     const selectedGrams = selectQueryGrams(qNorm);
-    let rowsForIds;
-    let candidateIds;
+    const ranked = [];
 
     if (selectedGrams.length === 0) {
       // Rare fallback (e.g. a query made only of dropped combining marks):
@@ -579,30 +755,32 @@ export async function getBaseline(env, request) {
           `Baseline metadata index is malformed: ${key}`
         );
       }
-      rowsForIds = new Map();
-      for (let i = 0; i < all.length; i += 1) rowsForIds.set(i, all[i]);
-      candidateIds = Array.from({ length: all.length }, (_, i) => i);
+      for (let i = 0; i < all.length; i += 1) {
+        const row = all[i];
+        if (!Array.isArray(row)) continue;
+        const [unitId, name, iso3] = row;
+        const rank = matchRank(qNorm, qFold, qTokens, name, iso3, unitId);
+        if (rank === null) continue;
+        ranked.push({ rank, name, iso3, unitId, row });
+      }
     } else {
       const postingLists = await fetchPostingBuckets(key, selectedGrams);
-      if (postingLists.some((list) => list.length === 0)) return [];
-      candidateIds = intersectCandidateLists(postingLists);
-      if (candidateIds.length === 0) return [];
-      const rows = await loadMetaRows(key, info, candidateIds);
-      rowsForIds = new Map();
-      for (let i = 0; i < candidateIds.length; i += 1) {
-        rowsForIds.set(candidateIds[i], rows[i]);
+      if (!postingLists.some((list) => list.length === 0)) {
+        const candidateIds = intersectCandidateLists(postingLists);
+        if (candidateIds.length > 0) {
+          const rows = await loadMetaRows(key, info, candidateIds);
+          for (let i = 0; i < candidateIds.length; i += 1) {
+            const row = rows[i];
+            if (!Array.isArray(row)) continue;
+            const [unitId, name, iso3] = row;
+            const rank = matchRank(qNorm, qFold, qTokens, name, iso3, unitId);
+            if (rank === null) continue;
+            ranked.push({ rank, name, iso3, unitId, row });
+          }
+        }
       }
     }
 
-    const ranked = [];
-    for (const id of candidateIds) {
-      const row = rowsForIds.get(id);
-      if (!Array.isArray(row)) continue;
-      const [unitId, name, iso3] = row;
-      const rank = matchRank(qNorm, qFold, qTokens, name, iso3, unitId);
-      if (rank === null) continue;
-      ranked.push({ rank, name, iso3, unitId, row });
-    }
     ranked.sort((a, b) => {
       if (a.rank !== b.rank) return a.rank - b.rank;
       let c = compareCodepoints(a.iso3, b.iso3);
@@ -613,7 +791,7 @@ export async function getBaseline(env, request) {
     });
     return ranked
       .slice(0, limit)
-      .map((item) => summaryFromRow(item.row, level, year));
+      .map((item) => summaryFromRow(item.row, level, year, countryInfo));
   }
 
   async function get(year, level, unitId) {
@@ -622,6 +800,7 @@ export async function getBaseline(env, request) {
     }
     await requireScope(year, level);
     if (!unitId) return null;
+    const countryInfo = level === 0 ? await getCountryNames() : null;
     const key = layerKeyFor(level, year);
     const bucket = fnv1a(unitId) % UNIT_BUCKETS;
     const unitMap = await fetchJson(
@@ -705,6 +884,12 @@ export async function getBaseline(env, request) {
       feature.properties && typeof feature.properties === "object"
         ? { ...feature.properties }
         : {};
+    if (level === 0 && countryInfo) {
+      const canonical = countryInfo.nameByIso.get(
+        String(props.iso3 || "").trim().toUpperCase()
+      );
+      if (canonical) props.name = canonical;
+    }
     if (
       props.unit_id !== undefined &&
       props.unit_id !== null &&
@@ -744,7 +929,25 @@ export async function getBaseline(env, request) {
         `Baseline context is malformed for year ${year}.`
       );
     }
-    return cloneJson(data);
+    const out = cloneJson(data);
+    const countryInfo = await getCountryNames();
+    if (countryInfo) {
+      for (const feature of out.features) {
+        if (
+          !feature ||
+          typeof feature !== "object" ||
+          !feature.properties ||
+          typeof feature.properties !== "object"
+        ) {
+          continue;
+        }
+        const canonical = countryInfo.nameByIso.get(
+          String(feature.properties.iso3 || "").trim().toUpperCase()
+        );
+        if (canonical) feature.properties.name = canonical;
+      }
+    }
+    return out;
   }
 
   async function availability() {

@@ -174,3 +174,20 @@ test("non-ApiError 500 on public GET keeps public CORS + Link but not on /me", a
   assertNoCors(me);
   assertDiscoveryLink(me);
 });
+
+test("Host mismatch rejects GET /me and POST /logout with 403 and no Set-Cookie", async () => {
+  const h = makeHarness();
+  const badHost = { Host: "evil.example" };
+
+  const me = await h.api("GET", "/me", { headers: badHost });
+  assert.equal(me.status, 403, me.text);
+  assert.equal(me.json.error, "invalid_host");
+  assert.equal(me.setCookie, null);
+  assertNoCors(me);
+
+  const logout = await h.api("POST", "/logout", { json: {}, headers: badHost });
+  assert.equal(logout.status, 403, logout.text);
+  assert.equal(logout.json.error, "invalid_host");
+  assert.equal(logout.setCookie, null);
+  assertNoCors(logout);
+});

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title data-community-i18n="account.meta.title">Sign in · GTAmap</title>
+<meta name="description" content="Sign in to GTAmap with your email or existing username, or create an account with your email.">
+<meta name="theme-color" content="#0b6b6b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e141b" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="stylesheet" href="assets/css/style.css?v=20261217-r2">
+<link rel="stylesheet" href="assets/css/polish.css?v=20260930-discovery4">
+<link rel="stylesheet" href="assets/css/account.css?release=20261217-real1">
+</head>
+<body class="account-body">
+<a class="skip-link" href="#main" data-i18n="common.skip" data-i18n-auto="1">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="site-brand" href="index.html" aria-label="GTAmap">
+      <span class="brand-mark" aria-hidden="true">GT</span><span>GTAMAP</span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-attr="aria-label:common.menu">☰</button>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Theme">◐</button>
+    <select class="lang-select" data-lang-select aria-label="Choose interface language" data-i18n-attr="aria-label:common.lang.aria"></select>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:common.nav.aria">
+      <a class="nav-link" href="map.html" data-i18n="simple.nav.map" data-i18n-en="Map">Map</a>
+      <a class="nav-link" href="download.html" data-i18n="simple.nav.download" data-i18n-en="Download">Download</a>
+      <a class="nav-link" href="community.html?year=2025&amp;level=adm0" data-i18n="simple.nav.edit" data-i18n-en="Edit">Edit</a>
+      <a class="nav-link" href="community.html#changes" data-i18n="simple.nav.changes" data-i18n-en="Changes">Changes</a>
+    </nav>
+  </div>
+</header>
+
+<main class="ac-main" id="main">
+  <div class="container ac-container">
+    <a class="ac-back" id="ac-back" href="community.html">
+      <span aria-hidden="true">←</span> <span data-community-i18n="account.back">Back</span>
+    </a>
+
+    <section class="ac-card" id="ac-page" aria-labelledby="ac-title">
+      <h1 class="ac-title" id="ac-title" data-community-i18n="account.title">Account</h1>
+      <p class="ac-lede" data-community-i18n="account.lede">Sign in to edit the shared map, or create an account with your email.</p>
+
+      <p class="ac-status" id="ac-status" role="status" aria-live="polite" hidden></p>
+      <p class="ac-error" id="ac-error" role="alert" hidden></p>
+
+      <div class="ac-signedin" id="ac-signedin" hidden>
+        <p class="ac-signedin-title" data-community-i18n="account.signedInTitle">You are signed in</p>
+        <p class="ac-signedin-row">
+          <span class="ac-user-chip" id="ac-signedin-user"></span>
+          <span class="ac-signedin-text" id="ac-signedin-text"></span>
+        </p>
+        <div class="ac-actions">
+          <a class="btn btn-primary" id="ac-continue" href="community.html" data-community-i18n="account.continue">Continue</a>
+          <button type="button" class="btn" id="ac-signout" data-community-i18n="community.auth.signOut">Sign out</button>
+        </div>
+      </div>
+
+      <div class="ac-tabs" id="ac-tabs" role="tablist" aria-labelledby="ac-title" hidden>
+        <button type="button" class="ac-tab" role="tab" id="ac-tab-login" data-ac-tab="login" aria-selected="true" aria-controls="ac-login-form" data-community-i18n="community.auth.signIn">Sign in</button>
+        <button type="button" class="ac-tab" role="tab" id="ac-tab-register" data-ac-tab="register" aria-selected="false" aria-controls="ac-register-form" tabindex="-1" data-community-i18n="community.auth.register">Create account</button>
+      </div>
+
+      <div class="ac-panel" id="ac-auth-panel" hidden>
+        <form class="ac-form" id="ac-login-form" role="tabpanel" aria-labelledby="ac-tab-login" method="post" novalidate>
+          <label class="ac-label" for="ac-login-id" data-community-i18n="community.auth.identifier">Email or username</label>
+          <input class="input" id="ac-login-id" name="identifier" type="text" autocomplete="username" maxlength="254" autocapitalize="none" spellcheck="false" required>
+          <p class="ac-hint" data-community-i18n="community.auth.hint">Sign in with your email, or with your existing username, and your password. New accounts use email and password.</p>
+          <label class="ac-label" for="ac-login-password" data-community-i18n="community.auth.password">Password</label>
+          <input class="input" id="ac-login-password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required>
+          <button type="submit" class="btn btn-primary btn-block ac-submit" id="ac-login-submit" data-community-i18n="community.auth.signIn">Sign in</button>
+          <div class="ac-github" id="ac-github-area">
+            <p class="ac-divider" id="ac-github-wrap" hidden><span data-community-i18n="account.github.or">or</span></p>
+            <a class="btn btn-block ac-github-btn" id="ac-github-btn" href="/api/community/github/start" hidden data-community-i18n="account.github.button">Continue with GitHub</a>
+          </div>
+          <p class="ac-switch"><button type="button" class="ac-link" id="ac-to-register" data-community-i18n="community.auth.switchToRegister">New here? Create an account</button></p>
+        </form>
+
+        <form class="ac-form" id="ac-register-form" role="tabpanel" aria-labelledby="ac-tab-register" method="post" novalidate hidden>
+          <label class="ac-label" for="ac-register-email" data-community-i18n="community.auth.email">Email</label>
+          <input class="input" id="ac-register-email" name="email" type="email" autocomplete="email" maxlength="254" autocapitalize="none" spellcheck="false" required>
+          <p class="ac-hint" data-community-i18n="community.auth.hintRegister">Email and password (8–128 characters). Creating an account signs you in immediately.</p>
+          <label class="ac-label" for="ac-register-password" data-community-i18n="community.auth.password">Password</label>
+          <input class="input" id="ac-register-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+          <label class="ac-label" for="ac-register-nickname" data-community-i18n="community.auth.nickname">Display name (optional)</label>
+          <input class="input" id="ac-register-nickname" name="username" type="text" autocomplete="nickname" minlength="3" maxlength="32" autocapitalize="none" spellcheck="false">
+          <p class="ac-hint" data-community-i18n="community.auth.nicknameHint">Optional. 3–32 letters, digits, _ . - · If blank, the server assigns a name.</p>
+          <button type="submit" class="btn btn-primary btn-block ac-submit" id="ac-register-submit" data-community-i18n="community.auth.register">Create account</button>
+          <p class="ac-switch"><button type="button" class="ac-link" id="ac-to-login" data-community-i18n="community.auth.switchToLogin">Already registered? Sign in</button></p>
+        </form>
+      </div>
+
+      <p class="ac-retry-row"><button type="button" class="btn" id="ac-retry" hidden data-community-i18n="community.retry">Retry</button></p>
+      <p class="ac-checking" id="ac-checking" data-community-i18n="account.checking">Checking sign-in status…</p>
+      <noscript>
+        <style>#ac-checking { display: none !important; }</style>
+        <p class="ac-status ac-noscript">JavaScript is required to sign in. No credentials are sent while JavaScript is disabled.</p>
+      </noscript>
+    </section>
+  </div>
+</main>
+
+<script src="assets/js/i18n.js?release=20261217-real1"></script>
+<script src="assets/js/i18n-extra.js?release=20261217-real1"></script>
+<script src="assets/js/community-i18n.js?release=20261217-real1"></script>
+<script src="assets/js/main.js?release=20261217-real1"></script>
+<script defer src="assets/js/account.js?release=20261217-real1"></script>
+</body>
+</html>

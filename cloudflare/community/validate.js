@@ -5,10 +5,24 @@ import {
   USERNAME_RE, ISO3_RE, UNIT_ID_RE,
   MIN_USERNAME_LEN, MAX_USERNAME_LEN,
   MIN_PASSWORD_LEN, MAX_PASSWORD_LEN, MAX_PASSWORD_UTF8_BYTES,
+  MAX_EMAIL_LEN,
   MAX_NAME_LEN, MAX_COMMENT_LEN, MAX_SOURCE_URL_LEN, MAX_Q_LEN,
 } from "./constants.js";
 import { ApiError } from "./errors.js";
 import { utf8Length } from "./util.js";
+
+const EMAIL_LOCAL_RE = /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~.-]+$/;
+const EMAIL_LABEL_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/;
+
+// Exact-match common passwords plus trivially predictable patterns. Existing
+// accounts are never re-validated on login; this only applies to new
+// registrations so legacy username/password accounts keep working.
+const WEAK_PASSWORDS = new Set([
+  "password", "password1", "password12", "password123", "passw0rd", "p@ssw0rd",
+  "12345678", "123456789", "1234567890", "qwerty12", "qwerty123", "qwertyui",
+  "qwertyuiop", "abc12345", "letmein1", "iloveyou", "admin123", "welcome1",
+  "changeme",
+]);
 
 export function isInt(value) {
   return typeof value === "number" && Number.isInteger(value) && Number.isFinite(value);
@@ -44,6 +58,39 @@ export function validateUsername(raw) {
   return username;
 }
 
+// Returns the canonical lowercase email used for both storage and lookup.
+// The local part is lowercased as part of the account identifier policy, so
+// duplicates that differ only by case are rejected consistently.
+export function validateEmail(raw) {
+  if (typeof raw !== "string") {
+    throw new ApiError(400, "invalid_email", "email must be a string");
+  }
+  const email = raw.normalize("NFKC").trim().toLowerCase();
+  if (!email || email.length > MAX_EMAIL_LEN) {
+    throw new ApiError(400, "invalid_email", `email must be 1-${MAX_EMAIL_LEN} characters`);
+  }
+  if (hasForbiddenControl(email) || /\s/.test(email)) {
+    throw new ApiError(400, "invalid_email", "email must not contain whitespace or control characters");
+  }
+  const at = email.indexOf("@");
+  if (at <= 0 || at !== email.lastIndexOf("@")) {
+    throw new ApiError(400, "invalid_email", "email must be a valid address");
+  }
+  const local = email.slice(0, at);
+  const domain = email.slice(at + 1);
+  if (local.length > 64 || !EMAIL_LOCAL_RE.test(local) ||
+      local.startsWith(".") || local.endsWith(".") || local.includes("..")) {
+    throw new ApiError(400, "invalid_email", "email must be a valid address");
+  }
+  const labels = domain.split(".");
+  if (!domain || domain.length > 253 || labels.length < 2 ||
+      labels.some((label) => !EMAIL_LABEL_RE.test(label)) ||
+      labels[labels.length - 1].length < 2) {
+    throw new ApiError(400, "invalid_email", "email must be a valid address");
+  }
+  return email;
+}
+
 export function validatePassword(raw) {
   if (typeof raw !== "string") {
     throw new ApiError(400, "invalid_password", "password must be a string");
@@ -59,6 +106,48 @@ export function validatePassword(raw) {
     throw new ApiError(400, "invalid_password", "password is too long when UTF-8 encoded");
   }
   return raw;
+}
+
+function isSequential(text) {
+  if (text.length < 2) return false;
+  let direction = 0;
+  for (let i = 1; i < text.length; i += 1) {
+    const delta = text.charCodeAt(i) - text.charCodeAt(i - 1);
+    if (delta !== 1 && delta !== -1) return false;
+    const sign = delta > 0 ? 1 : -1;
+    if (direction === 0) direction = sign;
+    else if (direction !== sign) return false;
+  }
+  return true;
+}
+
+function isRepeatedPattern(text) {
+  for (let size = 1; size <= text.length / 2; size += 1) {
+    if (text.length % size !== 0) continue;
+    const unit = text.slice(0, size);
+    if (unit.repeat(text.length / size) === text) return true;
+  }
+  return false;
+}
+
+function isWeakPassword(password) {
+  const lower = password.toLowerCase();
+  if (WEAK_PASSWORDS.has(lower)) return true;
+  if (isRepeatedPattern(password)) return true;
+  if (/^[\x00-\x7f]+$/.test(lower) && isSequential(lower)) return true;
+  return false;
+}
+
+export function validateRegistrationPassword(raw) {
+  const password = validatePassword(raw);
+  if (isWeakPassword(password)) {
+    throw new ApiError(
+      400,
+      "invalid_password",
+      "password is too weak; choose a longer, less predictable password"
+    );
+  }
+  return password;
 }
 
 export function validateName(raw) {

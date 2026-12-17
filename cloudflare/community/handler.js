@@ -155,13 +155,24 @@ export async function handleCommunityRequest(context, options = {}) {
     }
     if (route === "/register" || route === "/login") {
       const body = await readJsonBody(request);
-      const allowed = new Set(["username", "password"]);
+      const allowed = route === "/register"
+        ? new Set(["username", "email", "password"])
+        : new Set(["username", "email", "identifier", "password"]);
       const unknown = Object.keys(body).filter((k) => !allowed.has(k)).sort();
       if (unknown.length) {
         throw new ApiError(400, "unknown_field", `Unknown field(s): ${unknown.join(", ")}`);
       }
-      if (!hasOwn(body, "username")) {
-        throw new ApiError(400, "missing_field", "Missing required field(s): username");
+      const hasIdentity = route === "/register"
+        ? (hasOwn(body, "username") || hasOwn(body, "email"))
+        : (hasOwn(body, "username") || hasOwn(body, "email") || hasOwn(body, "identifier"));
+      if (!hasIdentity) {
+        throw new ApiError(
+          400,
+          "missing_field",
+          route === "/register"
+            ? "Missing required field(s): username or email"
+            : "Missing required field(s): username, email or identifier"
+        );
       }
       if (!hasOwn(body, "password")) {
         throw new ApiError(400, "missing_field", "Missing required field(s): password");

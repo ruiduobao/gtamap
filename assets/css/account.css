@@ -1,0 +1,173 @@
+/* ==========================================================================
+   GTAmap — 账号登录/注册页 / Account sign-in & registration page
+   仅用于 login.html；继承 style.css 的变量、按钮与输入框样式。
+   ========================================================================== */
+body.account-body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+body.account-body [hidden] { display: none !important; }
+
+.ac-main { padding: 2.2rem 0 3.2rem; }
+.ac-container { max-width: 480px; }
+
+.ac-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ac-back:hover { color: var(--brand); text-decoration: none; }
+
+.ac-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 1.45rem 1.5rem 1.55rem;
+}
+
+.ac-title { margin: 0 0 0.35rem; font-size: 1.45rem; line-height: 1.2; }
+.ac-lede { margin: 0 0 1rem; color: var(--text-muted); font-size: 0.93rem; line-height: 1.5; }
+
+.ac-status,
+.ac-error {
+  margin: 0 0 0.85rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.ac-status {
+  color: var(--brand-dark);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand);
+}
+:root[data-theme="dark"] .ac-status { color: var(--brand); }
+.ac-error {
+  color: var(--grade-d);
+  background: var(--grade-d-bg);
+  border: 1px solid var(--grade-d);
+}
+
+.ac-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  padding: 0.25rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.ac-tab {
+  flex: 1 1 8rem;
+  min-width: 0;
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  padding: 0.5rem 0.65rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.ac-tab:hover { color: var(--text); }
+.ac-tab[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--brand-dark);
+  box-shadow: 0 1px 3px rgba(10, 20, 30, 0.14);
+}
+:root[data-theme="dark"] .ac-tab[aria-selected="true"] { color: var(--brand); }
+.ac-tab[disabled] { opacity: 0.6; cursor: default; }
+
+.ac-form { display: flex; flex-direction: column; gap: 0.42rem; }
+.ac-form[hidden] { display: none; }
+.ac-label { margin-top: 0.35rem; font-size: 0.86rem; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.ac-form .input { width: 100%; box-sizing: border-box; }
+.ac-hint { margin: 0 0 0.2rem; color: var(--text-muted); font-size: 0.78rem; line-height: 1.45; overflow-wrap: anywhere; }
+.ac-submit { margin-top: 0.55rem; }
+
+.ac-switch { margin: 0.45rem 0 0; text-align: center; }
+.ac-link {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.2rem 0;
+  color: var(--brand);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.ac-link:hover { color: var(--brand-dark); }
+:root[data-theme="dark"] .ac-link:hover { color: var(--brand); }
+
+.ac-github { display: flex; flex-direction: column; gap: 0.55rem; }
+.ac-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.35rem 0 0;
+  color: var(--text-faint);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ac-divider::before,
+.ac-divider::after { content: ""; flex: 1 1 0; height: 1px; background: var(--border); }
+.ac-github-btn { text-align: center; }
+
+.ac-signedin { display: flex; flex-direction: column; gap: 0.65rem; }
+.ac-signedin-title { margin: 0; font-weight: 700; font-size: 0.98rem; }
+.ac-signedin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  margin: 0;
+}
+.ac-user-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand);
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="dark"] .ac-user-chip { color: var(--brand); }
+.ac-signedin-text { color: var(--text-muted); font-size: 0.85rem; }
+.ac-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.2rem; }
+
+.ac-retry-row { margin: 0.9rem 0 0; }
+.ac-checking { margin: 0.6rem 0 0; color: var(--text-muted); font-size: 0.85rem; }
+.ac-noscript { margin-top: 0.85rem; }
+.ac-checking[hidden],
+.ac-retry-row [hidden] { display: none !important; }
+
+@media (max-width: 560px) {
+  .ac-main { padding: 1.25rem 0 2rem; }
+  .ac-card { padding: 1.15rem 1rem 1.25rem; border-radius: var(--radius); }
+  .ac-title { font-size: 1.25rem; }
+}
+@media (max-width: 380px) {
+  .ac-card { padding: 1rem 0.85rem 1.1rem; }
+  .ac-tab { padding: 0.45rem 0.35rem; font-size: 0.82rem; }
+  .ac-actions .btn { flex: 1 1 100%; }
+}

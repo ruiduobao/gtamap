@@ -10,13 +10,124 @@
 import {
   PBKDF2_ITERATIONS, PASSWORD_KDF, PBKDF2_HASH_BYTES, PBKDF2_SALT_BYTES,
   SESSION_TOKEN_BYTES, SESSION_COOKIE, SESSION_TTL_SECONDS,
+  AUTH_RATE_WINDOW_SECONDS, LOGIN_IDENTITY_RATE_LIMIT,
+  LOGIN_IP_RATE_LIMIT, REGISTER_IP_RATE_LIMIT,
 } from "./constants.js";
 import {
-  base64Encode, base64Decode, utf8Encode, randomToken, sha256Hex,
+  base64Encode, base64Decode, utf8Encode, randomToken, sha256Hex, bytesToHex,
 } from "./util.js";
+import { requireDb, d1First, d1Run } from "./db.js";
+import { storageUnavailable } from "./errors.js";
 
 const MIN_ITERATIONS = 10000;
 const MAX_ITERATIONS = 100000;
+const RATE_SECRET_ENV = "COMMUNITY_RATE_LIMIT_SECRET";
+const RATE_SECRET_META_KEY = "private_rate_secret_v1";
+const RATE_SECRET_CACHE = new WeakMap();
+
+function usableRateSecret(value) {
+  if (typeof value !== "string") return "";
+  const trimmed = value.trim();
+  if (trimmed.length < 32 || trimmed.length > 512) return "";
+  return trimmed;
+}
+
+function envRateSecret(env) {
+  return usableRateSecret(env && env[RATE_SECRET_ENV]);
+}
+
+async function databaseRateSecret(env) {
+  const db = requireDb(env);
+  const cached = RATE_SECRET_CACHE.get(db);
+  if (usableRateSecret(cached)) return cached;
+  const read = async () => {
+    const row = await d1First(
+      db,
+      "SELECT value FROM meta WHERE key = ? LIMIT 1",
+      [RATE_SECRET_META_KEY]
+    );
+    return row && typeof row.value === "string" ? row.value.trim() : "";
+  };
+  let secret = usableRateSecret(await read());
+  if (!secret) {
+    const generated = randomToken(32);
+    await d1Run(
+      db,
+      "INSERT OR IGNORE INTO meta(key, value) VALUES (?, ?)",
+      [RATE_SECRET_META_KEY, generated]
+    );
+    // Re-read after the insert so concurrent isolates agree on the winner.
+    secret = usableRateSecret(await read());
+  }
+  if (!secret) throw storageUnavailable();
+  RATE_SECRET_CACHE.set(db, secret);
+  return secret;
+}
+
+// Keyed, domain-separated rate-limit digest shared by auth and feedback.
+// Prefers the optional trusted runtime secret COMMUNITY_RATE_LIMIT_SECRET;
+// otherwise uses a random per-database secret stored in the private meta row.
+// Call only from validated write paths: never from a GET or public metadata.
+export async function privateRateDigest(env, namespace, value) {
+  if (
+    typeof namespace !== "string" || !namespace || namespace.length > 128 ||
+    typeof value !== "string" || !value || value.length > 1024
+  ) {
+    throw new TypeError("invalid private rate digest input");
+  }
+  let secret = envRateSecret(env);
+  if (!secret) secret = await databaseRateSecret(env);
+  try {
+    const key = await crypto.subtle.importKey(
+      "raw",
+      utf8Encode(secret),
+      { name: "HMAC", hash: "SHA-256" },
+      false,
+      ["sign"]
+    );
+    const message = JSON.stringify(["gtamap-private-rate-v1", namespace, value]);
+    const signature = await crypto.subtle.sign("HMAC", key, utf8Encode(message));
+    return bytesToHex(new Uint8Array(signature));
+  } catch {
+    throw storageUnavailable();
+  }
+}
+
+function envInt(env, names, fallback, min, max) {
+  for (const name of names) {
+    const raw = env && env[name];
+    if (raw === undefined || raw === null || raw === "") continue;
+    const n = Number(raw);
+    if (Number.isInteger(n) && n >= min && n <= max) return n;
+    return fallback;
+  }
+  return fallback;
+}
+
+export function resolveAuthRateLimits(env) {
+  return {
+    windowSeconds: envInt(
+      env,
+      ["COMMUNITY_AUTH_RATE_WINDOW_SECONDS", "RDB_COMMUNITY_AUTH_RATE_WINDOW_SECONDS"],
+      AUTH_RATE_WINDOW_SECONDS, 60, 86400
+    ),
+    loginIdentityLimit: envInt(
+      env,
+      ["COMMUNITY_LOGIN_RATE_LIMIT", "RDB_COMMUNITY_LOGIN_RATE_LIMIT"],
+      LOGIN_IDENTITY_RATE_LIMIT, 1, 10000
+    ),
+    loginIpLimit: envInt(
+      env,
+      ["COMMUNITY_LOGIN_IP_RATE_LIMIT", "RDB_COMMUNITY_LOGIN_IP_RATE_LIMIT"],
+      LOGIN_IP_RATE_LIMIT, 1, 100000
+    ),
+    registerIpLimit: envInt(
+      env,
+      ["COMMUNITY_REGISTER_IP_RATE_LIMIT", "RDB_COMMUNITY_REGISTER_IP_RATE_LIMIT"],
+      REGISTER_IP_RATE_LIMIT, 1, 100000
+    ),
+  };
+}
 
 export function resolvePasswordIterations(env) {
   const raw = env && (env.COMMUNITY_PBKDF2_ITERATIONS ?? env.RDB_COMMUNITY_PBKDF2_ITERATIONS);

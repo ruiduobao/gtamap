@@ -12,7 +12,8 @@ import {
 } from "./constants.js";
 import { ApiError, mapBaselineError, storageUnavailable } from "./errors.js";
 import {
-  isInt, validateUsername, validatePassword, validateName, validateIso3,
+  isInt, validateUsername, validatePassword, validateRegistrationPassword,
+  validateEmail, validateName, validateIso3,
   validateSourceUrl, validateComment, validateUnitId,
 } from "./validate.js";
 import { validateGeometry, geometryTypeOfJson } from "./geometry.js";
@@ -22,11 +23,13 @@ import {
 } from "./util.js";
 import {
   hashPassword, verifyPassword, dummyPasswordCheck, newSessionToken,
-  hashSessionToken, resolvePasswordIterations, buildSessionCookie,
+  hashSessionToken, resolvePasswordIterations, resolveAuthRateLimits,
+  privateRateDigest, buildSessionCookie,
 } from "./auth.js";
 import {
   requireDb, bindStatement, d1First, d1All, d1Run, isConstraintError,
 } from "./db.js";
+import { ensureCommunitySchema } from "./schema-init.js";
 
 const hasOwn = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
 const QUALITIES = new Set(["preview", "full", "community"]);
@@ -452,63 +455,305 @@ export class CommunityService {
     return { username: sess ? sess.username : null };
   }
 
-  async registerPayload(body) {
-    const username = validateUsername(body.username);
-    const password = validatePassword(body.password);
-    const usernameKey = username.toLowerCase();
-    const iterations = resolvePasswordIterations(this.env);
-    const passwordHash = await hashPassword(password, iterations);
-    const nowMs = this.now();
-    const now = isoNow(nowMs);
-    const expires = isoAfter(SESSION_TTL_SECONDS, nowMs);
-    const token = newSessionToken();
-    const tokenHash = await hashSessionToken(token);
-    const db = requireDb(this.env);
+  async authTables(db) {
+    if (!this._authTablesPromise) {
+      this._authTablesPromise = d1All(
+        db,
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('email_identities', 'auth_rate_limits')",
+        []
+      ).then((rows) => new Set(rows.map((row) => String(row.name))));
+    }
+    return this._authTablesPromise;
+  }
+
+  // Email auth is a write-capable POST path that has already passed format
+  // validation. Only when its fixed tables are missing do we invoke the
+  // controlled initializer; every GET never calls the initializer.
+  async ensureEmailAuthTables(db) {
+    let tables = await this.authTables(db);
+    if (tables.has("email_identities") && tables.has("auth_rate_limits")) return tables;
     try {
-      await db.batch([
-        bindStatement(db, "INSERT INTO users(username, username_key, password_hash, created_at) VALUES (?,?,?,?)", [username, usernameKey, passwordHash, now]),
-        bindStatement(db, "DELETE FROM sessions WHERE expires_at <= ?", [now]),
-        bindStatement(db, "INSERT INTO sessions(token_hash, user_id, created_at, expires_at) SELECT ?, id, ?, ? FROM users WHERE username_key = ?", [tokenHash, now, expires, usernameKey]),
-      ]);
+      await ensureCommunitySchema(this.env, 2);
     } catch (err) {
-      if (isConstraintError(err)) {
-        let existing = null;
-        try {
-          existing = await d1First(db, "SELECT id FROM users WHERE username_key = ? LIMIT 1", [usernameKey]);
-        } catch {
-          existing = null;
-        }
-        if (existing) throw new ApiError(409, "username_taken", "That username is already registered.");
-      }
+      if (err instanceof ApiError) throw err;
       throw storageUnavailable();
     }
-    const sess = await d1First(db, "SELECT token_hash FROM sessions WHERE token_hash = ? LIMIT 1", [tokenHash]);
-    if (!sess) throw storageUnavailable();
-    return {
-      body: { username },
-      setCookie: buildSessionCookie(token, { secure: this.secureCookies() }),
-    };
+    this._authTablesPromise = null;
+    tables = await this.authTables(db);
+    return tables;
+  }
+
+  // Legacy username login/registration on an old 0001 database initializes the
+  // fixed stage-2 tables on demand so password guessing and signup abuse are
+  // throttled. If initialization or the table check fails, fail closed with
+  // 503 instead of falling back to unlimited attempts or unthrottled signup.
+  async ensureLegacyRateTable(db) {
+    let tables = await this.authTables(db);
+    if (tables.has("auth_rate_limits")) return tables;
+    try {
+      await ensureCommunitySchema(this.env, 2);
+    } catch (err) {
+      if (err instanceof ApiError) throw err;
+      throw storageUnavailable();
+    }
+    this._authTablesPromise = null;
+    tables = await this.authTables(db);
+    if (!tables.has("auth_rate_limits")) {
+      throw new ApiError(
+        503,
+        "storage_unavailable",
+        "Community sign-in is temporarily unavailable. Please try again shortly."
+      );
+    }
+    return tables;
+  }
+
+  clientIpForRateLimit() {
+    if (!this.request) return "unknown";
+    const raw = this.request.headers.get("cf-connecting-ip");
+    if (typeof raw !== "string") return "unknown";
+    const trimmed = raw.trim().slice(0, 96);
+    return trimmed || "unknown";
+  }
+
+  // One D1 batch per auth attempt: one expired-row cleanup, one UPSERT per
+  // bucket, and one SELECT of the resulting counters. Avoids separate
+  // DELETE/UPSERT/SELECT round trips for both the IP and identity buckets.
+  async consumeRateLimits(db, specs, windowSeconds, nowMs) {
+    const nowSec = Math.floor(nowMs / 1000);
+    const windowStart = Math.floor(nowSec / windowSeconds) * windowSeconds;
+    const expiresAt = windowStart + windowSeconds * 2;
+    const placeholders = specs.map(() => "?").join(",");
+    const statements = [
+      bindStatement(db, "DELETE FROM auth_rate_limits WHERE expires_at <= ?", [nowSec]),
+      ...specs.map((spec) => bindStatement(
+        db,
+        "INSERT INTO auth_rate_limits(bucket_key, window_start, attempts, expires_at) VALUES (?,?,1,?) " +
+          "ON CONFLICT(bucket_key, window_start) DO UPDATE SET " +
+          "attempts = auth_rate_limits.attempts + 1, expires_at = excluded.expires_at",
+        [spec.key, windowStart, expiresAt]
+      )),
+      bindStatement(
+        db,
+        `SELECT bucket_key, attempts FROM auth_rate_limits WHERE window_start = ? AND bucket_key IN (${placeholders})`,
+        [windowStart, ...specs.map((spec) => spec.key)]
+      ),
+    ];
+    let results;
+    try {
+      results = await db.batch(statements);
+    } catch (err) {
+      if (err instanceof ApiError) throw err;
+      throw storageUnavailable();
+    }
+    const last = results && results[results.length - 1];
+    const rows = last && Array.isArray(last.results) ? last.results : [];
+    const attemptsByKey = new Map(rows.map((row) => [String(row.bucket_key), Number(row.attempts)]));
+    for (const spec of specs) {
+      const attempts = attemptsByKey.get(spec.key);
+      if (!Number.isFinite(attempts) || attempts < 1) throw storageUnavailable();
+      if (attempts > spec.limit) {
+        const retryAfter = Math.max(1, windowStart + windowSeconds - nowSec);
+        throw new ApiError(
+          429,
+          "rate_limited",
+          "Too many attempts. Please try again later.",
+          null,
+          { "Retry-After": String(retryAfter) }
+        );
+      }
+    }
+  }
+
+  async enforceLoginRateLimit(db, identityKind, identityKey, nowMs) {
+    const limits = resolveAuthRateLimits(this.env);
+    const ipHash = await privateRateDigest(this.env, "auth:login-ip", this.clientIpForRateLimit());
+    const idHash = await privateRateDigest(this.env, "auth:login-id", `${identityKind}:${identityKey}`);
+    await this.consumeRateLimits(db, [
+      { key: `login-ip:${ipHash}`, limit: limits.loginIpLimit },
+      { key: `login-id:${idHash}`, limit: limits.loginIdentityLimit },
+    ], limits.windowSeconds, nowMs);
+  }
+
+  async enforceRegisterRateLimit(db, nowMs) {
+    const limits = resolveAuthRateLimits(this.env);
+    const ipHash = await privateRateDigest(this.env, "auth:register-ip", this.clientIpForRateLimit());
+    await this.consumeRateLimits(db, [
+      { key: `register-ip:${ipHash}`, limit: limits.registerIpLimit },
+    ], limits.windowSeconds, nowMs);
+  }
+
+  async registerPayload(body) {
+    const hasUsername = hasOwn(body, "username");
+    const hasEmail = hasOwn(body, "email");
+    if (!hasUsername && !hasEmail) {
+      throw new ApiError(400, "missing_field", "Missing required field(s): username or email");
+    }
+    // An email-only registration gets a random public handle; the email is
+    // never copied into the public username or returned by /me.
+    const username = hasUsername ? validateUsername(body.username) : null;
+    const email = hasEmail ? validateEmail(body.email) : null;
+    const password = validateRegistrationPassword(body.password);
+    const generatedUsername = !hasUsername;
+    const emailKey = email;
+    const iterations = resolvePasswordIterations(this.env);
+    const nowMs = this.now();
+    const db = requireDb(this.env);
+    const tables = emailKey
+      ? await this.ensureEmailAuthTables(db)
+      : await this.ensureLegacyRateTable(db);
+    const emailAuthReady = tables.has("email_identities") && tables.has("auth_rate_limits");
+    if ((emailKey && !emailAuthReady) || !tables.has("auth_rate_limits")) {
+      throw new ApiError(
+        503,
+        "storage_unavailable",
+        "Community sign-up is temporarily unavailable. Please try again shortly."
+      );
+    }
+    // New accounts must never be created without a working rate-limit table.
+    await this.enforceRegisterRateLimit(db, nowMs);
+    const passwordHash = await hashPassword(password, iterations);
+    const maxAttempts = generatedUsername ? 4 : 2;
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+      const candidateUsername = generatedUsername ? `user_${randomHex(4)}` : username;
+      const candidateKey = candidateUsername.toLowerCase();
+      const now = isoNow(nowMs);
+      const expires = isoAfter(SESSION_TTL_SECONDS, nowMs);
+      const token = newSessionToken();
+      const tokenHash = await hashSessionToken(token);
+      const statements = [
+        bindStatement(
+          db,
+          "INSERT INTO users(username, username_key, password_hash, created_at) VALUES (?,?,?,?)",
+          [candidateUsername, candidateKey, passwordHash, now]
+        ),
+      ];
+      if (emailKey) {
+        statements.push(bindStatement(
+          db,
+          "INSERT INTO email_identities(user_id, email, email_key, email_verified, created_at) " +
+            "SELECT id, ?, ?, 0, ? FROM users WHERE username_key = ?",
+          [email, emailKey, now, candidateKey]
+        ));
+      }
+      statements.push(
+        bindStatement(db, "DELETE FROM sessions WHERE expires_at <= ?", [now]),
+        bindStatement(
+          db,
+          "INSERT INTO sessions(token_hash, user_id, created_at, expires_at) SELECT ?, id, ?, ? FROM users WHERE username_key = ?",
+          [tokenHash, now, expires, candidateKey]
+        )
+      );
+      try {
+        await db.batch(statements);
+      } catch (err) {
+        if (!isConstraintError(err)) throw storageUnavailable();
+        if (emailKey) {
+          let existingEmail = null;
+          try {
+            existingEmail = await d1First(
+              db, "SELECT user_id FROM email_identities WHERE email_key = ? LIMIT 1", [emailKey]
+            );
+          } catch {
+            existingEmail = null;
+          }
+          if (existingEmail) {
+            throw new ApiError(409, "email_taken", "That email is already registered.");
+          }
+        }
+        let existingUser = null;
+        try {
+          existingUser = await d1First(
+            db, "SELECT id FROM users WHERE username_key = ? LIMIT 1", [candidateKey]
+          );
+        } catch {
+          existingUser = null;
+        }
+        if (existingUser && !generatedUsername) {
+          throw new ApiError(409, "username_taken", "That username is already registered.");
+        }
+        if (existingUser && generatedUsername) continue;
+        if (attempt + 1 < maxAttempts) continue;
+        throw storageUnavailable();
+      }
+      const sess = await d1First(db, "SELECT token_hash FROM sessions WHERE token_hash = ? LIMIT 1", [tokenHash]);
+      if (!sess) throw storageUnavailable();
+      return {
+        body: { username: candidateUsername },
+        setCookie: buildSessionCookie(token, { secure: this.secureCookies() }),
+      };
+    }
+    throw storageUnavailable();
   }
 
   async loginPayload(body) {
-    const username = validateUsername(body.username);
+    const identityFields = ["email", "username", "identifier"].filter((key) => hasOwn(body, key));
+    if (identityFields.length !== 1) {
+      throw new ApiError(
+        400,
+        "invalid_request",
+        "Provide exactly one of email, username or identifier."
+      );
+    }
+    let identityKind;
+    let identityValue;
+    if (hasOwn(body, "email")) {
+      identityKind = "email";
+      identityValue = validateEmail(body.email);
+    } else if (hasOwn(body, "username")) {
+      identityKind = "username";
+      identityValue = validateUsername(body.username).toLowerCase();
+    } else {
+      if (typeof body.identifier !== "string") {
+        throw new ApiError(400, "invalid_request", "identifier must be a string");
+      }
+      const raw = body.identifier.trim();
+      if (raw.includes("@")) {
+        identityKind = "email";
+        identityValue = validateEmail(raw);
+      } else {
+        identityKind = "username";
+        identityValue = validateUsername(raw).toLowerCase();
+      }
+    }
     const password = validatePassword(body.password);
-    const usernameKey = username.toLowerCase();
+    const nowMs = this.now();
     const db = requireDb(this.env);
-    const user = await d1First(
-      db,
-      "SELECT id, username, password_hash FROM users WHERE username_key = ?",
-      [usernameKey]
-    );
+    const tables = identityKind === "email"
+      ? await this.ensureEmailAuthTables(db)
+      : await this.ensureLegacyRateTable(db);
+    const emailAuthReady = tables.has("email_identities") && tables.has("auth_rate_limits");
+    if ((identityKind === "email" && !emailAuthReady) || !tables.has("auth_rate_limits")) {
+      throw new ApiError(
+        503,
+        "storage_unavailable",
+        "Community sign-in is temporarily unavailable. Please try again shortly."
+      );
+    }
+    await this.enforceLoginRateLimit(db, identityKind, identityValue, nowMs);
+    const user = identityKind === "email"
+      ? await d1First(
+        db,
+        "SELECT u.id, u.username, u.password_hash FROM users u " +
+          "JOIN email_identities e ON e.user_id = u.id WHERE e.email_key = ?",
+        [identityValue]
+      )
+      : await d1First(
+        db,
+        "SELECT id, username, password_hash FROM users WHERE username_key = ?",
+        [identityValue]
+      );
+    const failureMessage = identityKind === "email"
+      ? "Invalid email or password."
+      : "Invalid username or password.";
     if (!user) {
       await dummyPasswordCheck(password);
-      throw new ApiError(401, "invalid_credentials", "Invalid username or password.");
+      throw new ApiError(401, "invalid_credentials", failureMessage);
     }
     const ok = await verifyPassword(password, user.password_hash);
     if (!ok) {
-      throw new ApiError(401, "invalid_credentials", "Invalid username or password.");
+      throw new ApiError(401, "invalid_credentials", failureMessage);
     }
-    const nowMs = this.now();
     const now = isoNow(nowMs);
     const expires = isoAfter(SESSION_TTL_SECONDS, nowMs);
     const token = newSessionToken();

@@ -6,8 +6,12 @@ import fs from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { handleCommunityRequest } from "../handler.js";
 
-const MIGRATION_URL = new URL("../migrations/0001_init.sql", import.meta.url);
-export const MIGRATION_SQL = fs.readFileSync(MIGRATION_URL, "utf8");
+const MIGRATIONS_DIR = new URL("../migrations/", import.meta.url);
+export const MIGRATION_SQL = fs.readdirSync(MIGRATIONS_DIR)
+  .filter((name) => name.toLowerCase().endsWith(".sql"))
+  .sort()
+  .map((name) => fs.readFileSync(new URL(name, MIGRATIONS_DIR), "utf8"))
+  .join("\n");
 
 export const BASE_URL = "https://gtamap.test";
 export const TEST_PASSWORD = "Test-Password-123!";
@@ -272,6 +276,10 @@ class FakeStatement {
   }
 
   _runForBatch() {
+    if (/^\s*(?:SELECT|PRAGMA|WITH)\b/i.test(this.sql)) {
+      const results = this._runSql((stmt, ...p) => stmt.all(...p));
+      return { results, success: true, meta: {} };
+    }
     const res = this._runSql((stmt, ...p) => stmt.run(...p));
     return {
       success: true,

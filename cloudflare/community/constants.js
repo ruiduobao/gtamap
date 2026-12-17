@@ -25,6 +25,7 @@ export const MAX_USERNAME_LEN = 32;
 export const MIN_PASSWORD_LEN = 8;
 export const MAX_PASSWORD_LEN = 128;
 export const MAX_PASSWORD_UTF8_BYTES = 512;
+export const MAX_EMAIL_LEN = 254;
 export const MAX_NAME_LEN = 200;
 export const MAX_COMMENT_LEN = 2000;
 export const MAX_SOURCE_URL_LEN = 2048;
@@ -33,6 +34,13 @@ export const DEFAULT_LIMIT = 100;
 export const MAX_LIMIT = 1000;
 export const DEFAULT_RECENT_LIMIT = 20;
 export const MAX_RECENT_LIMIT = 200;
+
+// Email/password auth throttling. Limits are counted in D1 per hashed bucket;
+// operators may tune them through the env names resolved in auth.js.
+export const AUTH_RATE_WINDOW_SECONDS = 15 * 60;
+export const LOGIN_IDENTITY_RATE_LIMIT = 20;
+export const LOGIN_IP_RATE_LIMIT = 200;
+export const REGISTER_IP_RATE_LIMIT = 30;
 
 // D1 limits: 2 MB max row/string/BLOB, 100 KB SQL text, 100 bound params.
 // Geometry is stored twice (units + revision) but each row has its own 2 MB
