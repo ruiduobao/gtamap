@@ -65,6 +65,20 @@ def load_existing(path: Path) -> dict:
             fail(f"existing TOML config is not parseable: {exc}")
     if not isinstance(value, dict):
         fail("existing config is not an object")
+    # Wrangler 4.173.1 rejects an empty placement object during
+    # "Processing wrangler.json configuration". Drop only empty placements at
+    # the root and env.* levels; preserve non-empty placement and D1 bindings.
+    if isinstance(value.get("placement"), dict) and not value["placement"]:
+        del value["placement"]
+    env_obj = value.get("env")
+    if isinstance(env_obj, dict):
+        for _env_name, env_value in list(env_obj.items()):
+            if (
+                isinstance(env_value, dict)
+                and isinstance(env_value.get("placement"), dict)
+                and not env_value["placement"]
+            ):
+                del env_value["placement"]
     return value
 
 
