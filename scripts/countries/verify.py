@@ -12,6 +12,7 @@ import sys
 import xml.etree.ElementTree as ET
 from collections import Counter
 from html.parser import HTMLParser
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
@@ -109,6 +110,7 @@ def datasets(value):
             yield from datasets(value["@graph"])
 
 
+@lru_cache(maxsize=65536)
 def local_file(root, url, fallback=None):
     path = unquote(urlsplit(url).path)
     require(path.startswith("/"), f"not an absolute local path: {url}")
