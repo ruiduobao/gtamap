@@ -621,8 +621,61 @@
   /* ----------------------------------------------------------------------
      URL params
      ---------------------------------------------------------------------- */
+  var revisionRequested = null;
+  var revisionAnchorPending = '';
+  var revisionBaselineEvidence = null;
+  function openRevisionAnchor(hash, detailsId) {
+    if (window.location.hash !== hash || revisionAnchorPending !== hash) return;
+    var details = document.getElementById(detailsId);
+    if (!details) return;
+    revisionAnchorPending = '';
+    if (hash === '#history') state.ui.historyOpen = true;
+    else state.ui.recentOpen = true;
+    details.open = true;
+    ensurePanelOpen();
+    var anchor = document.getElementById(hash.slice(1)) || details;
+    if (anchor.scrollIntoView) anchor.scrollIntoView({ block: 'start' });
+  }
+  function requestRevisionAnchor() {
+    var hash = window.location.hash;
+    revisionAnchorPending = hash === '#history' || hash === '#changes' ? hash : '';
+    if (revisionAnchorPending) openRevisionAnchor(hash, hash === '#history' ? 'cm-history-details' : 'cm-recent-details');
+  }
+  function bindRevisionAnchors() {
+    window.addEventListener('hashchange', requestRevisionAnchor);
+    document.addEventListener('click', function (event) {
+      var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || (link.target && link.target !== '_self')) return;
+      if (link.classList.contains('cm-revision-version-link') && !guardSwitch()) { event.preventDefault(); return; }
+      var url;
+      try { url = new URL(link.href, window.location.href); } catch (e) { return; }
+      if (url.origin === window.location.origin && url.pathname === window.location.pathname && url.search === window.location.search &&
+          url.hash === window.location.hash && (url.hash === '#history' || url.hash === '#changes')) {
+        event.preventDefault();
+        requestRevisionAnchor();
+      }
+    }, true);
+    revisionAnchorPending = window.location.hash === '#history' || window.location.hash === '#changes' ? window.location.hash : '';
+  }
+  function revisionLink(unitId, version, year, level, iso) {
+    var sp = new URLSearchParams();
+    sp.set('year', String(year));
+    sp.set('level', normalizeLevel(level));
+    sp.set('id', String(unitId));
+    if (iso) sp.set('iso3', String(iso).toUpperCase());
+    if (version !== null && version !== undefined && version !== '' && /^\d+$/.test(String(version))) sp.set('version', String(version));
+    return 'community.html?' + sp.toString() + '#history';
+  }
+  function revisionSourceHtml(url, baseline, name, known) {
+    var label = baseline ? communityT('community.simple.baselineSource', 'Published baseline source') : communityT('community.simple.communitySource', 'Community source');
+    var evidence = isHttpUrl(url)
+      ? '<a href="' + escAttr(url.trim()) + '" target="_blank" rel="noopener noreferrer">' + esc(communityT('community.simple.viewSource', 'View source')) + '</a>'
+      : esc(known === false ? communityT('community.simple.sourceUnavailable', 'Source unavailable') : communityT('community.simple.noSourceLink', 'No source link provided'));
+    return '<span class="cm-revision-source">' + esc(label) + (name ? ': ' + esc(name) : '') + ' · ' + evidence + '</span>';
+  }
   function parseUrlParams() {
     var out = {};
+    bindRevisionAnchors();
     try {
       var sp = new URLSearchParams(window.location.search || '');
       var id = sp.get('id') || sp.get('unit_id') || '';
@@ -636,7 +689,12 @@
       if (q) out.q = q;
       if (isFinite(year) && year > 1800) out.year = year;
       if (level !== null && level !== '') out.level = normalizeLevel(level);
-      if (version !== null && version !== '' && isFinite(Number(version))) out.version = Number(version);
+      if (version !== null && /^\d+$/.test(version) && Number.isSafeInteger(Number(version))) {
+        out.version = Number(version);
+        revisionRequested = { id: id, year: out.year !== undefined ? out.year : 2025, level: out.level || 'adm0', version: out.version };
+      }
+      if (window.location.hash === '#history') state.ui.historyOpen = true;
+      if (window.location.hash === '#changes') state.ui.recentOpen = true;
     } catch (e) { /* ignore */ }
     return out;
   }
@@ -647,12 +705,18 @@
       sp.set('level', normalizeLevel(state.level));
       if (!state.create && state.selected) {
         if (state.selected.unit_id) sp.set('id', state.selected.unit_id);
-        if (state.selected.baseIso3) sp.set('iso', String(state.selected.baseIso3).toUpperCase());
-        if (state.selected.viewingOld) sp.set('version', String(state.selected.version));
+        if (state.selected.baseIso3) sp.set('iso3', String(state.selected.baseIso3).toUpperCase());
+        if (state.selected.viewingOld || (revisionRequested && revisionRequested.id === state.selected.unit_id &&
+            Number(revisionRequested.year) === Number(state.year) && normalizeLevel(revisionRequested.level) === normalizeLevel(state.level) &&
+            revisionRequested.version === Number(state.selected.version))) sp.set('version', String(state.selected.version));
+      } else if (!state.create && state.deepLink && state.deepLink.id && !state.selected) {
+        sp.set('id', state.deepLink.id);
+        if (state.deepLink.iso) sp.set('iso3', state.deepLink.iso);
+        if (state.deepLink.version !== undefined) sp.set('version', String(state.deepLink.version));
       }
       var q = sp.toString();
       if (window.history && history.replaceState) {
-        history.replaceState(null, '', window.location.pathname + (q ? '?' + q : ''));
+        history.replaceState(null, '', window.location.pathname + (q ? '?' + q : '') + window.location.hash);
       }
     } catch (e) { /* ignore */ }
   }
@@ -2141,15 +2205,12 @@
         } else if (it.geometry_changed) {
           diff.push('<span class="cm-diff-tag">' + esc(T('community.geom.title')) + '</span>');
         }
-        var sourceHtml = '';
-        if (isHttpUrl(it.source_url)) {
-          sourceHtml = ' <a class="cm-history-source" href="' + escAttr(it.source_url) + '" target="_blank" rel="noopener noreferrer">' +
-            esc(T('community.history.source')) + '</a>';
-        }
+        var sourceHtml = revisionSourceHtml(v === 0 ? (it.src_url || it.source_url) : it.source_url, v === 0, v === 0 ? it.src_name : '');
+        var permalink = revisionLink(state.selected.unit_id, v, state.year, state.level, it.iso3 || state.selected.baseIso3);
         var commentHtml = it.comment ? esc(it.comment) : esc(T('community.history.noComment'));
         lis.push('<li class="cm-history-item' + (cur ? ' is-current' : '') + '">' +
           '<div class="cm-history-head">' + head + '</div>' +
-          '<div class="cm-history-comment">' + commentHtml + sourceHtml + '</div>' +
+          '<div class="cm-history-comment">' + commentHtml + '</div><div>' + sourceHtml + ' <a class="cm-revision-version-link" href="' + escAttr(permalink) + '">' + esc(communityT('community.simple.viewVersion', 'View version')) + '</a></div>' +
           (diff.length ? '<div class="cm-history-diff">' + diff.join('') + '</div>' : '') +
           '</li>');
       }
@@ -2177,18 +2238,22 @@
         }
       }
       if (hasBaseline && !hasV0) {
-        var v0Current = state.selected && Number(state.selected.version) === 0;
+        var viewingV0 = Number(state.selected.version) === 0;
+        var baseKey = String(state.year) + '/' + normalizeLevel(state.level) + '/' + state.selected.unit_id;
+        var baseProps = viewingV0 ? state.selected.props : (revisionBaselineEvidence && revisionBaselineEvidence.key === baseKey ? revisionBaselineEvidence.props : null);
         baselineRow = '<div class="cm-baseline-row" id="cm-baseline-row">' +
-          '<button type="button" class="cm-history-version" data-act="view-version" data-version="0" title="' +
-          escAttr(T('community.history.baseline')) + '" aria-label="' + escAttr(T('community.history.baseline')) + '">v0</button>' +
+          (viewingV0 ? '<span class="cm-history-version">v0</span>' : '<button type="button" class="cm-history-version" data-act="view-version" data-version="0" title="' +
+          escAttr(T('community.history.baseline')) + '" aria-label="' + escAttr(T('community.history.baseline')) + '">v0</button>') +
           '<span class="cm-history-user">' + esc(T('community.history.baseline')) + '</span>' +
-          (v0Current ? '<span class="cm-history-current-tag">' + esc(T('community.history.current')) + '</span>' : '') +
-          '</div>';
+          (Number(state.selected.currentVersion) === 0 ? '<span class="cm-history-current-tag">' + esc(T('community.history.current')) + '</span>' : '') +
+          revisionSourceHtml(baseProps && (isHttpUrl(baseProps.src_url) ? baseProps.src_url : baseProps.source_url), true, baseProps && baseProps.src_name, !!baseProps) +
+          ' <a class="cm-revision-version-link" href="' + escAttr(revisionLink(state.selected.unit_id, 0, state.year, state.level, state.selected.baseIso3)) + '">' +
+          esc(communityT('community.simple.viewVersion', 'View version')) + '</a></div>';
       }
     }
-    return '<details class="cm-details" id="cm-history-details"' + (state.ui.historyOpen ? ' open' : '') + '>' +
+    return '<div id="history"><details class="cm-details" id="cm-history-details"' + (state.ui.historyOpen ? ' open' : '') + '>' +
       '<summary><span>' + esc(T('community.history.title')) + '</span><span class="cm-badge">' + fmtInt(items.length) + '</span></summary>' +
-      '<div class="cm-details-body" id="cm-history-body">' + intro + baselineRow + body + '</div></details>';
+      '<div class="cm-details-body" id="cm-history-body">' + intro + baselineRow + body + '</div></details></div>';
   }
   function updateHistorySection() {
     var slot = document.getElementById('cm-history-section');
@@ -2218,26 +2283,30 @@
         if (it.name) title = esc(it.name);
         else if (it.iso3) title = esc(it.iso3);
         else title = esc(uid || '—');
-        var srcLink = '';
-        if (isHttpUrl(it.source_url)) {
-          srcLink = '<a class="cm-history-source cm-recent-source" href="' + escAttr(it.source_url) +
-            '" target="_blank" rel="noopener noreferrer">' + esc(T('community.history.source')) + '</a>';
-        }
-        lis.push('<li class="cm-recent-row"><button type="button" class="cm-recent-item" data-act="recent-open" data-unit-id="' + escAttr(uid) +
-          '" data-version="' + escAttr(ver) + '">' +
+        var srcLink = revisionSourceHtml(it.source_url, false);
+        var permalink = uid && /^\d+$/.test(String(ver)) ? revisionLink(uid, ver,
+          it.year !== undefined && it.year !== null ? it.year : state.year,
+          it.level !== undefined && it.level !== null ? it.level : state.level, it.iso3) : '';
+        var sameScope = (it.year === undefined || it.year === null || Number(it.year) === Number(state.year)) &&
+          (it.level === undefined || it.level === null || normalizeLevel(it.level) === normalizeLevel(state.level));
+        var rowStart = sameScope && uid ? '<button type="button" class="cm-recent-item" data-act="recent-open" data-unit-id="' + escAttr(uid) +
+          '" data-version="' + escAttr(ver) + '">' : (permalink ? '<a class="cm-recent-item cm-revision-version-link" href="' + escAttr(permalink) + '">' : '<div class="cm-recent-item">');
+        var rowEnd = sameScope && uid ? '</button>' : (permalink ? '</a>' : '</div>');
+        lis.push('<li class="cm-recent-row">' + rowStart +
           '<div class="cm-recent-head"><span class="cm-recent-name">' + title + '</span>' +
           (ver !== '' ? '<span class="cm-recent-version">v' + esc(ver) + '</span>' : '') + '</div>' +
           '<div class="cm-recent-meta">' + meta.join('') + '</div>' +
           (it.comment ? '<div class="cm-recent-comment">' + esc(it.comment) + '</div>' : '') +
-          '</button>' + srcLink + '</li>');
+          rowEnd + srcLink + (permalink && sameScope ? ' <a class="cm-revision-version-link" href="' + escAttr(permalink) + '">' + esc(communityT('community.simple.viewVersion', 'View version')) + '</a>' : '') + '</li>');
       }
       body = '<ul class="cm-recent-list">' + lis.join('') + '</ul>';
     }
-    return '<details class="cm-details" id="cm-recent-details"' + (state.ui.recentOpen ? ' open' : '') + '>' +
+    return '<div id="changes"><details class="cm-details" id="cm-recent-details"' + (state.ui.recentOpen ? ' open' : '') + '>' +
       '<summary><span>' + esc(T('community.recent.title')) + '</span>' +
       '<button type="button" class="cm-refresh-btn" data-act="refresh-recent"' + (state.recent.loading ? ' disabled' : '') + '>' +
       esc(T('community.recent.refresh')) + '</button></summary>' +
-      '<div class="cm-details-body" id="cm-recent-body">' + body + '</div></details>';
+      '<div class="cm-details-body" id="cm-recent-body"><p class="cm-field-hint">' +
+      esc(communityT('community.simple.recentScope', 'Showing {level} · {year}. Change the year or level in the toolbar to see other changes.', { level: LEVEL_TAGS[state.level] || state.level, year: state.year })) + '</p>' + body + '</div></details></div>';
   }
   function recentSectionHtml() {
     return '<div id="cm-recent-section">' + recentDetailsHtml() + '</div>';
@@ -3005,6 +3074,12 @@
     var reqId = ++state.recentReqId;
     state.recent = { loading: true, items: [], error: null, key: key };
     updateRecentSection();
+    openRevisionAnchor('#changes', 'cm-recent-details');
+    if (window.location.hash === '#changes' && state.contextPromise) {
+      state.contextPromise.then(function () {
+        setTimeout(function () { openRevisionAnchor('#changes', 'cm-recent-details'); }, 0);
+      });
+    }
     if (state.backend !== 'ok') {
       state.recent = { loading: false, items: [], error: state.backend === 'loading' ? null : T('community.recent.error'), key: key };
       updateRecentSection();
@@ -3019,6 +3094,7 @@
         state.recent = { loading: false, items: [], error: T('community.recent.error'), key: key };
       }
       updateRecentSection();
+      openRevisionAnchor('#changes', 'cm-recent-details');
     });
   }
   function loadHistory(unitId) {
@@ -3027,10 +3103,25 @@
     var reqId = ++state.historyReqId;
     state.history = { loading: true, items: [], error: null, unitId: id };
     updateHistorySection();
+    openRevisionAnchor('#history', 'cm-history-details');
     if (state.backend !== 'ok') {
       state.history = { loading: false, items: [], error: T('community.history.error'), unitId: id };
       updateHistorySection();
       return;
+    }
+    var baseYear = state.year, baseLevel = state.level;
+    var baseKey = String(baseYear) + '/' + normalizeLevel(baseLevel) + '/' + id;
+    if (state.selected && Number(state.selected.version) !== 0 && state.selected.hasBaseline !== false &&
+        (!revisionBaselineEvidence || revisionBaselineEvidence.key !== baseKey)) {
+      apiFetch('GET', '/unit', { year: baseYear, level: levelToApi(baseLevel), id: id, version: 0 }, null, 18000).then(function (res) {
+        if (reqId !== state.historyReqId || !state.selected || state.selected.unit_id !== id ||
+            Number(state.year) !== Number(baseYear) || normalizeLevel(state.level) !== normalizeLevel(baseLevel)) return;
+        if (res.ok && res.json && res.json.feature && res.json.feature.properties) {
+          revisionBaselineEvidence = { key: baseKey, props: res.json.feature.properties };
+          updateHistorySection();
+          openRevisionAnchor('#history', 'cm-history-details');
+        }
+      });
     }
     apiFetch('GET', '/history', { year: state.year, level: levelToApi(state.level), id: id }, null, 12000).then(function (res) {
       if (reqId !== state.historyReqId) return;
@@ -3041,6 +3132,7 @@
         state.history = { loading: false, items: [], error: T('community.history.error'), unitId: id };
       }
       updateHistorySection();
+      openRevisionAnchor('#history', 'cm-history-details');
     });
   }
   function retryHistory() {
@@ -3049,8 +3141,10 @@
   function openRecentItem(unitId, version) {
     if (!unitId) return;
     if (state.backend === 'ok') {
+      if (!guardSwitch()) return;
       var v = (version !== undefined && version !== null && version !== '') ? Number(version) : null;
-      loadUnit(unitId, { version: (v !== null && isFinite(v) && v > 0) ? v : undefined, fit: true });
+      if (v !== null && Number.isSafeInteger(v) && v >= 0) revisionRequested = { id: unitId, year: state.year, level: state.level, version: v };
+      loadUnit(unitId, { version: (v !== null && Number.isSafeInteger(v) && v >= 0) ? v : undefined, fit: true });
       return;
     }
     if (!guardSwitch()) return;
@@ -3069,11 +3163,13 @@
     var s = state.selected;
     if (!s || !s.unit_id) return;
     var v = Number(version);
-    if (!isFinite(v) || v < 0) return;
+    if (!Number.isSafeInteger(v) || v < 0 || !guardSwitch()) return;
+    revisionRequested = { id: s.unit_id, year: state.year, level: state.level, version: v };
     loadUnit(s.unit_id, { version: v, fit: false });
   }
   function backToCurrent() {
-    if (!state.selected || !state.selected.unit_id) return;
+    if (!state.selected || !state.selected.unit_id || !guardSwitch()) return;
+    revisionRequested = null;
     loadUnit(state.selected.unit_id, { fit: false });
   }
   function retryContext() {
