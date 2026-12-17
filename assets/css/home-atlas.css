@@ -1,5 +1,18 @@
 /* Home hero atlas layout: one-screen two-column desktop hero, single-column mobile. */
 
+.home-details > summary {
+  cursor: pointer;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  color: var(--brand);
+  font-weight: 650;
+}
+
+.home-details > summary:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
 .hero.atlas-hero {
   padding: clamp(1.75rem, 4.5vh, 3.25rem) 0;
 }
