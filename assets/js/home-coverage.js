@@ -64,7 +64,7 @@
 
   var TEXTS = {
     en: {
-      'entry.title': 'Check actual observed years by country and level',
+      'entry.title': "Check package snapshot years by country and level",
       'entry.hint': 'ADM0–ADM3 · 244 packages · observed 1986–2026 overall · focus 2000+',
       'panel.intro': 'Pick a country or region to see which ADM0–ADM3 files exist in its package and which snapshot years each file actually contains. The project focuses on 2000 onward; observed years across all packages span 1986–2026 and are discrete (gaps are not filled).',
       'search.label': 'Search country or region',
@@ -99,7 +99,7 @@
       'downloadZipGeneric': 'Download ZIP'
     },
     zh: {
-      'entry.title': '按国家或地区查看逐层真实观察年份',
+      'entry.title': "按国家或地区查看各层快照年份",
       'entry.hint': 'ADM0–ADM3 · 244 个包 · 全包实际观察 1986–2026 · 着重 2000 年以来',
       'panel.intro': '选择国家或地区，查看其数据包中 ADM0–ADM3 各层文件是否存在，以及每个文件实际包含哪些快照年份。项目着重 2000 年以来；全部数据包的实际观察年份跨度为 1986–2026，年份离散、缺口不填补。',
       'search.label': '搜索国家或地区',
@@ -134,7 +134,7 @@
       'downloadZipGeneric': '下载 ZIP'
     },
     ja: {
-      'entry.title': '国・地域別に階層ごとの実際の観測年を確認',
+      'entry.title': "国・地域別に階層ごとのスナップショット年を確認",
       'entry.hint': 'ADM0–ADM3 · 244 パッケージ · 全体の観測年 1986–2026 · 2000年以降を重視',
       'panel.intro': '国または地域を選択すると、パッケージ内の ADM0–ADM3 各ファイルの有無と、各ファイルに実際に含まれるスナップショット年を確認できます。プロジェクトは2000年以降を重視し、全パッケージの実際の観測年は1986–2026年に及びます。年は離散的で、欠落年は補いません。',
       'search.label': '国・地域を検索',
@@ -169,7 +169,7 @@
       'downloadZipGeneric': 'ZIP をダウンロード'
     },
     fr: {
-      'entry.title': 'Vérifier les années réellement observées par pays et par niveau',
+      'entry.title': "Vérifier les années d’instantané par pays et par niveau",
       'entry.hint': 'ADM0–ADM3 · 244 paquets · observations 1986–2026 au total · accent 2000+',
       'panel.intro': 'Choisissez un pays ou une région pour voir quels fichiers ADM0–ADM3 existent dans son paquet et quelles années d’instantané chacun contient réellement. Le projet met l’accent sur 2000 et après ; les années observées dans tous les paquets vont de 1986 à 2026 et sont discrètes (les lacunes ne sont pas comblées).',
       'search.label': 'Rechercher un pays ou une région',
@@ -204,7 +204,7 @@
       'downloadZipGeneric': 'Télécharger le ZIP'
     },
     ko: {
-      'entry.title': '국가/지역별 계층별 실제 관측 연도 확인',
+      'entry.title': "국가/지역별 계층별 스냅샷 연도 확인",
       'entry.hint': 'ADM0–ADM3 · 패키지 244개 · 전체 관측 1986–2026 · 2000년 이후 중심',
       'panel.intro': '국가 또는 지역을 선택하면 해당 패키지에 ADM0–ADM3 파일이 있는지, 각 파일에 실제로 어떤 스냅샷 연도가 포함되어 있는지 확인할 수 있습니다. 프로젝트는 2000년 이후에 중점을 두며, 전체 패키지의 실제 관측 연도는 1986–2026년이고 연도는 불연속적입니다(빈 연도는 채우지 않음).',
       'search.label': '국가/지역 검색',
@@ -239,7 +239,7 @@
       'downloadZipGeneric': 'ZIP 다운로드'
     },
     pt: {
-      'entry.title': 'Ver anos realmente observados por país e nível',
+      'entry.title': "Ver os anos de instantâneo por país e nível",
       'entry.hint': 'ADM0–ADM3 · 244 pacotes · observado 1986–2026 no total · foco 2000+',
       'panel.intro': 'Escolha um país ou região para ver quais arquivos ADM0–ADM3 existem no pacote e quais anos de instantâneo cada arquivo contém de fato. O projeto concentra-se em 2000 em diante; os anos observados em todos os pacotes vão de 1986 a 2026 e são discretos (as lacunas não são preenchidas).',
       'search.label': 'Pesquisar país ou região',
@@ -274,7 +274,7 @@
       'downloadZipGeneric': 'Baixar ZIP'
     },
     de: {
-      'entry.title': 'Tatsächlich beobachtete Jahre nach Land und Ebene prüfen',
+      'entry.title': "Snapshot-Jahre nach Land und Ebene prüfen",
       'entry.hint': 'ADM0–ADM3 · 244 Pakete · beobachtet insgesamt 1986–2026 · Schwerpunkt ab 2000',
       'panel.intro': 'Wählen Sie ein Land oder eine Region, um zu sehen, welche ADM0–ADM3-Dateien im Paket vorhanden sind und welche Snapshot-Jahre jede Datei tatsächlich enthält. Der Schwerpunkt des Projekts liegt ab 2000; die beobachteten Jahre aller Pakete reichen von 1986 bis 2026 und sind diskret (Lücken bleiben ungefüllt).',
       'search.label': 'Land oder Region suchen',
@@ -309,7 +309,7 @@
       'downloadZipGeneric': 'ZIP herunterladen'
     },
     hi: {
-      'entry.title': 'देश या क्षेत्र के अनुसार स्तर-वार वास्तविक अवलोकित वर्ष देखें',
+      'entry.title': "देश या क्षेत्र के अनुसार स्तर-वार स्नैपशॉट वर्ष देखें",
       'entry.hint': 'ADM0–ADM3 · 244 पैकेज · कुल अवलोकित 1986–2026 · 2000 के बाद पर ज़ोर',
       'panel.intro': 'कोई देश या क्षेत्र चुनें और देखें कि उसके पैकेज में ADM0–ADM3 की कौन सी फ़ाइलें हैं तथा प्रत्येक फ़ाइल में वास्तव में कौन से स्नैपशॉट वर्ष हैं। परियोजना का ज़ोर 2000 के बाद पर है; सभी पैकेजों के अवलोकित वर्ष 1986–2026 तक फैले हैं और असंतत हैं (अंतराल नहीं भरे जाते)।',
       'search.label': 'देश या क्षेत्र खोजें',
@@ -344,7 +344,7 @@
       'downloadZipGeneric': 'ZIP डाउनलोड करें'
     },
     es: {
-      'entry.title': 'Consultar los años realmente observados por país y nivel',
+      'entry.title': "Consultar los años de instantáneo por país y nivel",
       'entry.hint': 'ADM0–ADM3 · 244 paquetes · observado 1986–2026 en total · enfoque 2000+',
       'panel.intro': 'Elija un país o región para ver qué archivos ADM0–ADM3 existen en su paquete y qué años de instantánea contiene realmente cada archivo. El proyecto se centra en 2000 en adelante; los años observados en todos los paquetes abarcan 1986–2026 y son discretos (los huecos no se rellenan).',
       'search.label': 'Buscar país o región',

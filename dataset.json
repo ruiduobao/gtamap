@@ -3,7 +3,7 @@
   "@type": "Dataset",
   "@id": "https://gtamapdata.org/#dataset",
   "name": "GTAmap v1.1: Global Multi-year Administrative Divisions Dataset",
-  "description": "Global administrative boundaries: 244 country/territory packages with source-specific time coverage. The project focuses on 2000 onward, but observed snapshot years across all packages range from 1986 (Norway) to 2026; individual packages hold discrete observed years with gaps left as-is, not a continuous annual series. Four global anchor years (2000, 2010, 2020, 2025) are worldwide snapshots. Feature-level provenance and confidence, and documented change-event tables. Web-map geometry is simplified; country GeoParquet packages provide research geometry.",
+  "description": "Global administrative boundaries: 244 country/territory packages with source-specific time coverage. Package snapshot years span the 1986–2026 union across all packages, with 89 entities having a single snapshot; these are package snapshot labels, not necessarily actual observations, and gaps are left unfilled. Four global anchor years (2000, 2010, 2020, 2025) are release anchor snapshots, not same-year measurements. Feature-level provenance and confidence, and documented change-event tables. Web-map geometry is simplified; country GeoParquet packages provide research geometry.",
   "url": "https://gtamapdata.org/",
   "version": "1.1",
   "datePublished": "2026-09-29",
@@ -38,8 +38,8 @@
     "hi",
     "es"
   ],
-  "license": "https://gtamapdata.org/docs/en/attribution",
-  "conditionsOfAccess": "Licences are layered by source; public download does not grant third-party rights. Original software is Apache-2.0; original documentation, catalog and coverage statistics are CC BY 4.0; third-party data and geometry retain source terms (GADM non-commercial/redistribution-restricted; OSM ODbL); no blanket CC BY applies to the data packages.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "conditionsOfAccess": "GTAmap project-created content and software are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Public download does not grant third-party rights: third-party and upstream data/geometry retain their source-specific terms (e.g. GADM non-commercial/redistribution-restricted; OSM ODbL); no blanket CC BY applies to third-party data packages.",
   "citation": "GTAmap Project. (2026). GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026) [Data set]. Version 1.1. https://gtamapdata.org/",
   "distribution": [
     {

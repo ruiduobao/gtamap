@@ -4,7 +4,7 @@
   "info": {
     "title": "GTAmap Public Data & Community API",
     "version": "1.1",
-    "description": "Contract for the GTAmap public static v1.1 discovery files and the /api/community shared-boundary overlay API. All read endpoints (status, health, context, units, unit, history, recent) and static discovery files are anonymous; /api/community/me returns {username: string|null} and is not CORS-enabled.\n\nAccounts and writes: POST /api/community/register and /api/community/login require JSON username/password and a same-origin check (Origin or Referer matching this origin, and Sec-Fetch-Site same-origin/none when present); on success (HTTP 200) they return {username} and issue the rdb_community_session cookie (opaque token; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800; Secure on HTTPS). No pre-existing session is required. POST /api/community/logout accepts an optional session, clears the cookie, and returns {}. Only POST /api/community/changes requires an existing session cookie; anonymous writes return 401 auth_required. All POST routes enforce same-origin (else 403 cross_origin_forbidden), never return CORS headers, and reject cross-origin preflight. Changes require year, level, unit_id, expected_version, name, iso3, source_url, comment and optional geometry; unit_id=null with expected_version=0 creates a new unit and requires a complete GeoJSON Polygon/MultiPolygon, while an existing unit_id may omit geometry to retain current geometry. expected_version is an optimistic lock (mismatch 409 version_conflict); optional Idempotency-Key replays the same canonical body and returns 409 idempotency_key_conflict for a different body. Revisions are immutable and v0 is the published baseline.\n\nPublic reads: the seven GET routes status, health, context, units, unit, history and recent return Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: Link without credentials, including public JSON error responses; OPTIONS GET preflight returns 204. /me and all POST routes never receive CORS headers. Unknown scope availability is discovered from status.matrix rather than assumed. Community API responses use Cache-Control: no-store, X-Content-Type-Options: nosniff, Referrer-Policy: no-referrer and Link discovery headers; community errors are {error, message}. Static resource responses, including 404s, depend on the host. Limits: JSON body 2 MiB; geometry up to 1,500,000 canonical UTF-8 bytes, 5,000 polygons, 20,000 rings and 300,000 positions. Server URL is relative (/) so the same contract applies to production https://gtamapdata.org and preview/local origins; do not treat preview as production.\n\nCountry localization: /api/v1/countries.json and /api/v1/countries/{iso3}.json are the English API contract. Localized country directory and detail pages at /countries/{lang}/ and /countries/{lang}/{iso3}/ for zh, ja, fr, ko, pt, de, hi and es are static HTML routes only, with English /countries/{iso3}/ as x-default. API JSON retains the original English page_url and raw sources[].name / sources[].license values from v1.1-source-terms.csv; display translations are never written into API responses."
+    "description": "Cloudflare Pages Functions contract (including Wrangler local/Workerd) for GTAmap public static v1.1 discovery and /api/community. The standalone community/server.py Python demo is not equivalent; routes, authentication, CORS, feedback and GitHub support can differ. Deployment availability must be verified independently. All read endpoints (status, health, context, units, unit, history, recent) and static discovery files are anonymous; /api/community/me returns {username: string|null} and is not CORS-enabled.\n\nAccounts and writes: POST /api/community/register accepts JSON {email, password} and/or {username, password} (at least one of email/username required; username is optional when email is supplied; email-only registration generates a public handle user_<8 hex>) and POST /api/community/login accepts password plus exactly one of email, username or identifier (identifier containing @ is an email; otherwise a username). Both require a same-origin check (Origin or Referer matching this origin, and Sec-Fetch-Site same-origin/none when present); on success (HTTP 200) they return {username} (the public handle; emails are never returned) and issue the rdb_community_session cookie (opaque token; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800; Secure on HTTPS). Emails are unverified login identifiers only: no verification message is sent, there is no email-based recovery, and emails never appear in public API responses. Existing username-only accounts remain compatible and are never merged by email. Login and registration are rate-limited in D1 using private keyed HMAC-SHA-256 bucket keys (server-side private secret; never raw emails, usernames, or IPs); exceeding a limit returns 429 rate_limited with Retry-After. No pre-existing session is required. POST /api/community/logout accepts an optional session, clears the cookie, and returns {}. Only POST /api/community/changes requires an existing session cookie; anonymous writes return 401 auth_required. All POST routes enforce same-origin (else 403 cross_origin_forbidden), never return CORS headers, and reject cross-origin preflight. Changes require year, level, unit_id, expected_version, name, iso3, source_url, comment and optional geometry; unit_id=null with expected_version=0 creates a new unit and requires a complete GeoJSON Polygon/MultiPolygon, while an existing unit_id may omit geometry to retain current geometry. expected_version is an optimistic lock (mismatch 409 version_conflict); optional Idempotency-Key replays the same canonical body and returns 409 idempotency_key_conflict for a different body. Revisions are immutable and v0 is the published baseline.\n\nPublic reads: the seven GET routes status, health, context, units, unit, history and recent return Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: Link without credentials, including public JSON error responses; OPTIONS GET preflight returns 204. /me and all POST routes never receive CORS headers. Unknown scope availability is discovered from status.matrix rather than assumed. Community API responses use Cache-Control: no-store, X-Content-Type-Options: nosniff, Referrer-Policy: no-referrer and Link discovery headers; community errors are {error, message}. Static resource responses, including 404s, depend on the host. Limits: JSON body 2 MiB; geometry up to 1,500,000 canonical UTF-8 bytes, 5,000 polygons, 20,000 rings and 300,000 positions. Server URL is relative (/); the Pages/Workerd contract applies when the corresponding Functions and bindings are deployed, including Wrangler local. The standalone Python demo is not equivalent; preview or production availability requires separate verification.\n\nCountry localization: /api/v1/countries.json and /api/v1/countries/{iso3}.json are the English API contract. Localized country directory and detail pages at /countries/{lang}/ and /countries/{lang}/{iso3}/ for zh, ja, fr, ko, pt, de, hi and es are static HTML routes only, with English /countries/{iso3}/ as x-default. API JSON retains the original English page_url and raw sources[].name / sources[].license values from v1.1-source-terms.csv; display translations are never written into API responses.\n\nFeedback / clues: private same-origin routes under /api/community/feedback (trailing slash normalized; no CORS, no public caching). Start with GET /api/community/feedback/status. Attachments use chunked direct uploads (512 KiB raw application/octet-stream chunks) with a one-time X-Upload-Token returned only at upload init. Submission requires an Idempotency-Key header and a client-generated 32-128 character [A-Za-z0-9_-] X-Receipt-Token header; the token is never accepted in a query parameter, never logged, never echoed in any response and stored only as SHA-256. Receipt lookup and private attachment downloads require the same X-Receipt-Token header. Same Idempotency-Key + same canonical payload + same X-Receipt-Token replays the stored receipt; a different payload or token returns 409 idempotency_key_conflict. Attachments are private: never CORS/public/inline and readable only by the receipt token holder or a reviewer. contact_email is private to reviewers only and never appears in status, receipt lookup or downloads. Reviewer endpoints require a valid session cookie AND users.id explicitly present in D1 table feedback_admins; non-reviewers get 401 auth_required (no session) or 403 maintainer_required (logged in, not assigned). There is no users.role column, no username/env auto-grant and no public endpoint to claim reviewer access.\n\nGitHub sign-in (optional): /api/community/github/status, /start and /callback are active only when deployment configuration supplies COMMUNITY_GITHUB_CLIENT_ID, COMMUNITY_GITHUB_CLIENT_SECRET and COMMUNITY_PUBLIC_ORIGIN=https://gtamapdata.org and the GitHub OAuth D1 tables (github_identities, github_oauth_states) exist; otherwise GET status returns {enabled:false} with HTTP 200 and start/callback return 404. Callback URL: https://gtamapdata.org/api/community/github/callback. GitHub is used only for its stable numeric user id; no email is requested, read, stored or matched, and no existing account is merged. Configured status does not imply that a deployment has enabled it.\n\nRelease-gated data contracts: /open-data/v1.1-country-year-coverage.csv (iso3, level, year, features) and /open-data/v1.1-country-year-provenance.csv (iso3, level, year, geom_origin, src_vintage, features) plus the client-side /assets/data/raw-geometry/v1/index.json contract (v1 manifest with files[] and countries{} plus adm{0,1,2}/{year}/{ISO3}.json shards) are part of this release, but they must exist in the staged release and pass release validation before being advertised as online. The year column/snapshotYear/sourceYear are package snapshot lookup labels, not necessarily actual observations or the actual geometry acquisition/vintage year; the v1.1 release label/date (2026-09-29) is also not a geometry year, and a listed year does not prove an independent annual survey or same-year measurement. The 1986–2026 span is the union of package snapshot years, 89 entities have a single snapshot, and the four anchor years (2000, 2010, 2020, 2025) are not same-year measurements. Use geom_origin/src_vintage evidence and never treat snapshot year as a legal effective date. Canonical join key: (scope, iso3, level, snapshot_year, unit_id); do not join on unit_id alone because FRA has cross-level duplicate IDs. Raw geometry is not an /api/community/* route: the web client reads public country ZIP members on the data domain through the static index and shards, under those packages' layered terms; API and web-map layers remain simplified preview geometry. Feature provenance index: /assets/data/feature-provenance/v1/{ISO3}.json (actual filenames use uppercase ISO3, e.g. BRA.json) is a static per-country original-source provenance document (244 uppercase ISO3 files in v1.1) with v:1, iso3, scope:'country_native', sources[] and snapshots keyed by actual snapshots such as 'adm1/2025' (default, overrides, units, memberCrc). It supports CID matching of real source fields, is based on actual snapshots, and does not replace per-feature src_vintage or other package src_* fields; upstream source terms still apply.\n\nAudit, correction and overlap CSVs are per-record evidence, not fabricated totals or coverage guarantees; NULL src_license values are preserved as NULL and never imputed.\n\nGlobal ADM1 PRI erratum: the v1.1 global ADM1 anchors contain a verified PRI duplication defect (unit_id u_90e016649460); the public deterministic correction script is https://github.com/ruiduobao/gtamap/blob/main/scripts/site_data/correct_global_adm1.py (kept rows 0/0/1/1 for 2000/2010/2020/2025). Correction records: /open-data/v1.1-global-adm1-corrections.csv (four anchor rows, kept 0/0/1/1); original v1.1 packages remain version v1.1; no new R2 URL is assumed. The separate USA ADM1 entity u_222853f1568c (Puerto Rico) and PRI unit u_90e016649460 overlap spatially and must not be double-counted.\n\nLicense: GTAmap project-created API documentation, metadata, catalog and software are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Third-party and upstream data/geometry retain their source-specific licenses (for example GADM non-commercial/redistribution-restricted; OSM ODbL); per-feature src_license is authoritative, and no blanket CC BY applies to third-party data packages."
   },
   "servers": [
     {
@@ -15,7 +15,7 @@
   "tags": [
     {
       "name": "Public data discovery",
-      "description": "Read-only static v1.1 dataset metadata, index, stats and asset verification CSV."
+      "description": "Read-only static v1.1 dataset metadata, index, stats, verification CSVs, release-gated country-year coverage/provenance CSVs, raw-geometry index contract and per-country feature-provenance index."
     },
     {
       "name": "Community read",
@@ -23,11 +23,23 @@
     },
     {
       "name": "Community account",
-      "description": "Same-origin account/session endpoints; session cookie rdb_community_session."
+      "description": "Same-origin account/session endpoints; email or username login; session cookie rdb_community_session."
     },
     {
       "name": "Community write",
       "description": "Authenticated same-origin create/update revisions with optimistic concurrency and idempotency."
+    },
+    {
+      "name": "Community feedback",
+      "description": "Private same-origin feedback and clue submission, chunked attachments, receipt-token lookup and private downloads. Never CORS-enabled; attachments are never public."
+    },
+    {
+      "name": "Feedback review",
+      "description": "Reviewer-only report list/detail/review. Requires a valid session whose users.id is explicitly assigned in D1 feedback_admins (401/403 otherwise; no role column or auto-grant)."
+    },
+    {
+      "name": "GitHub sign-in (optional)",
+      "description": "Optional GitHub OAuth Apps sign-in. Disabled unless deployment configuration and D1 migrations exist; GET status returns enabled=false when unavailable or disabled."
     }
   ],
   "paths": {
@@ -179,7 +191,7 @@
         "tags": ["Public data discovery"],
         "operationId": "getCountryDetail",
         "summary": "Country or region detail",
-        "description": "Generated static detail document, available only when the country API has been generated and deployed. The path uses exactly three lowercase ASCII letters; the returned iso3 is uppercase. page_url and api_url are site-root-relative; the package download URL is absolute. Level years are discrete observed snapshot years, not legal effective dates or evidence of continuous annual coverage. Localized HTML pages under /countries/{lang}/{iso3}/ do not alter this JSON contract: page_url stays English and sources[].name/license stay raw.",
+        "description": "Generated static detail document, available only when the country API has been generated and deployed. The path uses exactly three lowercase ASCII letters; the returned iso3 is uppercase. page_url and api_url are site-root-relative; the package download URL is absolute. Level years are discrete package snapshot years (not necessarily actual observations), not legal effective dates or evidence of continuous annual coverage; package snapshot years span the 1986–2026 union, 89 entities have a single snapshot, and the four anchor years (2000, 2010, 2020, 2025) are not same-year measurements. Localized HTML pages under /countries/{lang}/{iso3}/ do not alter this JSON contract: page_url stays English and sources[].name/license stay raw.",
         "parameters": [{"name": "iso3", "in": "path", "required": true, "description": "Three lowercase ASCII letters, for example usa.", "schema": {"type": "string", "pattern": "^[a-z]{3}$", "minLength": 3, "maxLength": 3}}],
         "responses": {
           "200": {
@@ -204,8 +216,129 @@
         "tags": ["Public data discovery"],
         "operationId": "getV11SourceTermsCsv",
         "summary": "Source and licence counts CSV",
-        "description": "Public static index of aggregated source and licence counts. Columns: iso3, level, src_id, src_name, src_license, rows. Counts are an index, not a legal conclusion or a substitute for per-feature source fields and provider terms. The configured response type is text/csv; charset=utf-8 with Access-Control-Allow-Origin: *. No authentication.",
+        "description": "Public static index of aggregated source and licence counts. Columns: iso3, level, src_id, src_name, src_license, rows. Counts are an index, not a legal conclusion or a substitute for per-feature source fields and provider terms; blank/NULL src_license values are preserved as NULL and never imputed, and no aggregate totals or statistical coverage may be fabricated. The configured response type is text/csv; charset=utf-8 with Access-Control-Allow-Origin: *. No authentication.",
         "responses": {"200": {"description": "Source terms index CSV.", "content": {"text/csv": {"schema": {"type": "string"}}}}, "404": {"description": "The static file is not present in this deployment; the response body and media type depend on the host and may be HTML."}}
+      }
+    },
+    "/open-data/v1.1-country-year-coverage.csv": {
+      "get": {
+        "tags": ["Public data discovery"],
+        "operationId": "getV11CountryYearCoverageCsv",
+        "summary": "GTAmap v1.1 country-year coverage CSV (release-gated)",
+        "description": "Release-gated static CSV for v1.1 country-package coverage. Header is iso3, level, year, features (level uses ADM0/ADM1/ADM2/ADM3 uppercase; package snapshot years span the 1986-2026 union (not necessarily actual observations; 89 entities have a single snapshot); features is the row/feature count for that key). year is the package snapshot label, not necessarily an actual observation or the actual geometry acquisition/vintage year; the v1.1 release label/date (2026-09-29) and year do not prove an independent annual survey, and the four anchor years (2000, 2010, 2020, 2025) are not same-year measurements. Public static file, no authentication or write API. The file must exist in the staged release and pass release validation before being advertised as online; absence (404 or missing from release) means unavailable, not empty coverage. Browser CORS depends on the deployed _headers policy and must be verified; do not assume it from older CSV rules.",
+        "responses": {
+          "200": {"description": "Coverage CSV; header is iso3, level, year, features.", "content": {"text/csv": {"schema": {"type": "string"}}}},
+          "404": {"description": "Release-gated static file is not present in this validated deployment; treat as unavailable, not as empty coverage."}
+        }
+      }
+    },
+    "/open-data/v1.1-country-year-provenance.csv": {
+      "get": {
+        "tags": ["Public data discovery"],
+        "operationId": "getV11CountryYearProvenanceCsv",
+        "summary": "GTAmap v1.1 country-year provenance evidence CSV (release-gated)",
+        "description": "Release-gated static CSV with geometry provenance evidence for v1.1 country packages. Header is iso3, level, year, geom_origin, src_vintage, features (level uses ADM0/ADM1/ADM2/ADM3 uppercase; year is the package snapshot label). Use geom_origin and src_vintage to distinguish official/original, GADM fallback, OSM, dissolved variants and current_carried_back geometry; never equate the release label/date (2026-09-29) or year with the geometry acquisition year or a legal effective date, and do not claim every package snapshot year is an actual observation. Public static file, no authentication or write API. The file must exist in the staged release and pass release validation before being advertised as online; absence (404 or missing from release) means unavailable. Browser CORS depends on the deployed _headers policy and must be verified.",
+        "responses": {
+          "200": {"description": "Provenance evidence CSV; header is iso3, level, year, geom_origin, src_vintage, features.", "content": {"text/csv": {"schema": {"type": "string"}}}},
+          "404": {"description": "Release-gated static file is not present in this validated deployment; treat as unavailable."}
+        }
+      }
+    },
+    "/assets/data/raw-geometry/v1/index.json": {
+      "get": {
+        "tags": ["Public data discovery"],
+        "operationId": "getRawGeometryIndex",
+        "summary": "GTAmap raw-geometry client index contract (release-gated)",
+        "description": "Release-gated static JSON index used by the web client to read full-resolution WKB geometry from public country ZIP/GeoParquet packages on the data domain; this is not an /api/community/* route. Generated v1 contract: top-level object has v:1, scope:'country_native', generated, crs:'EPSG:4326', zipUrlBase, indexBase:'assets/data/raw-geometry/v1/', levels summary, countries map and files[] flat array. Each files[] entry has path (adm{0,1,2}/{year}/{ISO3}.json under /assets/data/raw-geometry/v1/), level (adm0|adm1|adm2), year, scope, iso3, units, bytes and bbox [west,south,east,north]. Referenced shard JSON declares v, scope, level, year, snapshotYear, sourceYear, yearBasis, iso3, name, zipUrl, parquetMember, parquetStart, parquetLength, memberCrc, crs (EPSG:4326), compression, nullCount, nullGeometryUnits, bbox, groups[] (rowGroup, geometryOffset, geometryLength, numValues, ...) and units[] (unit_id, iso3, name, bbox, g, r). year/snapshotYear/sourceYear are package snapshot lookup labels, not the actual geometry acquisition year; use package provenance and the country-year provenance CSV. The index and every files[] shard must exist and pass release validation before being treated as live; 404 or missing means raw geometry unavailable, and public source-package terms still apply.",
+        "responses": {
+          "200": {"description": "Raw geometry index manifest.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/RawGeometryIndex"}}}},
+          "404": {"description": "Release-gated raw-geometry index is not present in this validated deployment; raw geometry is unavailable."}
+        }
+      }
+    },
+    "/assets/data/feature-provenance/v1/{ISO3}.json": {
+      "get": {
+        "tags": ["Public data discovery"],
+        "operationId": "getFeatureProvenanceByIso3",
+        "summary": "Per-country original-source provenance index for CID matching (release-gated)",
+        "description": "Static per-country original-source provenance index for CID matching real source fields; the v1.1 release includes 244 files with actual uppercase ISO3 filenames and matching iso3 (for example /assets/data/feature-provenance/v1/BRA.json). Top-level object: v:1, uppercase iso3, scope:'country_native', sources[] records carrying geom_origin, date_precision, src_id, src_name, src_url, src_license, src_vintage, src_type, conf_grade, conf_note, and snapshots{} keyed by an actual snapshot such as 'adm1/2025'; each snapshot contains default (integer), overrides (object), units (integer) and memberCrc (integer). Based on actual snapshots; it does not replace per-feature src_vintage or other src_* provenance fields, which remain authoritative. Static file; 404 means unavailable in a deployment; upstream source terms still apply.",
+        "parameters": [{"name": "ISO3", "in": "path", "required": true, "description": "Real uppercase ISO3 code matching the filename, for example BRA for BRA.json.", "schema": {"type": "string", "pattern": "^[A-Z]{3}$", "minLength": 3, "maxLength": 3}}],
+        "responses": {
+          "200": {"description": "Feature provenance document for one country.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeatureProvenanceDocument"}}}},
+          "404": {"description": "Release-gated feature-provenance file is not present in this validated deployment; unavailable."}
+        }
+      }
+    },
+    "/open-data/v1.1-unit-identity-audit.csv": {
+      "get": {
+        "tags": ["Public data discovery"],
+        "operationId": "getV11UnitIdentityAuditCsv",
+        "summary": "GTAmap v1.1 unit identity audit CSV",
+        "description": "Static research-audit CSV; header record_type,category,status,severity,iso3,level,year,year_related,unit_id,code,name,parent_unit_id,parent_name,count,detail,verified_mapping. Contains audit scope/coverage summaries and unit-identity findings, including cross-level duplicate unit_id evidence (for example FRA); use the canonical join key (scope, iso3, level, snapshot_year, unit_id) and do not treat unit_id alone as globally unique. Public static file; no write API; 404 means unavailable.",
+        "responses": {
+          "200": {"description": "Unit identity audit CSV.", "content": {"text/csv": {"schema": {"type": "string"}}}},
+          "404": {"description": "Static audit CSV is not present in this deployment; unavailable."}
+        }
+      }
+    },
+    "/open-data/v1.1-temporal-quality.csv": {
+      "get": {
+        "tags": ["Public data discovery"],
+        "operationId": "getV11TemporalQualityCsv",
+        "summary": "GTAmap v1.1 temporal quality audit CSV",
+        "description": "Static research-audit CSV; header iso3,level,year,metric,value. level uses ADM0-ADM3; year is 0 for entity-level metrics or a package snapshot year for snapshot-level metrics; metric is a named count/reconciliation indicator (for example feature_count, snapshot_year_count, anchor_year_missing, same_calendar_year_features) and value is numeric. Package snapshot years are not necessarily actual observations; the 1986-2026 span is a union, 89 entities have a single snapshot, and four anchor years are not same-year measurements. This audit table is not a substitute for per-feature provenance or src_vintage. Public static file; no write API; 404 means unavailable.",
+        "responses": {
+          "200": {"description": "Temporal quality audit CSV.", "content": {"text/csv": {"schema": {"type": "string"}}}},
+          "404": {"description": "Static audit CSV is not present in this deployment; unavailable."}
+        }
+      }
+    },
+    "/open-data/v1.1-geometry-quality.csv": {
+      "get": {
+        "tags": ["Public data discovery"],
+        "operationId": "getV11GeometryQualityCsv",
+        "summary": "GTAmap v1.1 geometry quality audit CSV",
+        "description": "Static research-audit CSV with per-package/level/snapshot geometry scan evidence and flags; header includes scan_scope, iso3, level, year, parquet_member, rows, geometry_checked_rows, WKB/ring/collection and GEOS check counts, bbox/CRS/metadata flags, vertex/key checks, anomaly identifiers and coverage_match/manifest_rows_match/expected_year_listed. It is per-record audit evidence, not a fabricated total or complete coverage guarantee; skipped GEOS checks remain explicit. Public static file; no write API; 404 means unavailable.",
+        "responses": {
+          "200": {"description": "Geometry quality audit CSV.", "content": {"text/csv": {"schema": {"type": "string"}}}},
+          "404": {"description": "Static audit CSV is not present in this deployment; unavailable."}
+        }
+      }
+    },
+    "/open-data/v1.1-parent-corrections.csv": {
+      "get": {
+        "tags": ["Public data discovery"],
+        "operationId": "getV11ParentCorrectionsCsv",
+        "summary": "GTAmap v1.1 parent corrections audit CSV",
+        "description": "Static research-audit correction CSV (record_type=parent_correction); header includes correction_id, release_version, table_version, iso3, level, snapshot_year, unit_id, code, name, parent_name, field, old_value, new_value, match_key, target fields, geometry evidence hashes, evidence_members, source_modified and status. Rows record verified parent corrections for a future release with source_modified=false and status verified_correction_for_future_release_not_applied_to_frozen_v1.1; they do not modify the frozen v1.1 or imply a new R2 URL. Public static file; no write API; 404 means unavailable.",
+        "responses": {
+          "200": {"description": "Parent corrections audit CSV.", "content": {"text/csv": {"schema": {"type": "string"}}}},
+          "404": {"description": "Static audit CSV is not present in this deployment; unavailable."}
+        }
+      }
+    },
+    "/open-data/v1.1-global-overlap.csv": {
+      "get": {
+        "tags": ["Public data discovery"],
+        "operationId": "getV11GlobalOverlapCsv",
+        "summary": "GTAmap v1.1 global overlap and deduplication audit CSV",
+        "description": "Static research-audit overlap/deduplication CSV; header includes overlap_group_id, snapshot_year, level, iso3, unit_id, name, parent_unit_id, area_km2, source_file, source_row_index, row_key, original_role, overlap_granularity, overlap_relation, stat_keep_flag, stat_dedup_scope, counterpart fields, group counts, attribute_evidence, geometry_evidence, spatial_assertion and notes. Flags are statistical deduplication guidance only; they do not change ownership or original ISO3 files, and do not justify invented sums or complete coverage claims. Public static file; no write API; 404 means unavailable.",
+        "responses": {
+          "200": {"description": "Global overlap audit CSV.", "content": {"text/csv": {"schema": {"type": "string"}}}},
+          "404": {"description": "Static audit CSV is not present in this deployment; unavailable."}
+        }
+      }
+    },
+    "/open-data/v1.1-global-adm1-corrections.csv": {
+      "get": {
+        "tags": ["Public data discovery"],
+        "operationId": "getV11GlobalAdm1CorrectionsCsv",
+        "summary": "GTAmap v1.1 global ADM1 PRI correction records CSV",
+        "description": "Static global ADM1 PRI correction record CSV (four anchor rows: 2000/2010/2020/2025); header includes correction_id, release, layer, anchor_year, iso3, unit_id, unit_name, issue_code, action, source_rows_before, kept_rows, removed_rows, missing, kept-source evidence, source/corrected paths/bytes/SHA-256, affected_web_file, web feature counts, verification/country-member evidence, cross-ISO overlap fields and bilingual notes. Records the verified same-unit PRI time correction (kept rows 0/0/1/1, missing 0/0 for 2000/2010); original v1.1 packages remain v1.1, no new R2 URL is assumed, and USA Puerto Rico (u_222853f1568c) is separate from PRI (u_90e016649460) and must not be summed across ISO. The CSV is public metadata; corrected output paths are not advertised as download URLs here. Public static file; no write API; 404 means unavailable.",
+        "responses": {
+          "200": {"description": "Global ADM1 PRI correction records CSV.", "content": {"text/csv": {"schema": {"type": "string"}}}},
+          "404": {"description": "Static correction records CSV is not present in this deployment; unavailable."}
+        }
       }
     },
     "/api/community/status": {
@@ -894,7 +1027,7 @@
         ],
         "operationId": "getCommunityMe",
         "summary": "Current session username (or null)",
-        "description": "Optional session cookie. Always 200 with username=null when cookie is absent/invalid/expired, or username=string when valid. Not CORS-enabled (never returns Access-Control-Allow-Origin); same-origin reading only. 503 storage_unavailable if a session cookie is presented but D1 is unavailable.",
+        "description": "Optional session cookie. Always 200 with username=null when cookie is absent/invalid/expired, or username=string when valid; username is the public handle only and never an email address. Not CORS-enabled (never returns Access-Control-Allow-Origin); same-origin reading only. 503 storage_unavailable if a session cookie is presented but D1 is unavailable.",
         "security": [
           {},
           {
@@ -935,13 +1068,13 @@
         ],
         "operationId": "registerCommunityAccount",
         "summary": "Create a new account and issue a same-origin session cookie",
-        "description": "Anonymous registration, but a same-origin write: origin/referer must match this origin and Sec-Fetch-Site (if present) must be same-origin/none; no CORS headers are returned and cross-origin preflight is rejected 403. Creates an account and session atomically; returns username and Set-Cookie: rdb_community_session=<opaque token>; Path=/; HttpOnly; SameSite=Lax; Max-Age=604800; Secure on HTTPS. No credentials in this document; user-supplied credentials only. Errors: 400 invalid_json/missing_field/unknown_field/invalid_username/invalid_password/invalid_request; 403 cross_origin_forbidden/invalid_host; 409 username_taken (case-insensitive uniqueness); 413 payload_too_large; 415 unsupported_media_type; 503 storage_unavailable; 500 internal_error.",
+        "description": "Anonymous registration, but a same-origin write: origin/referer must match this origin and Sec-Fetch-Site (if present) must be same-origin/none; no CORS headers are returned and cross-origin preflight is rejected 403. Request JSON must include password and at least one of email or username; username is optional when email is supplied. Email becomes an unverified login identifier (no verification message, no email recovery, never returned by the API); email-only registration generates a public handle (user_<8 hex>) returned as username. New registrations reject common/weak passwords with 400 invalid_password. Creates account, optional email identity and session atomically; returns {username} (never the email) and Set-Cookie: rdb_community_session=<opaque token>; Path=/; HttpOnly; SameSite=Lax; Max-Age=604800; Secure on HTTPS. No credentials in this document; user-supplied credentials only. Errors: 400 invalid_json/missing_field/unknown_field/invalid_username/invalid_email/invalid_password/invalid_request; 403 cross_origin_forbidden/invalid_host; 409 username_taken or email_taken (both case-insensitive); 413 payload_too_large; 415 unsupported_media_type; 429 rate_limited (client-IP limit; Retry-After); 500 internal_error; 503 storage_unavailable.",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CredentialsRequest"
+                "$ref": "#/components/schemas/RegisterRequest"
               }
             }
           }
@@ -963,7 +1096,7 @@
             }
           },
           "400": {
-            "description": "400 invalid_json, missing_field, unknown_field, invalid_username, invalid_password, invalid_request, or invalid_host.",
+            "description": "400 invalid_json, missing_field, unknown_field, invalid_username, invalid_email, invalid_password (including weak password), invalid_request, or invalid_host.",
             "content": {
               "application/json": {
                 "schema": {
@@ -986,7 +1119,7 @@
             "$ref": "#/components/responses/MethodNotAllowed"
           },
           "409": {
-            "description": "409 username_taken (case-insensitive).",
+            "description": "409 username_taken or email_taken (both case-insensitive uniqueness).",
             "content": {
               "application/json": {
                 "schema": {
@@ -1000,6 +1133,9 @@
           },
           "415": {
             "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
           },
           "500": {
             "description": "500 internal_error.",
@@ -1031,13 +1167,13 @@
         ],
         "operationId": "loginCommunityAccount",
         "summary": "Verify credentials and issue a same-origin session cookie",
-        "description": "Same-origin write (Origin/Referer must match current origin; Sec-Fetch-Site same-origin/none; no CORS on this route). Invalid username and wrong password both return the same 401 invalid_credentials shape. Successful login returns username and Set-Cookie with the same attributes as register; multiple sessions are independent; logout revokes only the presented session. Errors: 400 invalid_json/missing_field/unknown_field/invalid_username/invalid_password/invalid_request; 401 invalid_credentials; 403 cross_origin_forbidden/invalid_host; 413 payload_too_large; 415 unsupported_media_type; 503 storage_unavailable.",
+        "description": "Same-origin write (Origin/Referer must match current origin; Sec-Fetch-Site same-origin/none; no CORS on this route). Request JSON must include password and exactly one of email, username or identifier; identifier is treated as an email when it contains @ and as a username otherwise; multiple identity fields return 400 invalid_request. Existing legacy username-only accounts remain compatible and are never merged by email. Invalid identity or wrong password both return 401 invalid_credentials (identical shape; message is 'Invalid email or password.' or 'Invalid username or password.'). Successful login returns {username} (public handle only; email is never returned) and Set-Cookie with the same attributes as register; multiple sessions are independent; logout revokes only the presented session. Login is rate-limited per identity and client IP; exceeding the limit returns 429 rate_limited with Retry-After. Errors: 400 invalid_json/missing_field/unknown_field/invalid_username/invalid_email/invalid_password/invalid_request; 401 invalid_credentials; 403 cross_origin_forbidden/invalid_host; 413 payload_too_large; 415 unsupported_media_type; 429 rate_limited; 503 storage_unavailable.",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CredentialsRequest"
+                "$ref": "#/components/schemas/LoginRequest"
               }
             }
           }
@@ -1059,7 +1195,7 @@
             }
           },
           "400": {
-            "description": "400 invalid_json, missing_field, unknown_field, invalid_username, invalid_password, or invalid_request.",
+            "description": "400 invalid_json, missing_field, unknown_field, invalid_username, invalid_email, invalid_password, or invalid_request (including ambiguous identity fields).",
             "content": {
               "application/json": {
                 "schema": {
@@ -1069,7 +1205,7 @@
             }
           },
           "401": {
-            "description": "401 invalid_credentials (unknown username or wrong password; identical payload).",
+            "description": "401 invalid_credentials (unknown identity or wrong password; identical payload; message says 'Invalid email or password.' or 'Invalid username or password.').",
             "content": {
               "application/json": {
                 "schema": {
@@ -1096,6 +1232,9 @@
           },
           "415": {
             "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
           },
           "503": {
             "description": "503 storage_unavailable.",
@@ -1312,6 +1451,347 @@
           }
         }
       }
+    },
+    "/api/community/feedback/status": {
+      "get": {
+        "tags": ["Community feedback"],
+        "operationId": "getFeedbackStatus",
+        "summary": "Private feedback availability, caller identity, reviewer capability and limits",
+        "description": "GET only; never writes or runs migrations. Works even before feedback tables exist: initialized=false and can_review=false while available may remain true. available requires COMMUNITY_DB binding, meta.schema_version=1 and not frozen (env or meta). can_review is server-verified: available AND initialized AND a valid session AND users.id present in feedback_admins; never accepted from the client. Never returns an email. No CORS headers. Errors: 403 invalid_host; 405 method_not_allowed; 500 internal_error.",
+        "responses": {
+          "200": {"description": "Feedback status object.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackStatus"}}}},
+          "403": {"description": "403 invalid_host.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "405": {"$ref": "#/components/responses/MethodNotAllowed"},
+          "500": {"description": "500 internal_error.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}}
+        }
+      }
+    },
+    "/api/community/feedback/uploads": {
+      "post": {
+        "tags": ["Community feedback"],
+        "operationId": "initFeedbackUpload",
+        "summary": "Start a private chunked attachment upload",
+        "description": "Same-origin POST with JSON body max 256 KiB; unknown fields rejected. filename is 1-120 characters, no path separators or control characters, with an extension in allowed_extensions; size_bytes is an integer 1..4194304; content_type is optional/empty, application/octet-stream, or the canonical/alias media type for the extension; sha256 is optional 64 hex characters. Returns 201 with a one-time upload_token (stored hashed only; send it as X-Upload-Token on later upload requests). No CORS. Per-client-IP-hash quotas and global capacity apply; over limit returns 429 rate_limited or capacity_reached with Retry-After. Errors: 400 invalid_json/missing_field/unknown_field/invalid_filename/invalid_file_type/invalid_size/invalid_content_type/invalid_sha256/invalid_request; 403 cross_origin_forbidden/invalid_host; 405; 413 payload_too_large; 415 unsupported_media_type; 429; 500 internal_error; 503 storage_unavailable.",
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackUploadInitRequest"}}}
+        },
+        "responses": {
+          "201": {"description": "Upload initialized; retain upload_token privately.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackUploadInitResponse"}}}},
+          "400": {"description": "400 validation error.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "403": {"description": "403 cross_origin_forbidden or invalid_host.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "405": {"$ref": "#/components/responses/MethodNotAllowed"},
+          "413": {"$ref": "#/components/responses/PayloadTooLarge"},
+          "415": {"$ref": "#/components/responses/UnsupportedMediaType"},
+          "429": {"description": "429 rate_limited or capacity_reached with Retry-After.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "500": {"description": "500 internal_error.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "503": {"description": "503 storage_unavailable.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}}
+        }
+      }
+    },
+    "/api/community/feedback/uploads/{upload_id}": {
+      "get": {
+        "tags": ["Community feedback"],
+        "operationId": "getFeedbackUploadStatus",
+        "summary": "Inspect a private upload to resume missing chunks",
+        "description": "GET only; requires X-Upload-Token matching the upload. Returns progress and received_indexes so the client can send only missing chunks. No CORS. Errors: 400 invalid_upload_id; 401 upload_token_required; 403 upload_token_invalid or invalid_host; 404 upload_not_found; 405 method_not_allowed; 410 upload_expired; 503 storage_unavailable.",
+        "parameters": [
+          {"$ref": "#/components/parameters/FeedbackUploadId"},
+          {"$ref": "#/components/parameters/UploadTokenHeader"}
+        ],
+        "responses": {
+          "200": {"description": "Upload status and received chunk indexes.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackUploadStatusResponse"}}}},
+          "400": {"description": "400 invalid_upload_id.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "401": {"description": "401 upload_token_required.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "403": {"description": "403 upload_token_invalid or invalid_host.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "404": {"description": "404 upload_not_found.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "405": {"$ref": "#/components/responses/MethodNotAllowed"},
+          "410": {"description": "410 upload_expired.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "503": {"description": "503 storage_unavailable.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}}
+        }
+      }
+    },
+    "/api/community/feedback/uploads/{upload_id}/chunks/{index}": {
+      "post": {
+        "tags": ["Community feedback"],
+        "operationId": "uploadFeedbackChunk",
+        "summary": "Upload one raw 0-based attachment chunk",
+        "description": "Same-origin POST with raw binary body (not multipart, JSON or base64). Requires X-Upload-Token and Content-Type: application/octet-stream; optional X-Chunk-SHA256 is checked against the raw bytes. index is 0-based; every non-final chunk must be exactly 524288 bytes and the final chunk is the remainder (1..524288). Re-uploading the same index overwrites that chunk idempotently. No CORS. Errors: 400 invalid_chunk_index/invalid_chunk_size/invalid_sha256/invalid_upload_id/invalid_request; 401 upload_token_required; 403 upload_token_invalid/cross_origin_forbidden/invalid_host; 404 upload_not_found; 405; 409 upload_already_attached/upload_already_completed/invalid_upload_state; 410 upload_expired; 413 payload_too_large; 415 unsupported_media_type; 429 rate_limited; 500 internal_error; 503 storage_unavailable.",
+        "parameters": [
+          {"$ref": "#/components/parameters/FeedbackUploadId"},
+          {"$ref": "#/components/parameters/FeedbackChunkIndex"},
+          {"$ref": "#/components/parameters/UploadTokenHeader"},
+          {"$ref": "#/components/parameters/ChunkSha256Header"}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {"application/octet-stream": {"schema": {"type": "string", "format": "binary"}}}
+        },
+        "responses": {
+          "200": {"description": "Chunk stored; progress returned.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackUploadChunkResponse"}}}},
+          "400": {"description": "400 chunk validation error.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "401": {"description": "401 upload_token_required.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "403": {"description": "403 upload_token_invalid, cross_origin_forbidden or invalid_host.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "404": {"description": "404 upload_not_found.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "405": {"$ref": "#/components/responses/MethodNotAllowed"},
+          "409": {"description": "409 upload_already_attached, upload_already_completed or invalid_upload_state.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "410": {"description": "410 upload_expired.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "413": {"$ref": "#/components/responses/PayloadTooLarge"},
+          "415": {"$ref": "#/components/responses/UnsupportedMediaType"},
+          "429": {"description": "429 rate_limited with Retry-After.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "500": {"description": "500 internal_error.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "503": {"description": "503 storage_unavailable.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}}
+        }
+      }
+    },
+    "/api/community/feedback/uploads/{upload_id}/complete": {
+      "post": {
+        "tags": ["Community feedback"],
+        "operationId": "completeFeedbackUpload",
+        "summary": "Verify chunks, checksums and file content, then mark the upload ready",
+        "description": "Same-origin POST requiring X-Upload-Token and Content-Type: application/json; body is an empty JSON object {} (empty body with application/json is allowed). Verifies all chunks are present with expected sizes, per-chunk and whole-file SHA-256, and magic bytes/UTF-8/JSON validity for the extension; then marks the upload ready. Idempotent when already ready. No CORS. Errors: 400 invalid_upload_id/invalid_json/unknown_field/invalid_request; 401 upload_token_required; 403 upload_token_invalid/cross_origin_forbidden/invalid_host; 404 upload_not_found; 405; 409 upload_incomplete/upload_already_attached/invalid_upload_state; 410 upload_expired; 413; 415; 422 checksum_mismatch/invalid_file_content; 429 rate_limited; 500 internal_error; 503 storage_unavailable.",
+        "parameters": [
+          {"$ref": "#/components/parameters/FeedbackUploadId"},
+          {"$ref": "#/components/parameters/UploadTokenHeader"}
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackEmptyObject"}}}
+        },
+        "responses": {
+          "200": {"description": "Upload finalized and ready to attach.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackUploadCompleteResponse"}}}},
+          "400": {"description": "400 validation error.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "401": {"description": "401 upload_token_required.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "403": {"description": "403 upload_token_invalid, cross_origin_forbidden or invalid_host.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "404": {"description": "404 upload_not_found.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "405": {"$ref": "#/components/responses/MethodNotAllowed"},
+          "409": {"description": "409 upload_incomplete, upload_already_attached or invalid_upload_state.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "410": {"description": "410 upload_expired.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "413": {"$ref": "#/components/responses/PayloadTooLarge"},
+          "415": {"$ref": "#/components/responses/UnsupportedMediaType"},
+          "422": {"description": "422 checksum_mismatch or invalid_file_content.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "429": {"description": "429 rate_limited with Retry-After.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "500": {"description": "500 internal_error.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "503": {"description": "503 storage_unavailable.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}}
+        }
+      }
+    },
+    "/api/community/feedback/uploads/{upload_id}/abort": {
+      "post": {
+        "tags": ["Community feedback"],
+        "operationId": "abortFeedbackUpload",
+        "summary": "Abort and delete a pending private upload",
+        "description": "Same-origin POST requiring X-Upload-Token and Content-Type: application/json; body is an empty JSON object {} (empty body with application/json is allowed). Deletes pending upload metadata and chunks. An attached upload cannot be aborted. No CORS. Errors: 400 invalid_upload_id/invalid_json/unknown_field/invalid_request; 401 upload_token_required; 403 upload_token_invalid/cross_origin_forbidden/invalid_host; 404 upload_not_found; 405; 409 upload_already_attached/invalid_upload_state; 413; 415; 500 internal_error; 503 storage_unavailable.",
+        "parameters": [
+          {"$ref": "#/components/parameters/FeedbackUploadId"},
+          {"$ref": "#/components/parameters/UploadTokenHeader"}
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackEmptyObject"}}}
+        },
+        "responses": {
+          "200": {"description": "Upload aborted.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackUploadAbortResponse"}}}},
+          "400": {"description": "400 validation error.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "401": {"description": "401 upload_token_required.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "403": {"description": "403 upload_token_invalid, cross_origin_forbidden or invalid_host.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "404": {"description": "404 upload_not_found.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "405": {"$ref": "#/components/responses/MethodNotAllowed"},
+          "409": {"description": "409 upload_already_attached or invalid_upload_state.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "413": {"$ref": "#/components/responses/PayloadTooLarge"},
+          "415": {"$ref": "#/components/responses/UnsupportedMediaType"},
+          "500": {"description": "500 internal_error.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "503": {"description": "503 storage_unavailable.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}}
+        }
+      }
+    },
+    "/api/community/feedback": {
+      "post": {
+        "tags": ["Community feedback"],
+        "operationId": "submitFeedback",
+        "summary": "Submit a private feedback or clue report with an idempotent receipt",
+        "description": "Same-origin POST (also accepts /api/community/feedback/). Requires Idempotency-Key (1-128 ASCII pattern [A-Za-z0-9][A-Za-z0-9_.:-]*) and X-Receipt-Token (client-generated 32-128 random characters from [A-Za-z0-9_-], e.g. 32 random bytes base64url; header only, never query/logs; server stores SHA-256 only). Strict JSON max 256 KiB; unknown fields rejected. Provide feedback_type and consent:true; description is required non-empty for text-only submissions; attachments are optional 0-3 ready, unexpired upload references ({upload_id, upload_token}); file-only submissions are allowed. iso3 is 3 uppercase letters; level is adm0/adm1/adm2; year is 1900..2100; source_url is absolute http(s) <=2048; contact_email is optional valid email <=254 and remains private to reviewers, never returned in status/receipts/downloads; website/company non-empty returns 400 spam_detected. No CORS. Returns 201 on first creation and 200 on a same-key replay (same canonical payload AND same X-Receipt-Token); the response never contains any token. Same Idempotency-Key with a different payload or X-Receipt-Token returns 409 idempotency_key_conflict. Retry with the same Idempotency-Key, X-Receipt-Token and body after a network failure to recover the same receipt_id. Errors include 400 missing_idempotency_key/invalid_idempotency_key/missing_receipt_token/invalid_receipt_token/empty_submission/invalid_feedback_type/invalid_description/invalid_country/invalid_iso3/invalid_level/invalid_year/invalid_source_url/invalid_email/consent_required/spam_detected/invalid_attachments/too_many_attachments/duplicate_attachment/invalid_json/missing_field/unknown_field; 401 upload_token_required; 403 upload_token_invalid/cross_origin_forbidden/invalid_host; 404 upload_not_found; 405; 409 attachment_already_used/attachment_not_ready; 410 upload_expired; 413; 415; 429 rate_limited; 500 idempotency_corrupt/internal_error; 503 storage_unavailable.",
+        "parameters": [
+          {"$ref": "#/components/parameters/IdempotencyKeyRequiredHeader"},
+          {"$ref": "#/components/parameters/ReceiptTokenHeader"}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackSubmissionRequest"}}}
+        },
+        "responses": {
+          "201": {"description": "Report created; receipt_id returned without any token.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackSubmissionResponse"}}}},
+          "200": {"description": "Idempotent replay for the same key, token and canonical payload.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackSubmissionResponse"}}}},
+          "400": {"description": "400 validation error or honeypot spam_detected.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "401": {"description": "401 upload_token_required when an attachment reference lacks its upload token.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "403": {"description": "403 upload_token_invalid, cross_origin_forbidden or invalid_host.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "404": {"description": "404 upload_not_found.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "405": {"$ref": "#/components/responses/MethodNotAllowed"},
+          "409": {"description": "409 idempotency_key_conflict, attachment_already_used or attachment_not_ready.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "410": {"description": "410 upload_expired.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "413": {"$ref": "#/components/responses/PayloadTooLarge"},
+          "415": {"$ref": "#/components/responses/UnsupportedMediaType"},
+          "429": {"description": "429 rate_limited with Retry-After.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "500": {"description": "500 idempotency_corrupt or internal_error.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "503": {"description": "503 storage_unavailable.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}}
+        }
+      }
+    },
+    "/api/community/feedback/receipts/{receipt_id}": {
+      "get": {
+        "tags": ["Community feedback"],
+        "operationId": "getFeedbackReceipt",
+        "summary": "Read a private receipt using the receipt token",
+        "description": "GET only; requires X-Receipt-Token matching the report. Returns receipt metadata and attachment metadata only: contact_email, review notes, receipt token and upload tokens are never included. Wrong/missing token returns 404 receipt_not_found without existence disclosure. No CORS. This GET does not write rate-limit counters to D1. Errors: 400 invalid_receipt_id; 404 receipt_not_found; 405; 503 storage_unavailable.",
+        "parameters": [
+          {"$ref": "#/components/parameters/FeedbackReceiptId"},
+          {"$ref": "#/components/parameters/ReceiptTokenHeader"}
+        ],
+        "responses": {
+          "200": {"description": "Private receipt metadata.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackReceiptResponse"}}}},
+          "400": {"description": "400 invalid_receipt_id.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "404": {"description": "404 receipt_not_found (also for missing/wrong token).", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "405": {"$ref": "#/components/responses/MethodNotAllowed"},
+          "503": {"description": "503 storage_unavailable.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}}
+        }
+      }
+    },
+    "/api/community/feedback/attachments/{attachment_id}/download": {
+      "get": {
+        "tags": ["Community feedback"],
+        "operationId": "downloadFeedbackAttachment",
+        "summary": "Private attachment download for the receipt holder or a reviewer",
+        "description": "GET only. Authorized when a valid session cookie is present AND users.id is in feedback_admins, OR when X-Receipt-Token matches the report that owns this attachment. Never CORS/public/inline. Unauthorized without session or token returns 401 auth_required; an authenticated non-reviewer or mismatched token returns 403 forbidden; missing attachment returns 404 attachment_not_found. Response is application/octet-stream with Content-Disposition: attachment (ASCII fallback plus filename*), Content-Length, X-Content-Type-Options: nosniff, Content-Security-Policy: default-src 'none'; sandbox, Cache-Control: private, no-store, Referrer-Policy: no-referrer and X-Frame-Options: DENY. This GET does not write rate-limit counters to D1. Errors also 400 invalid_attachment_id, 405, 503 attachment_unavailable/storage_unavailable.",
+        "parameters": [
+          {"$ref": "#/components/parameters/FeedbackAttachmentId"},
+          {"$ref": "#/components/parameters/ReceiptTokenOptionalHeader"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Private attachment bytes as an attachment download.",
+            "headers": {
+              "Content-Disposition": {"description": "attachment; filename=\"<ascii-safe>\"; filename*=UTF-8''<encoded>", "schema": {"type": "string"}},
+              "Content-Length": {"description": "Exact attachment byte length.", "schema": {"type": "integer"}}
+            },
+            "content": {"application/octet-stream": {"schema": {"type": "string", "format": "binary"}}}
+          },
+          "400": {"description": "400 invalid_attachment_id.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "401": {"description": "401 auth_required.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "403": {"description": "403 forbidden.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "404": {"description": "404 attachment_not_found.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "405": {"$ref": "#/components/responses/MethodNotAllowed"},
+          "503": {"description": "503 attachment_unavailable or storage_unavailable.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}}
+        }
+      }
+    },
+    "/api/community/feedback/reports": {
+      "get": {
+        "tags": ["Feedback review"],
+        "operationId": "listFeedbackReports",
+        "summary": "Reviewer-only feedback report list",
+        "description": "Requires a valid session cookie AND users.id explicitly present in D1 feedback_admins. No session returns 401 auth_required; a logged-in non-reviewer returns 403 maintainer_required. Reviewer status is read from the database only (no role column, username rule, environment flag or client-supplied role). Query: status optional one of new|triaged|accepted|rejected|spam|duplicate; limit default 20 max 100; before optional ISO UTC seconds cursor YYYY-MM-DDTHH:MM:SSZ (created_at < before). Response includes contact_email for reviewers only. No CORS. This GET does not write rate-limit counters to D1. Errors: 400 invalid_status/invalid_limit/invalid_query; 401; 403; 405; 503 storage_unavailable.",
+        "security": [{"cookieAuth": []}],
+        "parameters": [
+          {"$ref": "#/components/parameters/FeedbackReportStatusQuery"},
+          {"$ref": "#/components/parameters/FeedbackReportLimitQuery"},
+          {"$ref": "#/components/parameters/FeedbackReportBeforeQuery"}
+        ],
+        "responses": {
+          "200": {"description": "Reviewer report list.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackReportListResponse"}}}},
+          "400": {"description": "400 invalid_status, invalid_limit or invalid_query.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "401": {"description": "401 auth_required.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "403": {"description": "403 maintainer_required.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "405": {"$ref": "#/components/responses/MethodNotAllowed"},
+          "503": {"description": "503 storage_unavailable.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}}
+        }
+      }
+    },
+    "/api/community/feedback/reports/{receipt_id}": {
+      "get": {
+        "tags": ["Feedback review"],
+        "operationId": "getFeedbackReport",
+        "summary": "Reviewer-only feedback report detail with review log",
+        "description": "Requires a valid session cookie AND users.id explicitly present in D1 feedback_admins (401 auth_required without session; 403 maintainer_required for non-reviewers). Returns report metadata including contact_email, submitter_username, attachment metadata with created_at and the immutable review_log. No CORS. This GET does not write rate-limit counters to D1. Errors: 400 invalid_receipt_id; 401; 403; 404 report_not_found; 405; 503 storage_unavailable.",
+        "security": [{"cookieAuth": []}],
+        "parameters": [{"$ref": "#/components/parameters/FeedbackReceiptId"}],
+        "responses": {
+          "200": {"description": "Reviewer report detail.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackReportDetail"}}}},
+          "400": {"description": "400 invalid_receipt_id.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "401": {"description": "401 auth_required.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "403": {"description": "403 maintainer_required.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "404": {"description": "404 report_not_found.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "405": {"$ref": "#/components/responses/MethodNotAllowed"},
+          "503": {"description": "503 storage_unavailable.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}}
+        }
+      }
+    },
+    "/api/community/feedback/reports/{receipt_id}/review": {
+      "post": {
+        "tags": ["Feedback review"],
+        "operationId": "reviewFeedbackReport",
+        "summary": "Reviewer-only status update with immutable audit log",
+        "description": "Same-origin POST requiring a valid session cookie AND users.id explicitly present in D1 feedback_admins (401 auth_required; 403 maintainer_required for non-reviewers; 403 service_frozen when frozen). JSON body strict and max 32 KiB: required status one of new|triaged|accepted|rejected|spam|duplicate; optional note string <=2000 characters. Returns 200 {receipt_id,status,updated_at} and appends an immutable feedback_review_log entry. No CORS. Errors: 400 invalid_receipt_id/invalid_json/unknown_field/invalid_status/invalid_note; 401; 403 cross_origin_forbidden/invalid_host/maintainer_required/service_frozen; 404 report_not_found; 405; 413; 415; 429 rate_limited; 500 internal_error; 503 storage_unavailable.",
+        "security": [{"cookieAuth": []}],
+        "parameters": [{"$ref": "#/components/parameters/FeedbackReceiptId"}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackReviewRequest"}}}
+        },
+        "responses": {
+          "200": {"description": "Status updated and review log appended.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/FeedbackReviewResponse"}}}},
+          "400": {"description": "400 validation error.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "401": {"description": "401 auth_required.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "403": {"description": "403 maintainer_required, cross_origin_forbidden, invalid_host or service_frozen.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "404": {"description": "404 report_not_found.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "405": {"$ref": "#/components/responses/MethodNotAllowed"},
+          "413": {"$ref": "#/components/responses/PayloadTooLarge"},
+          "415": {"$ref": "#/components/responses/UnsupportedMediaType"},
+          "429": {"description": "429 rate_limited with Retry-After.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "500": {"description": "500 internal_error.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "503": {"description": "503 storage_unavailable.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}}
+        }
+      }
+    },
+    "/api/community/github/status": {
+      "get": {
+        "tags": ["GitHub sign-in (optional)"],
+        "operationId": "getGithubAuthStatus",
+        "summary": "Report whether optional GitHub sign-in is configured and usable",
+        "description": "GET only; never CORS-enabled. Returns HTTP 200 {enabled:false} when GitHub sign-in is not configured, D1 tables are missing/unavailable, or the request is not on the configured HTTPS origin. Returns {enabled:true,provider:'github',start_url:'/api/community/github/start'} only when COMMUNITY_GITHUB_CLIENT_ID, COMMUNITY_GITHUB_CLIENT_SECRET and COMMUNITY_PUBLIC_ORIGIN (exact HTTPS origin, e.g. https://gtamapdata.org) are configured and the github_identities/github_oauth_states tables exist. Frontends must treat enabled:false as hidden/disabled and must not claim GitHub sign-in is active. Errors: 405 method_not_allowed.",
+        "responses": {
+          "200": {"description": "GitHub sign-in capability.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GithubStatusResponse"}}}},
+          "405": {"$ref": "#/components/responses/MethodNotAllowed"}
+        }
+      }
+    },
+    "/api/community/github/start": {
+      "get": {
+        "tags": ["GitHub sign-in (optional)"],
+        "operationId": "startGithubAuth",
+        "summary": "Start optional GitHub OAuth sign-in with state and PKCE",
+        "description": "GET only; same-origin initiation. Returns 404 not_found unless optional GitHub config and D1 tables are usable. Requires an HTTPS request matching configured COMMUNITY_PUBLIC_ORIGIN; cross-origin initiation is rejected 403 invalid_origin/cross_origin_forbidden. Stores a short-lived one-time state (SHA-256), browser binding and PKCE S256 verifier in D1, sets the HttpOnly Secure SameSite=Lax rdb_community_github_state cookie scoped to /api/community/github, and returns 302 Location to https://github.com/login/oauth/authorize with client_id, exact redirect_uri https://<origin>/api/community/github/callback, state and PKCE challenge; no email scope is requested. Errors: 404 not_found; 403 invalid_origin/cross_origin_forbidden; 405; 503 github_unavailable on storage failure.",
+        "responses": {
+          "302": {"description": "Redirect to GitHub OAuth authorize endpoint with Set-Cookie state cookie.", "headers": {"Location": {"schema": {"type": "string", "format": "uri"}}, "Set-Cookie": {"$ref": "#/components/headers/SetGithubStateCookie"}}},
+          "403": {"description": "403 invalid_origin or cross_origin_forbidden.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "404": {"description": "404 not_found (GitHub sign-in unavailable/disabled).", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "405": {"$ref": "#/components/responses/MethodNotAllowed"},
+          "503": {"description": "503 github_unavailable.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}}
+        }
+      }
+    },
+    "/api/community/github/callback": {
+      "get": {
+        "tags": ["GitHub sign-in (optional)"],
+        "operationId": "githubAuthCallback",
+        "summary": "Complete optional GitHub OAuth sign-in",
+        "description": "GET callback at the configured origin (production callback URL https://gtamapdata.org/api/community/github/callback). Returns 404 not_found unless optional config and D1 tables are usable. Validates and atomically consumes the one-time state with the browser-bound state cookie, exchanges the authorization code with the PKCE verifier, and reads only GitHub's stable numeric user id. Creates or reuses an account linked only by that numeric id (new public handle gh_<12 hex>), never requesting, reading, storing or matching an email and never merging an existing account. On success sets the Secure HttpOnly SameSite=Lax rdb_community_session cookie and redirects 302 to /community. Failures redirect 302 to /login?github_error=denied|state|provider|storage and clear the state cookie. Errors: 403 invalid_origin; 404 not_found; 405 method_not_allowed.",
+        "responses": {
+          "302": {"description": "Redirect to /community on success or /login?github_error=<denied|state|provider|storage> on failure; may set/clear cookies.", "headers": {"Location": {"schema": {"type": "string"}}, "Set-Cookie": {"description": "Success sets rdb_community_session and clears rdb_community_github_state; failure clears rdb_community_github_state.", "schema": {"type": "string"}}}},
+          "403": {"description": "403 invalid_origin.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "404": {"description": "404 not_found (GitHub sign-in unavailable/disabled).", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorResponse"}}}},
+          "405": {"$ref": "#/components/responses/MethodNotAllowed"}
+        }
+      }
     }
   },
   "components": {
@@ -1378,7 +1858,7 @@
         "properties": {
           "status": {"type": "string", "enum": ["features", "no_file", "zero_rows_file"], "description": "features: file has rows; no_file: no level file; zero_rows_file: file exists but has zero rows."},
           "rows": {"type": ["integer", "null"], "minimum": 0, "description": "Row count, or null when no file exists."},
-          "years": {"type": "array", "uniqueItems": true, "items": {"type": "integer"}, "description": "Discrete observed snapshot years for this level. Gaps are possible; these are not legal effective dates and do not imply continuous annual coverage."}
+          "years": {"type": "array", "uniqueItems": true, "items": {"type": "integer"}, "description": "Discrete package snapshot years for this level (not necessarily actual observations). Gaps are possible; these are not legal effective dates and do not imply continuous annual coverage."}
         },
         "oneOf": [
           {"properties": {"status": {"const": "features"}, "rows": {"type": "integer", "minimum": 1}, "years": {"minItems": 1}}},
@@ -2534,7 +3014,7 @@
       },
       "MeResponse": {
         "type": "object",
-        "description": "Current session identity. Anonymous or invalid/expired/missing cookie returns username=null with HTTP 200. This endpoint is not CORS-enabled and never sets a cookie.",
+        "description": "Current session identity. Anonymous or invalid/expired/missing cookie returns username=null with HTTP 200; username is the public handle only and never an email address. This endpoint is not CORS-enabled and never sets a cookie.",
         "required": [
           "username"
         ],
@@ -2548,12 +3028,23 @@
         },
         "additionalProperties": false
       },
-      "CredentialsRequest": {
+      "RegisterRequest": {
         "type": "object",
-        "description": "Account credentials for registration/login. No credentials are embedded in this document; use an account you are authorized to create/use. Fields are strict (unknown keys rejected). Password is hashed with PBKDF2-HMAC-SHA256 (100,000 iterations, random 16-byte salt) in Web Crypto; the server stores only the hash; session tokens are stored only as SHA-256 hashes.",
+        "description": "Registration payload. At least one of email or username is required; username is optional when email is supplied. No credentials are embedded in this document; use an account you are authorized to create/use. Fields are strict (unknown keys rejected). Emails are unverified login identifiers only: no verification message is sent, there is no email-based recovery, and email is never returned by the API. Email-only registration generates a public handle such as user_1a2b3c4d. Password is hashed with PBKDF2-HMAC-SHA256 (100,000 iterations, random 16-byte salt) in Web Crypto; the server stores only the hash; session tokens are stored only as SHA-256 hashes.",
         "required": [
-          "username",
           "password"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "username"
+            ]
+          },
+          {
+            "required": [
+              "email"
+            ]
+          }
         ],
         "properties": {
           "username": {
@@ -2561,19 +3052,74 @@
             "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{2,31}$",
             "minLength": 3,
             "maxLength": 32,
-            "description": "3-32 characters: letters, digits, '_', '.', '-', starting with a letter or digit; trimmed; uniqueness is case-insensitive."
+            "description": "Optional 3-32 characters: letters, digits, '_', '.', '-', starting with a letter or digit; trimmed. If omitted when email is supplied, the server generates a public handle user_<8 hex>; if supplied, uniqueness is case-insensitive."
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "description": "Optional with username; required when username is omitted. NFKC-normalized, trimmed and lowercased; at most 254 characters; must be a conventional local@domain address with at least two domain labels and a 2+ character final label. Uniqueness is case-insensitive. Unverified and never returned by the API."
           },
           "password": {
             "type": "string",
             "minLength": 8,
             "maxLength": 128,
-            "description": "8-128 Unicode code points, not blank; at most 512 UTF-8 bytes."
+            "description": "8-128 Unicode code points, not blank; at most 512 UTF-8 bytes. New registrations reject common/weak passwords (for example repeated, sequential or listed common passwords) with 400 invalid_password."
+          }
+        },
+        "additionalProperties": false
+      },
+      "LoginRequest": {
+        "type": "object",
+        "description": "Login payload. Supply password plus exactly one of email, username or identifier; more than one identity field returns 400 invalid_request. identifier is treated as an email when it contains @ and as a username otherwise. Legacy username-only accounts keep working by username; registering an email never merges with or takes over an existing username. Success returns the public username only; the email is never returned.",
+        "required": [
+          "password"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "email"
+            ]
+          },
+          {
+            "required": [
+              "username"
+            ]
+          },
+          {
+            "required": [
+              "identifier"
+            ]
+          }
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "description": "Email identity, NFKC-normalized, trimmed and lowercased before lookup."
+          },
+          "username": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{2,31}$",
+            "minLength": 3,
+            "maxLength": 32,
+            "description": "Username identity; lookup is case-insensitive."
+          },
+          "identifier": {
+            "type": "string",
+            "description": "Single identity convenience field: if the trimmed value contains @ it is validated as an email, otherwise as a username. Non-string values return 400 invalid_request."
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "8-128 Unicode code points, not blank; at most 512 UTF-8 bytes. Login does not re-validate legacy passwords against the registration weakness list."
           }
         },
         "additionalProperties": false
       },
       "UsernameResponse": {
         "type": "object",
+        "description": "Public account handle returned by register/login; never an email address.",
         "required": [
           "username"
         ],
@@ -2594,6 +3140,440 @@
         "type": "object",
         "maxProperties": 0,
         "additionalProperties": false
+      },
+      "FeedbackLimits": {
+        "type": "object",
+        "required": ["max_files", "max_file_bytes", "max_total_bytes", "chunk_size", "max_chunks_per_file", "max_description_chars", "upload_ttl_seconds"],
+        "properties": {
+          "max_files": {"const": 3},
+          "max_file_bytes": {"const": 4194304},
+          "max_total_bytes": {"const": 8388608},
+          "chunk_size": {"const": 524288},
+          "max_chunks_per_file": {"const": 8},
+          "max_description_chars": {"const": 5000},
+          "upload_ttl_seconds": {"const": 86400}
+        },
+        "additionalProperties": false
+      },
+      "FeedbackStatus": {
+        "type": "object",
+        "description": "Private feedback status. No email is ever returned. available requires COMMUNITY_DB + meta.schema_version=1 + not frozen; initialized means feedback tables exist; can_review is server-verified from feedback_admins.",
+        "required": ["available", "initialized", "authenticated", "username", "can_review", "limits", "allowed_extensions", "types", "levels"],
+        "properties": {
+          "available": {"type": "boolean"},
+          "initialized": {"type": "boolean"},
+          "authenticated": {"type": "boolean"},
+          "username": {"type": ["string", "null"]},
+          "can_review": {"type": "boolean"},
+          "limits": {"$ref": "#/components/schemas/FeedbackLimits"},
+          "allowed_extensions": {"type": "array", "items": {"type": "string", "enum": ["png", "jpg", "jpeg", "webp", "gif", "pdf", "txt", "csv", "json", "geojson", "zip"]}},
+          "types": {"type": "array", "items": {"type": "string", "enum": ["data_error", "missing", "boundary", "attribute", "feature", "other"]}},
+          "levels": {"type": "array", "items": {"type": "string", "enum": ["adm0", "adm1", "adm2"]}}
+        },
+        "additionalProperties": false
+      },
+      "FeedbackUploadInitRequest": {
+        "type": "object",
+        "required": ["filename", "size_bytes"],
+        "properties": {
+          "filename": {"type": "string", "minLength": 1, "maxLength": 120, "description": "1-120 characters, NFC/trimmed, no path separators or control characters, with an allowed extension."},
+          "content_type": {"type": "string", "description": "Optional/empty/application/octet-stream or canonical/alias media type for the extension."},
+          "size_bytes": {"type": "integer", "minimum": 1, "maximum": 4194304},
+          "sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$", "description": "Optional whole-file SHA-256 hex."}
+        },
+        "additionalProperties": false
+      },
+      "FeedbackUploadInitResponse": {
+        "type": "object",
+        "required": ["upload_id", "upload_token", "chunk_size", "chunk_count", "status", "expires_at"],
+        "properties": {
+          "upload_id": {"type": "string", "pattern": "^up_[a-f0-9]{24}$"},
+          "upload_token": {"type": "string", "minLength": 1, "maxLength": 256, "description": "Returned once; send as X-Upload-Token. Stored hashed only."},
+          "chunk_size": {"const": 524288},
+          "chunk_count": {"type": "integer", "minimum": 1, "maximum": 8},
+          "status": {"const": "init"},
+          "expires_at": {"type": "string", "format": "date-time"}
+        },
+        "additionalProperties": false
+      },
+      "FeedbackUploadChunkResponse": {
+        "type": "object",
+        "required": ["upload_id", "index", "received_chunks", "chunk_count", "status"],
+        "properties": {
+          "upload_id": {"type": "string", "pattern": "^up_[a-f0-9]{24}$"},
+          "index": {"type": "integer", "minimum": 0},
+          "received_chunks": {"type": "integer", "minimum": 0},
+          "chunk_count": {"type": "integer", "minimum": 1, "maximum": 8},
+          "status": {"const": "uploading"}
+        },
+        "additionalProperties": false
+      },
+      "FeedbackUploadStatusResponse": {
+        "type": "object",
+        "required": ["upload_id", "filename", "content_type", "size_bytes", "sha256", "chunk_size", "chunk_count", "received_chunks", "received_indexes", "status", "expires_at"],
+        "properties": {
+          "upload_id": {"type": "string", "pattern": "^up_[a-f0-9]{24}$"},
+          "filename": {"type": "string"},
+          "content_type": {"type": "string"},
+          "size_bytes": {"type": "integer"},
+          "sha256": {"type": ["string", "null"]},
+          "chunk_size": {"type": "integer"},
+          "chunk_count": {"type": "integer"},
+          "received_chunks": {"type": "integer"},
+          "received_indexes": {"type": "array", "items": {"type": "integer"}},
+          "status": {"type": "string", "enum": ["init", "uploading", "ready", "attached"]},
+          "expires_at": {"type": ["string", "null"], "format": "date-time"}
+        },
+        "additionalProperties": false
+      },
+      "FeedbackUploadCompleteResponse": {
+        "type": "object",
+        "required": ["upload_id", "status", "filename", "content_type", "size_bytes", "sha256", "expires_at"],
+        "properties": {
+          "upload_id": {"type": "string", "pattern": "^up_[a-f0-9]{24}$"},
+          "status": {"const": "ready"},
+          "filename": {"type": "string"},
+          "content_type": {"type": "string"},
+          "size_bytes": {"type": "integer"},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "expires_at": {"type": ["string", "null"], "format": "date-time"}
+        },
+        "additionalProperties": false
+      },
+      "FeedbackUploadAbortResponse": {
+        "type": "object",
+        "required": ["upload_id", "status"],
+        "properties": {
+          "upload_id": {"type": "string", "pattern": "^up_[a-f0-9]{24}$"},
+          "status": {"const": "aborted"}
+        },
+        "additionalProperties": false
+      },
+      "FeedbackEmptyObject": {
+        "type": "object",
+        "maxProperties": 0,
+        "additionalProperties": false
+      },
+      "FeedbackAttachmentRef": {
+        "type": "object",
+        "required": ["upload_id", "upload_token"],
+        "properties": {
+          "upload_id": {"type": "string", "pattern": "^up_[a-f0-9]{24}$"},
+          "upload_token": {"type": "string", "minLength": 1, "maxLength": 256}
+        },
+        "additionalProperties": false
+      },
+      "FeedbackSubmissionRequest": {
+        "type": "object",
+        "description": "Strict JSON body for feedback/clue submission. Text-only requires non-empty description; file-only allows empty description with 1-3 ready attachments; both empty returns empty_submission. contact_email is private to reviewers only and never appears in receipts, status or downloads. No token fields belong in this body: X-Receipt-Token and Idempotency-Key are headers.",
+        "required": ["feedback_type", "consent"],
+        "properties": {
+          "feedback_type": {"type": "string", "enum": ["data_error", "missing", "boundary", "attribute", "feature", "other"]},
+          "description": {"type": ["string", "null"], "maxLength": 5000},
+          "iso3": {"type": ["string", "null"], "pattern": "^[A-Z]{3}$"},
+          "country": {"type": ["string", "null"], "maxLength": 100},
+          "level": {"type": ["string", "null"], "enum": ["adm0", "adm1", "adm2", null]},
+          "year": {"type": ["integer", "null"], "minimum": 1900, "maximum": 2100},
+          "source_url": {"type": ["string", "null"], "format": "uri", "maxLength": 2048},
+          "contact_email": {"type": ["string", "null"], "maxLength": 254, "description": "Optional private reply address; reviewer-only, never public or echoed in receipts."},
+          "consent": {"const": true},
+          "attachments": {"type": "array", "maxItems": 3, "items": {"$ref": "#/components/schemas/FeedbackAttachmentRef"}},
+          "website": {"type": ["string", "null"], "description": "Honeypot; non-empty returns 400 spam_detected."},
+          "company": {"type": ["string", "null"], "description": "Honeypot; non-empty returns 400 spam_detected."}
+        },
+        "additionalProperties": false
+      },
+      "FeedbackAttachmentMeta": {
+        "type": "object",
+        "required": ["attachment_id", "filename", "size_bytes", "content_type", "sha256"],
+        "properties": {
+          "attachment_id": {"type": "string", "pattern": "^att_[a-f0-9]{24}$"},
+          "filename": {"type": "string"},
+          "size_bytes": {"type": "integer"},
+          "content_type": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        },
+        "additionalProperties": false
+      },
+      "FeedbackAttachmentDetail": {
+        "type": "object",
+        "required": ["attachment_id", "filename", "content_type", "size_bytes", "sha256", "created_at"],
+        "properties": {
+          "attachment_id": {"type": "string", "pattern": "^att_[a-f0-9]{24}$"},
+          "filename": {"type": "string"},
+          "content_type": {"type": "string"},
+          "size_bytes": {"type": "integer"},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "created_at": {"type": "string"}
+        },
+        "additionalProperties": false
+      },
+      "FeedbackSubmissionResponse": {
+        "type": "object",
+        "description": "Receipt returned on 201 creation or 200 idempotent replay. Contains no token of any kind; retain the client-generated X-Receipt-Token separately.",
+        "required": ["receipt_id", "received_at", "status", "attachments"],
+        "properties": {
+          "receipt_id": {"type": "string", "pattern": "^fb_[a-f0-9]{24}$"},
+          "received_at": {"type": "string"},
+          "status": {"const": "new"},
+          "attachments": {"type": "array", "items": {"$ref": "#/components/schemas/FeedbackAttachmentMeta"}}
+        },
+        "additionalProperties": false
+      },
+      "FeedbackReceiptResponse": {
+        "type": "object",
+        "description": "Private receipt lookup. Never includes contact_email, review notes, receipt token or upload tokens.",
+        "required": ["receipt_id", "received_at", "updated_at", "status", "feedback_type", "iso3", "country", "level", "year", "description", "source_url", "attachments"],
+        "properties": {
+          "receipt_id": {"type": "string", "pattern": "^fb_[a-f0-9]{24}$"},
+          "received_at": {"type": "string"},
+          "updated_at": {"type": "string"},
+          "status": {"type": "string", "enum": ["new", "triaged", "accepted", "rejected", "spam", "duplicate"]},
+          "feedback_type": {"type": "string", "enum": ["data_error", "missing", "boundary", "attribute", "feature", "other"]},
+          "iso3": {"type": ["string", "null"]},
+          "country": {"type": ["string", "null"]},
+          "level": {"type": ["string", "null"]},
+          "year": {"type": ["integer", "null"]},
+          "description": {"type": "string"},
+          "source_url": {"type": ["string", "null"]},
+          "attachments": {"type": "array", "items": {"$ref": "#/components/schemas/FeedbackAttachmentMeta"}}
+        },
+        "additionalProperties": false
+      },
+      "FeedbackReviewLogEntry": {
+        "type": "object",
+        "required": ["id", "actor_username", "from_status", "to_status", "note", "created_at"],
+        "properties": {
+          "id": {"type": "integer"},
+          "actor_username": {"type": "string"},
+          "from_status": {"type": "string"},
+          "to_status": {"type": "string"},
+          "note": {"type": "string"},
+          "created_at": {"type": "string"}
+        },
+        "additionalProperties": false
+      },
+      "FeedbackReportListItem": {
+        "type": "object",
+        "required": ["receipt_id", "received_at", "updated_at", "status", "feedback_type", "iso3", "country", "level", "year", "contact_email", "description", "source_url", "submitter_username", "attachment_count", "attachments"],
+        "properties": {
+          "receipt_id": {"type": "string", "pattern": "^fb_[a-f0-9]{24}$"},
+          "received_at": {"type": "string"},
+          "updated_at": {"type": "string"},
+          "status": {"type": "string", "enum": ["new", "triaged", "accepted", "rejected", "spam", "duplicate"]},
+          "feedback_type": {"type": "string"},
+          "iso3": {"type": ["string", "null"]},
+          "country": {"type": ["string", "null"]},
+          "level": {"type": ["string", "null"]},
+          "year": {"type": ["integer", "null"]},
+          "contact_email": {"type": ["string", "null"]},
+          "description": {"type": "string"},
+          "source_url": {"type": ["string", "null"]},
+          "submitter_username": {"type": ["string", "null"]},
+          "attachment_count": {"type": "integer", "minimum": 0},
+          "attachments": {"type": "array", "items": {"$ref": "#/components/schemas/FeedbackAttachmentMeta"}}
+        },
+        "additionalProperties": false
+      },
+      "FeedbackReportListResponse": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {"items": {"type": "array", "items": {"$ref": "#/components/schemas/FeedbackReportListItem"}}},
+        "additionalProperties": false
+      },
+      "FeedbackReportDetail": {
+        "type": "object",
+        "description": "Reviewer-only detail. Includes contact_email and immutable review_log; never includes receipt token or upload tokens.",
+        "required": ["receipt_id", "received_at", "updated_at", "status", "feedback_type", "country", "iso3", "level", "year", "description", "source_url", "contact_email", "consent", "submitter_user_id", "submitter_username", "attachments", "review_log"],
+        "properties": {
+          "receipt_id": {"type": "string", "pattern": "^fb_[a-f0-9]{24}$"},
+          "received_at": {"type": "string"},
+          "updated_at": {"type": "string"},
+          "status": {"type": "string", "enum": ["new", "triaged", "accepted", "rejected", "spam", "duplicate"]},
+          "feedback_type": {"type": "string"},
+          "country": {"type": ["string", "null"]},
+          "iso3": {"type": ["string", "null"]},
+          "level": {"type": ["string", "null"]},
+          "year": {"type": ["integer", "null"]},
+          "description": {"type": "string"},
+          "source_url": {"type": ["string", "null"]},
+          "contact_email": {"type": ["string", "null"]},
+          "consent": {"type": "boolean"},
+          "submitter_user_id": {"type": ["integer", "null"]},
+          "submitter_username": {"type": ["string", "null"]},
+          "attachments": {"type": "array", "items": {"$ref": "#/components/schemas/FeedbackAttachmentDetail"}},
+          "review_log": {"type": "array", "items": {"$ref": "#/components/schemas/FeedbackReviewLogEntry"}}
+        },
+        "additionalProperties": false
+      },
+      "FeedbackReviewRequest": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": {"type": "string", "enum": ["new", "triaged", "accepted", "rejected", "spam", "duplicate"]},
+          "note": {"type": ["string", "null"], "maxLength": 2000}
+        },
+        "additionalProperties": false
+      },
+      "FeedbackReviewResponse": {
+        "type": "object",
+        "required": ["receipt_id", "status", "updated_at"],
+        "properties": {
+          "receipt_id": {"type": "string", "pattern": "^fb_[a-f0-9]{24}$"},
+          "status": {"type": "string", "enum": ["new", "triaged", "accepted", "rejected", "spam", "duplicate"]},
+          "updated_at": {"type": "string"}
+        },
+        "additionalProperties": false
+      },
+      "GithubStatusResponse": {
+        "description": "Optional GitHub sign-in capability. enabled=false whenever configuration, D1 tables or exact HTTPS origin are unavailable.",
+        "oneOf": [
+          {"type": "object", "required": ["enabled"], "properties": {"enabled": {"const": false}}, "additionalProperties": false},
+          {"type": "object", "required": ["enabled", "provider", "start_url"], "properties": {"enabled": {"const": true}, "provider": {"const": "github"}, "start_url": {"const": "/api/community/github/start"}}, "additionalProperties": false}
+        ]
+      },
+      "RawGeometryBbox": {
+        "type": "array",
+        "description": "WGS 84 bounding box [west, south, east, north] in degrees; west may be greater than east for antimeridian-crossing boxes.",
+        "prefixItems": [{"type": "number", "minimum": -180, "maximum": 180}, {"type": "number", "minimum": -90, "maximum": 90}, {"type": "number", "minimum": -180, "maximum": 180}, {"type": "number", "minimum": -90, "maximum": 90}],
+        "minItems": 4,
+        "maxItems": 4,
+        "items": false
+      },
+      "RawGeometryGroup": {
+        "type": "object",
+        "description": "Parquet row-group geometry byte range used by the raw-geometry reader.",
+        "required": ["rowGroup", "geometryOffset", "geometryLength"],
+        "properties": {
+          "rowGroup": {"type": "integer", "minimum": 0},
+          "geometryOffset": {"type": "integer", "minimum": 0},
+          "geometryLength": {"type": "integer", "minimum": 1},
+          "numValues": {"type": ["integer", "null"], "minimum": 1},
+          "nullCount": {"type": ["integer", "null"], "minimum": 0},
+          "compression": {"type": "string"},
+          "physicalType": {"type": "string"},
+          "optional": {"type": "boolean"}
+        },
+        "additionalProperties": true
+      },
+      "RawGeometryUnit": {
+        "type": "object",
+        "description": "Unit locator in a raw-geometry shard. g indexes groups[] and r is the row within that group.",
+        "required": ["unit_id", "iso3", "bbox", "g", "r"],
+        "properties": {
+          "unit_id": {"type": "string", "minLength": 1},
+          "iso3": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "name": {"type": "string"},
+          "bbox": {"$ref": "#/components/schemas/RawGeometryBbox"},
+          "g": {"type": "integer", "minimum": 0},
+          "r": {"type": "integer", "minimum": 0}
+        },
+        "additionalProperties": true
+      },
+      "RawGeometryIndexFile": {
+        "type": "object",
+        "description": "Flat files[] entry in the raw-geometry v1 index. year is the package snapshot lookup key, not automatically the actual geometry acquisition year.",
+        "required": ["path", "level", "year", "iso3"],
+        "properties": {
+          "path": {"type": "string", "pattern": "^adm[0-2]/[0-9]{4}/[A-Z]{3}\\.json$"},
+          "level": {"type": "string", "enum": ["adm0", "adm1", "adm2"]},
+          "year": {"type": "integer", "minimum": 1800, "maximum": 2200},
+          "scope": {"type": "string", "enum": ["country_native"]},
+          "iso3": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "units": {"type": "integer", "minimum": 0},
+          "bytes": {"type": "integer", "minimum": 1},
+          "bbox": {"$ref": "#/components/schemas/RawGeometryBbox"}
+        },
+        "additionalProperties": true
+      },
+      "RawGeometryShard": {
+        "type": "object",
+        "description": "Referenced raw-geometry shard JSON generated by build_raw_geometry_index.py. Coordinates are EPSG:4326. parquetStart/parquetLength address the member inside the country ZIP; groups and units locate exact WKB bytes. year/snapshotYear/sourceYear are snapshot lookup labels, not separate evidence of geometry acquisition year.",
+        "required": ["level", "year", "iso3", "parquetStart", "parquetLength", "groups", "units"],
+        "properties": {
+          "v": {"const": 1},
+          "scope": {"type": "string", "enum": ["country_native"]},
+          "level": {"type": "string", "enum": ["adm0", "adm1", "adm2"]},
+          "year": {"type": "integer", "minimum": 1800, "maximum": 2200},
+          "snapshotYear": {"type": "integer", "minimum": 1800, "maximum": 2200},
+          "sourceYear": {"type": "integer", "minimum": 1800, "maximum": 2200},
+          "yearBasis": {"type": "string"},
+          "iso3": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "name": {"type": "string"},
+          "zipUrl": {"type": "string", "format": "uri"},
+          "parquetMember": {"type": "string"},
+          "parquetStart": {"type": "integer", "minimum": 0},
+          "parquetLength": {"type": "integer", "minimum": 1},
+          "memberCrc": {"type": "integer", "minimum": 0},
+          "crs": {"type": "string", "enum": ["EPSG:4326"]},
+          "compression": {"type": "string"},
+          "nullCount": {"type": ["integer", "null"], "minimum": 0},
+          "nullGeometryUnits": {"type": ["integer", "null"], "minimum": 0},
+          "bbox": {"$ref": "#/components/schemas/RawGeometryBbox"},
+          "groups": {"type": "array", "minItems": 1, "items": {"$ref": "#/components/schemas/RawGeometryGroup"}},
+          "units": {"type": "array", "items": {"$ref": "#/components/schemas/RawGeometryUnit"}}
+        },
+        "additionalProperties": true
+      },
+      "RawGeometryIndex": {
+        "type": "object",
+        "description": "Release-gated client-side raw-geometry v1 index. Top-level flat files[] plus nested countries{} and levels summary; every files[] shard path must exist and pass release validation before being treated as live.",
+        "required": ["v", "scope", "generated", "crs", "zipUrlBase", "indexBase", "levels", "countries", "files"],
+        "properties": {
+          "v": {"const": 1},
+          "scope": {"type": "string", "enum": ["country_native"]},
+          "generated": {"type": "string"},
+          "crs": {"type": "string", "enum": ["EPSG:4326"]},
+          "zipUrlBase": {"type": "string", "format": "uri"},
+          "indexBase": {"type": "string"},
+          "levels": {"type": "object", "additionalProperties": true},
+          "countries": {"type": "object", "additionalProperties": true},
+          "files": {"type": "array", "minItems": 1, "items": {"$ref": "#/components/schemas/RawGeometryIndexFile"}}
+        },
+        "additionalProperties": true
+      },
+      "FeatureProvenanceSource": {
+        "type": "object",
+        "description": "Original source record for CID matching; upstream source terms and licences remain applicable.",
+        "required": ["geom_origin", "date_precision", "src_id", "src_name", "src_url", "src_license", "src_vintage", "src_type", "conf_grade", "conf_note"],
+        "properties": {
+          "geom_origin": {"type": "string"},
+          "date_precision": {"type": "string"},
+          "src_id": {"type": "string"},
+          "src_name": {"type": "string"},
+          "src_url": {"type": "string"},
+          "src_license": {"type": ["string", "null"], "description": "Original per-source licence text; NULL values are preserved as NULL and never imputed or treated as a grant."},
+          "src_vintage": {"type": "string"},
+          "src_type": {"type": "string"},
+          "conf_grade": {"type": "string"},
+          "conf_note": {"type": "string"}
+        },
+        "additionalProperties": true
+      },
+      "FeatureProvenanceSnapshot": {
+        "type": "object",
+        "description": "Actual-snapshot provenance mapping for CID matching; it does not replace per-feature src_vintage.",
+        "required": ["default", "overrides", "units", "memberCrc"],
+        "properties": {
+          "default": {"type": "integer", "description": "Default source-index mapping for this actual snapshot."},
+          "overrides": {"type": "object", "description": "Overrides keyed by unit/CID where defaults do not apply."},
+          "units": {"type": "integer", "minimum": 0, "description": "Unit/CID matching record count for this actual snapshot."},
+          "memberCrc": {"type": "integer", "minimum": 0, "description": "ZIP member CRC identifying the country package member used for this snapshot."}
+        },
+        "additionalProperties": true
+      },
+      "FeatureProvenanceDocument": {
+        "type": "object",
+        "description": "Per-country actual-snapshot provenance index (244 uppercase ISO3 files in v1.1) for CID matching real source fields; filename and iso3 are real uppercase ISO3 (e.g. BRA.json). It does not replace per-feature src_vintage or other src_* fields.",
+        "required": ["v", "iso3", "scope", "sources", "snapshots"],
+        "properties": {
+          "v": {"const": 1},
+          "iso3": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "scope": {"const": "country_native"},
+          "sources": {"type": "array", "items": {"$ref": "#/components/schemas/FeatureProvenanceSource"}, "description": "Original source records for CID matching; upstream source terms and licences remain applicable."},
+          "snapshots": {"type": "object", "description": "Keyed by actual snapshot scope such as adm1/2025. The union of package snapshot years spans 1986-2026; 89 entities have a single snapshot; four anchor years are not same-year measurements.", "additionalProperties": {"$ref": "#/components/schemas/FeatureProvenanceSnapshot"}}
+        },
+        "additionalProperties": true
       },
       "Position": {
         "type": "array",
@@ -2982,6 +3962,7 @@
           "doi",
           "citation",
           "source_terms",
+          "license",
           "license_note",
           "checksum_manifest",
           "checksum_scope",
@@ -3026,8 +4007,14 @@
             "type": "string",
             "format": "uri"
           },
+          "license": {
+            "type": "string",
+            "format": "uri",
+            "description": "Project license URL (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ for GTAmap-created content; third-party and upstream data retain source-specific terms."
+          },
           "license_note": {
-            "type": "string"
+            "type": "string",
+            "description": "GTAmap project-created content and software are CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); third-party and upstream data/geometry retain source-specific terms; per-feature src_license is authoritative."
           },
           "checksum_manifest": {
             "type": "string",
@@ -3213,10 +4200,12 @@
           },
           "license": {
             "type": "string",
-            "format": "uri"
+            "format": "uri",
+            "description": "Project license URL (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ for GTAmap-created content; third-party and upstream data and geometry retain source-specific terms."
           },
           "conditionsOfAccess": {
-            "type": "string"
+            "type": "string",
+            "description": "GTAmap project-created content and software are CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); third-party and upstream data/geometry retain their source-specific terms, so no blanket CC BY applies to third-party data packages."
           },
           "citation": {
             "type": "string"
@@ -3531,6 +4520,90 @@
           "minLength": 1,
           "maxLength": 128
         }
+      },
+      "IdempotencyKeyRequiredHeader": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "description": "Required submission idempotency key: 1-128 ASCII characters, first [A-Za-z0-9], then [A-Za-z0-9_.:-]. Same key + same canonical body + same X-Receipt-Token replays the stored 200 receipt; a different body or token returns 409 idempotency_key_conflict.",
+        "schema": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$", "minLength": 1, "maxLength": 128}
+      },
+      "ReceiptTokenHeader": {
+        "name": "X-Receipt-Token",
+        "in": "header",
+        "required": true,
+        "description": "Client-generated receipt credential, 32-128 characters from [A-Za-z0-9_-] (generate at least 32 random bytes, e.g. base64url). Keep it locally; header only, never query parameter or logs. Server stores SHA-256 only and never returns it.",
+        "schema": {"type": "string", "pattern": "^[A-Za-z0-9_-]{32,128}$", "minLength": 32, "maxLength": 128}
+      },
+      "ReceiptTokenOptionalHeader": {
+        "name": "X-Receipt-Token",
+        "in": "header",
+        "required": false,
+        "description": "Receipt credential for attachment download by the receipt holder. Optional when a reviewer session cookie authorizes the request; otherwise required to match the report that owns the attachment.",
+        "schema": {"type": "string", "pattern": "^[A-Za-z0-9_-]{32,128}$", "minLength": 32, "maxLength": 128}
+      },
+      "UploadTokenHeader": {
+        "name": "X-Upload-Token",
+        "in": "header",
+        "required": true,
+        "description": "One-time upload token returned only by POST /api/community/feedback/uploads and stored hashed by the server.",
+        "schema": {"type": "string", "minLength": 1, "maxLength": 256}
+      },
+      "ChunkSha256Header": {
+        "name": "X-Chunk-SHA256",
+        "in": "header",
+        "required": false,
+        "description": "Optional SHA-256 of the raw chunk bytes as 64 hex characters; checked against the received bytes.",
+        "schema": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}
+      },
+      "FeedbackUploadId": {
+        "name": "upload_id",
+        "in": "path",
+        "required": true,
+        "description": "Upload identifier returned by upload init.",
+        "schema": {"type": "string", "pattern": "^up_[a-f0-9]{24}$"}
+      },
+      "FeedbackChunkIndex": {
+        "name": "index",
+        "in": "path",
+        "required": true,
+        "description": "0-based chunk index (0 .. chunk_count-1).",
+        "schema": {"type": "integer", "minimum": 0}
+      },
+      "FeedbackReceiptId": {
+        "name": "receipt_id",
+        "in": "path",
+        "required": true,
+        "description": "Receipt identifier returned by feedback submission.",
+        "schema": {"type": "string", "pattern": "^fb_[a-f0-9]{24}$"}
+      },
+      "FeedbackAttachmentId": {
+        "name": "attachment_id",
+        "in": "path",
+        "required": true,
+        "description": "Attachment identifier returned in the submission receipt or reviewer report metadata.",
+        "schema": {"type": "string", "pattern": "^att_[a-f0-9]{24}$"}
+      },
+      "FeedbackReportStatusQuery": {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "description": "Optional reviewer list filter.",
+        "schema": {"type": "string", "enum": ["new", "triaged", "accepted", "rejected", "spam", "duplicate"]}
+      },
+      "FeedbackReportLimitQuery": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "description": "Maximum reviewer list items (default 20, max 100).",
+        "schema": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}
+      },
+      "FeedbackReportBeforeQuery": {
+        "name": "before",
+        "in": "query",
+        "required": false,
+        "description": "Optional received_at ISO UTC seconds cursor; returns rows with created_at < before.",
+        "schema": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"}
       }
     },
     "responses": {
@@ -3556,6 +4629,25 @@
       },
       "UnsupportedMediaType": {
         "description": "415 unsupported_media_type: Content-Type must be application/json.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "429 rate_limited: too many registration or login attempts in the current window (login limits are counted per private keyed HMAC identity digest and per private keyed HMAC client-IP digest; registration per private keyed HMAC client-IP digest). Retry-After gives the seconds until the window resets.",
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
         "content": {
           "application/json": {
             "schema": {
@@ -3591,6 +4683,10 @@
         "schema": {
           "type": "string"
         }
+      },
+      "SetGithubStateCookie": {
+        "description": "Set-Cookie on GET /api/community/github/start: `rdb_community_github_state=<opaque nonce>; Path=/api/community/github; HttpOnly; SameSite=Lax; Max-Age=600; Secure`. Cleared on callback completion or failure.",
+        "schema": {"type": "string"}
       }
     },
     "securitySchemes": {
@@ -3598,7 +4694,7 @@
         "type": "apiKey",
         "in": "cookie",
         "name": "rdb_community_session",
-        "description": "Browser session cookie issued by POST /api/community/register or /api/community/login. Opaque random token; server stores only its SHA-256 hash; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800 (7 days); Secure on HTTPS. Same-origin only; not a cross-origin credential; write routes and /me never return CORS headers. Never embed credentials in URLs or documents."
+        "description": "Browser session cookie issued by POST /api/community/register or /api/community/login, or by the optional GitHub OAuth callback. Opaque random token; server stores only its SHA-256 hash; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800 (7 days); Secure on HTTPS. Same-origin only; not a cross-origin credential; write routes and /me never return CORS headers. Never embed credentials in URLs or documents."
       }
     }
   }

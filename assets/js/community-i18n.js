@@ -491,13 +491,30 @@
     'community.map.fit': [
       'Fit view',
       '适应视图',
-      '表示範囲に合わせる',
+      'ビューに合わせる',
       'Ajuster la vue',
-      '화면에 맞추기',
+      '보기에 맞추기',
       'Ajustar visualização',
       'Ansicht anpassen',
-      'दृश्य फ़िट करें',
+      'दृश्य में फ़िट करें',
       'Ajustar vista'
+    ],
+    'community.map.basemap': [
+      'Basemap', '底图', 'ベースマップ', 'Fond de carte', '배경 지도', 'Mapa base', 'Basiskarte', 'आधार मानचित्र', 'Mapa base'
+    ],
+    'community.feedback': [
+      'Feedback', '反馈', 'フィードバック', 'Retour', '피드백', 'Comentários', 'Rückmeldung', 'फ़ीडबैक', 'Comentarios'
+    ],
+    'community.license.contribution': [
+      'Original contributions are offered under CC BY 4.0. Submit only content you have the right to provide, and keep each source’s original licence.',
+      '原创贡献按 CC BY 4.0 提供。请仅提交您有权提供的内容，并保留各来源的原始许可。',
+      '独自の貢献は CC BY 4.0 で提供されます。提供する権利のある内容のみを提出し、各出典の元のライセンスを保持してください。',
+      'Les contributions originales sont proposées sous CC BY 4.0. Ne soumettez que du contenu que vous avez le droit de fournir et conservez la licence d’origine de chaque source.',
+      '독자적 기여는 CC BY 4.0으로 제공됩니다. 제공할 권리가 있는 내용만 제출하고 각 출처의 원래 라이선스를 유지하세요.',
+      'As contribuições originais são oferecidas sob CC BY 4.0. Envie apenas conteúdo que você tem o direito de fornecer e mantenha a licença original de cada fonte.',
+      'Eigene Beiträge werden unter CC BY 4.0 bereitgestellt. Reichen Sie nur Inhalte ein, die Sie bereitstellen dürfen, und behalten Sie die ursprüngliche Lizenz jeder Quelle bei.',
+      'मूल योगदान CC BY 4.0 के अंतर्गत प्रस्तुत किए जाते हैं। केवल वही सामग्री भेजें जिसे प्रदान करने का आपको अधिकार है, और प्रत्येक स्रोत का मूल लाइसेंस बनाए रखें।',
+      'Las contribuciones originales se ofrecen bajo CC BY 4.0. Envía solo contenido que tengas derecho a proporcionar y conserva la licencia original de cada fuente.'
     ],
     'community.legend.selected': [
       'Selected',
@@ -756,15 +773,15 @@
       'Contraseña'
     ],
     'community.auth.hint': [
-      'Username: 3–32 letters, digits, _ . - · Password: 8–128 characters.',
-      '用户名：3–32 个字母、数字、_ . - · 密码：8–128 个字符。',
-      'ユーザー名：3～32 文字の英字・数字・_ . - · パスワード：8～128 文字。',
-      'Nom d’utilisateur : 3–32 lettres, chiffres, _ . - · Mot de passe : 8–128 caractères.',
-      '사용자 이름: 영문자·숫자·_ . - 3–32자 · 비밀번호: 8–128자.',
-      'Nome de usuário: 3–32 letras, dígitos, _ . - · Senha: 8–128 caracteres.',
-      'Benutzername: 3–32 Buchstaben, Ziffern, _ . - · Passwort: 8–128 Zeichen.',
-      'उपयोगकर्ता नाम: 3–32 अक्षर, अंक, _ . - · पासवर्ड: 8–128 वर्ण।',
-      'Usuario: 3–32 letras, dígitos, _ . - · Contraseña: 8–128 caracteres.'
+      'Sign in with your email, or with your existing username, and your password. New accounts use email and password.',
+      '使用邮箱或已有用户名和密码登录。新账户使用邮箱和密码。',
+      'メールアドレス、または既存のユーザー名とパスワードでサインインします。新規アカウントはメールとパスワードを使用します。',
+      'Connectez-vous avec votre e-mail, ou votre nom d’utilisateur existant, et votre mot de passe. Les nouveaux comptes utilisent l’e-mail et le mot de passe.',
+      '이메일 또는 기존 사용자 이름과 비밀번호로 로그인하세요. 새 계정은 이메일과 비밀번호를 사용합니다.',
+      'Entre com seu e-mail, ou seu nome de usuário existente, e sua senha. Novas contas usam e-mail e senha.',
+      'Melden Sie sich mit Ihrer E-Mail oder Ihrem bestehenden Benutzernamen und Ihrem Passwort an. Neue Konten verwenden E-Mail und Passwort.',
+      'अपने ईमेल या मौजूदा उपयोगकर्ता नाम और पासवर्ड से साइन इन करें। नए खाते ईमेल और पासवर्ड का उपयोग करते हैं।',
+      'Inicia sesión con tu correo, o con tu usuario existente, y tu contraseña. Las cuentas nuevas usan correo y contraseña.'
     ],
     'community.auth.close': [
       'Close',
@@ -800,15 +817,15 @@
       'Tu sesión ha caducado. Inicia sesión de nuevo: tu borrador se conserva.'
     ],
     'community.auth.error': [
-      'Sign-in failed. Check your username and password.',
-      '登录失败，请检查用户名和密码。',
-      'サインインに失敗しました。ユーザー名とパスワードを確認してください。',
-      'Échec de la connexion. Vérifiez votre nom d’utilisateur et votre mot de passe.',
-      '로그인에 실패했습니다. 사용자 이름과 비밀번호를 확인하세요.',
-      'Falha ao entrar. Verifique seu nome de usuário e senha.',
-      'Anmeldung fehlgeschlagen. Prüfen Sie Benutzername und Passwort.',
-      'साइन इन विफल। उपयोगकर्ता नाम और पासवर्ड जाँचें।',
-      'No se pudo iniciar sesión. Comprueba tu usuario y contraseña.'
+      'Sign-in failed. Please try again.',
+      '登录失败，请重试。',
+      'サインインに失敗しました。もう一度お試しください。',
+      'Échec de la connexion. Veuillez réessayer.',
+      '로그인에 실패했습니다. 다시 시도하세요.',
+      'Falha ao entrar. Tente novamente.',
+      'Anmeldung fehlgeschlagen. Bitte erneut versuchen.',
+      'साइन इन विफल। कृपया फिर प्रयास करें।',
+      'No se pudo iniciar sesión. Inténtalo de nuevo.'
     ],
     'community.auth.busy': [
       'Please wait…',
@@ -831,6 +848,338 @@
       'Abgemeldet.',
       'साइन आउट हो गया।',
       'Sesión cerrada.'
+    ],
+    'community.auth.identifier': [
+      'Email or username',
+      '邮箱或用户名',
+      'メールまたはユーザー名',
+      'E-mail ou nom d’utilisateur',
+      '이메일 또는 사용자 이름',
+      'E-mail ou nome de usuário',
+      'E-Mail oder Benutzername',
+      'ईमेल या उपयोगकर्ता नाम',
+      'Correo o nombre de usuario'
+    ],
+    'community.auth.email': [
+      'Email',
+      '邮箱',
+      'メール',
+      'E-mail',
+      '이메일',
+      'E-mail',
+      'E-Mail',
+      'ईमेल',
+      'Correo'
+    ],
+    'community.auth.nickname': [
+      'Display name (optional)',
+      '显示名称（可选）',
+      '表示名（任意）',
+      'Nom affiché (facultatif)',
+      '표시 이름(선택)',
+      'Nome de exibição (opcional)',
+      'Anzeigename (optional)',
+      'प्रदर्शित नाम (वैकल्पिक)',
+      'Nombre visible (opcional)'
+    ],
+    'community.auth.hintRegister': [
+      'Email and password (8–128 characters). Creating an account signs you in immediately.',
+      '邮箱和密码（8–128 个字符）。注册后将立即登录。',
+      'メールとパスワード（8～128 文字）。アカウント作成後はすぐにサインインされます。',
+      'E-mail et mot de passe (8–128 caractères). La création du compte vous connecte immédiatement.',
+      '이메일과 비밀번호(8–128자). 계정을 만들면 즉시 로그인됩니다.',
+      'E-mail e senha (8–128 caracteres). Criar uma conta já faz login imediatamente.',
+      'E-Mail und Passwort (8–128 Zeichen). Nach der Registrierung sind Sie sofort angemeldet.',
+      'ईमेल और पासवर्ड (8–128 वर्ण)। खाता बनाते ही आप तुरंत साइन इन हो जाते हैं।',
+      'Correo y contraseña (8–128 caracteres). Al crear la cuenta se inicia sesión de inmediato.'
+    ],
+    'community.auth.nicknameHint': [
+      'Optional. 3–32 letters, digits, _ . - · If blank, the server assigns a name.',
+      '可选。3–32 个字母、数字、_ . - · 留空则由服务器分配名称。',
+      '任意。英字・数字・_ . - 3～32 文字 · 空欄の場合はサーバーが名前を割り当てます。',
+      'Facultatif. 3–32 lettres, chiffres, _ . - · Si vide, le serveur attribue un nom.',
+      '선택 사항. 영문자·숫자·_ . - 3–32자 · 비워 두면 서버가 이름을 지정합니다.',
+      'Opcional. 3–32 letras, dígitos, _ . - · Se vazio, o servidor atribui um nome.',
+      'Optional. 3–32 Buchstaben, Ziffern, _ . - · Leer lassen, dann vergibt der Server einen Namen.',
+      'वैकल्पिक। 3–32 अक्षर, अंक, _ . - · खाली छोड़ने पर सर्वर नाम देगा।',
+      'Opcional. 3–32 letras, dígitos, _ . - · Si se deja vacío, el servidor asigna un nombre.'
+    ],
+    'community.auth.errorInvalidEmail': [
+      'Enter a valid email address (name@example.org).',
+      '请输入有效的邮箱地址（如 name@example.org）。',
+      '有効なメールアドレスを入力してください（例: name@example.org）。',
+      'Saisissez une adresse e-mail valide (name@example.org).',
+      '올바른 이메일 주소를 입력하세요(예: name@example.org).',
+      'Informe um endereço de e-mail válido (name@example.org).',
+      'Geben Sie eine gültige E-Mail-Adresse ein (name@example.org).',
+      'मान्य ईमेल पता दर्ज करें (name@example.org)।',
+      'Introduce una dirección de correo válida (name@example.org).'
+    ],
+    'community.auth.errorInvalidUsername': [
+      'Username: 3–32 letters, digits, _ . - (must start with a letter or digit).',
+      '用户名：3–32 个字母、数字、_ . -（须以字母或数字开头）。',
+      'ユーザー名：3～32 文字の英字・数字・_ . -（英字または数字で始まる必要があります）。',
+      'Nom d’utilisateur : 3–32 lettres, chiffres, _ . - (doit commencer par une lettre ou un chiffre).',
+      '사용자 이름: 영문자·숫자·_ . - 3–32자(영문자 또는 숫자로 시작해야 함).',
+      'Nome de usuário: 3–32 letras, dígitos, _ . - (deve começar com letra ou dígito).',
+      'Benutzername: 3–32 Buchstaben, Ziffern, _ . - (muss mit Buchstabe oder Ziffer beginnen).',
+      'उपयोगकर्ता नाम: 3–32 अक्षर, अंक, _ . - (अक्षर या अंक से शुरू होना चाहिए)।',
+      'Usuario: 3–32 letras, dígitos, _ . - (debe empezar con letra o dígito).'
+    ],
+    'community.auth.errorInvalidPassword': [
+      'Password must be 8–128 characters and not easy to guess.',
+      '密码须为 8–128 个字符，且不能过于简单。',
+      'パスワードは 8～128 文字で、推測されにくいものにしてください。',
+      'Le mot de passe doit comporter 8–128 caractères et ne pas être facile à deviner.',
+      '비밀번호는 8–128자여야 하며 추측하기 쉬우면 안 됩니다.',
+      'A senha deve ter 8–128 caracteres e não ser fácil de adivinhar.',
+      'Das Passwort muss 8–128 Zeichen lang und nicht leicht zu erraten sein.',
+      'पासवर्ड 8–128 वर्णों का होना चाहिए और आसानी से अनुमानित नहीं होना चाहिए।',
+      'La contraseña debe tener 8–128 caracteres y no ser fácil de adivinar.'
+    ],
+    'community.auth.errorIdentifierRequired': [
+      'Enter your email or username.',
+      '请输入邮箱或用户名。',
+      'メールアドレスまたはユーザー名を入力してください。',
+      'Saisissez votre e-mail ou nom d’utilisateur.',
+      '이메일 또는 사용자 이름을 입력하세요.',
+      'Informe seu e-mail ou nome de usuário.',
+      'Geben Sie Ihre E-Mail oder Ihren Benutzernamen ein.',
+      'अपना ईमेल या उपयोगकर्ता नाम दर्ज करें।',
+      'Introduce tu correo o usuario.'
+    ],
+    'community.auth.errorPasswordRequired': [
+      'Enter your password.',
+      '请输入密码。',
+      'パスワードを入力してください。',
+      'Saisissez votre mot de passe.',
+      '비밀번호를 입력하세요.',
+      'Informe sua senha.',
+      'Geben Sie Ihr Passwort ein.',
+      'अपना पासवर्ड दर्ज करें।',
+      'Introduce tu contraseña.'
+    ],
+    'community.auth.errorInvalidCredentials': [
+      'Incorrect email/username or password.',
+      '邮箱/用户名或密码不正确。',
+      'メールアドレス/ユーザー名またはパスワードが正しくありません。',
+      'E-mail/nom d’utilisateur ou mot de passe incorrect.',
+      '이메일/사용자 이름 또는 비밀번호가 올바르지 않습니다.',
+      'E-mail/nome de usuário ou senha incorretos.',
+      'E-Mail/Benutzername oder Passwort ist falsch.',
+      'ईमेल/उपयोगकर्ता नाम या पासवर्ड गलत है।',
+      'Correo/usuario o contraseña incorrectos.'
+    ],
+    'community.auth.errorEmailTaken': [
+      'That email is already registered. Sign in instead.',
+      '该邮箱已注册，请直接登录。',
+      'このメールアドレスは既に登録されています。サインインしてください。',
+      'Cet e-mail est déjà enregistré. Connectez-vous plutôt.',
+      '이미 등록된 이메일입니다. 대신 로그인하세요.',
+      'Esse e-mail já está registrado. Entre em vez disso.',
+      'Diese E-Mail ist bereits registriert. Melden Sie sich stattdessen an.',
+      'यह ईमेल पहले से पंजीकृत है। इसके बजाय साइन इन करें।',
+      'Ese correo ya está registrado. Inicia sesión en su lugar.'
+    ],
+    'community.auth.errorUsernameTaken': [
+      'That display name is already taken. Choose another.',
+      '该显示名称已被占用，请换一个。',
+      'この表示名は既に使われています。別の名前にしてください。',
+      'Ce nom affiché est déjà pris. Choisissez-en un autre.',
+      '이미 사용 중인 표시 이름입니다. 다른 이름을 선택하세요.',
+      'Esse nome de exibição já está em uso. Escolha outro.',
+      'Dieser Anzeigename ist bereits vergeben. Wählen Sie einen anderen.',
+      'यह प्रदर्शित नाम पहले से लिया गया है। दूसरा चुनें।',
+      'Ese nombre visible ya está en uso. Elige otro.'
+    ],
+    'community.auth.errorRequest': [
+      'Check the form and try again.',
+      '请检查填写内容后重试。',
+      '入力内容を確認して再度お試しください。',
+      'Vérifiez le formulaire et réessayez.',
+      '입력 내용을 확인한 후 다시 시도하세요.',
+      'Verifique o formulário e tente novamente.',
+      'Prüfen Sie das Formular und versuchen Sie es erneut.',
+      'फ़ॉर्म जाँचें और फिर प्रयास करें।',
+      'Revisa el formulario e inténtalo de nuevo.'
+    ],
+    'community.auth.errorRateLimited': [
+      'Too many attempts. Wait a moment and try again.',
+      '尝试次数过多，请稍后再试。',
+      '試行回数が多すぎます。少し待ってから再度お試しください。',
+      'Trop de tentatives. Patientez un instant puis réessayez.',
+      '시도 횟수가 너무 많습니다. 잠시 후 다시 시도하세요.',
+      'Muitas tentativas. Aguarde um momento e tente novamente.',
+      'Zu viele Versuche. Warten Sie einen Moment und versuchen Sie es erneut.',
+      'बहुत अधिक प्रयास। थोड़ी देर प्रतीक्षा करें और फिर प्रयास करें।',
+      'Demasiados intentos. Espera un momento e inténtalo de nuevo.'
+    ],
+    'community.auth.errorUnavailable': [
+      'Sign-in service is unavailable right now. Try again later.',
+      '登录服务暂时不可用，请稍后再试。',
+      'サインインサービスは現在利用できません。後でもう一度お試しください。',
+      'Le service de connexion est indisponible pour le moment. Réessayez plus tard.',
+      '지금은 로그인 서비스를 사용할 수 없습니다. 나중에 다시 시도하세요.',
+      'O serviço de login está indisponível no momento. Tente novamente mais tarde.',
+      'Der Anmeldedienst ist derzeit nicht verfügbar. Versuchen Sie es später erneut.',
+      'साइन-इन सेवा अभी उपलब्ध नहीं है। बाद में प्रयास करें।',
+      'El servicio de inicio de sesión no está disponible ahora. Inténtalo más tarde.'
+    ],
+    'community.auth.errorGeneric': [
+      'Sign-in failed. Please try again.',
+      '登录失败，请重试。',
+      'サインインに失敗しました。もう一度お試しください。',
+      'Échec de la connexion. Veuillez réessayer.',
+      '로그인에 실패했습니다. 다시 시도하세요.',
+      'Falha ao entrar. Tente novamente.',
+      'Anmeldung fehlgeschlagen. Bitte erneut versuchen.',
+      'साइन इन विफल। कृपया फिर प्रयास करें।',
+      'No se pudo iniciar sesión. Inténtalo de nuevo.'
+    ],
+
+    /* ---------- 账号页 / account page ---------- */
+    'account.meta.title': [
+      'Sign in · GTAmap',
+      '登录 · GTAmap',
+      'サインイン · GTAmap',
+      'Connexion · GTAmap',
+      '로그인 · GTAmap',
+      'Entrar · GTAmap',
+      'Anmelden · GTAmap',
+      'साइन इन · GTAmap',
+      'Iniciar sesión · GTAmap'
+    ],
+    'account.title': [
+      'Account',
+      '账户',
+      'アカウント',
+      'Compte',
+      '계정',
+      'Conta',
+      'Konto',
+      'खाता',
+      'Cuenta'
+    ],
+    'account.lede': [
+      'Sign in to edit the shared map, or create an account with your email.',
+      '登录后即可编辑共享地图，或使用邮箱创建账户。',
+      '共有地図を編集するにはサインインするか、メールアドレスでアカウントを作成してください。',
+      'Connectez-vous pour modifier la carte partagée, ou créez un compte avec votre e-mail.',
+      '공유 지도를 편집하려면 로그인하거나 이메일로 계정을 만드세요.',
+      'Entre para editar o mapa compartilhado ou crie uma conta com seu e-mail.',
+      'Melden Sie sich an, um die gemeinsame Karte zu bearbeiten, oder erstellen Sie ein Konto mit Ihrer E-Mail.',
+      'साझा मानचित्र संपादित करने के लिए साइन इन करें, या अपने ईमेल से खाता बनाएँ।',
+      'Inicia sesión para editar el mapa compartido o crea una cuenta con tu correo.'
+    ],
+    'account.back': [
+      'Back',
+      '返回',
+      '戻る',
+      'Retour',
+      '뒤로',
+      'Voltar',
+      'Zurück',
+      'वापस',
+      'Volver'
+    ],
+    'account.checking': [
+      'Checking sign-in status…',
+      '正在检查登录状态…',
+      'サインイン状態を確認中…',
+      'Vérification de l’état de connexion…',
+      '로그인 상태 확인 중…',
+      'Verificando o status de login…',
+      'Anmeldestatus wird geprüft…',
+      'साइन-इन स्थिति जाँची जा रही है…',
+      'Comprobando el estado de sesión…'
+    ],
+    'account.continue': [
+      'Continue',
+      '继续',
+      '続行',
+      'Continuer',
+      '계속',
+      'Continuar',
+      'Weiter',
+      'जारी रखें',
+      'Continuar'
+    ],
+    'account.signedInTitle': [
+      'You are signed in',
+      '你已登录',
+      'サインイン中です',
+      'Vous êtes connecté',
+      '로그인되어 있습니다',
+      'Você está conectado',
+      'Sie sind angemeldet',
+      'आप साइन इन हैं',
+      'Has iniciado sesión'
+    ],
+    'account.github.or': [
+      'or',
+      '或',
+      'または',
+      'ou',
+      '또는',
+      'ou',
+      'oder',
+      'या',
+      'o'
+    ],
+    'account.github.button': [
+      'Continue with GitHub',
+      '使用 GitHub 继续',
+      'GitHub で続行',
+      'Continuer avec GitHub',
+      'GitHub로 계속',
+      'Continuar com GitHub',
+      'Mit GitHub fortfahren',
+      'GitHub के साथ जारी रखें',
+      'Continuar con GitHub'
+    ],
+    'account.github.errorDenied': [
+      'GitHub sign-in was cancelled.',
+      '已取消 GitHub 登录。',
+      'GitHub サインインがキャンセルされました。',
+      'La connexion GitHub a été annulée.',
+      'GitHub 로그인이 취소되었습니다.',
+      'O login com GitHub foi cancelado.',
+      'Die GitHub-Anmeldung wurde abgebrochen.',
+      'GitHub साइन-इन रद्द किया गया।',
+      'El inicio de sesión con GitHub se canceló.'
+    ],
+    'account.github.errorState': [
+      'GitHub sign-in expired. Please try again.',
+      'GitHub 登录已过期，请重试。',
+      'GitHub サインインの有効期限が切れました。もう一度お試しください。',
+      'La connexion GitHub a expiré. Veuillez réessayer.',
+      'GitHub 로그인 시간이 만료되었습니다. 다시 시도하세요.',
+      'O login com GitHub expirou. Tente novamente.',
+      'Die GitHub-Anmeldung ist abgelaufen. Bitte erneut versuchen.',
+      'GitHub साइन-इन समय समाप्त हो गया। फिर प्रयास करें।',
+      'El inicio de sesión con GitHub caducó. Inténtalo de nuevo.'
+    ],
+    'account.github.errorProvider': [
+      'GitHub sign-in failed. Please try again or use email.',
+      'GitHub 登录失败，请重试或使用邮箱。',
+      'GitHub サインインに失敗しました。再試行するか、メールをご利用ください。',
+      'La connexion GitHub a échoué. Réessayez ou utilisez l’e-mail.',
+      'GitHub 로그인에 실패했습니다. 다시 시도하거나 이메일을 사용하세요.',
+      'O login com GitHub falhou. Tente novamente ou use e-mail.',
+      'Die GitHub-Anmeldung ist fehlgeschlagen. Erneut versuchen oder E-Mail verwenden.',
+      'GitHub साइन-इन विफल। फिर प्रयास करें या ईमेल का उपयोग करें।',
+      'El inicio de sesión con GitHub falló. Inténtalo de nuevo o usa el correo.'
+    ],
+    'account.github.errorStorage': [
+      'GitHub sign-in is unavailable right now. Use email instead.',
+      'GitHub 登录暂时不可用，请改用邮箱。',
+      'GitHub サインインは現在利用できません。メールをご利用ください。',
+      'La connexion GitHub est indisponible pour le moment. Utilisez l’e-mail.',
+      '지금은 GitHub 로그인을 사용할 수 없습니다. 이메일을 사용하세요.',
+      'O login com GitHub está indisponível no momento. Use e-mail.',
+      'Die GitHub-Anmeldung ist derzeit nicht verfügbar. Verwenden Sie E-Mail.',
+      'GitHub साइन-इन अभी उपलब्ध नहीं है। ईमेल का उपयोग करें।',
+      'El inicio de sesión con GitHub no está disponible ahora. Usa el correo.'
     ],
 
     /* ---------- 单元状态与质量 / unit state & quality ---------- */
@@ -1022,6 +1371,27 @@
       'Geometrie',
       'ज्यामिति',
       'Geometría'
+    ],
+    'community.geom.rawShort': [
+      'Original vector', '原矢量', '元のベクター', 'Vecteur d’origine', '원본 벡터', 'Vetor original', 'Originalvektor', 'मूल वेक्टर', 'Vector original'
+    ],
+    'community.geom.rawLoad': [
+      'Load original vector (read-only)', '加载原矢量（只读）', '元のベクターを読み込む（読み取り専用）', 'Charger le vecteur d’origine (lecture seule)', '원본 벡터 불러오기(읽기 전용)', 'Carregar vetor original (somente leitura)', 'Originalvektor laden (schreibgeschützt)', 'मूल वेक्टर लोड करें (केवल पढ़ने के लिए)', 'Cargar vector original (solo lectura)'
+    ],
+    'community.geom.rawHide': [
+      'Hide original vector', '隐藏原矢量', '元のベクターを隠す', 'Masquer le vecteur d’origine', '원본 벡터 숨기기', 'Ocultar vetor original', 'Originalvektor ausblenden', 'मूल वेक्टर छिपाएँ', 'Ocultar vector original'
+    ],
+    'community.geom.rawLoading': [
+      'Loading original vector…', '正在加载原矢量…', '元のベクターを読み込み中…', 'Chargement du vecteur d’origine…', '원본 벡터 불러오는 중…', 'Carregando vetor original…', 'Originalvektor wird geladen…', 'मूल वेक्टर लोड हो रहा है…', 'Cargando vector original…'
+    ],
+    'community.geom.rawUnavailable': [
+      'Original vector is unavailable for this unit.', '该单元的原矢量不可用。', 'このユニットの元のベクターは利用できません。', 'Le vecteur d’origine est indisponible pour cette unité.', '이 단위의 원본 벡터를 사용할 수 없습니다.', 'O vetor original não está disponível para esta unidade.', 'Der Originalvektor ist für diese Einheit nicht verfügbar.', 'इस इकाई के लिए मूल वेक्टर उपलब्ध नहीं है।', 'El vector original no está disponible para esta unidad.'
+    ],
+    'community.geom.source.baseline': [
+      'Published baseline', '发布基线', '公開ベースライン', 'Référence publiée', '게시된 기준선', 'Linha de base publicada', 'Veröffentlichte Basis', 'प्रकाशित आधाररेखा', 'Línea base publicada'
+    ],
+    'community.geom.source.community': [
+      'Community revision', '社区修订', 'コミュニティ改訂', 'Révision communautaire', '커뮤니티 개정', 'Revisão da comunidade', 'Community-Überarbeitung', 'कम्युनिटी संशोधन', 'Revisión comunitaria'
     ],
     'community.geom.previewWarning': [
       'Preview geometry (simplified or clipped) cannot be vertex-edited or saved. Redraw the complete polygon or import an exact boundary.',

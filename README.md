@@ -20,6 +20,8 @@ Explore administrative boundaries across years, download research data, and cont
 - The map opens with a generalized overview. Zooming in or selecting a unit loads full-resolution geometry on demand; policy-sensitive areas keep the global overview unless the original country package geometry is explicitly opened. CHN and TWN are read-only in the community editor. [Map guide](https://gtamapdata.org/docs/en/getting-started)
 - When joining tables or layers, use `(scope, iso3, level, snapshot_year, unit_id)`; do not join on `unit_id` alone, because the same `unit_id` can occur at different levels (for example `FRA`).
 
+**v1.1 global ADM1 correction:** the four global ADM1 anchor files contain PRI snapshots from 2011–2025 relabelled to the anchor years. The 2000 and 2010 anchors have no same-year PRI row; 2020 and 2025 should keep only the matching-year row. Avoid double-counting USA/PRI in statistics. See the [corrections table](open-data/v1.1-global-adm1-corrections.csv) and [correction script](scripts/site_data/correct_global_adm1.py).
+
 ## API and citation
 
 Public queries need no account. Country profiles list downloadable packages and package snapshot years by administrative level. Requested and snapshot years are lookup labels, not necessarily the geometry's actual source year; the map reports the geometry source year (`src_vintage`) separately. Legal effective dates live in the event data. Community edits are stored separately; the published baseline remains public as version `v0`.
