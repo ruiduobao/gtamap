@@ -47,7 +47,7 @@ bra_2010.plot()                                 # 画出来看看
 
 ### 3.1 只要"真实官方几何"
 
-数据集中约 9% 的要素来自 GADM 锚点替代或回填，严格分析时应剔除：
+数据集中约 **4.05%** 的要素来自 GADM 锚点替代（`official_via_gadm_anchor`：126 个实体 / 16,846 个要素）或 2026 基准几何回填（`current_carried_back`：20 个实体 / 3,848 个要素），严格分析时应剔除（逐国出处见 [country-year provenance](/open-data/v1.1-country-year-provenance.csv)）。注意：63 个实体 / 14,921 个要素仅为特定 GADM 许可标签口径，不等于锚点总量；2025 ADM1 未修正原始行数为 3,492，修正口径为 3,478，勿混写。
 
 ```python
 real = bra[bra.geom_origin == "official_actual"]

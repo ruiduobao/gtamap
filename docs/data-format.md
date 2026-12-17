@@ -114,8 +114,10 @@ geometry       = （WKB 多边形）
 |---|---|---|
 | `official_actual` | 该年**真实官方几何**，直接来自官方或官方经可信聚合器 | 巴西 IBGE、美国 TIGER、日本 MLIT、中国 CTAmap 等逐年官方序列 |
 | `dissolved_from_official` | 由下级官方单元**并集派生** | 官方只发布 ADM2 时，ADM1/ADM0 由 ADM2 融合得到 |
-| `official_via_gadm_anchor` | 用 **GADM 锚点替代**（GADM 的两个版本 ≈2018 / ≈2022） | 63 个实体 / 14,921 个要素：微属地与官方源受限国。**只有 2 个锚点年，不是逐年序列** |
-| `current_carried_back` | 用 **2026 基准几何回填**历史年份（待补真实历史） | 9 个实体（ARM、CYP、MCO、MKD、NIU、PLW、SGP、STP、TUV 的部分层级），官方源不可达 |
+| `official_via_gadm_anchor` | 用 **GADM 锚点替代**（GADM 的两个版本 ≈2018 / ≈2022） | 126 个实体 / 16,846 个要素（按 `open-data/v1.1-country-year-provenance.csv` 统计）：微属地与官方源受限国。**只有 2 个锚点年，不是逐年序列**。另有 63 个实体 / 14,921 个要素仅为特定 GADM 许可标签口径，不等于 `official_via_gadm_anchor` 总量。 |
+| `current_carried_back` | 用 **2026 基准几何回填**历史年份（待补真实历史） | 20 个实体 / 3,848 个要素（按 `open-data/v1.1-country-year-provenance.csv` 统计）：官方源不可达或历史不足时回填；回填年份可能出现在历史快照中，不能当作真实历史边界或逐年独立观测。 |
+
+> 口径说明：2025 全球 ADM1 快照的未修正原始行数为 **3,492**（历史发布记录与原始清单），修正口径为 **3,478**（几何修正/去重后的统计口径，本页与 `methods` 的统计使用 3,478）；两者不可混写。`official_via_gadm_anchor`（126 个实体 / 16,846 个要素）与 `current_carried_back`（20 个实体 / 3,848 个要素）合计占 v1.1 跨年要素的 **4.05%**（511,244 条记录口径）。
 
 ### 4.2 `conf_grade` — 置信度 A–D
 
