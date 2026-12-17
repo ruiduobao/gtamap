@@ -58,8 +58,6 @@ def render_directory(release_version: str, profiles: list[dict], locale: str = "
             iso = str(p.get("iso3") or "")
             name = _display_name(p, locale)
             name_html = escape(name)
-            if locale != "zh" and p.get("name_zh") and p["name_zh"] != name:
-                name_html += ' <span lang="zh">{}</span>'.format(escape(str(p["name_zh"])))
             items.append(
                 '      <li><a href="{}"{}>{} <span class="country-code">{}</span></a></li>'.format(
                     escape(page_url(iso, locale), quote=True),

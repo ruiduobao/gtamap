@@ -1708,7 +1708,7 @@
       var sourceLang = (window.GTAMAP_I18N && typeof window.GTAMAP_I18N.getLang === 'function' && window.GTAMAP_I18N.getLang()) ||
         String(document.documentElement.lang || 'en').split('-')[0].toLowerCase();
       if (window.GTAMAP_SOURCE_I18N && typeof window.GTAMAP_SOURCE_I18N.name === 'function') sourceName = window.GTAMAP_SOURCE_I18N.name(rawSourceName, sourceLang);
-      else if (typeof window.GTAMAP_SOURCE_NAME_EN === 'function') sourceName = window.GTAMAP_SOURCE_NAME_EN(rawSourceName);
+      else if (sourceLang !== 'zh' && typeof window.GTAMAP_SOURCE_NAME_EN === 'function') sourceName = window.GTAMAP_SOURCE_NAME_EN(rawSourceName);
     }
     var sourceUrl = String(props.src_url || '').trim();
     var safeSourceUrl = '';
