@@ -1,0 +1,2522 @@
+{
+  "artifact": "PRI.zip!PRI_adm1_timeseries.parquet",
+  "pkg_member_sha256": "620e0f7594d0de89586025dfce39149d83b376f516dca7fbbd774e9afc87bd21",
+  "pkg_zip_sha256": "5285de1857f2fb375a8c1b872aac30af1d8ebe511fba633c41418af4d7397e35",
+  "row_count": 60,
+  "summary": {
+    "all_15x4_are_2011_2025_records_not_same_record_duplicates": true,
+    "2025_cache_exact_wkb_match_to_pkg": "15/15",
+    "minimal_keep_table": {
+      "2000": {
+        "before": 15,
+        "keep": "0 geometry rows; 1 time_uncertain/missing slot",
+        "drop": 15,
+        "basis": "no PRI snapshot <=2000"
+      },
+      "2010": {
+        "before": 15,
+        "keep": "0 geometry rows; 1 time_uncertain/missing slot",
+        "drop": 15,
+        "basis": "no PRI snapshot <=2010"
+      },
+      "2020": {
+        "before": 15,
+        "keep": "keep idx9 only",
+        "drop": 14,
+        "basis": "PRI snapshot_year=2020"
+      },
+      "2025": {
+        "before": 15,
+        "keep": "keep idx14 only",
+        "drop": 14,
+        "basis": "PRI snapshot_year=2025"
+      }
+    },
+    "impact": {
+      "web_files": 4,
+      "web_rows_after_keep1": [
+        3472,
+        3472,
+        3462,
+        3478
+      ],
+      "web_delta": -56,
+      "baseline_layers": 4,
+      "baseline_ambiguous_each": 15,
+      "baseline_entries_now": [
+        3471,
+        3471,
+        3461,
+        3477
+      ],
+      "tiles_files": 4,
+      "tiles_pri_tiles_each": 17,
+      "tiles_pri_occ_each": 255,
+      "tiles_total_pri_tiles": 68,
+      "tiles_total_occ": 1020,
+      "cache_2025_rows_after_keep1": 3478
+    }
+  },
+  "rows": [
+    {
+      "anchor_year": 2000,
+      "row_index_0based": 0,
+      "matched_pkg_year": 2011,
+      "pkg": {
+        "snapshot_year": 2011,
+        "src_vintage": "2011",
+        "src_id": "SRC-PRI-TIGER-2011",
+        "geom_sha256": "91812050554e9aa76ab5ad1454b396374fdd1aaf3583d0d69be99c0558c87ee4",
+        "geom_bytes": 1218424,
+        "area_km2": 8931.8493
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492758091,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2000"
+    },
+    {
+      "anchor_year": 2000,
+      "row_index_0based": 1,
+      "matched_pkg_year": 2012,
+      "pkg": {
+        "snapshot_year": 2012,
+        "src_vintage": "2012",
+        "src_id": "SRC-PRI-TIGER-2012",
+        "geom_sha256": "680a40f70d92347274f09be38293b36902879ee2dd5f2ff250ed6a38f0c0b768",
+        "geom_bytes": 1218424,
+        "area_km2": 8931.8493
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492758091,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2000"
+    },
+    {
+      "anchor_year": 2000,
+      "row_index_0based": 2,
+      "matched_pkg_year": 2013,
+      "pkg": {
+        "snapshot_year": 2013,
+        "src_vintage": "2013",
+        "src_id": "SRC-PRI-TIGER-2013",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2000"
+    },
+    {
+      "anchor_year": 2000,
+      "row_index_0based": 3,
+      "matched_pkg_year": 2014,
+      "pkg": {
+        "snapshot_year": 2014,
+        "src_vintage": "2014",
+        "src_id": "SRC-PRI-TIGER-2014",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2000"
+    },
+    {
+      "anchor_year": 2000,
+      "row_index_0based": 4,
+      "matched_pkg_year": 2015,
+      "pkg": {
+        "snapshot_year": 2015,
+        "src_vintage": "2015",
+        "src_id": "SRC-PRI-TIGER-2015",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2000"
+    },
+    {
+      "anchor_year": 2000,
+      "row_index_0based": 5,
+      "matched_pkg_year": 2016,
+      "pkg": {
+        "snapshot_year": 2016,
+        "src_vintage": "2016",
+        "src_id": "SRC-PRI-TIGER-2016",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2000"
+    },
+    {
+      "anchor_year": 2000,
+      "row_index_0based": 6,
+      "matched_pkg_year": 2017,
+      "pkg": {
+        "snapshot_year": 2017,
+        "src_vintage": "2017",
+        "src_id": "SRC-PRI-TIGER-2017",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2000"
+    },
+    {
+      "anchor_year": 2000,
+      "row_index_0based": 7,
+      "matched_pkg_year": 2018,
+      "pkg": {
+        "snapshot_year": 2018,
+        "src_vintage": "2018",
+        "src_id": "SRC-PRI-TIGER-2018",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2000"
+    },
+    {
+      "anchor_year": 2000,
+      "row_index_0based": 8,
+      "matched_pkg_year": 2019,
+      "pkg": {
+        "snapshot_year": 2019,
+        "src_vintage": "2019",
+        "src_id": "SRC-PRI-TIGER-2019",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2000"
+    },
+    {
+      "anchor_year": 2000,
+      "row_index_0based": 9,
+      "matched_pkg_year": 2020,
+      "pkg": {
+        "snapshot_year": 2020,
+        "src_vintage": "2020",
+        "src_id": "SRC-PRI-TIGER-2020",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2000"
+    },
+    {
+      "anchor_year": 2000,
+      "row_index_0based": 10,
+      "matched_pkg_year": 2021,
+      "pkg": {
+        "snapshot_year": 2021,
+        "src_vintage": "2021",
+        "src_id": "SRC-PRI-TIGER-2021",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325048,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2000"
+    },
+    {
+      "anchor_year": 2000,
+      "row_index_0based": 11,
+      "matched_pkg_year": 2022,
+      "pkg": {
+        "snapshot_year": 2022,
+        "src_vintage": "2022",
+        "src_id": "SRC-PRI-TIGER-2022",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325048,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2000"
+    },
+    {
+      "anchor_year": 2000,
+      "row_index_0based": 12,
+      "matched_pkg_year": 2023,
+      "pkg": {
+        "snapshot_year": 2023,
+        "src_vintage": "2023",
+        "src_id": "SRC-PRI-TIGER-2023",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325048,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2000"
+    },
+    {
+      "anchor_year": 2000,
+      "row_index_0based": 13,
+      "matched_pkg_year": 2024,
+      "pkg": {
+        "snapshot_year": 2024,
+        "src_vintage": "2024",
+        "src_id": "SRC-PRI-TIGER-2024",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325048,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2000"
+    },
+    {
+      "anchor_year": 2000,
+      "row_index_0based": 14,
+      "matched_pkg_year": 2025,
+      "pkg": {
+        "snapshot_year": 2025,
+        "src_vintage": "2025",
+        "src_id": "SRC-PRI-TIGER-2025",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325048,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2000"
+    },
+    {
+      "anchor_year": 2010,
+      "row_index_0based": 0,
+      "matched_pkg_year": 2011,
+      "pkg": {
+        "snapshot_year": 2011,
+        "src_vintage": "2011",
+        "src_id": "SRC-PRI-TIGER-2011",
+        "geom_sha256": "91812050554e9aa76ab5ad1454b396374fdd1aaf3583d0d69be99c0558c87ee4",
+        "geom_bytes": 1218424,
+        "area_km2": 8931.8493
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492758091,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2010"
+    },
+    {
+      "anchor_year": 2010,
+      "row_index_0based": 1,
+      "matched_pkg_year": 2012,
+      "pkg": {
+        "snapshot_year": 2012,
+        "src_vintage": "2012",
+        "src_id": "SRC-PRI-TIGER-2012",
+        "geom_sha256": "680a40f70d92347274f09be38293b36902879ee2dd5f2ff250ed6a38f0c0b768",
+        "geom_bytes": 1218424,
+        "area_km2": 8931.8493
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492758091,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2010"
+    },
+    {
+      "anchor_year": 2010,
+      "row_index_0based": 2,
+      "matched_pkg_year": 2013,
+      "pkg": {
+        "snapshot_year": 2013,
+        "src_vintage": "2013",
+        "src_id": "SRC-PRI-TIGER-2013",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2010"
+    },
+    {
+      "anchor_year": 2010,
+      "row_index_0based": 3,
+      "matched_pkg_year": 2014,
+      "pkg": {
+        "snapshot_year": 2014,
+        "src_vintage": "2014",
+        "src_id": "SRC-PRI-TIGER-2014",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2010"
+    },
+    {
+      "anchor_year": 2010,
+      "row_index_0based": 4,
+      "matched_pkg_year": 2015,
+      "pkg": {
+        "snapshot_year": 2015,
+        "src_vintage": "2015",
+        "src_id": "SRC-PRI-TIGER-2015",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2010"
+    },
+    {
+      "anchor_year": 2010,
+      "row_index_0based": 5,
+      "matched_pkg_year": 2016,
+      "pkg": {
+        "snapshot_year": 2016,
+        "src_vintage": "2016",
+        "src_id": "SRC-PRI-TIGER-2016",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2010"
+    },
+    {
+      "anchor_year": 2010,
+      "row_index_0based": 6,
+      "matched_pkg_year": 2017,
+      "pkg": {
+        "snapshot_year": 2017,
+        "src_vintage": "2017",
+        "src_id": "SRC-PRI-TIGER-2017",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2010"
+    },
+    {
+      "anchor_year": 2010,
+      "row_index_0based": 7,
+      "matched_pkg_year": 2018,
+      "pkg": {
+        "snapshot_year": 2018,
+        "src_vintage": "2018",
+        "src_id": "SRC-PRI-TIGER-2018",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2010"
+    },
+    {
+      "anchor_year": 2010,
+      "row_index_0based": 8,
+      "matched_pkg_year": 2019,
+      "pkg": {
+        "snapshot_year": 2019,
+        "src_vintage": "2019",
+        "src_id": "SRC-PRI-TIGER-2019",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2010"
+    },
+    {
+      "anchor_year": 2010,
+      "row_index_0based": 9,
+      "matched_pkg_year": 2020,
+      "pkg": {
+        "snapshot_year": 2020,
+        "src_vintage": "2020",
+        "src_id": "SRC-PRI-TIGER-2020",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2010"
+    },
+    {
+      "anchor_year": 2010,
+      "row_index_0based": 10,
+      "matched_pkg_year": 2021,
+      "pkg": {
+        "snapshot_year": 2021,
+        "src_vintage": "2021",
+        "src_id": "SRC-PRI-TIGER-2021",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325048,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2010"
+    },
+    {
+      "anchor_year": 2010,
+      "row_index_0based": 11,
+      "matched_pkg_year": 2022,
+      "pkg": {
+        "snapshot_year": 2022,
+        "src_vintage": "2022",
+        "src_id": "SRC-PRI-TIGER-2022",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325048,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2010"
+    },
+    {
+      "anchor_year": 2010,
+      "row_index_0based": 12,
+      "matched_pkg_year": 2023,
+      "pkg": {
+        "snapshot_year": 2023,
+        "src_vintage": "2023",
+        "src_id": "SRC-PRI-TIGER-2023",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325048,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2010"
+    },
+    {
+      "anchor_year": 2010,
+      "row_index_0based": 13,
+      "matched_pkg_year": 2024,
+      "pkg": {
+        "snapshot_year": 2024,
+        "src_vintage": "2024",
+        "src_id": "SRC-PRI-TIGER-2024",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325048,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2010"
+    },
+    {
+      "anchor_year": 2010,
+      "row_index_0based": 14,
+      "matched_pkg_year": 2025,
+      "pkg": {
+        "snapshot_year": 2025,
+        "src_vintage": "2025",
+        "src_id": "SRC-PRI-TIGER-2025",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325048,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "0 geometry rows; 1 time_uncertain/missing slot",
+      "keep_basis": "no PRI snapshot <=2010"
+    },
+    {
+      "anchor_year": 2020,
+      "row_index_0based": 0,
+      "matched_pkg_year": 2011,
+      "pkg": {
+        "snapshot_year": 2011,
+        "src_vintage": "2011",
+        "src_id": "SRC-PRI-TIGER-2011",
+        "geom_sha256": "91812050554e9aa76ab5ad1454b396374fdd1aaf3583d0d69be99c0558c87ee4",
+        "geom_bytes": 1218424,
+        "area_km2": 8931.8493
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492758091,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "keep idx9 only",
+      "keep_basis": "PRI snapshot_year=2020"
+    },
+    {
+      "anchor_year": 2020,
+      "row_index_0based": 1,
+      "matched_pkg_year": 2012,
+      "pkg": {
+        "snapshot_year": 2012,
+        "src_vintage": "2012",
+        "src_id": "SRC-PRI-TIGER-2012",
+        "geom_sha256": "680a40f70d92347274f09be38293b36902879ee2dd5f2ff250ed6a38f0c0b768",
+        "geom_bytes": 1218424,
+        "area_km2": 8931.8493
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492758091,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "keep idx9 only",
+      "keep_basis": "PRI snapshot_year=2020"
+    },
+    {
+      "anchor_year": 2020,
+      "row_index_0based": 2,
+      "matched_pkg_year": 2013,
+      "pkg": {
+        "snapshot_year": 2013,
+        "src_vintage": "2013",
+        "src_id": "SRC-PRI-TIGER-2013",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "keep idx9 only",
+      "keep_basis": "PRI snapshot_year=2020"
+    },
+    {
+      "anchor_year": 2020,
+      "row_index_0based": 3,
+      "matched_pkg_year": 2014,
+      "pkg": {
+        "snapshot_year": 2014,
+        "src_vintage": "2014",
+        "src_id": "SRC-PRI-TIGER-2014",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "keep idx9 only",
+      "keep_basis": "PRI snapshot_year=2020"
+    },
+    {
+      "anchor_year": 2020,
+      "row_index_0based": 4,
+      "matched_pkg_year": 2015,
+      "pkg": {
+        "snapshot_year": 2015,
+        "src_vintage": "2015",
+        "src_id": "SRC-PRI-TIGER-2015",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "keep idx9 only",
+      "keep_basis": "PRI snapshot_year=2020"
+    },
+    {
+      "anchor_year": 2020,
+      "row_index_0based": 5,
+      "matched_pkg_year": 2016,
+      "pkg": {
+        "snapshot_year": 2016,
+        "src_vintage": "2016",
+        "src_id": "SRC-PRI-TIGER-2016",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "keep idx9 only",
+      "keep_basis": "PRI snapshot_year=2020"
+    },
+    {
+      "anchor_year": 2020,
+      "row_index_0based": 6,
+      "matched_pkg_year": 2017,
+      "pkg": {
+        "snapshot_year": 2017,
+        "src_vintage": "2017",
+        "src_id": "SRC-PRI-TIGER-2017",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "keep idx9 only",
+      "keep_basis": "PRI snapshot_year=2020"
+    },
+    {
+      "anchor_year": 2020,
+      "row_index_0based": 7,
+      "matched_pkg_year": 2018,
+      "pkg": {
+        "snapshot_year": 2018,
+        "src_vintage": "2018",
+        "src_id": "SRC-PRI-TIGER-2018",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "keep idx9 only",
+      "keep_basis": "PRI snapshot_year=2020"
+    },
+    {
+      "anchor_year": 2020,
+      "row_index_0based": 8,
+      "matched_pkg_year": 2019,
+      "pkg": {
+        "snapshot_year": 2019,
+        "src_vintage": "2019",
+        "src_id": "SRC-PRI-TIGER-2019",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "keep idx9 only",
+      "keep_basis": "PRI snapshot_year=2020"
+    },
+    {
+      "anchor_year": 2020,
+      "row_index_0based": 9,
+      "matched_pkg_year": 2020,
+      "pkg": {
+        "snapshot_year": 2020,
+        "src_vintage": "2020",
+        "src_id": "SRC-PRI-TIGER-2020",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325049,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "keep idx9 only",
+      "keep_basis": "PRI snapshot_year=2020"
+    },
+    {
+      "anchor_year": 2020,
+      "row_index_0based": 10,
+      "matched_pkg_year": 2021,
+      "pkg": {
+        "snapshot_year": 2021,
+        "src_vintage": "2021",
+        "src_id": "SRC-PRI-TIGER-2021",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325048,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "keep idx9 only",
+      "keep_basis": "PRI snapshot_year=2020"
+    },
+    {
+      "anchor_year": 2020,
+      "row_index_0based": 11,
+      "matched_pkg_year": 2022,
+      "pkg": {
+        "snapshot_year": 2022,
+        "src_vintage": "2022",
+        "src_id": "SRC-PRI-TIGER-2022",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325048,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "keep idx9 only",
+      "keep_basis": "PRI snapshot_year=2020"
+    },
+    {
+      "anchor_year": 2020,
+      "row_index_0based": 12,
+      "matched_pkg_year": 2023,
+      "pkg": {
+        "snapshot_year": 2023,
+        "src_vintage": "2023",
+        "src_id": "SRC-PRI-TIGER-2023",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325048,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "keep idx9 only",
+      "keep_basis": "PRI snapshot_year=2020"
+    },
+    {
+      "anchor_year": 2020,
+      "row_index_0based": 13,
+      "matched_pkg_year": 2024,
+      "pkg": {
+        "snapshot_year": 2024,
+        "src_vintage": "2024",
+        "src_id": "SRC-PRI-TIGER-2024",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325048,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "keep idx9 only",
+      "keep_basis": "PRI snapshot_year=2020"
+    },
+    {
+      "anchor_year": 2020,
+      "row_index_0based": 14,
+      "matched_pkg_year": 2025,
+      "pkg": {
+        "snapshot_year": 2025,
+        "src_vintage": "2025",
+        "src_id": "SRC-PRI-TIGER-2025",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "fcb1030ff2f960f0fcdc92d3a89a3367248725282566e017039e5bb6e5b7a34a",
+        "src_geom_bytes": 1973
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.8492325048,
+        "web_geom_sha256": "65569422fcbfccc54acf6a75dbf8782fdbc1c3e52c820bc092800daf9b391002"
+      },
+      "full_cache_2025": null,
+      "year_fields_note": "source/web have no year/source columns; row-year inferred from web area_km2 2/8/5 groups matching package years 2011-2025 and row order; full-attribute originals for this anchor are not part of this evidence",
+      "keep_decision": "keep idx9 only",
+      "keep_basis": "PRI snapshot_year=2020"
+    },
+    {
+      "anchor_year": 2025,
+      "row_index_0based": 0,
+      "matched_pkg_year": 2011,
+      "pkg": {
+        "snapshot_year": 2011,
+        "src_vintage": "2011",
+        "src_id": "SRC-PRI-TIGER-2011",
+        "geom_sha256": "91812050554e9aa76ab5ad1454b396374fdd1aaf3583d0d69be99c0558c87ee4",
+        "geom_bytes": 1218424,
+        "area_km2": 8931.8493
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "ee9797bca7bee37ae5305a7a79e797e26170dda06ed00e490b9c678e6db8dad8",
+        "src_geom_bytes": 46632
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.849275809069,
+        "web_geom_sha256": "761536343914538da1bbf15bca57a842f4d4ecdc6f30446f0e40e5f0af1ad16b"
+      },
+      "full_cache_2025": {
+        "cache_row_group_0based": 3477,
+        "unit_id": "u_90e016649460",
+        "snapshot_year": "2025",
+        "vintage_year": "2025",
+        "geom_year": "2025",
+        "src_vintage": "2011",
+        "src_id": "SRC-PRI-TIGER-2011",
+        "src_url": "https://www2.census.gov/geo/tiger/TIGER2011/COUNTY/",
+        "geom_origin": "current_carried_back",
+        "area_km2": 8931.849275809069,
+        "geom_sha256": "91812050554e9aa76ab5ad1454b396374fdd1aaf3583d0d69be99c0558c87ee4"
+      },
+      "year_fields_note": "full cache 2025 fields present; src_vintage=2011 but snapshot/vintage/geom_year=2025/2025/2025",
+      "keep_decision": "keep idx14 only",
+      "keep_basis": "PRI snapshot_year=2025"
+    },
+    {
+      "anchor_year": 2025,
+      "row_index_0based": 1,
+      "matched_pkg_year": 2012,
+      "pkg": {
+        "snapshot_year": 2012,
+        "src_vintage": "2012",
+        "src_id": "SRC-PRI-TIGER-2012",
+        "geom_sha256": "680a40f70d92347274f09be38293b36902879ee2dd5f2ff250ed6a38f0c0b768",
+        "geom_bytes": 1218424,
+        "area_km2": 8931.8493
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "89eaf54431a8abb366be76b537a41b37f3765a348fa9facfe3549ea9cc78a2ac",
+        "src_geom_bytes": 46632
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.849275809069,
+        "web_geom_sha256": "b9aaa6ae0502ae7d1a2ebdc86812b2e041b7430db4756c83d746f5da19288244"
+      },
+      "full_cache_2025": {
+        "cache_row_group_0based": 3478,
+        "unit_id": "u_90e016649460",
+        "snapshot_year": "2025",
+        "vintage_year": "2025",
+        "geom_year": "2025",
+        "src_vintage": "2012",
+        "src_id": "SRC-PRI-TIGER-2012",
+        "src_url": "https://www2.census.gov/geo/tiger/TIGER2012/COUNTY/",
+        "geom_origin": "current_carried_back",
+        "area_km2": 8931.849275809069,
+        "geom_sha256": "680a40f70d92347274f09be38293b36902879ee2dd5f2ff250ed6a38f0c0b768"
+      },
+      "year_fields_note": "full cache 2025 fields present; src_vintage=2012 but snapshot/vintage/geom_year=2025/2025/2025",
+      "keep_decision": "keep idx14 only",
+      "keep_basis": "PRI snapshot_year=2025"
+    },
+    {
+      "anchor_year": 2025,
+      "row_index_0based": 2,
+      "matched_pkg_year": 2013,
+      "pkg": {
+        "snapshot_year": 2013,
+        "src_vintage": "2013",
+        "src_id": "SRC-PRI-TIGER-2013",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "10345edc7739ff26f7fece97d57bd30866b11f184882a3a6d78b9e79d8e37eae",
+        "src_geom_bytes": 46555
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.849232504932,
+        "web_geom_sha256": "e1b600131019436e38d4dd9285298f8c7eb0713a07ca8fe54ffef2735321c162"
+      },
+      "full_cache_2025": {
+        "cache_row_group_0based": 3479,
+        "unit_id": "u_90e016649460",
+        "snapshot_year": "2025",
+        "vintage_year": "2025",
+        "geom_year": "2025",
+        "src_vintage": "2013",
+        "src_id": "SRC-PRI-TIGER-2013",
+        "src_url": "https://www2.census.gov/geo/tiger/TIGER2013/COUNTY/",
+        "geom_origin": "current_carried_back",
+        "area_km2": 8931.849232504932,
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813"
+      },
+      "year_fields_note": "full cache 2025 fields present; src_vintage=2013 but snapshot/vintage/geom_year=2025/2025/2025",
+      "keep_decision": "keep idx14 only",
+      "keep_basis": "PRI snapshot_year=2025"
+    },
+    {
+      "anchor_year": 2025,
+      "row_index_0based": 3,
+      "matched_pkg_year": 2014,
+      "pkg": {
+        "snapshot_year": 2014,
+        "src_vintage": "2014",
+        "src_id": "SRC-PRI-TIGER-2014",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "10345edc7739ff26f7fece97d57bd30866b11f184882a3a6d78b9e79d8e37eae",
+        "src_geom_bytes": 46555
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.849232504932,
+        "web_geom_sha256": "e1b600131019436e38d4dd9285298f8c7eb0713a07ca8fe54ffef2735321c162"
+      },
+      "full_cache_2025": {
+        "cache_row_group_0based": 3480,
+        "unit_id": "u_90e016649460",
+        "snapshot_year": "2025",
+        "vintage_year": "2025",
+        "geom_year": "2025",
+        "src_vintage": "2014",
+        "src_id": "SRC-PRI-TIGER-2014",
+        "src_url": "https://www2.census.gov/geo/tiger/TIGER2014/COUNTY/",
+        "geom_origin": "current_carried_back",
+        "area_km2": 8931.849232504932,
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813"
+      },
+      "year_fields_note": "full cache 2025 fields present; src_vintage=2014 but snapshot/vintage/geom_year=2025/2025/2025",
+      "keep_decision": "keep idx14 only",
+      "keep_basis": "PRI snapshot_year=2025"
+    },
+    {
+      "anchor_year": 2025,
+      "row_index_0based": 4,
+      "matched_pkg_year": 2015,
+      "pkg": {
+        "snapshot_year": 2015,
+        "src_vintage": "2015",
+        "src_id": "SRC-PRI-TIGER-2015",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "10345edc7739ff26f7fece97d57bd30866b11f184882a3a6d78b9e79d8e37eae",
+        "src_geom_bytes": 46555
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.849232504932,
+        "web_geom_sha256": "e1b600131019436e38d4dd9285298f8c7eb0713a07ca8fe54ffef2735321c162"
+      },
+      "full_cache_2025": {
+        "cache_row_group_0based": 3481,
+        "unit_id": "u_90e016649460",
+        "snapshot_year": "2025",
+        "vintage_year": "2025",
+        "geom_year": "2025",
+        "src_vintage": "2015",
+        "src_id": "SRC-PRI-TIGER-2015",
+        "src_url": "https://www2.census.gov/geo/tiger/TIGER2015/COUNTY/",
+        "geom_origin": "current_carried_back",
+        "area_km2": 8931.849232504932,
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813"
+      },
+      "year_fields_note": "full cache 2025 fields present; src_vintage=2015 but snapshot/vintage/geom_year=2025/2025/2025",
+      "keep_decision": "keep idx14 only",
+      "keep_basis": "PRI snapshot_year=2025"
+    },
+    {
+      "anchor_year": 2025,
+      "row_index_0based": 5,
+      "matched_pkg_year": 2016,
+      "pkg": {
+        "snapshot_year": 2016,
+        "src_vintage": "2016",
+        "src_id": "SRC-PRI-TIGER-2016",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "10345edc7739ff26f7fece97d57bd30866b11f184882a3a6d78b9e79d8e37eae",
+        "src_geom_bytes": 46555
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.849232504932,
+        "web_geom_sha256": "e1b600131019436e38d4dd9285298f8c7eb0713a07ca8fe54ffef2735321c162"
+      },
+      "full_cache_2025": {
+        "cache_row_group_0based": 3482,
+        "unit_id": "u_90e016649460",
+        "snapshot_year": "2025",
+        "vintage_year": "2025",
+        "geom_year": "2025",
+        "src_vintage": "2016",
+        "src_id": "SRC-PRI-TIGER-2016",
+        "src_url": "https://www2.census.gov/geo/tiger/TIGER2016/COUNTY/",
+        "geom_origin": "current_carried_back",
+        "area_km2": 8931.849232504932,
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813"
+      },
+      "year_fields_note": "full cache 2025 fields present; src_vintage=2016 but snapshot/vintage/geom_year=2025/2025/2025",
+      "keep_decision": "keep idx14 only",
+      "keep_basis": "PRI snapshot_year=2025"
+    },
+    {
+      "anchor_year": 2025,
+      "row_index_0based": 6,
+      "matched_pkg_year": 2017,
+      "pkg": {
+        "snapshot_year": 2017,
+        "src_vintage": "2017",
+        "src_id": "SRC-PRI-TIGER-2017",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "10345edc7739ff26f7fece97d57bd30866b11f184882a3a6d78b9e79d8e37eae",
+        "src_geom_bytes": 46555
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.849232504932,
+        "web_geom_sha256": "e1b600131019436e38d4dd9285298f8c7eb0713a07ca8fe54ffef2735321c162"
+      },
+      "full_cache_2025": {
+        "cache_row_group_0based": 3483,
+        "unit_id": "u_90e016649460",
+        "snapshot_year": "2025",
+        "vintage_year": "2025",
+        "geom_year": "2025",
+        "src_vintage": "2017",
+        "src_id": "SRC-PRI-TIGER-2017",
+        "src_url": "https://www2.census.gov/geo/tiger/TIGER2017/COUNTY/",
+        "geom_origin": "current_carried_back",
+        "area_km2": 8931.849232504932,
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813"
+      },
+      "year_fields_note": "full cache 2025 fields present; src_vintage=2017 but snapshot/vintage/geom_year=2025/2025/2025",
+      "keep_decision": "keep idx14 only",
+      "keep_basis": "PRI snapshot_year=2025"
+    },
+    {
+      "anchor_year": 2025,
+      "row_index_0based": 7,
+      "matched_pkg_year": 2018,
+      "pkg": {
+        "snapshot_year": 2018,
+        "src_vintage": "2018",
+        "src_id": "SRC-PRI-TIGER-2018",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "10345edc7739ff26f7fece97d57bd30866b11f184882a3a6d78b9e79d8e37eae",
+        "src_geom_bytes": 46555
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.849232504932,
+        "web_geom_sha256": "e1b600131019436e38d4dd9285298f8c7eb0713a07ca8fe54ffef2735321c162"
+      },
+      "full_cache_2025": {
+        "cache_row_group_0based": 3484,
+        "unit_id": "u_90e016649460",
+        "snapshot_year": "2025",
+        "vintage_year": "2025",
+        "geom_year": "2025",
+        "src_vintage": "2018",
+        "src_id": "SRC-PRI-TIGER-2018",
+        "src_url": "https://www2.census.gov/geo/tiger/TIGER2018/COUNTY/",
+        "geom_origin": "current_carried_back",
+        "area_km2": 8931.849232504932,
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813"
+      },
+      "year_fields_note": "full cache 2025 fields present; src_vintage=2018 but snapshot/vintage/geom_year=2025/2025/2025",
+      "keep_decision": "keep idx14 only",
+      "keep_basis": "PRI snapshot_year=2025"
+    },
+    {
+      "anchor_year": 2025,
+      "row_index_0based": 8,
+      "matched_pkg_year": 2019,
+      "pkg": {
+        "snapshot_year": 2019,
+        "src_vintage": "2019",
+        "src_id": "SRC-PRI-TIGER-2019",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "10345edc7739ff26f7fece97d57bd30866b11f184882a3a6d78b9e79d8e37eae",
+        "src_geom_bytes": 46555
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.849232504932,
+        "web_geom_sha256": "e1b600131019436e38d4dd9285298f8c7eb0713a07ca8fe54ffef2735321c162"
+      },
+      "full_cache_2025": {
+        "cache_row_group_0based": 3485,
+        "unit_id": "u_90e016649460",
+        "snapshot_year": "2025",
+        "vintage_year": "2025",
+        "geom_year": "2025",
+        "src_vintage": "2019",
+        "src_id": "SRC-PRI-TIGER-2019",
+        "src_url": "https://www2.census.gov/geo/tiger/TIGER2019/COUNTY/",
+        "geom_origin": "current_carried_back",
+        "area_km2": 8931.849232504932,
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813"
+      },
+      "year_fields_note": "full cache 2025 fields present; src_vintage=2019 but snapshot/vintage/geom_year=2025/2025/2025",
+      "keep_decision": "keep idx14 only",
+      "keep_basis": "PRI snapshot_year=2025"
+    },
+    {
+      "anchor_year": 2025,
+      "row_index_0based": 9,
+      "matched_pkg_year": 2020,
+      "pkg": {
+        "snapshot_year": 2020,
+        "src_vintage": "2020",
+        "src_id": "SRC-PRI-TIGER-2020",
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813",
+        "geom_bytes": 1218363,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "10345edc7739ff26f7fece97d57bd30866b11f184882a3a6d78b9e79d8e37eae",
+        "src_geom_bytes": 46555
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.849232504932,
+        "web_geom_sha256": "e1b600131019436e38d4dd9285298f8c7eb0713a07ca8fe54ffef2735321c162"
+      },
+      "full_cache_2025": {
+        "cache_row_group_0based": 3486,
+        "unit_id": "u_90e016649460",
+        "snapshot_year": "2025",
+        "vintage_year": "2025",
+        "geom_year": "2025",
+        "src_vintage": "2020",
+        "src_id": "SRC-PRI-TIGER-2020",
+        "src_url": "https://www2.census.gov/geo/tiger/TIGER2020/COUNTY/",
+        "geom_origin": "current_carried_back",
+        "area_km2": 8931.849232504932,
+        "geom_sha256": "1cff2bf44b3b5a8459b6b38fa82851932da83a42954ebac07aa277a9d8d17813"
+      },
+      "year_fields_note": "full cache 2025 fields present; src_vintage=2020 but snapshot/vintage/geom_year=2025/2025/2025",
+      "keep_decision": "keep idx14 only",
+      "keep_basis": "PRI snapshot_year=2025"
+    },
+    {
+      "anchor_year": 2025,
+      "row_index_0based": 10,
+      "matched_pkg_year": 2021,
+      "pkg": {
+        "snapshot_year": 2021,
+        "src_vintage": "2021",
+        "src_id": "SRC-PRI-TIGER-2021",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "485994ebf2f39f963a3a707a0169344b256ec876d73149277d64ccccd8fe80cd",
+        "src_geom_bytes": 28563
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.849232504846,
+        "web_geom_sha256": "357681766e548fd1a5db3cc7be8fa089860e15eaa72f9eef6f40ef6d9578e33d"
+      },
+      "full_cache_2025": {
+        "cache_row_group_0based": 3487,
+        "unit_id": "u_90e016649460",
+        "snapshot_year": "2025",
+        "vintage_year": "2025",
+        "geom_year": "2025",
+        "src_vintage": "2021",
+        "src_id": "SRC-PRI-TIGER-2021",
+        "src_url": "https://www2.census.gov/geo/tiger/TIGER2021/COUNTY/",
+        "geom_origin": "current_carried_back",
+        "area_km2": 8931.849232504846,
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f"
+      },
+      "year_fields_note": "full cache 2025 fields present; src_vintage=2021 but snapshot/vintage/geom_year=2025/2025/2025",
+      "keep_decision": "keep idx14 only",
+      "keep_basis": "PRI snapshot_year=2025"
+    },
+    {
+      "anchor_year": 2025,
+      "row_index_0based": 11,
+      "matched_pkg_year": 2022,
+      "pkg": {
+        "snapshot_year": 2022,
+        "src_vintage": "2022",
+        "src_id": "SRC-PRI-TIGER-2022",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "485994ebf2f39f963a3a707a0169344b256ec876d73149277d64ccccd8fe80cd",
+        "src_geom_bytes": 28563
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.849232504846,
+        "web_geom_sha256": "357681766e548fd1a5db3cc7be8fa089860e15eaa72f9eef6f40ef6d9578e33d"
+      },
+      "full_cache_2025": {
+        "cache_row_group_0based": 3488,
+        "unit_id": "u_90e016649460",
+        "snapshot_year": "2025",
+        "vintage_year": "2025",
+        "geom_year": "2025",
+        "src_vintage": "2022",
+        "src_id": "SRC-PRI-TIGER-2022",
+        "src_url": "https://www2.census.gov/geo/tiger/TIGER2022/COUNTY/",
+        "geom_origin": "current_carried_back",
+        "area_km2": 8931.849232504846,
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f"
+      },
+      "year_fields_note": "full cache 2025 fields present; src_vintage=2022 but snapshot/vintage/geom_year=2025/2025/2025",
+      "keep_decision": "keep idx14 only",
+      "keep_basis": "PRI snapshot_year=2025"
+    },
+    {
+      "anchor_year": 2025,
+      "row_index_0based": 12,
+      "matched_pkg_year": 2023,
+      "pkg": {
+        "snapshot_year": 2023,
+        "src_vintage": "2023",
+        "src_id": "SRC-PRI-TIGER-2023",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "485994ebf2f39f963a3a707a0169344b256ec876d73149277d64ccccd8fe80cd",
+        "src_geom_bytes": 28563
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.849232504846,
+        "web_geom_sha256": "357681766e548fd1a5db3cc7be8fa089860e15eaa72f9eef6f40ef6d9578e33d"
+      },
+      "full_cache_2025": {
+        "cache_row_group_0based": 3489,
+        "unit_id": "u_90e016649460",
+        "snapshot_year": "2025",
+        "vintage_year": "2025",
+        "geom_year": "2025",
+        "src_vintage": "2023",
+        "src_id": "SRC-PRI-TIGER-2023",
+        "src_url": "https://www2.census.gov/geo/tiger/TIGER2023/COUNTY/",
+        "geom_origin": "current_carried_back",
+        "area_km2": 8931.849232504846,
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f"
+      },
+      "year_fields_note": "full cache 2025 fields present; src_vintage=2023 but snapshot/vintage/geom_year=2025/2025/2025",
+      "keep_decision": "keep idx14 only",
+      "keep_basis": "PRI snapshot_year=2025"
+    },
+    {
+      "anchor_year": 2025,
+      "row_index_0based": 13,
+      "matched_pkg_year": 2024,
+      "pkg": {
+        "snapshot_year": 2024,
+        "src_vintage": "2024",
+        "src_id": "SRC-PRI-TIGER-2024",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "485994ebf2f39f963a3a707a0169344b256ec876d73149277d64ccccd8fe80cd",
+        "src_geom_bytes": 28563
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.849232504846,
+        "web_geom_sha256": "357681766e548fd1a5db3cc7be8fa089860e15eaa72f9eef6f40ef6d9578e33d"
+      },
+      "full_cache_2025": {
+        "cache_row_group_0based": 3490,
+        "unit_id": "u_90e016649460",
+        "snapshot_year": "2025",
+        "vintage_year": "2025",
+        "geom_year": "2025",
+        "src_vintage": "2024",
+        "src_id": "SRC-PRI-TIGER-2024",
+        "src_url": "https://www2.census.gov/geo/tiger/TIGER2024/COUNTY/",
+        "geom_origin": "current_carried_back",
+        "area_km2": 8931.849232504846,
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f"
+      },
+      "year_fields_note": "full cache 2025 fields present; src_vintage=2024 but snapshot/vintage/geom_year=2025/2025/2025",
+      "keep_decision": "keep idx14 only",
+      "keep_basis": "PRI snapshot_year=2025"
+    },
+    {
+      "anchor_year": 2025,
+      "row_index_0based": 14,
+      "matched_pkg_year": 2025,
+      "pkg": {
+        "snapshot_year": 2025,
+        "src_vintage": "2025",
+        "src_id": "SRC-PRI-TIGER-2025",
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f",
+        "geom_bytes": 1194339,
+        "area_km2": 8931.8492
+      },
+      "source_7col": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "src_geom_sha256": "485994ebf2f39f963a3a707a0169344b256ec876d73149277d64ccccd8fe80cd",
+        "src_geom_bytes": 28563
+      },
+      "web_8prop": {
+        "unit_id": "u_90e016649460",
+        "iso3": "PRI",
+        "name": "Puerto Rico",
+        "parent_unit_id": "u_fd53aa001906",
+        "conf_grade": "A",
+        "political_view": "international_default",
+        "disputed": false,
+        "area_km2": 8931.849232504846,
+        "web_geom_sha256": "357681766e548fd1a5db3cc7be8fa089860e15eaa72f9eef6f40ef6d9578e33d"
+      },
+      "full_cache_2025": {
+        "cache_row_group_0based": 3491,
+        "unit_id": "u_90e016649460",
+        "snapshot_year": "2025",
+        "vintage_year": "2025",
+        "geom_year": "2025",
+        "src_vintage": "2025",
+        "src_id": "SRC-PRI-TIGER-2025",
+        "src_url": "https://www2.census.gov/geo/tiger/TIGER2025/COUNTY/",
+        "geom_origin": "dissolved_from_official",
+        "area_km2": 8931.849232504846,
+        "geom_sha256": "a1ed495c3831ae8b4e9ada1109c3aa04da1f24b98f904c550b373c462e105d3f"
+      },
+      "year_fields_note": "full cache 2025 fields present; src_vintage=2025 but snapshot/vintage/geom_year=2025/2025/2025",
+      "keep_decision": "keep idx14 only",
+      "keep_basis": "PRI snapshot_year=2025"
+    }
+  ]
+}
