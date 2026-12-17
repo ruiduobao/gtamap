@@ -1,4 +1,4 @@
-# GTAmap · Global Historical Administrative Boundaries
+# GTAMAP · Global Temporal Administrative Map
 
 Explore administrative boundaries across years, download research data, and contribute revisions backed by sources. **GTAmap v1.1** includes **244 country and territory packages**.
 
@@ -14,31 +14,66 @@ Explore administrative boundaries across years, download research data, and cont
 
 ## Data at a glance
 
-- Global research snapshots cover **2000, 2010, 2020, and 2025** at ADM0–ADM2, available as 12 GeoParquet files. Each country or territory package contains snapshots for its own observed years. The collection spans 1986–2026. [Coverage by country and territory](assets/country-coverage.json)
-- GeoParquet files record snapshot years, provenance, and confidence. The release also includes 20,006 change events. The full release manifest includes SHA-256 checksums for all 712 members. The website manifest includes 701 checksums. [Release member manifest](open-data/v1.1-release-members.csv) · [Website manifest](data/manifest.csv) · [Field dictionary](https://gtamapdata.org/docs/en/data-format)
-- The interactive map and community editor use simplified boundaries. ADM0 and ADM1 cover all four anchor years. ADM2 is available for 2025. Community revisions are stored separately, and readers can retrieve the published baseline as version `v0`. `CHN` and `TWN` are read-only in the community editor. [Map and data guide](https://gtamapdata.org/docs/en/getting-started)
+- Global research snapshots cover **2000, 2010, 2020, and 2025** at ADM0–ADM2 in 12 GeoParquet files. Country packages contain their own package snapshot years. The 1986–2026 span is the union of package snapshot years across countries and levels, not annual coverage. [Coverage by country and territory](assets/country-coverage.json)
+- GeoParquet files record snapshot years, provenance, and confidence; the release includes 20,006 change events. Checksums cover 712 release members and 701 website members. [Release manifest](open-data/v1.1-release-members.csv) · [Website manifest](data/manifest.csv) · [Field dictionary](https://gtamapdata.org/docs/en/data-format)
+- Country-year tables summarize coverage and geometry provenance, including `geom_origin` and `src_vintage`. [Coverage table](open-data/v1.1-country-year-coverage.csv) · [Provenance table](open-data/v1.1-country-year-provenance.csv) · [Raw-geometry index](assets/data/raw-geometry/v1/index.json)
+- The map opens with a generalized overview. Zooming in or selecting a unit loads full-resolution geometry on demand; policy-sensitive areas keep the global overview unless the original country package geometry is explicitly opened. CHN and TWN are read-only in the community editor. [Map guide](https://gtamapdata.org/docs/en/getting-started)
+- When joining tables or layers, use `(scope, iso3, level, snapshot_year, unit_id)`; do not join on `unit_id` alone, because the same `unit_id` can occur at different levels (for example `FRA`).
 
 ## API and citation
 
-Public queries are available without an account. Country profiles show downloadable packages and discrete observed snapshot years by administrative level. Legal effective dates are recorded separately in the event data. Community queries return a separate overlay on the simplified web baseline. Scripts and agents can sign in with a GTAmap account to submit revisions. [Country directory](https://gtamapdata.org/countries/) · Localized directory and detail pages under `/countries/{zh,ja,fr,ko,pt,de,hi,es}/` and `/countries/{zh,ja,fr,ko,pt,de,hi,es}/{iso3}/` (English `/countries/` and `/countries/{iso3}/` remain x-default); API JSON keeps the original English `page_url` and raw `sources[].name` / `sources[].license` values, because localization applies to HTML display only · [Directory JSON](https://gtamapdata.org/api/v1/countries.json) · [Brazil profile](https://gtamapdata.org/api/v1/countries/bra.json) · [API guide](https://gtamapdata.org/api.md) · [OpenAPI](https://gtamapdata.org/openapi.json) · [llms.txt](https://gtamapdata.org/llms.txt) · [API source](cloudflare/community/)
+Public queries need no account. Country profiles list downloadable packages and package snapshot years by administrative level. Requested and snapshot years are lookup labels, not necessarily the geometry's actual source year; the map reports the geometry source year (`src_vintage`) separately. Legal effective dates live in the event data. Community edits are stored separately; the published baseline remains public as version `v0`.
 
-For a reproducible citation, record the release version, administrative level, snapshot year, and access date. [CITATION.cff](CITATION.cff) · [BibTeX](citation.bib) · [RIS](citation.ris)
+Accounts can register with an email and optional username, or with a username only. Email is an unverified login identifier, never returned by the API; there is no verification or recovery flow.
+
+Feedback and clue submissions use private same-origin endpoints with receipt-token lookup and reviewer-only review; uploaded files and contact emails stay private. Optional GitHub sign-in requires deployment GitHub OAuth configuration and D1 migrations; check `GET /api/community/github/status`.
+
+- [API guide](https://gtamapdata.org/api.md) · [OpenAPI](https://gtamapdata.org/openapi.json) · [llms.txt](https://gtamapdata.org/llms.txt) · [API source](cloudflare/community/)
+- [Country directory](https://gtamapdata.org/countries/) · [Directory JSON](https://gtamapdata.org/api/v1/countries.json) · [Brazil profile](https://gtamapdata.org/api/v1/countries/bra.json)
+- Localized pages: `/countries/{lang}/` and `/countries/{lang}/{iso3}/` for `zh, ja, fr, ko, pt, de, hi, es`; English `/countries/` and `/countries/{iso3}/` remain x-default.
+- API JSON keeps English `page_url` and raw `sources[].name` / `sources[].license` values.
+
+For citation, record the release version, administrative level, snapshot year, and access date. No GTAmap DOI has been assigned yet; cite the project URL and release version. [CITATION.cff](CITATION.cff) · [BibTeX](citation.bib) · [RIS](citation.ris)
 
 > GTAmap Project. (2026). *GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026)* [Data set]. Version 1.1. https://gtamapdata.org/
 
-Original code is licensed under Apache-2.0. Project documentation and catalog content use CC BY 4.0 where GTAmap holds the rights. Third-party data and geometries retain their source terms. [Code license](LICENSE) · [Data rights](DATA_RIGHTS.md) · [Source attribution](https://gtamapdata.org/docs/en/attribution)
+The released title keeps “2000–2026”; actual coverage is the union of package snapshot years (1986–2026) by country and level, not a continuous annual series.
+
+## License
+
+GTAmap project-owned data, compilations, code, and website documentation are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/. The full legal text is in [LICENSE](LICENSE).
+
+- **You may:** share and adapt GTAmap-owned material for any purpose, including commercially.
+- **Conditions:** give appropriate credit, provide a link to the license, and indicate changes.
+- **Third-party material:** data, geometries, software, basemaps, and other third-party materials keep their source terms and are not relicensed by GTAmap. See [DATA_RIGHTS.md](DATA_RIGHTS.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and the [source attribution guide](https://gtamapdata.org/docs/en/attribution).
+- **Prior grants:** copies previously released under Apache License 2.0 remain under those terms; prior grants are not revoked.
+
+Attribution example: `GTAmap Project (2026), GTAmap v1.1, https://gtamapdata.org/, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).` Indicate changes. Keep per-feature provenance fields such as `src_name`, `src_url`, and `src_license` when reusing data, and follow upstream terms.
 
 ## Repository and development
 
 This repository includes the website source, public metadata, and 12 research files derived from the U.S. Census Bureau’s TIGER/Line data. [Sample files and reproducibility](open-data/us-census/README.md) · [Cloudflare deployment](scripts/deploy/README.md)
 
+Verify downloaded files offline against the public manifests:
+
+```bash
+python -I scripts/site_data/verify_public_downloads.py --root ./downloads --country BVT --complete
+```
+
+Replace `BVT` with any ISO3, or use `--path global/2025/gtamap_adm2_2025.geoparquet` or `--complete` for a full mirror. [Download verifier](scripts/site_data/verify_public_downloads.py)
+
 <details>
 <summary>Local preview and tests</summary>
 
-The static preview uses Node.js 20 or later. The community editor uses Python 3.10 or later. Create and activate the virtual environment before installing the Python dependencies.
+For a read-only static preview, point the preview server at the unpacked v1.1 `data` directory (no separate mirror or D1 backend is needed; this preview serves static files only):
 
 ```bash
-node scripts/preview_site.mjs  # http://127.0.0.1:8099/
+node scripts/preview_site.mjs /path/to/gtamap_v1.1/data
+```
+
+The server listens on `http://127.0.0.1:8099/`. The static preview uses Node.js 20 or later. The community editor uses Python 3.10 or later. Create and activate the virtual environment before installing the Python dependencies.
+
+```bash
 python -m venv .venv
 python -m pip install "shapely>=2,<3" "pytest>=7,<9"
 python -I community/server.py --host 127.0.0.1 --port 8765 --data-root ./data --db ../gtamap-community.sqlite3

@@ -1,42 +1,43 @@
 # GTAmap v1.1 数据来源、许可与复用说明
 
-> 核查日期：2026-12-15。本文说明 GTAmap v1.1 哪些部分可以由项目方许可、哪些权利属于第三方，以及公开文件实际能核验什么；不是法律意见。
+> 核查日期：2026-12-15；许可口径更新：2026-12-17。本文说明 GTAmap v1.1 哪些部分可以由项目方许可、哪些权利属于第三方，以及公开文件实际能核验什么；不是法律意见。
 >
-> **公开可下载不等于开放许可。** 项目原创文档、编排和统计适用 CC BY 4.0；项目原创代码沿用 Apache-2.0（根目录 `LICENSE` 已提供）；国家/地区包、全球几何和网页预览包含第三方内容，须按来源分别判断，**不存在覆盖全库的统一 CC BY 许可**。GTAmap v1.1 尚无已分配的 GTAmap DOI。
+> **项目自有内容统一采用 CC BY 4.0。** GTAmap 项目自有数据、汇编/整理、原创代码与网站文档按 Creative Commons Attribution 4.0 International（CC BY 4.0，根目录 `LICENSE` 提供正式全文，<https://creativecommons.org/licenses/by/4.0/>）许可。国家/地区包、全球几何和网页预览中的第三方内容与源数据仍按来源分别适用其原条款，不由项目许可重新授权；逐要素 `src_license`、上游原文及第 5 节为准。既往以 Apache-2.0 发布的副本仍按 Apache-2.0 适用，本次变更不撤销既有授予。GTAmap v1.1 尚无已分配的 GTAmap DOI。
 
 ## 1. 权利范围和许可口径
 
 | 对象 | 项目方能否授权 | 本项目口径 | 主要限制 |
 |---|---|---|---|
-| 站点、构建和整理脚本等原创代码 | 可以，仅限项目原创部分 | **Apache-2.0**（根目录 `LICENSE` 已提供；第三方依赖除外） | 根目录 `LICENSE` 与 `THIRD_PARTY_NOTICES.md` 已提供；保留版权声明，第三方组件按自身许可（例如 `assets/vendor/sqljs/LICENSE`）；不得把 Apache-2.0 套用到第三方代码、字体、底图或数据。 |
+| 站点、构建和整理脚本等原创代码 | 可以，仅限项目原创部分 | **CC BY 4.0**（根目录 `LICENSE` 提供正式全文；第三方依赖除外） | 保留署名、许可链接和修改说明；第三方组件按自身许可（例如 `assets/vendor/sqljs/LICENSE`）；不得把 CC BY 4.0 套用到第三方代码、字体、底图或数据。此前按 Apache-2.0 发布的副本仍适用 Apache-2.0，不撤销既有授予。 |
 | 原创文档、说明文字、目录编排、覆盖统计 | 可以，仅限项目方享有权利的原创表达、选择和编排 | **CC BY 4.0** | 署名、附许可链接、注明是否修改。不覆盖文档中引用的第三方数据、地图、条款原文或商标。 |
 | 项目原创的整理元数据与索引 | 可以，仅限原创整理、字段结构、校核记录和统计；不吞并被描述数据的上游权利 | **CC BY 4.0** | 例如 `stats.json`、`catalog.json`、`country_manifest.csv`、`country_zip_contents.json`、`open-data/v1.1-country-packages.csv`、`open-data/v1.1-source-terms.csv` 中属于项目原创的编排和统计部分。这些文件不是底层几何的开放许可。 |
 | 项目原创的事件整理、注释或派生计算 | 仅限项目方可授权且能与第三方内容分开的原创贡献 | **CC BY 4.0**（仅限可分离的原创部分） | 底层官方记录、第三方文字、来源几何及其组合若含第三方权利，不因项目整理而变成项目方可单独许可的内容；无法分离时不得整体标为 CC BY 4.0。 |
-| 国家/地区 ZIP、全球 GeoParquet、网页 GeoJSON、PMTiles、包内 README 中引用的几何和事件 | 不能整体授权；大量内容属于第三方或权利不明 | **不纳入上述 CC BY 4.0 或 Apache-2.0**；逐来源遵守条款 | GADM 派生部分受限；OSM 派生部分有 ODbL 义务；中国包含 CTAmap 来源；官方/聚合来源和全球层的许可状态须逐项核对。详见第 5 节。 |
+| 国家/地区 ZIP、全球 GeoParquet、网页 GeoJSON、PMTiles、包内 README 中引用的几何和事件 | 不能整体授权；大量内容属于第三方或权利不明 | **项目自有且可分离的部分纳入 CC BY 4.0；第三方来源内容不纳入**；逐来源遵守条款 | GADM 派生部分受限；OSM 派生部分有 ODbL 义务；中国包含 CTAmap 来源；官方/聚合来源和全球层的许可状态须逐项核对。详见第 5 节。 |
 | 第三方依赖、字体、底图、瓦片和引用材料 | 不能授权 | 适用各自许可 | 保留原权利声明和许可文本，不用 GTAmap 的许可替代。 |
 
 **可直接引用的项目声明：**
 
 ```text
-GTAmap original code: Apache-2.0 (see the public repository LICENSE; third-party components excluded).
-GTAmap original documentation, editorial arrangement and coverage statistics: CC BY 4.0.
-Data packages and geospatial layers are not covered by a blanket CC BY 4.0 licence:
-third-party source terms continue to apply; inspect the per-feature provenance fields and DATA_RIGHTS.md.
+GTAmap project-owned data, compilations, code and website documentation: CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/; full legal text in the repository LICENSE).
+Third-party data, geometries, software and other third-party materials retain their own
+source terms and are not relicensed by GTAmap; inspect the per-feature provenance fields
+and DATA_RIGHTS.md.
 ```
 
-原创部分的推荐署名：`GTAmap Project (2026), GTAmap v1.1, https://gtamapdata.org/`。如修改了原创文档或统计，应注明修改；如使用了数据，还应同时保留 `src_name`、`src_url`、`src_license` 等溯源字段并遵守对应上游条款。
+原创部分的推荐署名：`GTAmap Project (2026), GTAmap v1.1, https://gtamapdata.org/, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).` 如修改了原创内容，应注明修改；如使用了数据，还应同时保留 `src_name`、`src_url`、`src_license` 等溯源字段并遵守对应上游条款。
 
 ## 2. 面向普通用户：许可明确开放的部分和入口
 
-以下列出普通用户可复用的项目原创内容和已核验来源的研究子集。各自的权利范围和条件不同；这些许可不表示国家包或全球几何整体开放。
+以下列出普通用户可复用的项目自有内容（统一 CC BY 4.0）和已核验来源的研究子集。第三方数据仍按各自上游条款；项目 CC BY 4.0 不覆盖第三方权利，也不表示国家包或全球几何整体开放。
 
 | 可复用部分 | 具体入口 | 许可 | 使用限制 |
 |---|---|---|---|
 | 站点原创说明和文档 | `https://gtamapdata.org/`、`https://gtamapdata.org/about`、`https://gtamapdata.org/download`、`https://gtamapdata.org/docs/en/attribution` 及公开仓库中的原创文档 | CC BY 4.0 | 仅限项目原创文字和编排；页面展示的地图、引用的第三方材料、数据接口和第三方商标不属于该许可范围。 |
 | 原创覆盖统计和目录元数据 | `https://data.gtamapdata.org/data/packages/v1.1/stats.json`、`https://gtamapdata.org/catalog.json`、`https://data.gtamapdata.org/data/packages/v1.1/country_manifest.csv`、`https://data.gtamapdata.org/data/packages/v1.1/country_zip_contents.json` | CC BY 4.0（仅原创编排和统计部分） | 统计数字和目录本身不授予其中所列 ZIP、GeoJSON、Parquet 或 PMTiles 的复用权。`catalog.json` 在站点根目录，不在 `data.gtamapdata.org/data/packages/v1.1/` 下。 |
 | 整包校验与逐来源索引 | [国家包清单](open-data/v1.1-country-packages.csv)（整 ZIP 字节数、SHA-256、规范 URL）、[正式成员清单](open-data/v1.1-release-members.csv)、[资产清单](open-data/v1.1-assets.csv)、[逐来源计数](open-data/v1.1-source-terms.csv) | CC BY 4.0（仅项目原创索引整理部分） | 索引用于核验和溯源；计数不是许可结论，也不能替代逐要素 `src_license/src_url` 和上游原文核查。 |
-| 美国普查局来源研究子集 | [子目录说明与下载](open-data/us-census/README.md)、[12 个成员清单](open-data/us-census/MANIFEST.csv) | 美国联邦原始作品及 GTAmap 可授权的原创整理分别适用不同权利口径，详见子目录 | 仅覆盖 PRI、ASM、GUM、MNP 的 12 个指定成员，保留来源、商标和引用声明；不覆盖其他包或附属对象。 |
-| 项目原创源代码 | 仓库源码树及根目录 [LICENSE](LICENSE) | Apache-2.0 | 第三方依赖除外，保留版权和许可声明、注明修改；源码仓库的许可不覆盖下载的数据包。 |
+| 美国普查局来源研究子集 | [子目录说明与下载](open-data/us-census/README.md)、[12 个成员清单](open-data/us-census/MANIFEST.csv) | GTAmap 原创整理按 CC BY 4.0；美国联邦原始作品为公共领域，详见子目录 | 仅覆盖 PRI、ASM、GUM、MNP 的 12 个指定成员，保留来源、商标和引用声明；不覆盖其他包或附属对象。 |
+| 项目原创源代码 | 仓库源码树及根目录 [LICENSE](LICENSE) | CC BY 4.0 | 第三方依赖除外，保留署名、许可链接和修改说明；旧版 Apache-2.0 副本不撤销；不授予第三方代码或数据包权利。 |
 
 **直接使用开放研究数据：** 可从[美国普查局子集说明](open-data/us-census/README.md)进入 12 个成员的下载链接，并按[清单](open-data/us-census/MANIFEST.csv)核验字节数和 SHA-256。子目录说明分别列出美国联邦原始作品与 GTAmap 原创整理的权利、来源引用和商标声明，以及年份、层级和几何使用限制。
 
@@ -162,8 +163,8 @@ Zenodo API 记录（`https://zenodo.org/api/records/20234673`，2026-12-15 返�
 | ODbL 1.0 全文 | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | 200，正文已读取 | §4.3 产生的作品提示；§4.4 衍生数据库许可；§4.6 提供衍生数据库或变更。 |
 | CTAmap Zenodo DOI | `https://doi.org/10.5281/zenodo.20234673` | 200，跳转 `https://zenodo.org/records/20234673` | CTAmap 的 DOI；不能当作 GTAmap DOI。 |
 | CTAmap Zenodo API | `https://zenodo.org/api/records/20234673` | 200，元数据已读取 | 标题、作者、发布日期、`cc-by-4.0`、概念 DOI、空 `version`。 |
-| CC BY 4.0 | `https://creativecommons.org/licenses/by/4.0/` | 200 | 项目原创文档、编排、统计的许可文本。 |
-| Apache License 2.0 | `https://www.apache.org/licenses/LICENSE-2.0` | 200 | 项目既有代码许可标注对应的许可文本。 |
+| CC BY 4.0 | `https://creativecommons.org/licenses/by/4.0/` | 200 | 项目自有数据、汇编、原创代码与网站文档的统一许可文本（正式原文）。 |
+| Apache License 2.0 | `https://www.apache.org/licenses/LICENSE-2.0` | 200 | 历史版本代码许可文本；旧版授予不追溯撤销，仍按原条款适用。 |
 | GTAmap 站点及元数据 | `https://gtamapdata.org/`、`/about`、`/download`、`/docs/en/attribution`、`/dataset.json`、`/catalog.json` | 均 200 | 项目自述、来源说明、当前目录与 `doi: null`。 |
 | GTAmap 分发文件 | 见第 3 节的具体地址及[资产清单](open-data/v1.1-assets.csv) | 2026-12-15 按第 3 节所列范围核验 | 区分目录记录、抽样 HEAD、逐包 HEAD 和完整 GET；各自不代表其他对象已完整验证。 |
 | US Census TIGER/Line 官方文件 | [2025 技术文档第 1 章](https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc_Ch1.pdf)；[子集说明](open-data/us-census/README.md) | 子目录记录了 2026-12-15 的核验 | 联邦作品及商标、引用、精度和边界用途说明；本子集逐行来源和派生范围。 |

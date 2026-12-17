@@ -125,8 +125,8 @@
 | 组成 | 权利性质 | 复用/引用条件 |
 |---|---|---|
 | **联邦原始作品**：US Census Bureau TIGER/Line 的县/县辖区几何与属性（用于 PRI、ASM、GUM、MNP 的 4 个美国联邦属地） | 美国联邦政府作品；按上述官方 TIGER/Line 技术文档，美国版权法 17 U.S.C. §105 下不受版权保护（public domain）。本判断限定于美国联邦层面及上述适用属地；其他司法辖区、商标权和可能的数据库权利不在此断言范围内。 | 可自由复制/再分发；请引用 Census Bureau 为来源。再包装分发时请显著保留 TIGER/Line® 商标声明与免责声明，不得将 TIGER/Line 用作商业产品专有名称，也不得暗示 Census Bureau 背书。 |
-| **GTAmap 原创整理与派生贡献**：字段结构、`unit_id`、`snapshot_year` 对齐、`area_km2`、`conf_grade/conf_note`、来源追踪、ADM0/ADM1 的官方县单元融合、以及 ADM2 中实测存在的沿海裁剪/几何整理等 | 按仓库根目录 `DATA_RIGHTS.md`，GTAmap 项目对其享有权利的原创数据整理贡献建议采用 **CC BY 4.0**（仅限项目方可授权部分）；底层联邦几何/属性仍为公共领域，不因整理而被“重新许可”或改变其公共领域地位。 | 使用本整理成果时请署名 `GTAmap Project (2026), GTAmap v1.1, https://gtamapdata.org/`，保留来源字段并注明是否修改；同时履行 TIGER/Line 引用与商标声明。 |
-| **本目录文档/清单/脚本** | `README.md`、`MANIFEST.csv` 等原创整理文字与清单：按 `DATA_RIGHTS.md` 原创文档/整理贡献 CC BY 4.0 口径；`recompute.py` 原创代码：按 `DATA_RIGHTS.md` 所载项目代码许可口径（Apache-2.0，以仓库根实际 LICENSE 为准）。 | 同项目署名要求；引用官方条款原文时以 Census 原文为准。 |
+| **GTAmap 原创整理与派生贡献**：字段结构、`unit_id`、`snapshot_year` 对齐、`area_km2`、`conf_grade/conf_note`、来源追踪、ADM0/ADM1 的官方县单元融合、以及 ADM2 中实测存在的沿海裁剪/几何整理等 | 按仓库根目录 `LICENSE`，GTAmap 项目对其享有权利的原创数据整理贡献采用 **CC BY 4.0** 许可（仅限项目方可授权部分）；底层联邦几何/属性仍为公共领域，不因整理而被“重新许可”或改变其公共领域地位。 | 使用本整理成果时请署名 `GTAmap Project (2026), GTAmap v1.1, https://gtamapdata.org/`，附 CC BY 4.0 许可链接并注明是否修改；保留来源字段并同时履行 TIGER/Line 引用与商标声明。 |
+| **本目录文档/清单/脚本** | `README.md`、`MANIFEST.csv` 等原创整理文字与清单，以及 `recompute.py` 原创代码：按仓库根目录 `LICENSE` 采用 **CC BY 4.0** 许可（仅限项目原创部分）。 | 同项目署名要求（署名、附 CC BY 4.0 许可链接、注明是否修改）；引用官方条款原文时以 Census 原文为准。 |
 
 **重要说明**：以上不是法律意见。`open-data/v1.1-country-packages.csv` 与 `v1.1-source-terms.csv` 等只提供校验/溯源索引，不能把某个字段值当成整库统一许可；本目录只针对已逐行核验为 TIGER 单一来源的 12 个成员，且已用第一方官方文档核实其公共领域声明与使用条件。
 
