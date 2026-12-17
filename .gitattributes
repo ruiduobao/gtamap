@@ -60,3 +60,5 @@ open-data/** -text
 # Vendored upstream browser assets: keep exact upstream bytes (no line-ending conversion).
 assets/vendor/maplibre-gl/** -text
 assets/vendor/pmtiles/** -text
+
+/cloudflare/community/migrations/*.sql text eol=lf

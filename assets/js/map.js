@@ -44,6 +44,8 @@
   var DETAIL_QUERY_MAX_BYTES = 24 * 1024 * 1024; // 单次视口 queryViewport 字节预算（底层预检）
   var DETAIL_EXCLUDE_ISO3 = ['CHN', 'TWN', 'IND', 'JPN']; // 自动视口细节排除的政策敏感国家包
   var FILTERED_OVERVIEW_UNIT_IDS = { 'u_90e016649460': true }; // PRI ADM1 错误重复概览
+  var ADM1_LEGACY_INDEX_COUNTS = { '2000': 3486, '2010': 3486, '2020': 3476, '2025': 3492 }; // 旧 v1.1 index 原计数
+  var ADM1_OVERVIEW_DEDUPE_DELTA = 15; // 旧计数含 15 个重复 ADM1 概览，显示时扣除一次
   var NO_ORIGINAL_UNIT_YEARS = { 'u_90e016649460': { '2000': true, '2010': true } }; // 这些年份不提供/不自动填原件
   var RAW_CACHE_MAX_BYTES = 24 * 1024 * 1024;    // 前端原始精度缓存字节上限
   var DETAIL_SOURCE_MAXZOOM = 18;                // 细节层 source maxzoom（避免 z8 overzoom 上限）
@@ -1154,6 +1156,13 @@
       } else if (Number(f.year) !== Number(year)) return;
       total += Number(f.unit_count) || 0;
     });
+    if (level === 'adm1') {
+      var legacy = ADM1_LEGACY_INDEX_COUNTS[String(year)];
+      // 仅旧 v1.1 发行且原计数吻合时扣减一次；已修正/其他发行 index 不扣减
+      if (pmtilesIndex.data_version === 'v1.1' && legacy !== undefined && total === legacy) {
+        total -= ADM1_OVERVIEW_DEDUPE_DELTA;
+      }
+    }
     return total;
   }
 
@@ -1602,7 +1611,14 @@
 
   function loadLevel(level, year, isRetry) {
     if (level === 'adm2') return loadAdm2(isRetry);
-    return loadSingle(urlsFor(level, year), isRetry).then(function (fc) { return { fc: fc, missing: [] }; });
+    return loadSingle(urlsFor(level, year), isRetry).then(function (fc) {
+      if (level === 'adm1' && fc && Array.isArray(fc.features)) {
+        fc = Object.assign({}, fc, {
+          features: fc.features.filter(function (f) { return !isFilteredOverviewUnit('adm1', f && f.properties); })
+        });
+      }
+      return { fc: fc, missing: [] };
+    });
   }
 
   /** 汇总各级置信度计数（GeoJSON FeatureCollection） */
@@ -2751,6 +2767,7 @@
       hydrating: !!meta.hydrating,
       policySensitive: policySensitive,
       explicitOriginal: !!meta.explicitOriginal,
+      locateAfterResolve: !!meta.locateAfterResolve,
       scope: meta.scope || ((normalizeRawLevel(level) === 'adm0' && quality === 'full') ? 'CN_standard' : (quality === 'full' ? 'country_native' : null)),
       globalFile: !!meta.globalFile
     };
@@ -2992,14 +3009,15 @@
     hydratePanel(token, panel.props, panel.level, panel.year, { countryPackage: true });
   }
 
-  function fetchBaselinePreviewFeature(level, year, props) {
+  function fetchBaselinePreviewFeature(level, year, props, sensitive) {
     return Promise.resolve().then(function () {
       if (!props || !props.unit_id) return null;
       var lv = normalizeRawLevel(level);
       var yr = rawYearFor(lv, year);
       var apiLevel = lv === 'adm1' ? 1 : lv === 'adm2' ? 2 : 0;
       var url = '/api/community/unit?year=' + encodeURIComponent(String(yr)) +
-        '&level=' + apiLevel + '&id=' + encodeURIComponent(String(props.unit_id));
+        '&level=' + apiLevel + '&id=' + encodeURIComponent(String(props.unit_id)) +
+        (sensitive ? '&version=0' : '');
       return fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store' }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
@@ -3008,6 +3026,15 @@
         if (!f || !f.geometry || !isPolygonGeometry(f.geometry)) return null;
         var nf = cleanFeature(f);
         if (!nf) return null;
+        var fp = nf.properties || {};
+        var reqUid = String((props && props.unit_id) || '').trim();
+        var reqIso = String((props && props.iso3) || '').trim().toUpperCase();
+        if (!reqUid || String(fp.unit_id || '').trim() !== reqUid) return null;
+        if (reqIso && String(fp.iso3 || '').trim().toUpperCase() !== reqIso) return null;
+        var flv = String(fp.level == null ? '' : fp.level).trim().toLowerCase();
+        if (flv === '0') flv = 'adm0'; else if (flv === '1') flv = 'adm1'; else if (flv === '2') flv = 'adm2';
+        if (!flv || flv !== lv) return null;
+        if (validYearValue(fp.snapshot_year) !== yr) return null;
         nf.properties = Object.assign({}, props || {}, nf.properties || {}, { geometry_quality: 'preview' });
         return {
           feature: nf,
@@ -3023,15 +3050,16 @@
   function applyBaselinePreviewFallback(token, props, level, year, sensitive) {
     var cur = currentPanel;
     if (!cur || cur.token !== token) return;
-    if (cur.feature && cur.feature.geometry) {
+    if (cur.feature && cur.feature.geometry && !cur.locateAfterResolve) {
       showFeaturePanel(cur.props, cur.level, cur.year, cur.feature, {
         quality: 'preview', source: cur.source || null, token: token,
-        policySensitive: sensitive, explicitOriginal: false
+        policySensitive: sensitive, explicitOriginal: false,
+        locateAfterResolve: false
       });
       dispatchSelectionEvent('preview');
       return;
     }
-    fetchBaselinePreviewFeature(level, year, props).then(function (preview) {
+    fetchBaselinePreviewFeature(level, year, props, sensitive).then(function (preview) {
       if (token !== state.selectionSeq || !currentPanel || currentPanel.token !== token) return;
       if (!preview || !preview.feature) {
         showFeaturePanel(currentPanel.props, currentPanel.level, currentPanel.year, currentPanel.feature, {
@@ -3042,11 +3070,15 @@
         return;
       }
       var merged = Object.assign({}, currentPanel.props || {}, preview.feature.properties || {});
+      var locPrev = !!currentPanel.locateAfterResolve;
+      var prevLevelForFit = currentPanel.level;
       showFeaturePanel(merged, currentPanel.level, currentPanel.year, preview.feature, {
         quality: 'preview', source: preview.source, sourceYear: preview.sourceYear, token: token,
-        policySensitive: sensitive, explicitOriginal: false
+        policySensitive: sensitive, explicitOriginal: false,
+        locateAfterResolve: locPrev
       });
       setHighlight(preview.feature);
+      if (locPrev) fitSelectionBounds(preview.feature, prevLevelForFit, token);
       dispatchSelectionEvent('preview');
     });
   }
@@ -3085,6 +3117,8 @@
         return;
       }
       var resScope = res.scope || (globalDefault ? 'CN_standard' : 'country_native');
+      var locateAfterResolve = !!currentPanel.locateAfterResolve;
+      var panelLevelForFit = currentPanel.level;
       var merged = Object.assign({}, currentPanel.props || {}, res.feature.properties || {});
       merged.geometry_quality = 'full';
       var f = {
@@ -3100,14 +3134,16 @@
         scope: resScope,
         globalFile: !!res.globalFile,
         policySensitive: sensitive || isPolicySensitive(merged),
-        explicitOriginal: explicit
+        explicitOriginal: explicit,
+        locateAfterResolve: locateAfterResolve
       });
       setHighlight(f);
+      if (locateAfterResolve) fitSelectionBounds(f, panelLevelForFit, token);
       dispatchSelectionEvent('full');
     });
   }
 
-  function openSelection(props, level, year, feature, initialQuality, explicitOriginal) {
+  function openSelection(props, level, year, feature, initialQuality, explicitOriginal, locateAfterResolve) {
     var token = ++state.selectionSeq;
     if (state.selectionAbort) { try { state.selectionAbort.abort(); } catch (e) { /* ignore */ } state.selectionAbort = null; }
     var loader = rawLoader();
@@ -3129,12 +3165,13 @@
       token: token,
       hydrating: !!(canAttempt && quality === 'loading'),
       policySensitive: sensitive,
-      explicitOriginal: explicit
+      explicitOriginal: explicit,
+      locateAfterResolve: !!locateAfterResolve
     });
     if (feature) setHighlight(feature);
     dispatchSelectionEvent(quality === 'loading' ? 'loading' : quality);
     if (canAttempt && quality !== 'full') hydratePanel(token, props, level, year, { countryPackage: explicit && lv === 'adm0' });
-    else if (!loader && (!feature || !feature.geometry)) applyBaselinePreviewFallback(token, props, level, year, sensitive);
+    else if ((!feature || !feature.geometry) && (!loader || locateAfterResolve)) applyBaselinePreviewFallback(token, props, level, year, sensitive);
   }
 
   function closePanel() {
@@ -3345,24 +3382,46 @@
     });
   }
 
+  function fitMapBounds(b, level) {
+    if (!b || !state.map || !state.mapReady) return;
+    var lv = normalizeRawLevel(level);
+    var maxZoom = lv === 'adm0' ? 9 : lv === 'adm1' ? 12 : 13;
+    try {
+      state.map.fitBounds(
+        new maplibregl.LngLatBounds([b[0], b[1]], [b[2], b[3]]),
+        { padding: 42, duration: 1200, maxZoom: maxZoom }
+      );
+    } catch (e) { /* ignore */ }
+  }
+
+  function fitSelectionBounds(feature, level, token) {
+    if (token !== state.selectionSeq || !currentPanel || currentPanel.token !== token) return;
+    fitMapBounds(bboxOfFeature(feature), level);
+  }
+
+  function isVerifiedImmediateCachedGeometry(f, level, year, selProps) {
+    if (!f || !f.geometry || !selProps) return false;
+    var p = f.properties || {};
+    if (String(p.geometry_quality || '') !== 'full') return false;
+    var uid = String(selProps.unit_id || '').trim();
+    var iso = String(selProps.iso3 || '').trim().toUpperCase();
+    if (!uid || !iso) return false; // 身份不完整时不走即时 bbox，交给同请求路径
+    if (String(p.unit_id || '').trim() !== uid) return false;
+    if (String(p.iso3 || '').trim().toUpperCase() !== iso) return false;
+    var lv = normalizeRawLevel(level);
+    var pl = String(p.level == null ? '' : p.level).trim().toLowerCase();
+    if (pl === '1') pl = 'adm1'; else if (pl === '2') pl = 'adm2'; else if (pl === '0') pl = 'adm0';
+    if (!pl || pl !== lv) return false;
+    return validYearValue(p.snapshot_year) === rawYearFor(lv, year);
+  }
+
   function selectSearchResult(it) {
     if (!it) return;
     if (el.searchResults) el.searchResults.hidden = true;
 
     var b = it.bbox || bboxOfFeature(it.feature);
-    var maxZoom = it.level === 'adm0' ? 9 : it.level === 'adm1' ? 12 : 13;
-    if (state.map && state.mapReady) {
-      try {
-        if (b) {
-          state.map.fitBounds(
-            new maplibregl.LngLatBounds([b[0], b[1]], [b[2], b[3]]),
-            { padding: 42, duration: 1200, maxZoom: maxZoom }
-          );
-        } else {
-          state.map.easeTo({ zoom: Math.max(state.map.getZoom(), maxZoom - 2), duration: 900 });
-        }
-      } catch (e) { /* ignore */ }
-    }
+    // 保留现有 bbox 的即时定位；无 bbox 时不原地放大，待已有/同请求几何取得 bbox 后 fitBounds
+    if (b) fitMapBounds(b, it.level);
 
     // 严格身份选中：补齐 unit_id / iso3 / name / snapshot_year 后再查询原件
     var selProps = Object.assign({}, (it && it.props) || {}, {
@@ -3372,7 +3431,12 @@
     });
     if (selProps.snapshot_year === undefined || selProps.snapshot_year === null || selProps.snapshot_year === '') selProps.snapshot_year = it.year;
     var full = featureForSelection(it.level, selProps, it.feature, it.year);
-    openSelection(selProps, it.level, it.year, full || it.feature, 'preview');
+    var immediateBbox = b;
+    if (!immediateBbox && isVerifiedImmediateCachedGeometry(full, it.level, it.year, selProps)) {
+      immediateBbox = bboxOfFeature(full);
+      if (immediateBbox) fitMapBounds(immediateBbox, it.level);
+    }
+    openSelection(selProps, it.level, it.year, full || it.feature, 'preview', false, !immediateBbox);
   }
 
   function bindSearch() {

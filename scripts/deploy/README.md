@@ -180,21 +180,23 @@ wrangler pages download config gtamap
 
 ## 回滚到已知上一版本
 
-已验证的上一生产部署：`8643eab0-0309-4c83-8d09-37c4ca94b2bb`（短 ID `8643eab0`，`https://8643eab0.gtamap-7wu.pages.dev`，当前 canonical deployment，`uses_functions: false`）。发布前主审可用现有登录态只读执行：
+每次回滚前，用只读列表定位候选目标，再从部署记录、授权 Dashboard 与项目配置补齐状态字段；不能沿用本文档中的固定编号，列表未暴露或查不到的不猜：
 
 ```powershell
 & .\scripts\deploy\deploy_pages.ps1 -Mode list-deployments -ProjectName gtamap -Environment production -Json
 ```
 
+字段来源：`list-deployments` 仅用于定位已暴露的部署 ID、短 ID、分支、来源 SHA/时间与列表状态（Wrangler CLI 不暴露 `latest_stage`）。`environment=production` 由 `-Environment production` 过滤或 Dashboard 核对。成功状态与 Functions 以授权 Dashboard 或当次部署记录为准。D1/R2 绑定以项目配置为准。仅成功且未删除的 production 部署可作为回滚目标，preview 不可。部署完成后的生产验收使用只读请求，不执行写入。示例目标统一写作 `<ROLLBACK_TARGET_ID>`（短 ID `<ROLLBACK_SHORT_ID>`，SHA `<ROLLBACK_COMMIT_SHA>`），实际值以上述来源为准，不使用占位符执行。
+
 回滚方式：
 
-1. **Cloudflare Pages Dashboard 回滚（推荐）**：Workers & Pages → `gtamap` → Deployments → 找到 `8643eab0-0309-4c83-8d09-37c4ca94b2bb` 的生产部署 → 选择 “Rollback to this deployment”。只有成功构建且未删除的 **production** deployment 可作为回滚目标；preview deployment 不可作为回滚目标。回滚不会撤销 D1/R2 等绑定资源的状态。
-2. **API（由主审使用授权令牌执行）**：`POST https://api.cloudflare.com/client/v4/accounts/{account_id}/pages/projects/gtamap/deployments/8643eab0-0309-4c83-8d09-37c4ca94b2bb/rollback`（Pages Write 权限）。本脚本不处理令牌、不执行该写操作。
+1. **Cloudflare Pages Dashboard 回滚（推荐）**：Workers & Pages → `gtamap` → Deployments → 用列表得到的 ID/分支定位 production 部署，并以 Dashboard 显示的成功状态与 Functions 为准 → 选择 “Rollback to this deployment”。回滚不会撤销 D1/R2 等绑定资源的状态；生产 D1 与 preview D1 相互独立，回滚前须按项目配置确认绑定边界。
+2. **API（由主审使用授权令牌执行）**：`POST https://api.cloudflare.com/client/v4/accounts/{account_id}/pages/projects/gtamap/deployments/<ROLLBACK_TARGET_ID>/rollback`（Pages Write 权限）。本脚本不处理令牌、不执行该写操作。
 3. **重部署已知旧版本**：用旧 commit 重新执行 `build_pages_stage.ps1` 得到新的 release 目录，再按同样 `deploy_pages.ps1 -Mode production` 流程部署。公开源码的 `4de55e6` 提交可作为静态基线夹具复核。
 
-Cloudflare 保留规则：超过 30 天的部署会删除，但保留最近 100 个及当前生产部署；已删除部署不能作为回滚目标。
+可回滚目标以项目当前实际列出的 production 部署及部署记录为准；已删除或列表查不到的部署不能作为回滚目标。
 
-## 首轮状态
+## 生产运维状态
 
-- 已安装 Wrangler 4.173.1；本机无 Cloudflare 登录态（`wrangler whoami` 明确提示未登录），因此首轮只做本地装配/本地 preview，不做远端部署、绑定、R2 写入或生产切换。
-- 正式生产切换等待预览验收与主审返工批准；生产阶段仅只读巡查，本脚本不自动写任何远端数据库。
+- 本脚本无默认 Mode，必须显式指定：`verify` 仅本地校验 release root（无网络），`list-deployments` 只读列出部署（需既有 Wrangler 登录态，无写操作）；远端部署、绑定与迁移需主审在已授权终端按既定门禁执行。
+- 生产阶段以只读巡查为限，不自动写生产 D1/R2，不自动执行回滚；回滚目标每次按上一节从实际部署列表与记录读取。
