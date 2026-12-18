@@ -136,6 +136,258 @@ class OpenApiLicenseTests(unittest.TestCase):
         self.assertTrue(doc.get("components"))
 
 
+class AuthRouteContractTests(unittest.TestCase):
+    """Exact login callback allowlist, router closure and CORS isolation."""
+
+    COMMUNITY_HANDLER = "functions/api/community/[[path]].js"
+    AUTH_HANDLER = "functions/api/auth/callback/github.js"
+    AUTH_ROUTE = "/api/auth/callback/github"
+
+    def _assert_exit(self, func, *args, needle=None):
+        err = io.StringIO()
+        with self.assertRaises(SystemExit) as ctx:
+            with contextlib.redirect_stderr(err):
+                func(*args)
+        self.assertNotEqual(ctx.exception.code, 0)
+        if needle is not None:
+            self.assertIn(needle, err.getvalue())
+
+    def _route_fixture(
+        self,
+        td,
+        *,
+        include=None,
+        exclude=None,
+        stage_auth=False,
+        extra_app=None,
+        extra_file=None,
+    ):
+        mod = _verify_module()
+        root = Path(td)
+        dist = root / "dist"
+        dist.mkdir(parents=True, exist_ok=True)
+        if include is None:
+            include = ["/api/community/*"] + ([self.AUTH_ROUTE] if stage_auth else [])
+        exclude_rules = [] if exclude is None else exclude
+        (dist / "_routes.json").write_text(
+            json.dumps(
+                {"version": 1, "include": include, "exclude": exclude_rules},
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        app_files = [self.COMMUNITY_HANDLER]
+        if stage_auth:
+            app_files.append(self.AUTH_HANDLER)
+        if extra_app:
+            app_files.extend(extra_app)
+        targets = list(app_files)
+        if extra_file:
+            targets.append(extra_file)
+        for rel in targets:
+            target = root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text("export default {}\n", encoding="utf-8")
+        return mod, root, {"app_files": app_files}
+
+    def test_route_templates_lock_exact_allowlist(self):
+        root_doc = json.loads((SITE / "_routes.json").read_text(encoding="utf-8"))
+        template_doc = json.loads((HERE / "_routes.json").read_text(encoding="utf-8"))
+        self.assertEqual(root_doc, template_doc)
+        self.assertEqual(
+            root_doc,
+            {
+                "version": 1,
+                "include": ["/api/community/*", self.AUTH_ROUTE],
+                "exclude": [],
+            },
+        )
+
+    def test_release_include_lists_exact_auth_handler_only(self):
+        entries = []
+        for raw in (HERE / "release_include.txt").read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#"):
+                continue
+            entries.append(line)
+        self.assertIn(self.COMMUNITY_HANDLER, entries)
+        auth_entries = [line for line in entries if line.startswith("functions/api/auth/")]
+        self.assertEqual(auth_entries, [self.AUTH_HANDLER])
+
+    def test_valid_community_only_still_passes(self):
+        with tempfile.TemporaryDirectory() as td:
+            mod, root, info = self._route_fixture(td)
+            mod.check_routes(root, info)
+
+    def test_valid_with_exact_auth_callback_passes(self):
+        with tempfile.TemporaryDirectory() as td:
+            mod, root, info = self._route_fixture(td, stage_auth=True)
+            self.assertIn(self.AUTH_HANDLER, info["app_files"])
+            mod.check_routes(root, info)
+
+    def test_missing_auth_route_fails_router_closure(self):
+        with tempfile.TemporaryDirectory() as td:
+            mod, root, info = self._route_fixture(
+                td, include=["/api/community/*"], stage_auth=True
+            )
+            self._assert_exit(
+                mod.check_routes,
+                root,
+                info,
+                needle="does not include the exact route /api/auth/callback/github",
+            )
+
+    def test_auth_route_without_handler_fails_closure(self):
+        with tempfile.TemporaryDirectory() as td:
+            mod, root, info = self._route_fixture(
+                td,
+                include=["/api/community/*", self.AUTH_ROUTE],
+                stage_auth=False,
+            )
+            self._assert_exit(
+                mod.check_routes,
+                root,
+                info,
+                needle="missing from release-info app_files",
+            )
+
+    def test_other_routes_are_rejected(self):
+        cases = (
+            ("/api/auth/*", "outside exact auth callback"),
+            ("/api/auth", "outside exact auth callback"),
+            ("/api/auth/callback", "outside exact auth callback"),
+            ("/api/auth/callback/github/", "outside exact auth callback"),
+            ("/api/auth/callback/github/extra", "outside exact auth callback"),
+            ("/api/auth/callback/github2", "outside exact auth callback"),
+            ("/api/admin/callback", "outside exact auth callback"),
+            ("/*", "broader than /api/community"),
+            ("/api/*", "broader than /api/community"),
+        )
+        for bad_rule, needle in cases:
+            with self.subTest(bad_rule=bad_rule):
+                with tempfile.TemporaryDirectory() as td:
+                    mod, root, info = self._route_fixture(
+                        td,
+                        include=["/api/community/*", bad_rule],
+                        stage_auth=True,
+                    )
+                    self._assert_exit(mod.check_routes, root, info, needle=needle)
+
+    def test_exclude_rules_blocking_auth_callback_rejected(self):
+        blocking = (
+            self.AUTH_ROUTE,
+            "/api/auth/*",
+            "/api/auth/callback/*",
+            "/api/*",
+            "/*",
+            "/api/auth/callback/gith*",
+            "/api/auth/callback/github*",
+        )
+        with tempfile.TemporaryDirectory() as td:
+            for rule in blocking:
+                with self.subTest(rule=rule):
+                    mod, root, info = self._route_fixture(
+                        td, stage_auth=True, exclude=[rule]
+                    )
+                    self._assert_exit(
+                        mod.check_routes,
+                        root,
+                        info,
+                        needle="exclude rule must not block exact auth callback",
+                    )
+
+    def test_unrelated_exclude_rules_preserved(self):
+        allowed = (
+            ["/assets/*"],
+            ["/data/*", "/open-data/*"],
+            ["/api/community/feedback/uploads/*"],
+            ["/api/auth/other/*"],
+            ["/api/auth/callback/github/"],
+            ["/api/auth/callback/github-extra"],
+        )
+        with tempfile.TemporaryDirectory() as td:
+            for rules in allowed:
+                with self.subTest(exclude=rules):
+                    mod, root, info = self._route_fixture(
+                        td, stage_auth=True, exclude=rules
+                    )
+                    mod.check_routes(root, info)
+
+    def test_community_route_remains_required(self):
+        for include in (
+            [self.AUTH_ROUTE],
+            ["/api/community/status", self.AUTH_ROUTE],
+        ):
+            with self.subTest(include=include):
+                with tempfile.TemporaryDirectory() as td:
+                    mod, root, info = self._route_fixture(
+                        td, include=include, stage_auth=True
+                    )
+                    self._assert_exit(
+                        mod.check_routes,
+                        root,
+                        info,
+                        needle="does not include /api/community/*",
+                    )
+
+    def test_non_exact_auth_handler_paths_rejected(self):
+        for bad_path in (
+            "functions/api/auth/other.js",
+            "functions/api/auth/callback/github.mjs",
+            "functions/api/auth/callback/github.js.bak",
+            "functions/api/auth2/callback/github.js",
+        ):
+            with self.subTest(bad_path=bad_path):
+                with tempfile.TemporaryDirectory() as td:
+                    mod, root, info = self._route_fixture(td, extra_app=[bad_path])
+                    self._assert_exit(
+                        mod.check_routes,
+                        root,
+                        info,
+                        needle="app file outside allowed app roots",
+                    )
+
+    def test_unexpected_auth_file_in_release_tree_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            mod, root, info = self._route_fixture(td, extra_file=self.AUTH_HANDLER)
+            self._assert_exit(
+                mod.check_routes,
+                root,
+                info,
+                needle="do not equal release-info app_files manifest",
+            )
+
+    def test_private_header_cors_isolation(self):
+        mod = _verify_module()
+        mod.validate_private_header_isolation({"_headers": SITE / "_headers"})
+        for pattern in (
+            "/api/auth/*",
+            self.AUTH_ROUTE,
+            "/api/*",
+            "/*",
+        ):
+            with self.subTest(pattern=pattern):
+                with tempfile.TemporaryDirectory() as td:
+                    header = Path(td) / "_headers"
+                    header.write_text(
+                        f"{pattern}\n  Access-Control-Allow-Origin: *\n",
+                        encoding="utf-8",
+                    )
+                    self._assert_exit(
+                        mod.validate_private_header_isolation,
+                        {"_headers": header},
+                        needle="CORS rule must not cover",
+                    )
+        with tempfile.TemporaryDirectory() as td:
+            header = Path(td) / "_headers"
+            header.write_text(
+                f"{self.AUTH_ROUTE}\n  Cache-Control: no-store\n",
+                encoding="utf-8",
+            )
+            mod.validate_private_header_isolation({"_headers": header})
+
+
 # ---------------------------------------------------------------------------
 # Equal Earth projection manifest / chunk admission fixtures (small, synthetic)
 # ---------------------------------------------------------------------------

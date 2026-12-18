@@ -1,5 +1,5 @@
-import { handleGithubCallback } from "../../../../cloudflare/community/github.js";
+import { handleLegacyGithubCallback } from "../../../../cloudflare/community/github.js";
 
 export async function onRequest(context) {
-  return handleGithubCallback(context);
+  return handleLegacyGithubCallback(context);
 }

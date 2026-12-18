@@ -25,6 +25,10 @@ HASH_CHUNK = 1 << 20
 EXPECTED_BASELINE_VERSION = "v1.1"
 EXPECTED_BASELINE_URL = "/data/community-baseline/v1.1/"
 API_DISCOVERY_FILES = ("openapi.json", "api.md")
+# Exact GitHub login callback exception outside /api/community. No wildcard or
+# sibling /api/auth route is admitted.
+EXACT_AUTH_CALLBACK_ROUTE = "/api/auth/callback/github"
+EXACT_AUTH_CALLBACK_FUNCTION = "functions/api/auth/callback/github.js"
 
 FORBIDDEN_COMPONENTS = {
     ".git",
@@ -476,6 +480,11 @@ def verify_baseline_tree(root: Path, info: dict, require_full: bool) -> dict:
     return {"files": len(actual), "bytes": sum(p.stat().st_size for p in actual.values())}
 
 
+def _route_pattern_matches(pattern: str, path: str) -> bool:
+    regex = "^" + re.escape(pattern).replace(r"\*", ".*") + "$"
+    return re.fullmatch(regex, path) is not None
+
+
 def check_routes(root: Path, info: dict) -> None:
     routes_path = root / "dist" / "_routes.json"
     if not routes_path.is_file():
@@ -492,15 +501,20 @@ def check_routes(root: Path, info: dict) -> None:
     for rule in include + exclude:
         if not isinstance(rule, str) or not rule.startswith("/"):
             fail(f"invalid _routes.json rule: {rule!r}")
+    for rule in exclude:
+        if _route_pattern_matches(rule, EXACT_AUTH_CALLBACK_ROUTE):
+            fail(f"_routes.json exclude rule must not block exact auth callback route: {rule}")
     for rule in include:
-        if not (rule.startswith("/api/community/") or rule == "/api/community"):
-            fail(f"Functions route is broader than /api/community: {rule}")
+        is_community_route = rule.startswith("/api/community/") or rule == "/api/community"
+        is_exact_auth_callback = rule == EXACT_AUTH_CALLBACK_ROUTE
+        if not (is_community_route or is_exact_auth_callback):
+            fail(f"Functions route is broader than /api/community or outside exact auth callback: {rule}")
     # The static site must not be invoked through Functions.
     for rule in include:
         if rule in ("/*", "/api/*"):
             fail(f"Functions route too broad: {rule}")
-    if not any(rule.startswith("/api/community") for rule in include):
-        fail("dist/_routes.json does not include /api/community")
+    if "/api/community/*" not in include:
+        fail("dist/_routes.json does not include /api/community/* (the /api/community/* route is required)")
 
     root_functions = root / "functions"
     root_cloudflare = root / "cloudflare"
@@ -514,7 +528,9 @@ def check_routes(root: Path, info: dict) -> None:
         rel = str(rel).replace("\\", "/")
         if rel.startswith("/") or ".." in rel.split("/"):
             fail(f"unsafe app file path: {rel}")
-        if not (rel.startswith("functions/api/community/") or rel.startswith("cloudflare/community/")):
+        allowed_community = rel.startswith("functions/api/community/")
+        allowed_exact_auth = rel == EXACT_AUTH_CALLBACK_FUNCTION
+        if not (allowed_community or allowed_exact_auth or rel.startswith("cloudflare/community/")):
             fail(f"app file outside allowed app roots: {rel}")
         parts = rel.split("/")
         for part in parts:
@@ -552,6 +568,18 @@ def check_routes(root: Path, info: dict) -> None:
         )
     if not any(rel.startswith("functions/api/community/") for rel in expected_app):
         fail("functions_included but no functions/api/community entry was copied")
+    has_auth_route = EXACT_AUTH_CALLBACK_ROUTE in include
+    has_auth_handler = EXACT_AUTH_CALLBACK_FUNCTION in expected_app
+    if has_auth_handler and not has_auth_route:
+        fail(
+            f"{EXACT_AUTH_CALLBACK_FUNCTION} is staged but dist/_routes.json does not include "
+            f"the exact route {EXACT_AUTH_CALLBACK_ROUTE} (router would skip handler)"
+        )
+    if has_auth_route and not has_auth_handler:
+        fail(
+            f"dist/_routes.json includes {EXACT_AUTH_CALLBACK_ROUTE} but "
+            f"{EXACT_AUTH_CALLBACK_FUNCTION} is missing from release-info app_files"
+        )
 
 
 def matches_sha_manifest(files: dict[str, Path], manifest_path: Path, label: str) -> None:
@@ -618,7 +646,7 @@ def _header_pattern_matches(pattern: str, path: str) -> bool:
 
 def validate_private_header_isolation(files: dict[str, Path]) -> None:
     headers_text = files["_headers"].read_text(encoding="utf-8")
-    private_prefixes = ("/api/community", "/functions", "/cloudflare", "/scripts")
+    private_prefixes = ("/api/community", "/api/auth", "/functions", "/cloudflare", "/scripts")
     for pattern, block in _header_rule_blocks(headers_text):
         cors_lines = [line for line in block.splitlines() if line.lower().startswith("access-control-allow-origin:")]
         if not cors_lines:

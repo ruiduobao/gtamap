@@ -386,6 +386,8 @@
     el.authPass = $('cm-auth-password');
     el.authSubmit = $('cm-auth-submit');
     el.authSwitch = $('cm-auth-switch');
+    el.authGithub = $('cm-auth-github');
+    el.authGithubBtn = $('cm-auth-github-btn');
     el.searchInput = $('cm-search-input');
     el.searchResults = $('cm-search-results');
     el.levelSeg = $('cm-level-seg');
@@ -420,7 +422,7 @@
     recent: { loading: false, items: [], error: null, key: '' },
     history: { loading: false, items: [], error: null, unitId: '' },
     ui: { recentOpen: false, historyOpen: false, importOpen: false, geometryOpen: false },
-    auth: { mode: 'login', notice: '', error: '', busy: false },
+    auth: { mode: 'login', notice: '', error: '', busy: false, githubEnabled: false, githubChecked: false, githubLoading: false, externalPending: false, externalBusy: false },
     conflict: null,
     reviewOpen: false,
     pendingSummary: null,
@@ -4655,6 +4657,51 @@
   /* ----------------------------------------------------------------------
      Authentication UI
      ---------------------------------------------------------------------- */
+  function editorNextTarget() {
+    var path = String((typeof location !== 'undefined' && location.pathname) || '/community');
+    if (path.charAt(0) !== '/') path = '/' + path;
+    path = path.replace(/^\/+/, '/');
+    var search = (typeof location !== 'undefined' && location.search) ? location.search : '';
+    var hash = (typeof location !== 'undefined' && location.hash) ? location.hash : '';
+    return path + search + hash;
+  }
+  function githubStartHref() {
+    return '/api/community/github/start?next=' + encodeURIComponent(editorNextTarget());
+  }
+  function renderGithubAuth() {
+    if (!el.authGithub) return;
+    var show = state.auth.githubEnabled === true && !state.username;
+    el.authGithub.hidden = !show;
+    if (el.authGithubBtn) {
+      el.authGithubBtn.hidden = !show;
+      if (show) el.authGithubBtn.setAttribute('href', githubStartHref());
+    }
+  }
+  function checkGithubAuth() {
+    if (state.auth.githubChecked || state.auth.githubLoading) return;
+    state.auth.githubLoading = true;
+    apiFetch('GET', '/github/status', null, null, 4000).then(function (res) {
+      state.auth.githubLoading = false;
+      state.auth.githubChecked = true;
+      state.auth.githubEnabled = !!(res && res.ok && res.json && res.json.enabled === true);
+      renderGithubAuth();
+    });
+  }
+  function refreshExternalSession() {
+    if (!state.auth.externalPending || state.auth.externalBusy || state.username || state.backend !== 'ok') return;
+    state.auth.externalBusy = true;
+    var before = state.username;
+    loadMe().then(function () {
+      state.auth.externalBusy = false;
+      if (state.username && state.username !== before) {
+        state.auth.externalPending = false;
+        if (el.authDialog && el.authDialog.open) closeAuthDialog();
+        renderAuth();
+        if (state.selected || state.create) renderPanel();
+        toast(T('community.auth.signedInAs', { username: state.username }));
+      }
+    }, function () { state.auth.externalBusy = false; });
+  }
   function renderAuth() {
     if (!el.auth) return;
     if (state.username) {
@@ -4667,6 +4714,7 @@
     } else {
       el.auth.innerHTML = '';
     }
+    renderGithubAuth();
   }
   function renderAuthDialog() {
     if (!el.authDialog) return;
@@ -4709,12 +4757,14 @@
         el.authError.textContent = '';
       }
     }
+    renderGithubAuth();
   }
   function openAuth(mode, notice) {
     state.auth.mode = mode === 'register' ? 'register' : 'login';
     state.auth.notice = notice || '';
     state.auth.error = '';
     state.auth.busy = false;
+    checkGithubAuth();
     renderAuthDialog();
     if (!el.authDialog) return;
     if (typeof el.authDialog.showModal === 'function') {
@@ -4780,6 +4830,7 @@
         state.username = String(result.username);
         state.auth.notice = '';
         state.auth.error = '';
+        state.auth.externalPending = false;
         closeAuthDialog();
         renderAuth();
         toast(T('community.auth.signedInAs', { username: state.username }));
@@ -4818,6 +4869,7 @@
         return;
       }
       state.username = null;
+      state.auth.externalPending = false;
       state.reviewOpen = false;
       state.pendingSummary = null;
       renderAuth();
@@ -5219,6 +5271,15 @@
         state.auth.busy = false;
       });
     }
+    if (el.authGithubBtn) {
+      el.authGithubBtn.addEventListener('click', function () {
+        state.auth.externalPending = true;
+      });
+    }
+    window.addEventListener('focus', refreshExternalSession);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) refreshExternalSession();
+    });
     if (el.panelToggle) el.panelToggle.addEventListener('click', function () { setPanelOpen(!state.panelOpen); });
     if (el.panelClose) el.panelClose.addEventListener('click', function () { setPanelOpen(false); });
     if (typeof ResizeObserver !== 'undefined' && el.mapCanvas) {

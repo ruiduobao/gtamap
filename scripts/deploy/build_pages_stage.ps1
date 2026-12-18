@@ -37,6 +37,11 @@ function Get-Sha256([string]$path) {
     return (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 
+function Test-RoutePatternMatch([string]$pattern, [string]$path) {
+    $regex = '^' + ([regex]::Escape($pattern).Replace('\*', '.*')) + '$'
+    return [regex]::IsMatch($path, $regex)
+}
+
 function Invoke-GitCapture([string]$repoDir, [string[]]$gitArgs) {
     $psi = New-Object System.Diagnostics.ProcessStartInfo
     $psi.FileName = 'git'
@@ -653,6 +658,7 @@ if ($ReleaseIncludeManifest -eq '__default__') {
 $appFiles = New-Object System.Collections.Generic.List[string]
 $seenManifestRel = @{}
 $hasFunctions = $false
+$hasExactAuthCallback = $false
 if (-not [string]::IsNullOrWhiteSpace($manifestPath)) {
     foreach ($lineRaw in @(Get-Content -LiteralPath $manifestPath -Encoding UTF8)) {
         $line = $lineRaw.Trim()
@@ -683,14 +689,17 @@ if (-not [string]::IsNullOrWhiteSpace($manifestPath)) {
             throw "Release include file missing from source tree: $rel"
         }
         if ($rel.StartsWith('functions/')) {
-            if (-not $rel.StartsWith('functions/api/community/')) {
-                throw "Functions route outside /api/community is not allowed: $rel"
+            $isCommunityRoute = $rel.StartsWith('functions/api/community/')
+            $isExactAuthCallback = $rel -ceq 'functions/api/auth/callback/github.js'
+            if (-not ($isCommunityRoute -or $isExactAuthCallback)) {
+                throw "Functions route outside the exact allowlist is not allowed: $rel"
             }
             $ext = [System.IO.Path]::GetExtension($rel).ToLowerInvariant()
             if (@('.js', '.mjs') -notcontains $ext) { throw "Functions file must be .js/.mjs: $rel" }
             Copy-Relative $SourceRoot $rel $OutputRoot
             $appFiles.Add($rel)
             $hasFunctions = $true
+            if ($isExactAuthCallback) { $hasExactAuthCallback = $true }
         } elseif ($rel.StartsWith('cloudflare/')) {
             if (-not $rel.StartsWith('cloudflare/community/')) {
                 throw "Shared app module outside cloudflare/community is not allowed: $rel"
@@ -735,6 +744,44 @@ if ($hasFunctions) {
     }
     if (-not (Test-Path -LiteralPath $routesSource -PathType Leaf)) {
         throw "Missing _routes.json template/source: $routesSource"
+    }
+    $routesDoc = Get-Content -Raw -LiteralPath $routesSource -Encoding UTF8 | ConvertFrom-Json
+    if ([int]$routesDoc.version -ne 1) {
+        throw "Unsupported _routes.json version: $($routesDoc.version)"
+    }
+    $routesInclude = @($routesDoc.include)
+    if ($routesInclude.Count -eq 0) {
+        throw "Missing _routes.json include rules: $routesSource"
+    }
+    foreach ($rule in $routesInclude) {
+        if (-not ($rule -is [string]) -or -not $rule.StartsWith('/')) {
+            throw "Invalid _routes.json include rule: $rule"
+        }
+        $isCommunityRule = $rule.StartsWith('/api/community/') -or $rule -ceq '/api/community'
+        if (-not ($isCommunityRule -or $rule -ceq '/api/auth/callback/github')) {
+            throw "Functions route outside the exact allowlist is not allowed: $rule"
+        }
+    }
+    if (-not ($routesInclude -ccontains '/api/community/*')) {
+        throw "Missing required exact /api/community/* route in _routes.json: $routesSource"
+    }
+    $routesExclude = @()
+    if ($null -ne $routesDoc.exclude) { $routesExclude = @($routesDoc.exclude) }
+    foreach ($rule in $routesExclude) {
+        if ($null -eq $rule) { continue }
+        if (-not ($rule -is [string]) -or -not $rule.StartsWith('/')) {
+            throw "Invalid _routes.json exclude rule: $rule"
+        }
+        if (Test-RoutePatternMatch $rule '/api/auth/callback/github') {
+            throw "_routes.json exclude rule must not block exact /api/auth/callback/github: $rule"
+        }
+    }
+    $hasAuthRoute = $routesInclude -ccontains '/api/auth/callback/github'
+    if ($hasExactAuthCallback -and -not $hasAuthRoute) {
+        throw "Staged functions/api/auth/callback/github.js requires exact /api/auth/callback/github in _routes.json"
+    }
+    if ($hasAuthRoute -and -not $hasExactAuthCallback) {
+        throw "_routes.json includes /api/auth/callback/github but functions/api/auth/callback/github.js was not staged"
     }
     Copy-Item -LiteralPath $routesSource -Destination (Join-Path $distRoot '_routes.json') -Force
     $routesSha = Get-Sha256 (Join-Path $distRoot '_routes.json')

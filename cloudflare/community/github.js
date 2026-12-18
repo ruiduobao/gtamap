@@ -1,11 +1,13 @@
 // GitHub OAuth Apps sign-in for the community Pages Functions.
 //
 // This module is intentionally independent from the legacy username/password
-// handler. It adds three explicit routes under /api/community/github/* and
-// never merges an external identity into an existing account. GitHub is used
-// only to prove possession of a stable numeric GitHub user id; email is never
-// requested, read, stored or matched. If the three required configuration
-// values are absent or invalid, every route behaves as if it does not exist.
+// handler. It adds /api/community/github/status and /start, the callback
+// /api/auth/callback/github, plus a retired /api/community/github/callback
+// wrapper that only clears its old cookie, and never merges an external
+// identity into an existing account. GitHub is used only to prove possession
+// of a stable numeric GitHub user id; email is never requested, read, stored
+// or matched. If the three required configuration values are absent or
+// invalid, every route behaves as if it does not exist.
 
 import { SESSION_TTL_SECONDS } from "./constants.js";
 import { newSessionToken, hashSessionToken, buildSessionCookie } from "./auth.js";
@@ -18,12 +20,16 @@ const GITHUB_AUTHORIZE_URL = "https://github.com/login/oauth/authorize";
 const GITHUB_TOKEN_URL = "https://github.com/login/oauth/access_token";
 const GITHUB_USER_URL = "https://api.github.com/user";
 
-const CALLBACK_PATH = "/api/community/github/callback";
+const CALLBACK_PATH = "/api/auth/callback/github";
+const LEGACY_CALLBACK_PATH = "/api/community/github/callback";
 const START_PATH = "/api/community/github/start";
 const SUCCESS_PATH = "/community";
 const FAILURE_PATH = "/login";
 const STATE_COOKIE = "rdb_community_github_state";
-const STATE_COOKIE_PATH = "/api/community/github";
+const STATE_COOKIE_PATH = CALLBACK_PATH;
+const LEGACY_STATE_COOKIE_PATH = "/api/community/github";
+const MAX_NEXT_LENGTH = 2048;
+const NEXT_BASE_ORIGIN = "https://gtamap-next.invalid";
 const STATE_TTL_SECONDS = 10 * 60;
 const EXPIRED_STATE_CLEANUP_LIMIT = 100;
 const STATE_TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;
@@ -91,9 +97,64 @@ function redirectResponse(location, cookies = []) {
   return new Response(null, { status: 302, headers });
 }
 
-function failureRedirect(code, cookies = []) {
+function blockedNextPath(path) {
+  const lower = String(path).toLowerCase();
+  return /^\/api(?:\/|$)/.test(lower) || /^\/login(?:\.html)?(?:\/|$)/.test(lower);
+}
+
+// Accept one same-site absolute path for post-login navigation. It preserves
+// query strings and fragments (for example /map?year=2025#focus) while
+// rejecting protocol-relative URLs, backslashes, control characters, encoded
+// leading slashes, dot-segment escapes and normalized /api or /login routes.
+function safeNext(raw, fallback = SUCCESS_PATH) {
+  if (typeof raw !== "string") return fallback;
+  const value = raw.trim();
+  if (!value || value.length > MAX_NEXT_LENGTH) return fallback;
+  if (/[\u0000-\u001f\u007f-\u009f]/.test(value)) return fallback;
+  if (value.indexOf("\\") !== -1) return fallback;
+  if (value.charAt(0) !== "/" || value.charAt(1) === "/") return fallback;
+  let parsed;
+  try {
+    parsed = new URL(value, NEXT_BASE_ORIGIN + "/");
+  } catch {
+    return fallback;
+  }
+  if (parsed.origin !== NEXT_BASE_ORIGIN) return fallback;
+  const pathname = parsed.pathname;
+  if (!pathname || pathname.charAt(0) !== "/" || pathname.charAt(1) === "/") return fallback;
+  // Inspect every decoded form of the path (up to a small bound) so encoded
+  // slashes, backslashes, controls, dot segments and blocked routes are
+  // rejected even when they only become visible after percent-decoding.
+  let current = pathname;
+  for (let i = 0; i < 4; i += 1) {
+    if (!current || current.charAt(0) !== "/" || current.charAt(1) === "/") return fallback;
+    if (current.indexOf("\\") !== -1) return fallback;
+    if (/[\u0000-\u001f\u007f-\u009f]/.test(current)) return fallback;
+    if (blockedNextPath(current)) return fallback;
+    if (current.split("/").some((segment) => segment === "." || segment === "..")) return fallback;
+    let decoded;
+    try {
+      decoded = decodeURIComponent(current);
+    } catch {
+      return fallback;
+    }
+    if (decoded === current) break;
+    if (i === 3) return fallback;
+    current = decoded;
+  }
+  const result = pathname + parsed.search + parsed.hash;
+  if (!result || result.charAt(0) !== "/" || result.charAt(1) === "/") return fallback;
+  return result;
+}
+
+function failureRedirect(code, cookies = [], next = null) {
   const reason = ALLOWED_ERRORS.has(code) ? code : "provider";
-  return redirectResponse(`${FAILURE_PATH}?github_error=${reason}`, cookies);
+  let location = `${FAILURE_PATH}?github_error=${reason}`;
+  const nextPath = typeof next === "string" ? safeNext(next, null) : null;
+  if (nextPath && nextPath !== SUCCESS_PATH) {
+    location += `&next=${encodeURIComponent(nextPath)}`;
+  }
+  return redirectResponse(location, cookies);
 }
 
 function stateCookie(nonce) {
@@ -101,8 +162,8 @@ function stateCookie(nonce) {
     `Max-Age=${STATE_TTL_SECONDS}; Secure`;
 }
 
-function clearStateCookie() {
-  return `${STATE_COOKIE}=; Path=${STATE_COOKIE_PATH}; HttpOnly; SameSite=Lax; Max-Age=0; Secure`;
+function clearStateCookie(path = STATE_COOKIE_PATH) {
+  return `${STATE_COOKIE}=; Path=${path}; HttpOnly; SameSite=Lax; Max-Age=0; Secure`;
 }
 
 function nowMsFrom(options) {
@@ -248,7 +309,9 @@ async function consumeState(db, stateHash, browserHash, redirectUri, nowIso) {
   if (!row) return { ok: false };
   if (!timingSafeEqualText(String(row.browser_hash || ""), browserHash)) return { ok: false };
   if (String(row.redirect_uri || "") !== redirectUri) return { ok: false };
-  if (String(row.return_to || "") !== SUCCESS_PATH) return { ok: false };
+  const returnToRaw = typeof row.return_to === "string" ? row.return_to : "";
+  const returnTo = safeNext(returnToRaw, null);
+  if (!returnTo || returnTo !== returnToRaw) return { ok: false };
   if (String(row.expires_at || "") <= nowIso) return { ok: false };
   if (!STATE_TOKEN_RE.test(String(row.code_verifier || ""))) return { ok: false };
   const result = await d1Run(
@@ -259,7 +322,7 @@ async function consumeState(db, stateHash, browserHash, redirectUri, nowIso) {
   );
   const changes = result && result.meta ? Number(result.meta.changes) : 0;
   if (changes !== 1) return { ok: false };
-  return { ok: true, codeVerifier: String(row.code_verifier) };
+  return { ok: true, codeVerifier: String(row.code_verifier), returnTo };
 }
 
 async function fetchWithTimeout(fetchImpl, url, init) {
@@ -472,6 +535,10 @@ export async function handleGithubStart(context, options = {}) {
   if (!requestOriginMatches(request, url, cfg)) return forbiddenResponse("invalid_origin");
   if (!startInitiationAllowed(request, cfg)) return forbiddenResponse();
 
+  // Exactly one optional next parameter is honored; missing, duplicate or
+  // unsafe values fall back to /community instead of breaking sign-in.
+  const nextValues = url.searchParams.getAll("next");
+  const nextPath = nextValues.length === 1 ? safeNext(nextValues[0], SUCCESS_PATH) : SUCCESS_PATH;
   const nowMs = nowMsFrom(options);
   const state = randomToken(32);
   const browserNonce = randomToken(32);
@@ -501,7 +568,7 @@ export async function handleGithubStart(context, options = {}) {
         db,
         "INSERT INTO github_oauth_states(state_hash, browser_hash, redirect_uri, return_to, " +
           "code_verifier, created_at, expires_at) VALUES (?,?,?,?,?,?,?)",
-        [stateHash, browserHash, cfg.callbackUri, SUCCESS_PATH, codeVerifier, now, expires]
+        [stateHash, browserHash, cfg.callbackUri, nextPath, codeVerifier, now, expires]
       ),
     ]);
   } catch {
@@ -559,12 +626,13 @@ export async function handleGithubCallback(context, options = {}) {
     return failureRedirect("storage", [clear]);
   }
   if (!consumed.ok) return failureRedirect("state", [clear]);
+  const returnTo = consumed.returnTo;
 
   const errorValues = url.searchParams.getAll("error");
   if (errorValues.length > 0) {
-    if (errorValues.length !== 1) return failureRedirect("provider", [clear]);
+    if (errorValues.length !== 1) return failureRedirect("provider", [clear], returnTo);
     const providerError = String(errorValues[0] || "").trim().toLowerCase();
-    return failureRedirect(providerError === "access_denied" ? "denied" : "provider", [clear]);
+    return failureRedirect(providerError === "access_denied" ? "denied" : "provider", [clear], returnTo);
   }
 
   const codeValues = url.searchParams.getAll("code");
@@ -573,7 +641,7 @@ export async function handleGithubCallback(context, options = {}) {
     typeof codeValues[0] !== "string" ||
     !/^[\x21-\x7E]{1,512}$/.test(codeValues[0])
   ) {
-    return failureRedirect("provider", [clear]);
+    return failureRedirect("provider", [clear], returnTo);
   }
 
   const fetchImpl = options && typeof options.fetchImpl === "function"
@@ -583,7 +651,7 @@ export async function handleGithubCallback(context, options = {}) {
   try {
     githubId = await resolveGithubId(fetchImpl, cfg, codeValues[0], consumed.codeVerifier);
   } catch {
-    return failureRedirect("provider", [clear]);
+    return failureRedirect("provider", [clear], returnTo);
   }
 
   const sessionToken = newSessionToken();
@@ -591,14 +659,35 @@ export async function handleGithubCallback(context, options = {}) {
   try {
     tokenHash = await hashSessionToken(sessionToken);
   } catch {
-    return failureRedirect("storage", [clear]);
+    return failureRedirect("storage", [clear], returnTo);
   }
   try {
     await loginOrCreateByGithubId(db, githubId, tokenHash, nowMs);
   } catch {
-    return failureRedirect("storage", [clear]);
+    return failureRedirect("storage", [clear], returnTo);
   }
 
   const sessionCookie = buildSessionCookie(sessionToken, { secure: true });
-  return redirectResponse(SUCCESS_PATH, [sessionCookie, clear]);
+  return redirectResponse(returnTo, [sessionCookie, clear]);
+}
+
+// The pre-cutover callback path is retired. Never exchange codes or consume
+// state there; clear only the old path-scoped cookie and return a fixed error
+// so in-flight pre-deployment attempts restart on the new callback.
+export async function handleLegacyGithubCallback(context) {
+  const request = context && context.request;
+  const env = (context && context.env) || {};
+  const method = String((request && request.method) || "GET").toUpperCase();
+  if (method !== "GET") return methodNotAllowed("GET");
+  let url;
+  try {
+    url = new URL(request.url);
+  } catch {
+    return forbiddenResponse("invalid_origin");
+  }
+  const usable = await resolveUsable(env);
+  if (!usable) return notFoundResponse();
+  if (!requestOriginMatches(request, url, usable.cfg)) return forbiddenResponse("invalid_origin");
+  if (url.pathname !== LEGACY_CALLBACK_PATH) return notFoundResponse();
+  return failureRedirect("state", [clearStateCookie(LEGACY_STATE_COOKIE_PATH)]);
 }

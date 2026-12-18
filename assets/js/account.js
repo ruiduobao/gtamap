@@ -521,12 +521,15 @@
         if (input) { try { input.focus(); } catch (e) { /* ignore */ } }
       }
     }
+    function githubStartHref() {
+      return GITHUB_START_URL + '?next=' + encodeURIComponent(safeNext(nextTarget, DEFAULT_NEXT));
+    }
     function setGithubVisible(visible) {
       githubEnabled = !!visible;
       if (githubWrap) githubWrap.hidden = !visible;
       if (githubBtn) {
         githubBtn.hidden = !visible;
-        if (visible) githubBtn.setAttribute('href', GITHUB_START_URL);
+        if (visible) githubBtn.setAttribute('href', githubStartHref());
       }
     }
     function checkGithub() {

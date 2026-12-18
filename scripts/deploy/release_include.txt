@@ -59,6 +59,9 @@ cloudflare/community/schema-init.js
 functions/api/community/github/start.js
 functions/api/community/github/callback.js
 functions/api/community/github/status.js
+# Exact GitHub login callback path outside /api/community. Only this single
+# file may be staged; wildcard or sibling /api/auth/* paths are rejected.
+functions/api/auth/callback/github.js
 cloudflare/community/github.js
 cloudflare/community/migrations/0002_email_identity.sql
 cloudflare/community/migrations/0003_feedback.sql

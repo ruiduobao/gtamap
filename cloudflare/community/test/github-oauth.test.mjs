@@ -10,15 +10,22 @@ import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 import { createDb, FakeD1 } from "./helpers.mjs";
 import {
-  handleGithubStatus, handleGithubStart, handleGithubCallback,
+  handleGithubStatus, handleGithubStart, handleGithubCallback, handleLegacyGithubCallback,
 } from "../github.js";
 import { handleCommunityRequest } from "../handler.js";
 import { onRequest as statusRoute } from "../../../functions/api/community/github/status.js";
 import { onRequest as startRoute } from "../../../functions/api/community/github/start.js";
-import { onRequest as callbackRoute } from "../../../functions/api/community/github/callback.js";
+import { onRequest as callbackRoute } from "../../../functions/api/auth/callback/github.js";
+import { onRequest as legacyCallbackRoute } from "../../../functions/api/community/github/callback.js";
 
 const ORIGIN = "https://gtamap.test";
-const CALLBACK_URI = `${ORIGIN}/api/community/github/callback`;
+const CALLBACK_PATH = "/api/auth/callback/github";
+const LEGACY_CALLBACK_PATH = "/api/community/github/callback";
+const CALLBACK_URI = `${ORIGIN}${CALLBACK_PATH}`;
+const LEGACY_CALLBACK_URI = `${ORIGIN}${LEGACY_CALLBACK_PATH}`;
+const STATE_COOKIE_PATH = CALLBACK_PATH;
+const LEGACY_STATE_COOKIE_PATH = "/api/community/github";
+const NEXT_BASE_FOR_TEST = "https://gtamap-next.invalid/";
 const CONFIG = {
   COMMUNITY_GITHUB_CLIENT_ID: "test-client-id.apps.example",
   COMMUNITY_GITHUB_CLIENT_SECRET: "test-client-secret-not-real",
@@ -66,8 +73,8 @@ function cookieFromStart(response) {
   return pair;
 }
 
-async function startFlow(env, { nowMs = T0, headers = {} } = {}) {
-  const request = requestFor("/api/community/github/start", {
+async function startFlow(env, { nowMs = T0, headers = {}, query = "" } = {}) {
+  const request = requestFor("/api/community/github/start" + query, {
     headers: {
       "sec-fetch-site": "same-origin",
       referer: `${ORIGIN}/community`,
@@ -116,7 +123,7 @@ function mockFetch({ token = "gho_fake_token_value", user = { id: 9876543210123,
 }
 
 function callbackRequest(state, cookie, extra = "") {
-  return requestFor(`/api/community/github/callback?code=test-auth-code-123&state=${encodeURIComponent(state)}${extra}`, {
+  return requestFor(`${CALLBACK_PATH}?code=test-auth-code-123&state=${encodeURIComponent(state)}${extra}`, {
     headers: {
       cookie,
       "sec-fetch-site": "cross-site",
@@ -154,10 +161,15 @@ test("unconfigured, partial or unmigrated deployments stay hidden with no fake l
     });
     assert.equal(start.status, 404);
     const callback = await handleGithubCallback({
-      request: requestFor("/api/community/github/callback?code=x&state=" + "a".repeat(43)),
+      request: requestFor(`${CALLBACK_PATH}?code=x&state=` + "a".repeat(43)),
       env,
     }, { fetchImpl: async () => { throw new Error("no external call allowed"); } });
     assert.equal(callback.status, 404);
+    const legacyCallback = await handleLegacyGithubCallback({
+      request: requestFor(`${LEGACY_CALLBACK_PATH}?code=x&state=` + "a".repeat(43)),
+      env,
+    });
+    assert.equal(legacyCallback.status, 404);
     const count = sqlite.prepare("SELECT COUNT(*) AS n FROM github_oauth_states").get().n;
     assert.equal(count, 0);
   }
@@ -171,7 +183,7 @@ test("unconfigured, partial or unmigrated deployments stay hidden with no fake l
   const start = await handleGithubStart({ request: requestFor("/api/community/github/start"), env: legacyEnv });
   assert.equal(start.status, 404);
   const callback = await handleGithubCallback({
-    request: requestFor("/api/community/github/callback?code=x&state=" + "a".repeat(43)),
+    request: requestFor(`${CALLBACK_PATH}?code=x&state=` + "a".repeat(43)),
     env: legacyEnv,
   });
   assert.equal(callback.status, 404);
@@ -261,7 +273,7 @@ test("start uses PKCE S256, no scope, one-time state and same-origin initiation 
   const stateCookie = setCookies(response).find((c) => c.startsWith("rdb_community_github_state="));
   assert.match(stateCookie, /HttpOnly/);
   assert.match(stateCookie, /SameSite=Lax/);
-  assert.match(stateCookie, /Path=\/api\/community\/github/);
+  assert.match(stateCookie, /Path=\/api\/auth\/callback\/github;/);
   assert.match(stateCookie, /Max-Age=600/);
   assert.match(stateCookie, /Secure/);
   assert.equal(response.headers.get("referrer-policy"), "no-referrer");
@@ -343,7 +355,7 @@ test("callback establishes an independent GitHub identity without email/link tak
   assert.match(sessionCookieText, /Secure/);
   const cleared = cookies.find((c) => c.startsWith("rdb_community_github_state="));
   assert.match(cleared, /Max-Age=0/);
-  assert.match(cleared, /Path=\/api\/community\/github/);
+  assert.match(cleared, /Path=\/api\/auth\/callback\/github;/);
 
   // PKCE verifier and code exchange: exactly two outbound calls, no email API.
   assert.equal(calls.length, 2);
@@ -505,12 +517,12 @@ test("state is bound to nonce cookie, expiry and callback origin; denial/errors 
 
   // Callback origin mismatch is rejected; method is restricted.
   const wrongCbOrigin = await handleGithubCallback({
-    request: new Request(`https://other.test/api/community/github/callback?code=x&state=${"a".repeat(43)}`),
+    request: new Request(`https://other.test${CALLBACK_PATH}?code=x&state=${"a".repeat(43)}`),
     env,
   }, { nowMs: T0, fetchImpl });
   assert.equal(wrongCbOrigin.status, 403);
   const postCb = await handleGithubCallback({
-    request: requestFor("/api/community/github/callback", { method: "POST" }),
+    request: requestFor(CALLBACK_PATH, { method: "POST" }),
     env,
   }, { nowMs: T0, fetchImpl });
   assert.equal(postCb.status, 405);
@@ -520,7 +532,7 @@ test("state is bound to nonce cookie, expiry and callback origin; denial/errors 
   const deny = await startFlow(env);
   const denied = await handleGithubCallback({
     request: requestFor(
-      `/api/community/github/callback?error=access_denied&error_description=ignored&state=${encodeURIComponent(deny.state)}`,
+      `${CALLBACK_PATH}?error=access_denied&error_description=ignored&state=${encodeURIComponent(deny.state)}`,
       { headers: { cookie: deny.cookie, "sec-fetch-site": "cross-site" } }
     ),
     env,
@@ -650,6 +662,272 @@ test("start bounded-cleans expired states, preserves valid states, status stays 
   );
 });
 
+test("production origin env derives the required callback URL; isolated preview origin stays env-driven", async () => {
+  const prod = setup({ COMMUNITY_PUBLIC_ORIGIN: "https://gtamapdata.org" });
+  const prodOrigin = "https://gtamapdata.org";
+  const response = await handleGithubStart({
+    request: new Request(`${prodOrigin}/api/community/github/start`, {
+      headers: { "sec-fetch-site": "same-origin", referer: `${prodOrigin}/login` },
+    }),
+    env: prod.env,
+  }, { nowMs: T0 });
+  assert.equal(response.status, 302);
+  const location = new URL(response.headers.get("location"));
+  assert.equal(location.searchParams.get("redirect_uri"), "https://gtamapdata.org/api/auth/callback/github");
+  const stateCookie = setCookies(response).find((c) => c.startsWith("rdb_community_github_state="));
+  assert.match(stateCookie, /Path=\/api\/auth\/callback\/github;/);
+  const state = location.searchParams.get("state");
+  const row = prod.sqlite.prepare(
+    "SELECT redirect_uri, return_to FROM github_oauth_states WHERE state_hash = ?"
+  ).get(sha256Hex(state));
+  assert.equal(row.redirect_uri, "https://gtamapdata.org/api/auth/callback/github");
+  assert.equal(row.return_to, "/community");
+
+  // The same code path accepts an isolated preview origin from validated env.
+  const preview = setup();
+  const previewStart = await startFlow(preview.env);
+  assert.equal(previewStart.location.searchParams.get("redirect_uri"), CALLBACK_URI);
+  assert.equal(previewStart.location.searchParams.get("redirect_uri"), `${ORIGIN}${CALLBACK_PATH}`);
+});
+
+test("next keeps one safe same-site path including /map query and fragment; unsafe values fall back", async () => {
+  const { env, sqlite } = setup();
+  const target = "/map?year=2025&level=1&unit_id=u_gc_1#focus";
+  const calls = [];
+  const fetchImpl = mockFetch({ calls });
+  const started = await startFlow(env, { query: `?next=${encodeURIComponent(target)}` });
+  const row = sqlite.prepare(
+    "SELECT redirect_uri, return_to FROM github_oauth_states WHERE state_hash = ?"
+  ).get(sha256Hex(started.state));
+  assert.equal(row.redirect_uri, CALLBACK_URI);
+  assert.equal(row.return_to, target);
+  const callback = await handleGithubCallback({
+    request: callbackRequest(started.state, started.cookie),
+    env,
+  }, { nowMs: T0, fetchImpl });
+  assert.equal(callback.status, 302);
+  assert.equal(callback.headers.get("location"), target);
+  assert.ok(cookiePair(setCookies(callback), "rdb_community_session"));
+
+  const unsafeValues = [
+    "//evil.test/path",
+    "https://evil.test/",
+    "javascript:alert(1)",
+    "evil.test/path",
+    "\\evil.test",
+    "/\\evil.test",
+    "/%2Fevil.test",
+    "/%2f%2fevil.test",
+    "/%5cevil.test",
+    "/foo/../login",
+    "/foo/..//evil.test",
+    "/%2e%2e/login",
+    "/%2e/login",
+    "/a/%2e%2e/api",
+    "/%252e%252e/login",
+    "/login",
+    "/login/",
+    "/login.html",
+    "/login.html/extra",
+    "/API/community/status",
+    "/api/community/me",
+    "/%61pi/community/me",
+    "/%61%70%69/community/me",
+    "/api%2fcommunity/me",
+    "/login%2ehtml",
+    "/map\r\nX-Test: 1",
+    "/map\u0000x",
+    "/map\u007fx",
+    "/map/%2e%2e/api",
+    " /%2f%2fevil.test",
+    "",
+  ];
+  for (const next of unsafeValues) {
+    const flow = await startFlow(env, { query: `?next=${encodeURIComponent(next)}` });
+    const stateRow = sqlite.prepare(
+      "SELECT return_to FROM github_oauth_states WHERE state_hash = ?"
+    ).get(sha256Hex(flow.state));
+    assert.equal(stateRow.return_to, "/community", `unsafe next accepted: ${JSON.stringify(next)}`);
+  }
+  const duplicate = await startFlow(env, { query: "?next=%2Fmap&next=%2Fevil.test" });
+  const duplicateRow = sqlite.prepare(
+    "SELECT return_to FROM github_oauth_states WHERE state_hash = ?"
+  ).get(sha256Hex(duplicate.state));
+  assert.equal(duplicateRow.return_to, "/community");
+
+  // Ordinary non-ASCII site paths stay usable (percent-encoded by URL parsing).
+  const unicodeTarget = "/地图/行政?区=北京#焦点";
+  const unicodeFlow = await startFlow(env, { query: `?next=${encodeURIComponent(unicodeTarget)}` });
+  const unicodeRow = sqlite.prepare(
+    "SELECT return_to FROM github_oauth_states WHERE state_hash = ?"
+  ).get(sha256Hex(unicodeFlow.state));
+  const expectedUrl = new URL(unicodeTarget, NEXT_BASE_FOR_TEST);
+  const expectedUnicode = expectedUrl.pathname + expectedUrl.search + expectedUrl.hash;
+  assert.equal(unicodeRow.return_to, expectedUnicode);
+  assert.ok(unicodeRow.return_to.startsWith("/"));
+  const unicodeCallback = await handleGithubCallback({
+    request: callbackRequest(unicodeFlow.state, unicodeFlow.cookie),
+    env,
+  }, { nowMs: T0, fetchImpl: mockFetch({}) });
+  assert.equal(unicodeCallback.status, 302);
+  assert.equal(unicodeCallback.headers.get("location"), expectedUnicode);
+});
+
+test("consumed cancellation and provider failure preserve usable next for retry", async () => {
+  const { env, sqlite } = setup();
+  const target = "/map?year=2025&level=1#focus";
+  const calls = [];
+  const fetchImpl = mockFetch({ calls });
+  const started = await startFlow(env, { query: `?next=${encodeURIComponent(target)}` });
+  const denied = await handleGithubCallback({
+    request: requestFor(
+      `${CALLBACK_PATH}?error=access_denied&error_description=ignored&state=${encodeURIComponent(started.state)}`,
+      { headers: { cookie: started.cookie, "sec-fetch-site": "cross-site" } }
+    ),
+    env,
+  }, { nowMs: T0, fetchImpl });
+  assert.equal(denied.status, 302);
+  const deniedUrl = new URL(denied.headers.get("location"), ORIGIN);
+  assert.equal(deniedUrl.pathname, "/login");
+  assert.equal(deniedUrl.searchParams.get("github_error"), "denied");
+  assert.equal(deniedUrl.searchParams.get("next"), target);
+  assert.equal(calls.length, 0);
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM github_oauth_states").get().n, 0);
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM sessions").get().n, 0);
+
+  // The preserved next remains usable for a fresh authorization attempt.
+  const retry = await startFlow(env, {
+    query: `?next=${encodeURIComponent(deniedUrl.searchParams.get("next"))}`,
+  });
+  const success = await handleGithubCallback({
+    request: callbackRequest(retry.state, retry.cookie),
+    env,
+  }, { nowMs: T0, fetchImpl });
+  assert.equal(success.status, 302);
+  assert.equal(success.headers.get("location"), target);
+  assert.equal(calls.length, 2);
+
+  const tokenFlow = setup();
+  const tokenCalls = [];
+  const tokenStart = await startFlow(tokenFlow.env, {
+    query: `?next=${encodeURIComponent(target)}`,
+  });
+  const tokenErr = await handleGithubCallback({
+    request: callbackRequest(tokenStart.state, tokenStart.cookie),
+    env: tokenFlow.env,
+  }, { nowMs: T0, fetchImpl: mockFetch({ calls: tokenCalls, tokenError: true }) });
+  const tokenUrl = new URL(tokenErr.headers.get("location"), ORIGIN);
+  assert.equal(tokenUrl.searchParams.get("github_error"), "provider");
+  assert.equal(tokenUrl.searchParams.get("next"), target);
+  assert.equal(tokenCalls.length, 1);
+});
+
+test("new and retired callback states reject each other by actual redirect URI and cookie path", async () => {
+  const { env, sqlite } = setup();
+  const calls = [];
+  const fetchImpl = mockFetch({ calls });
+  const started = await startFlow(env, { query: `?next=${encodeURIComponent("/map?year=2025")}` });
+  const newStateHash = sha256Hex(started.state);
+
+  // New state sent to the retired path is rejected without consumption or any
+  // code exchange, clears only the old path-scoped cookie, and the same new
+  // state remains usable on the new callback afterwards.
+  const originalFetch = globalThis.fetch;
+  let retiredFetchCalls = 0;
+  globalThis.fetch = async () => {
+    retiredFetchCalls += 1;
+    throw new Error("retired callback must never exchange codes");
+  };
+  let legacy;
+  try {
+    legacy = await legacyCallbackRoute({
+      request: requestFor(`${LEGACY_CALLBACK_PATH}?code=test-auth-code-123&state=${encodeURIComponent(started.state)}`, {
+        headers: { cookie: started.cookie, "sec-fetch-site": "cross-site" },
+      }),
+      env,
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+  assert.equal(legacy.status, 302);
+  assert.equal(retiredFetchCalls, 0);
+  const legacyUrl = new URL(legacy.headers.get("location"), ORIGIN);
+  assert.equal(legacyUrl.searchParams.get("github_error"), "state");
+  assert.equal(legacyUrl.searchParams.get("next"), null);
+  const legacyCleared = setCookies(legacy).find((c) => c.startsWith("rdb_community_github_state="));
+  assert.match(legacyCleared, /Max-Age=0/);
+  assert.match(legacyCleared, /Path=\/api\/community\/github;/);
+  assert.equal(calls.length, 0);
+  assert.equal(
+    sqlite.prepare("SELECT COUNT(*) AS n FROM github_oauth_states WHERE state_hash = ?").get(newStateHash).n,
+    1
+  );
+
+  // The new handler also rejects the old path directly.
+  const directLegacy = await handleGithubCallback({
+    request: requestFor(`${LEGACY_CALLBACK_PATH}?code=x&state=${encodeURIComponent(started.state)}`, {
+      headers: { cookie: started.cookie },
+    }),
+    env,
+  }, { nowMs: T0, fetchImpl });
+  assert.equal(directLegacy.status, 404);
+  assert.equal(
+    sqlite.prepare("SELECT COUNT(*) AS n FROM github_oauth_states WHERE state_hash = ?").get(newStateHash).n,
+    1
+  );
+
+  // The new state survived both old-path attempts and still completes on the
+  // new callback with its saved next target.
+  const newCalls = [];
+  const recovered = await handleGithubCallback({
+    request: callbackRequest(started.state, started.cookie),
+    env,
+  }, { nowMs: T0, fetchImpl: mockFetch({ calls: newCalls }) });
+  assert.equal(recovered.status, 302);
+  assert.equal(recovered.headers.get("location"), "/map?year=2025");
+  assert.equal(newCalls.length, 2);
+
+  // A legacy pre-deployment state row bound to the old callback URI is
+  // rejected at the new callback even if its browser nonce cookie is supplied;
+  // the old row is not consumed and the new exact state cookie path is cleared.
+  const legacyState = "L".repeat(43);
+  const legacyNonce = "N".repeat(43);
+  sqlite.prepare(
+    "INSERT INTO github_oauth_states(state_hash, browser_hash, redirect_uri, return_to, " +
+      "code_verifier, created_at, expires_at) VALUES (?,?,?,?,?,?,?)"
+  ).run(
+    sha256Hex(legacyState), sha256Hex(legacyNonce), LEGACY_CALLBACK_URI, "/community",
+    "v".repeat(43), "2026-12-17T12:00:00Z", "2099-01-01T00:00:00Z"
+  );
+  const oldAtNew = await handleGithubCallback({
+    request: requestFor(`${CALLBACK_PATH}?code=test-auth-code-123&state=${encodeURIComponent(legacyState)}`, {
+      headers: {
+        cookie: "rdb_community_github_state=" + legacyNonce,
+        "sec-fetch-site": "cross-site",
+      },
+    }),
+    env,
+  }, { nowMs: T0, fetchImpl });
+  assert.equal(oldAtNew.status, 302);
+  const oldNewUrl = new URL(oldAtNew.headers.get("location"), ORIGIN);
+  assert.equal(oldNewUrl.searchParams.get("github_error"), "state");
+  assert.equal(oldNewUrl.searchParams.get("next"), null);
+  const newCleared = setCookies(oldAtNew).find((c) => c.startsWith("rdb_community_github_state="));
+  assert.match(newCleared, /Max-Age=0/);
+  assert.match(newCleared, /Path=\/api\/auth\/callback\/github;/);
+  assert.equal(calls.length, 0);
+  assert.equal(
+    sqlite.prepare("SELECT COUNT(*) AS n FROM github_oauth_states WHERE state_hash = ?").get(sha256Hex(legacyState)).n,
+    1
+  );
+
+  const legacyPost = await legacyCallbackRoute({
+    request: requestFor(LEGACY_CALLBACK_PATH, { method: "POST" }),
+    env,
+  });
+  assert.equal(legacyPost.status, 405);
+});
+
 test("migration 0004 is idempotent and stores no email column", () => {
   const sqlite = createDb();
   const migration = fs.readFileSync(new URL("../migrations/0004_github_oauth.sql", import.meta.url), "utf8");
@@ -678,6 +956,7 @@ test("migration 0004 is idempotent and stores no email column", () => {
 test("callback route wrapper and start wrapper load without touching existing handler", async () => {
   const { env } = setup();
   assert.equal(typeof callbackRoute, "function");
+  assert.equal(typeof legacyCallbackRoute, "function");
   const start = await startRoute({
     request: requestFor("/api/community/github/start", {
       headers: { "sec-fetch-site": "same-origin", referer: `${ORIGIN}/community` },
@@ -686,4 +965,20 @@ test("callback route wrapper and start wrapper load without touching existing ha
   });
   assert.equal(start.status, 302);
   assert.match(start.headers.get("location"), /^https:\/\/github\.com\/login\/oauth\/authorize\?/);
+  // New wrapper is wired to the new handler (missing state -> /login state error).
+  const newCallback = await callbackRoute({ request: requestFor(CALLBACK_PATH), env });
+  assert.equal(newCallback.status, 302);
+  assert.equal(
+    new URL(newCallback.headers.get("location"), ORIGIN).searchParams.get("github_error"),
+    "state"
+  );
+  // Retired wrapper is wired to the legacy rejection handler and clears old cookie path.
+  const oldCallback = await legacyCallbackRoute({ request: requestFor(LEGACY_CALLBACK_PATH), env });
+  assert.equal(oldCallback.status, 302);
+  assert.equal(
+    new URL(oldCallback.headers.get("location"), ORIGIN).searchParams.get("github_error"),
+    "state"
+  );
+  const oldCleared = setCookies(oldCallback).find((c) => c.startsWith("rdb_community_github_state="));
+  assert.match(oldCleared, /Path=\/api\/community\/github;/);
 });

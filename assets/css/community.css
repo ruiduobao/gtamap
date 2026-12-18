@@ -943,6 +943,11 @@ body.community-page [hidden] { display: none !important; }
 .cm-auth-form .cm-field-label { margin-top: 0.15rem; }
 .cm-auth-submit { margin-top: 0.35rem; width: 100%; justify-content: center; }
 .cm-auth-form .cm-form-error { margin-top: 0.2rem; }
+.cm-auth-github { display: flex; flex-direction: column; gap: 0.55rem; }
+.cm-auth-github[hidden] { display: none; }
+.cm-auth-divider { display: flex; align-items: center; gap: 0.6rem; margin: 0.35rem 0 0; color: var(--text-faint); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.cm-auth-divider::before, .cm-auth-divider::after { content: ""; flex: 1 1 0; height: 1px; background: var(--border); }
+.cm-auth-github-btn { justify-content: center; text-align: center; }
 
 .cm-toast {
   position: fixed;

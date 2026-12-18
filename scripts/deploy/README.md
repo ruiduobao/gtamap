@@ -12,7 +12,7 @@
 | `check_baseline.py` | 基线静态准入：版本、availability、manifest、SHA-256、25 MiB/文件数限制 |
 | `verify_release.py` | 发布目录校验：必需静态路径、文档/open-data、data 路径、路由隔离、基线、审计一致性、SHA-256 清单 |
 | `wrangler.pages.template.json` | 独立 Pages 配置模板（不含账号、ID 或密钥） |
-| `_headers` / `_routes.json` | 已验证 `_headers` 模板与仅匹配 `/api/community/*` 的路由模板 |
+| `_headers` / `_routes.json` | 已验证 `_headers` 模板与仅匹配 `/api/community/*` 及精确 `/api/auth/callback/github` 的路由模板 |
 | `release_include.txt` | 显式应用/迁移与已审核运行时资产清单（需存在于已提交源码树，缺失即失败）；不递归抓取未跟踪文件 |
 
 `build_pages_stage.ps1` 输出结构（整个目录可复制到另一个临时目录后继续使用）：
@@ -173,12 +173,12 @@ wrangler pages download config gtamap
 
 ## Functions / D1 必要配置（Cloudflare 官方文档核对）
 
-- 使用 Wrangler 4.x（本机已安装并验证版本 `4.173.1`）。Direct Upload 的 Functions 必须由 Wrangler 部署（Dashboard 拖拽不编译 `functions/`）；`functions/` 必须位于执行 `wrangler pages deploy` 的当前工作目录根，本脚本从 release 根运行，并只复制 `release_include.txt` 显式列出的 `functions/api/community/...` 与 `cloudflare/community/...`（含新增 feedback/github 路由、`schema-init.js`、`feedback_files.js` 及 `0001`–`0004` 迁移；测试文件不进入包；SQL 迁移仅保留在 release 根供迁移命令使用，绝不进入 `dist/`）。未提交/未跟踪文件不会进入正式构建；正式构建只从已提交的干净提交生成。
+- 使用 Wrangler 4.x（本机已安装并验证版本 `4.173.1`）。Direct Upload 的 Functions 必须由 Wrangler 部署（Dashboard 拖拽不编译 `functions/`）；`functions/` 必须位于执行 `wrangler pages deploy` 的当前工作目录根，本脚本从 release 根运行，并只复制 `release_include.txt` 显式列出的 `functions/api/community/...`、精确新登录回调 `functions/api/auth/callback/github.js` 与 `cloudflare/community/...`（含新增 feedback/github 路由、`schema-init.js`、`feedback_files.js` 及 `0001`–`0004` 迁移；测试文件不进入包；SQL 迁移仅保留在 release 根供迁移命令使用，绝不进入 `dist/`）。未提交/未跟踪文件不会进入正式构建；正式构建只从已提交的干净提交生成。
 - Pages 配置必须包含顶层 `name`、`pages_build_output_dir`、`compatibility_date`；本项目使用 `2026-09-27`。JSON/JSONC 与 TOML 均受支持（Wrangler 3.91+）；生成 `wrangler.json` 可被 Wrangler 发现并优先读取。Pages 配置文件不支持 `--env` 部署：
   - production 分支：`wrangler pages deploy ./dist --project-name gtamap --branch main` → 项目 top-level 配置；
   - preview 分支：`--branch community-online-preview` → `env.preview` 配置。
 - D1 binding：`COMMUNITY_DB`。Pages Functions 使用 `env.COMMUNITY_DB`；`env.preview` 与顶层都必须显式给出同名 `d1_databases`，因为 D1 绑定不可继承。
-- `_routes.json`：位于静态输出根 `dist/_routes.json`；`{ "version": 1, "include": ["/api/community/*"], "exclude": [] }` 保证只有 `/api/community/*` 调用 Functions，静态页面/数据读取不消耗 Functions 免费请求。`verify_release.py` 拒绝任何宽于 `/api/community` 的 include 规则。
+- `_routes.json`：位于静态输出根 `dist/_routes.json`；`{ "version": 1, "include": ["/api/community/*", "/api/auth/callback/github"], "exclude": [] }` 保证只有 `/api/community/*` 与精确 canonical 登录回调 `/api/auth/callback/github` 调用 Functions，静态页面/数据读取不消耗 Functions 免费请求。`verify_release.py` 只允许以 `/api/community/` 开头或等于 `/api/community` 的规则与精确 `/api/auth/callback/github`（且必须包含 `/api/community/*`），拒绝 `/api/auth/*` 等更宽 include 规则；`functions/api/auth/callback/github.js` 与该精确路由必须成对出现，其他 `/api/auth/*` 处理器路径一律拒绝。
 - `_headers` 沿用旧站验证文件（安全响应头、`Link` 发现、wasm content-type、catalog/dataset/citation 头）。Functions 的用户身份/写入响应需由函数代码返回 `Cache-Control: no-store`；`_headers` 规则不覆盖 Function 响应。
 - 基线静态文件由 Functions 通过 `env.ASSETS.fetch` 读取 `dist/data/community-baseline/v1.1/`；发布器只在基线通过 `availability.json`/`manifest.json`/`SHA256SUMS`/版本准入后复制。
 - 预览/生产部署需要操作者的 Cloudflare 鉴权。当前本机在未登录 shell 下实测 `wrangler whoami` 返回“You are not authenticated. Please run `wrangler login`.”（退出码 0，未读取/输出任何凭据）。安全复用入口：主审在有授权的终端执行 `wrangler login` 或提供临时授权环境后运行本脚本；脚本本身不读取或保存凭据。不要创建额外账号，不更改计费方案（Pages/Workers Free + D1 免费路径）。
@@ -186,6 +186,7 @@ wrangler pages download config gtamap
   - 本地：`wrangler d1 migrations apply COMMUNITY_DB --local --persist-to <PersistTo> --force`（`-Mode local` 自动执行；按 0001→0004 顺序对本地 SQLite 增量应用 release 根内已列出的全部迁移，SQL 文件不在 `dist/`，不公开）；
   - 预览：`wrangler d1 migrations apply COMMUNITY_DB --remote --env preview`（具体由主审复核绑定与迁移文件后执行，仅指向独立预览 D1，禁止对生产 D1 做测试写）；
   - 生产：待主审确认生产 D1 与迁移后再执行 `--remote`；正式部署仅从干净已审查提交构建，生产只做只读巡验，测试写仅限本地或隔离 preview D1。本脚本不自动执行任何远端迁移。
+- 可选 GitHub OAuth 登录：只有同时配置 `COMMUNITY_GITHUB_CLIENT_ID`、`COMMUNITY_GITHUB_CLIENT_SECRET`（仅 Pages secret，禁止写入仓库或日志）和 `COMMUNITY_PUBLIC_ORIGIN`（精确 HTTPS 源，生产 `https://gtamapdata.org`），并应用包含 `github_identities`/`github_oauth_states` 的 D1 迁移（`0004_github_oauth.sql`）后才可用；不要仅凭部署代码就宣称已启用。canonical 回调为 `https://gtamapdata.org/api/auth/callback/github`（`functions/api/auth/callback/github.js`，`_routes.json` 只加精确该路径）；旧 `/api/community/github/callback` wrapper 已退役，仅清除旧 `Path=/api/community/github` state cookie 并跳转 `/login?github_error=state` 让旧尝试重新开始（不交换 code、不消费 D1 state、不建会话）。`GET /api/community/github/start` 接受至多一个同站相对路径 `next`（有效回跳上限 2048 字符，安全规范化，默认 `/community`；缺失/重复/超限/不安全均回退而不返回 400），state cookie `rdb_community_github_state` 使用精确 `Path=/api/auth/callback/github`；以只读 `GET /api/community/github/status` 返回 `enabled: true` 为准。GitHub 路由仅 GET、同源、`Cache-Control: no-store` 且不发 CORS 头；非 GET 返回 405，未配置/未迁移时 start/两种回调返回 404 而 status 仍为 HTTP 200 `{enabled:false}`。公开工具与响应不记录或回显 OAuth 令牌、verifier 或密钥。
 
 ## 回滚到已知上一版本
 
