@@ -438,6 +438,105 @@
       "de": "In originaler EST.zip (90 GeometryCollection-Zeilen)",
       "hi": "मूल EST.zip में (90 GeometryCollection पंक्तियाँ)",
       "es": "Dentro del EST.zip original (90 filas GeometryCollection)"
+    },
+    "simple.download.intro": {
+      "en": "Latest GTAmap data, ready to download.",
+      "zh": "最新版 GTAmap 数据，直接下载。",
+      "ja": "最新の GTAmap データをダウンロードできます。",
+      "fr": "Dernières données GTAmap prêtes à être téléchargées.",
+      "ko": "최신 GTAmap 데이터를 바로 다운로드하세요.",
+      "pt": "Dados GTAmap mais recentes prontos para download.",
+      "de": "Neueste GTAmap-Daten zum Download bereit.",
+      "hi": "नवीनतम GTAmap डेटा डाउनलोड के लिए तैयार है।",
+      "es": "Datos GTAmap más recientes listos para descargar."
+    },
+    "simple.download.revisionsTitle": {
+      "en": "Data revision notes (research use)",
+      "zh": "数据修订说明（研究用）",
+      "ja": "データ改訂説明（研究用）",
+      "fr": "Notes de révision des données (recherche)",
+      "ko": "데이터 수정 설명(연구용)",
+      "pt": "Notas de revisão de dados (pesquisa)",
+      "de": "Daten revisionshinweise (Forschung)",
+      "hi": "डेटा संशोधन नोट्स (शोध हेतु)",
+      "es": "Notas de revisión de datos (investigación)"
+    },
+    "simple.download.latestButton": {
+      "en": "Download latest GTAmap data",
+      "zh": "下载最新版 GTAmap 数据",
+      "ja": "最新版 GTAmap データをダウンロード",
+      "fr": "Télécharger les dernières données GTAmap",
+      "ko": "최신 GTAmap 데이터 다운로드",
+      "pt": "Baixar dados GTAmap mais recentes",
+      "de": "Neueste GTAmap-Daten herunterladen",
+      "hi": "नवीनतम GTAmap डेटा डाउनलोड करें",
+      "es": "Descargar datos GTAmap más recientes"
+    },
+    "simple.download.revAdm1": {
+      "en": "<a href=\"/open-data/v1.1-global-adm1-corrections.csv\" download=\"\">Global ADM1 corrections</a> — research revision counts 3,471 / 3,471 / 3,462 / 3,478; see <a href=\"/open-data/v1.1-adm1-erratum-release-manifest.json\" download=\"\">manifest</a>.",
+      "zh": "<a href=\"/open-data/v1.1-global-adm1-corrections.csv\" download=\"\">全球 ADM1 勘误</a> — 研究修订计数 3,471 / 3,471 / 3,462 / 3,478；见<a href=\"/open-data/v1.1-adm1-erratum-release-manifest.json\" download=\"\">清单</a>。",
+      "ja": "<a href=\"/open-data/v1.1-global-adm1-corrections.csv\" download=\"\">グローバル ADM1 正誤表</a> — 研究改訂数 3,471 / 3,471 / 3,462 / 3,478；<a href=\"/open-data/v1.1-adm1-erratum-release-manifest.json\" download=\"\">マニフェスト</a>を参照。",
+      "fr": "<a href=\"/open-data/v1.1-global-adm1-corrections.csv\" download=\"\">Corrections ADM1 mondiales</a> — comptes révisés 3 471 / 3 471 / 3 462 / 3 478 ; voir le <a href=\"/open-data/v1.1-adm1-erratum-release-manifest.json\" download=\"\">manifeste</a>.",
+      "ko": "<a href=\"/open-data/v1.1-global-adm1-corrections.csv\" download=\"\">글로벌 ADM1 정오표</a> — 연구 수정 개수 3,471 / 3,471 / 3,462 / 3,478; <a href=\"/open-data/v1.1-adm1-erratum-release-manifest.json\" download=\"\">매니페스트</a> 참조.",
+      "pt": "<a href=\"/open-data/v1.1-global-adm1-corrections.csv\" download=\"\">Correções ADM1 globais</a> — contagens revisadas 3.471 / 3.471 / 3.462 / 3.478; veja o <a href=\"/open-data/v1.1-adm1-erratum-release-manifest.json\" download=\"\">manifesto</a>.",
+      "de": "<a href=\"/open-data/v1.1-global-adm1-corrections.csv\" download=\"\">Globale ADM1-Korrekturen</a> — Forschungszahlen 3.471 / 3.471 / 3.462 / 3.478; siehe <a href=\"/open-data/v1.1-adm1-erratum-release-manifest.json\" download=\"\">Manifest</a>.",
+      "hi": "<a href=\"/open-data/v1.1-global-adm1-corrections.csv\" download=\"\">वैश्विक ADM1 सुधार</a> — शोध संख्याएँ 3,471 / 3,471 / 3,462 / 3,478; <a href=\"/open-data/v1.1-adm1-erratum-release-manifest.json\" download=\"\">मैनिफ़ेस्ट</a> देखें।",
+      "es": "<a href=\"/open-data/v1.1-global-adm1-corrections.csv\" download=\"\">Correcciones ADM1 globales</a> — recuentos revisados 3.471 / 3.471 / 3.462 / 3.478; véase el <a href=\"/open-data/v1.1-adm1-erratum-release-manifest.json\" download=\"\">manifiesto</a>."
+    },
+    "simple.download.revEst": {
+      "en": "<a href=\"/open-data/v1.1-est-geometry-erratum-release-manifest.json\" download=\"\">Estonia geometry correction</a> — revised EST.zip and ADM1 layer; see <a href=\"https://github.com/ruiduobao/gtamap/releases/tag/v1.1-est-geometry-erratum\">release</a>.",
+      "zh": "<a href=\"/open-data/v1.1-est-geometry-erratum-release-manifest.json\" download=\"\">爱沙尼亚几何修订</a> — 修订版 EST.zip 与 ADM1 图层；见<a href=\"https://github.com/ruiduobao/gtamap/releases/tag/v1.1-est-geometry-erratum\">发布页</a>。",
+      "ja": "<a href=\"/open-data/v1.1-est-geometry-erratum-release-manifest.json\" download=\"\">エストニア形状修正</a> — 改訂版 EST.zip と ADM1 レイヤー。<a href=\"https://github.com/ruiduobao/gtamap/releases/tag/v1.1-est-geometry-erratum\">リリース</a>を参照。",
+      "fr": "<a href=\"/open-data/v1.1-est-geometry-erratum-release-manifest.json\" download=\"\">Correction géométrique Estonie</a> — EST.zip et couche ADM1 révisés ; voir la <a href=\"https://github.com/ruiduobao/gtamap/releases/tag/v1.1-est-geometry-erratum\">version</a>.",
+      "ko": "<a href=\"/open-data/v1.1-est-geometry-erratum-release-manifest.json\" download=\"\">에스토니아 지오메트리 수정</a> — 수정 EST.zip 및 ADM1 레이어; <a href=\"https://github.com/ruiduobao/gtamap/releases/tag/v1.1-est-geometry-erratum\">릴리스</a> 참조.",
+      "pt": "<a href=\"/open-data/v1.1-est-geometry-erratum-release-manifest.json\" download=\"\">Correção geométrica da Estônia</a> — EST.zip e camada ADM1 revisados; veja o <a href=\"https://github.com/ruiduobao/gtamap/releases/tag/v1.1-est-geometry-erratum\">lançamento</a>.",
+      "de": "<a href=\"/open-data/v1.1-est-geometry-erratum-release-manifest.json\" download=\"\">Estland-Geometriekorrektur</a> — überarbeitete EST.zip und ADM1-Ebene; siehe <a href=\"https://github.com/ruiduobao/gtamap/releases/tag/v1.1-est-geometry-erratum\">Release</a>.",
+      "hi": "<a href=\"/open-data/v1.1-est-geometry-erratum-release-manifest.json\" download=\"\">एस्टोनिया ज्यामिति संशोधन</a> — संशोधित EST.zip और ADM1 परत; <a href=\"https://github.com/ruiduobao/gtamap/releases/tag/v1.1-est-geometry-erratum\">रिलीज़</a> देखें।",
+      "es": "<a href=\"/open-data/v1.1-est-geometry-erratum-release-manifest.json\" download=\"\">Corrección geométrica de Estonia</a> — EST.zip y capa ADM1 revisados; véase el <a href=\"https://github.com/ruiduobao/gtamap/releases/tag/v1.1-est-geometry-erratum\">lanzamiento</a>."
+    },
+    "simple.download.revScope": {
+      "en": "<a href=\"/open-data/v1.1-geometry-quality-budget-scope-erratum.md\" download=\"\">Geometry-quality scope note</a> — 816 budget groups, 3,259 GEOS-unmeasured geometries; 2000 ADM0 has one mixed MYS GeometryCollection.",
+      "zh": "<a href=\"/open-data/v1.1-geometry-quality-budget-scope-erratum.md\" download=\"\">几何质量范围说明</a> — 816 个预算分组、3,259 个未做 GEOS 实测几何；2000 ADM0 有一条混合 MYS GeometryCollection。",
+      "ja": "<a href=\"/open-data/v1.1-geometry-quality-budget-scope-erratum.md\" download=\"\">形状品質の範囲説明</a> — 816 予算グループ、3,259 件の GEOS 未測定形状。2000 ADM0 に混在 MYS GeometryCollection が 1 件。",
+      "fr": "<a href=\"/open-data/v1.1-geometry-quality-budget-scope-erratum.md\" download=\"\">Note de portée qualité géométrique</a> — 816 groupes budgétaires, 3 259 géométries non mesurées par GEOS ; un GeometryCollection MYS mixte dans ADM0 2000.",
+      "ko": "<a href=\"/open-data/v1.1-geometry-quality-budget-scope-erratum.md\" download=\"\">지오메트리 품질 범위 설명</a> — 816개 예산 그룹, 3,259개 GEOS 미측정 지오메트리; 2000 ADM0에 혼합 MYS GeometryCollection 1개.",
+      "pt": "<a href=\"/open-data/v1.1-geometry-quality-budget-scope-erratum.md\" download=\"\">Nota de escopo da qualidade geométrica</a> — 816 grupos orçamentais, 3.259 geometrias não medidas por GEOS; ADM0 2000 tem um GeometryCollection MYS misto.",
+      "de": "<a href=\"/open-data/v1.1-geometry-quality-budget-scope-erratum.md\" download=\"\">Hinweis zum Geometriequalitäts-Umfang</a> — 816 Budgetgruppen, 3.259 nicht mit GEOS gemessene Geometrien; ADM0 2000 enthält eine gemischte MYS GeometryCollection.",
+      "hi": "<a href=\"/open-data/v1.1-geometry-quality-budget-scope-erratum.md\" download=\"\">ज्यामिति गुणवत्ता दायरा नोट</a> — 816 बजट समूह, 3,259 GEOS-अमापित ज्यामितियाँ; 2000 ADM0 में एक मिश्रित MYS GeometryCollection।",
+      "es": "<a href=\"/open-data/v1.1-geometry-quality-budget-scope-erratum.md\" download=\"\">Nota de alcance de calidad geométrica</a> — 816 grupos de presupuesto, 3.259 geometrías no medidas por GEOS; ADM0 2000 tiene una GeometryCollection MYS mixta."
+    },
+    "simple.download.revOriginal": {
+      "en": "<a href=\"#global-formats\">Historical v1.1 originals</a> — only if you need to check frozen source files.",
+      "zh": "如需核对历史原件，见<a href=\"#global-formats\">冻结 v1.1 原件</a>。",
+      "ja": "<a href=\"#global-formats\">過去の v1.1 原件</a> — 凍結済みソースファイルの確認が必要な場合のみ。",
+      "fr": "<a href=\"#global-formats\">Originaux v1.1 historiques</a> — uniquement pour vérifier les fichiers sources gelés.",
+      "ko": "<a href=\"#global-formats\">과거 v1.1 원본</a> — 고정 원본 파일을 확인해야 할 때만.",
+      "pt": "<a href=\"#global-formats\">Originais v1.1 históricos</a> — apenas se precisar verificar arquivos congelados.",
+      "de": "<a href=\"#global-formats\">Historische v1.1-Originale</a> — nur wenn eingefrorene Quelldateien geprüft werden sollen.",
+      "hi": "<a href=\"#global-formats\">ऐतिहासिक v1.1 मूल</a> — केवल तभी जब स्थिर स्रोत फ़ाइलें जाँचनी हों।",
+      "es": "<a href=\"#global-formats\">Originales v1.1 históricos</a> — solo si necesita verificar archivos congelados."
+    },
+    "simple.download.latestLabel": {
+      "en": "Latest release file",
+      "zh": "最新版数据文件",
+      "ja": "最新リリースファイル",
+      "fr": "Dernier fichier de version",
+      "ko": "최신 릴리스 파일",
+      "pt": "Arquivo da versão mais recente",
+      "de": "Neueste Releasedatei",
+      "hi": "नवीनतम रिलीज़ फ़ाइल",
+      "es": "Archivo de la última versión"
+    },
+    "simple.download.revOverview": {
+      "en": "<a href=\"/open-data/v1.1-global-adm1-2025-overview.geojson\" download=\"v1.1-global-adm1-2025-overview.geojson\">2025 ADM1 lightweight overview</a> · 16.98 MB · 3,477 units · cartographic preview only",
+      "zh": "<a href=\"/open-data/v1.1-global-adm1-2025-overview.geojson\" download=\"v1.1-global-adm1-2025-overview.geojson\">2025 ADM1 轻量概览</a> · 16.98 MB · 3,477 个单元 · 仅制图预览",
+      "ja": "<a href=\"/open-data/v1.1-global-adm1-2025-overview.geojson\" download=\"v1.1-global-adm1-2025-overview.geojson\">2025 ADM1 軽量概覧</a> · 16.98 MB · 3,477 ユニット · 地図プレビュー専用",
+      "fr": "<a href=\"/open-data/v1.1-global-adm1-2025-overview.geojson\" download=\"v1.1-global-adm1-2025-overview.geojson\">Aperçu léger ADM1 2025</a> · 16,98 Mo · 3 477 unités · aperçu cartographique uniquement",
+      "ko": "<a href=\"/open-data/v1.1-global-adm1-2025-overview.geojson\" download=\"v1.1-global-adm1-2025-overview.geojson\">2025 ADM1 경량 개요</a> · 16.98 MB · 3,477개 단위 · 지도 미리보기 전용",
+      "pt": "<a href=\"/open-data/v1.1-global-adm1-2025-overview.geojson\" download=\"v1.1-global-adm1-2025-overview.geojson\">Visão geral leve ADM1 2025</a> · 16,98 MB · 3.477 unidades · apenas prévia cartográfica",
+      "de": "<a href=\"/open-data/v1.1-global-adm1-2025-overview.geojson\" download=\"v1.1-global-adm1-2025-overview.geojson\">ADM1-Leichtübersicht 2025</a> · 16,98 MB · 3.477 Einheiten · nur kartografische Vorschau",
+      "hi": "<a href=\"/open-data/v1.1-global-adm1-2025-overview.geojson\" download=\"v1.1-global-adm1-2025-overview.geojson\">2025 ADM1 हल्का अवलोकन</a> · 16.98 MB · 3,477 इकाइयाँ · केवल कार्टोग्राफिक पूर्वावलोकन",
+      "es": "<a href=\"/open-data/v1.1-global-adm1-2025-overview.geojson\" download=\"v1.1-global-adm1-2025-overview.geojson\">Vista general ligera ADM1 2025</a> · 16,98 MB · 3.477 unidades · solo vista previa cartográfica"
     }
   };
   function interpLocal(v, params) {
@@ -1384,33 +1483,53 @@
       (hasSize ? ' data-dl-bytes="' + Math.round(b) + '"' : '') +
       ' aria-label="' + G.escapeHtml(simpleText('download', 'Download') + ' ' + label) + '" download>' + G.escapeHtml(simpleText('download', 'Download')) + '</a></div>';
   }
+  var REVISION_ADM1 = {
+    2000: { url: 'https://github.com/ruiduobao/gtamap/releases/download/v1.1-adm1-erratum/gtamap_adm1_2000.geoparquet', bytes: 770861678, rows: 3471 },
+    2010: { url: 'https://github.com/ruiduobao/gtamap/releases/download/v1.1-adm1-erratum/gtamap_adm1_2010.geoparquet', bytes: 834999274, rows: 3471 },
+    2020: { url: 'https://github.com/ruiduobao/gtamap/releases/download/v1.1-adm1-erratum/gtamap_adm1_2020.geoparquet', bytes: 908435614, rows: 3462 },
+    2025: { url: 'https://github.com/ruiduobao/gtamap/releases/download/v1.1-adm1-erratum/gtamap_adm1_2025.geoparquet', bytes: 1312946021, rows: 3478 }
+  };
+  function latestGlobalTarget(year, level) {
+    var n = Number(String(level).slice(-1));
+    if (level === 'adm1' && REVISION_ADM1[year]) {
+      var rev = REVISION_ADM1[year];
+      return {
+        label: 'ADM1 first-level',
+        url: rev.url, bytes: rev.bytes, rows: rev.rows,
+        dataPath: rev.url, downloadName: rev.url.split('/').pop()
+      };
+    }
+    var path = 'global/' + year + '/gtamap_' + level + '_' + year + '.geoparquet';
+    if (String(year) === '2025' && level === 'adm1') path = 'global/2025/gtamap_adm1_2025.geoparquet';
+    var bytes = RESEARCH_BYTES[year][n];
+    rememberSize(path, bytes);
+    return {
+      label: (level === 'adm0' ? 'ADM0 country/territory' : level === 'adm1' ? 'ADM1 first-level' : level === 'adm2' ? 'ADM2 second-level' : level.toUpperCase()),
+      url: R2_BASE + path, bytes: bytes, rows: null,
+      dataPath: path, downloadName: path.split('/').pop()
+    };
+  }
   function renderSimpleGlobal() {
     var result = document.getElementById('simple-global-result');
     if (!result) return;
     var year = document.getElementById('simple-year').value;
     var level = document.getElementById('simple-level').value.toLowerCase();
-    var n = Number(level.slice(-1));
-    var path = 'global/' + year + '/gtamap_' + level + '_' + year + '.geoparquet';
-    if (year === '2025' && level === 'adm1') path = 'global/2025/gtamap_adm1_2025.geoparquet';
-    var html = '';
-    BUILTIN_GLOBAL.filter(function (r) { return String(r.year) === year && r.level === level; }).forEach(function (r) {
-      var suffix = r.continent ? ' · ' + continentLabel(r.continent) : '';
-      html += simpleLink(r.parquetPath, 'GeoJSON · ' + simpleText('simplified', 'Simplified') + suffix, r.bytes);
-    });
-    if (String(year) === '2000' && level === 'adm0') {
-      html += '<p class="small muted" style="margin-top:0.4rem">' + tr('download.adm0ScopeNote', null, '2000 ADM0 scope note unavailable') + '</p>';
-    }
-    if (year === '2025' && level === 'adm1') {
-      html += '<div class="file-row"><span><strong>' + G.escapeHtml(simpleText('overviewLabel', 'GeoJSON · Lightweight overview (cartographic)')) + '</strong> <span class="file-meta">· ' +
-        G.escapeHtml(simpleText('overviewMeta', '16.98 MB · 3,477 units · EPSG:4326')) + '</span></span>' +
-        '<a class="btn btn-sm" href="/open-data/v1.1-global-adm1-2025-overview.geojson" download="v1.1-global-adm1-2025-overview.geojson">' +
-        G.escapeHtml(simpleText('download', 'Download')) + '</a></div>';
-    }
-    html += simpleLink(path, 'GeoParquet · ' + simpleText('research', 'Research resolution') + ' (EPSG:4326)', RESEARCH_BYTES[year][n], R2_BASE + path);
-    if (level === 'adm1') {
-      html += '<p class="small file-meta"><a href="#global-adm1-errata">' + G.escapeHtml(tr('simple.download.adm1ErrataLink', null, 'PRI erratum')) + '</a></p>';
-    }
+    var t = latestGlobalTarget(year, level);
+    var cta = document.getElementById('latest-main-cta');
+    var meta = simpleText('latestLabel', 'Latest release file') + ' · ' + fmtBytes(t.bytes);
+    if (t.rows) meta += ' · ' + G.fmtInt(t.rows);
+    var html = '<div class="file-row"><span><strong>' + G.escapeHtml(t.label) + '</strong> <span class="file-meta">· ' +
+      G.escapeHtml(meta) + '</span></span>' +
+      '<a class="btn btn-primary btn-sm" href="' + G.escapeHtml(t.url) + '" data-dl-link="' + G.escapeHtml(t.dataPath) + '" data-dl-bytes="' + t.bytes + '" download="' + G.escapeHtml(t.downloadName) + '">' +
+      G.escapeHtml(simpleText('download', 'Download')) + '</a></div>';
     result.innerHTML = html;
+    if (cta) {
+      cta.href = t.url;
+      cta.setAttribute('download', t.downloadName);
+      cta.setAttribute('data-dl-link', t.dataPath);
+      cta.setAttribute('data-dl-bytes', String(t.bytes));
+      cta.textContent = tr('simple.download.latestButton', null, 'Download latest GTAmap data');
+    }
   }
   var simpleCountryLimit = 8;
   function renderSimpleCountries() {
@@ -1496,7 +1615,11 @@
         requestAnimationFrame(function () { document.getElementById(id).scrollIntoView(); });
       }
     });
-    document.addEventListener('gtamap:langchange', function () { applyPageI18n(); renderSimpleGlobal(); renderSimpleCountries(); });
+    document.addEventListener('gtamap:langchange', function () {
+      applyPageI18n();
+      var c = document.getElementById('latest-main-cta'); if (c) c.textContent = tr('simple.download.latestButton', null, 'Download latest GTAmap data');
+      renderSimpleGlobal(); renderSimpleCountries();
+    });
     renderSimpleGlobal();
     renderSimpleCountries();
     syncSimpleScope(true);
@@ -1533,6 +1656,8 @@
     state.all = COUNTRIES.map(fromBuiltin);
     initSimpleDownload();
     applyPageI18n();
+    var ctaNode = document.getElementById('latest-main-cta');
+    if (ctaNode) ctaNode.textContent = tr('simple.download.latestButton', null, 'Download latest GTAmap data');
 
     if (els.search) {
       els.search.addEventListener('input', function () {
