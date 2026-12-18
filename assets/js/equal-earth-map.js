@@ -694,6 +694,22 @@
         type: rec.spec.type,
         loaded: function () { return !!rec.loaded; },
         getState: function () { try { return rec.olSource.getState(); } catch (e) { return 'undefined'; } },
+        /* 供上层区分「真正失败」与「块请求仍在途」；不把 pending 当 missing。 */
+        getLoadState: function () {
+          var tilesLoading = 0, sourceState = '';
+          try { if (rec.olSource && typeof rec.olSource.getTilesLoading === 'function') tilesLoading = rec.olSource.getTilesLoading(); } catch (e) { /* ignore */ }
+          try { if (rec.olSource && typeof rec.olSource.getState === 'function') sourceState = rec.olSource.getState(); } catch (e) { /* ignore */ }
+          return {
+            loaded: !!rec.loaded,
+            started: !!rec.started,
+            pending: Number(rec.pending) || 0,
+            errorTiles: Number(rec.errorTiles) || 0,
+            cleanLoads: Number(rec.cleanLoads) || 0,
+            tilesLoading: Number(tilesLoading) || 0,
+            sourceState: sourceState,
+            disposed: !!rec.disposed
+          };
+        },
         _rec: rec
       };
       if (rec.spec.type === 'geojson') {

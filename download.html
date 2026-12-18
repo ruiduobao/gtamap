@@ -1,15 +1,16 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <link rel="canonical" href="https://gtamapdata.org/download">
-<!-- ---- 图标 / Icons（SVG 优先，ICO 兜底老浏览器） ---- -->
+<link rel="preconnect" href="https://data.gtamapdata.org" crossorigin="">
+
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/img/og-cover.png">
-<!-- ---- 主题色 / Theme colour（与 CSS 品牌色一致） ---- -->
+
 <meta name="theme-color" content="#0b6b6b" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e141b" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<!-- ---- 分享卡片 / Open Graph + Twitter Card ---- -->
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GTAmap">
 <meta property="og:title" data-i18n-attr="content:meta.download.title" content="Download · GTAmap Global Administrative Divisions Dataset">
@@ -29,36 +30,15 @@
 <title data-i18n="meta.download.title">Download · GTAmap Global Administrative Divisions Dataset</title>
 <meta name="description" content="下载 GTAmap 全球多年度行政区划数据：244 个国家/区域时间序列包、4 个全球锚点年（2000/2010/2020/2025）GeoJSON 与 GeoParquet、20,006 条变更事件库。">
 <meta name="author" content="GTAmap Project">
-<link rel="stylesheet" href="assets/css/style.css?release=20261217-real1">
+<link rel="stylesheet" href="assets/css/style.css?release=20261217-real1&amp;v=20261218-site1">
 <link rel="stylesheet" href="assets/css/guide.css?release=20261217-real1">
-<link rel="stylesheet" href="assets/css/polish.css?release=20261217-real1">
-<link rel="alternate" type="application/ld+json" href="dataset.json" data-discovery-meta=""><link rel="service-desc" type="application/json" href="openapi.json" data-discovery-meta=""><link rel="service-doc" type="text/markdown" href="api.md" data-discovery-meta=""><script type="application/ld+json" data-discovery-meta="">{"@context":"https://schema.org","@type":"Dataset","@id":"https://gtamapdata.org/#dataset","name":"GTAmap v1.1: Global Multi-year Administrative Divisions Dataset","description":"Global administrative boundaries: 244 country/territory packages with source-specific time coverage. The project focuses on 2000 onward, but observed snapshot years across all packages range from 1986 (Norway) to 2026; individual packages hold discrete observed years with gaps left as-is, not a continuous annual series. Four global anchor years (2000, 2010, 2020, 2025) are worldwide snapshots. Feature-level provenance and confidence, and documented change-event tables. Web-map geometry is simplified; country GeoParquet packages provide research geometry.","url":"https://gtamapdata.org/","version":"1.1","datePublished":"2026-09-29","dateModified":"2026-09-30","temporalCoverage":"1986/2026","creator":{"@type":"Organization","name":"GTAmap Project","url":"https://gtamapdata.org/"},"keywords":["administrative boundaries","GeoParquet","historical GIS","boundary changes","ADM0","ADM1","ADM2"],"spatialCoverage":{"@type":"Place","name":"Global"},"inLanguage":["en","zh","ja","fr","ko","pt","de","hi","es"],"license":"https://creativecommons.org/licenses/by/4.0/","conditionsOfAccess":"GTAmap project-created content and software are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Public download does not grant third-party rights: third-party and upstream data/geometry retain their source-specific terms (e.g. GADM non-commercial/redistribution-restricted; OSM ODbL); no blanket CC BY applies to third-party data packages.","citation":"GTAmap Project. (2026). GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026) [Data set]. Version 1.1. https://gtamapdata.org/","distribution":[{"@type":"DataDownload","name":"countries/AFG.zip","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/countries/AFG.zip","encodingFormat":"application/zip","contentSize":"14896473 bytes"},{"@type":"DataDownload","name":"web/global_adm0_2025.geojson","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2025.geojson","encodingFormat":"application/geo+json","contentSize":"874563 bytes"},{"@type":"DataDownload","name":"web/global_adm1_2025.geojson","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2025.geojson","encodingFormat":"application/geo+json","contentSize":"162862622 bytes"}]}</script><meta name="citation_title" content="GTAmap v1.1: Global Multi-year Administrative Divisions Dataset"><meta name="citation_author" content="GTAmap Project"><meta name="citation_publication_date" content="2026/09/29"><meta name="citation_online_date" content="2026/09/29"><link rel="license" href="https://creativecommons.org/licenses/by/4.0/" title="Creative Commons Attribution 4.0 International">
-</head>
-<!-- ==========================================================================
-     下载基址常量 / Single source of truth for download URLs
-     --------------------------------------------------------------------------
-     页面里每个下载链接 = 基址 + 相对路径：
-       · JS 生成的链接（国家包）由 data-download-base 拼出；
-       · 手写的 <a> 带 data-dl-path 属性（值为相对路径），页面加载时由
-         assets/js/download.js 的 rewriteStaticLinks() 改写成同一个基址。
-     所以部署时只改下面这一行，全站下载地址一起切换（不必再全文替换 href）。
+<link rel="stylesheet" href="assets/css/polish.css?v=20261218-site1">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/" title="Creative Commons Attribution 4.0 International">
+<link rel="alternate" type="application/ld+json" href="dataset.json" data-discovery-meta=""><link rel="service-desc" type="application/json" href="openapi.json" data-discovery-meta=""><link rel="service-doc" type="text/markdown" href="api.md" data-discovery-meta=""><script type="application/ld+json" data-discovery-meta="">{"@context":"https://schema.org","@type":"Dataset","@id":"https://gtamapdata.org/#dataset","name":"GTAmap v1.1: Global Multi-year Administrative Divisions Dataset","description":"Global administrative boundaries: 244 packages (243 country/territory entities + 1 region, China Taiwan region, TWN) with source-specific time coverage. Package snapshot years span the 1986–2026 union across all packages, with 89 entities having a single snapshot; these are package snapshot labels, not necessarily actual observations, and gaps are left unfilled. Four global anchor years (2000, 2010, 2020, 2025) are release anchor snapshots, not same-year measurements. Feature-level provenance and confidence, and documented change-event tables (20,006 events across 80 published non-empty datasets). Online map display tiles are derived from the generalized web overview (native EPSG:8857 Equal Earth tiles from /assets/data/equal-earth/v1/index.json); downloadable web GeoJSON and the 17 frozen v1.1 offline PMTiles remain simplified/generalized (the PMTiles are EPSG:3857). Map selection and export prefer verifiable WGS 84 (EPSG:4326) release-precision originals where available (ADM0 defaults to the global CN_standard scope, country_native original geometry on explicit request where applicable, ordinary ADM1/ADM2 follow the detail policy), falling back to the simplified preview when unavailable or policy-restricted; country GeoParquet packages provide research geometry.","url":"https://gtamapdata.org/","version":"1.1","datePublished":"2026-09-29","dateModified":"2026-09-30","temporalCoverage":"1986/2026","creator":{"@type":"Organization","name":"GTAmap Project","url":"https://gtamapdata.org/"},"keywords":["administrative boundaries","GeoParquet","historical GIS","boundary changes","ADM0","ADM1","ADM2"],"spatialCoverage":{"@type":"Place","name":"Global"},"inLanguage":["en","zh","ja","fr","ko","pt","de","hi","es"],"license":"https://creativecommons.org/licenses/by/4.0/","conditionsOfAccess":"GTAmap project-created content and software are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Public download does not grant third-party rights: third-party and upstream data/geometry retain their source-specific terms (e.g. GADM non-commercial/redistribution-restricted; OSM ODbL); no blanket CC BY applies to third-party data packages.","citation":"GTAmap Project. (2026). GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026) [Data set]. Version 1.1. https://gtamapdata.org/","distribution":[{"@type":"DataDownload","name":"countries/AFG.zip","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/countries/AFG.zip","encodingFormat":"application/zip","contentSize":"14896473 bytes"},{"@type":"DataDownload","name":"web/global_adm0_2025.geojson","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2025.geojson","encodingFormat":"application/geo+json","contentSize":"874563 bytes"},{"@type":"DataDownload","name":"web/global_adm1_2025.geojson","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2025.geojson","encodingFormat":"application/geo+json","contentSize":"162862622 bytes"}]}</script><meta name="citation_title" content="GTAmap v1.1: Global Multi-year Administrative Divisions Dataset"><meta name="citation_author" content="GTAmap Project"><meta name="citation_publication_date" content="2026/09/29"><meta name="citation_online_date" content="2026/09/29"></head>
 
-     data-download-base 支持三种取值：
-       'data/'                    本地 / 自托管（当前默认，开箱可用）
-       'auto'                     按域名自动判断：在 gtamapdata.org / www.gtamapdata.org
-                                  上生效为 R2 基址，其他环境（本地、预览、自托管）仍用 data/
-                                  —— **R2 上传完数据后再改成这个值**
-       'https://data.gtamapdata.org/data/packages/'   强制指定（R2 自定义域）
-     （路径规则：countries/<ISO3>.zip；R2 的 key 布局见 deploy/cloudflare.md）
-
-     另一个 data-meta-base（可省略，默认 data/）只影响「页面读取」的
-     JSON/CSV（country_manifest.csv、index.json）——这批文件随站点走；
-     下载 payload 一律走 data-download-base。
-     ========================================================================== -->
 <body data-download-base="auto">
 <a class="skip-link" href="#main" data-i18n="common.skip" data-i18n-auto="1">Skip to main content</a>
 
-<!-- ============================ 顶部导航 ============================ -->
 <header class="site-header">
   <div class="container">
     <a class="site-brand" href="index.html">
@@ -76,9 +56,9 @@
         <summary class="nav-link" data-i18n="simple.nav.more" data-i18n-en="More">More</summary>
         <div class="nav-more-menu">
           <a class="nav-link" href="docs.html" data-i18n="footer.l.docs">Documentation</a>
-          <a class="nav-link" href="about.html" data-i18n="footer.l.about">About</a>
+          <a class="nav-link" href="about.html" data-i18n="footer.l.about">About the project</a>
           <a class="nav-link" href="feedback.html" data-i18n="fb.nav.feedback">Feedback</a>
-          <a class="nav-link" href="api.md">API</a>
+          <a class="nav-link" href="/api" data-i18n="simple.nav.api" data-i18n-auto="1">API</a>
         </div>
       </details>
       <a class="nav-link github-link" href="https://github.com/ruiduobao/gtamap" target="_blank" rel="noopener noreferrer" aria-label="GTAmap on GitHub" title="GTAmap on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
@@ -95,35 +75,101 @@
   <h1 data-i18n="simple.download.title" data-i18n-en="Download data">Download data</h1>
   <p data-i18n="simple.download.intro" data-i18n-en="Choose a global snapshot or a country/territory package.">Choose a global snapshot or a country/territory package.</p>
   <nav class="scope-links" aria-label="Download scope"><a class="btn" href="#global" data-i18n="simple.download.global" data-i18n-en="Global">Global</a><a class="btn" href="#countries" data-i18n="simple.download.countries" data-i18n-en="Country or territory">Country or territory</a><a class="btn" href="#events" data-i18n="simple.download.events" data-i18n-en="Events">Events</a></nav>
-  <div id="dl-trouble-live" role="alert" hidden></div>
+  <div id="dl-trouble-live" role="alert" hidden=""></div>
   <section id="global" aria-labelledby="simple-global-heading">
     <h2 id="simple-global-heading" data-i18n="simple.download.global" data-i18n-en="Global">Global</h2>
     <div class="picker"><label><span data-i18n="simple.download.year" data-i18n-en="Year">Year</span><select id="simple-year"><option>2025</option><option>2020</option><option>2010</option><option>2000</option></select></label><label><span data-i18n="simple.download.level" data-i18n-en="Administrative level">Administrative level</span><select id="simple-level"><option value="ADM0" data-i18n="map.seg.adm0" data-i18n-en="Country">Country</option><option value="ADM1" data-i18n="index.anchors.th.adm1" data-i18n-en="ADM1 first-level">ADM1 first-level</option><option value="ADM2" data-i18n="index.anchors.th.adm2" data-i18n-en="ADM2 second-level">ADM2 second-level</option></select></label></div>
     <div id="simple-global-result" aria-live="polite"></div>
-    <noscript><p>GeoJSON · 0.87 MB · <a href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2025.geojson" download>Download 2025 ADM0</a></p></noscript>
-    <p class="file-meta" data-i18n="simple.download.snapshotNote" data-i18n-en="Anchor-year snapshots; research GeoParquet retains full resolution.">Anchor-year snapshots; research GeoParquet retains full resolution.</p>
-    <!-- Global ADM1 revision guidance; original v1.1 downloads and hashes are preserved. -->
+    <noscript><p>GeoJSON · 0.87 MB · <a href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2025.geojson" download="">Download 2025 ADM0</a></p></noscript>
+    <p class="file-meta" data-i18n="simple.download.snapshotNote" data-i18n-en="Anchor years (2000/2010/2020/2025) are target snapshot years assembled from each country's closest official basemap; individual features may come from nearby years. Research GeoParquet records the actual vintage_year / geom_year for each feature.">Anchor-year snapshots; research GeoParquet retains full resolution.</p>
+
     <div id="global-adm1-errata" class="notice notice-warn" role="note">
       <span class="notice-icon" aria-hidden="true">!</span>
-      <div><p data-i18n="simple.download.adm1ErrataGuide">Global ADM1 (2000/2010/2020/2025): 2000/2010 lack a contemporaneous PRI source; 2020/2025 should use only their matching year. Do not double-count USA and PRI in global statistics. Original v1.1 downloads and SHA hashes are preserved, not overwritten.</p><p class="file-meta" data-i18n-html="simple.download.adm1Entries">Entrances: <a href="map.html">revised web view</a> · <a href="/open-data/v1.1-global-adm1-corrections.csv" download>errata CSV</a> + <a href="https://github.com/ruiduobao/gtamap/blob/main/scripts/site_data/correct_global_adm1.py">correction script</a> (reproducible research correction) · <a href="#global-formats">original v1.1 downloads (hashes unchanged)</a></p><p id="global-adm1-errata-link" class="file-meta" hidden></p></div>
+      <div><p data-i18n="simple.download.adm1ErrataGuide">Global ADM1 (2000/2010/2020/2025): 2000/2010 lack a contemporaneous PRI source; 2020/2025 should use only their matching year. Do not double-count USA and PRI in global statistics. Original v1.1 downloads and SHA hashes are preserved, not overwritten.</p><p class="file-meta" data-i18n-html="simple.download.adm1Entries">Entrances: <a href="map.html">revised web view</a> · <a href="/open-data/v1.1-global-adm1-corrections.csv" download="">errata CSV</a> + <a href="https://github.com/ruiduobao/gtamap/blob/main/scripts/site_data/correct_global_adm1.py">correction script</a> (reproducible research correction) · <a href="#global-formats">original v1.1 downloads (hashes unchanged)</a></p>
+      <div class="table-wrap" style="margin-top:1rem">
+        <table class="data-table">
+          <caption data-i18n="download.adm1Compare.caption">Global ADM1 source vs research revision (EPSG:4326 GeoParquet; old v1.1 R2 links preserved unchanged)</caption>
+          <thead><tr>
+            <th scope="col" data-i18n="download.adm1Compare.year">Anchor year</th>
+            <th scope="col" data-i18n="download.adm1Compare.original">Original v1.1 source (frozen R2)</th>
+            <th scope="col" data-i18n="download.adm1Compare.revision">Research revision (GitHub Release, 2026-12-18)</th>
+          </tr></thead>
+          <tbody>
+              <tr>
+                <th scope="row" class="row-title">2000</th>
+                <td><a href="https://data.gtamapdata.org/data/packages/v1.1/global/2000/gtamap_adm1_2000.geoparquet" data-dl-link="global/2000/gtamap_adm1_2000.geoparquet" data-dl-bytes="755279343" download="">gtamap_adm1_2000.geoparquet</a><br><span class="small muted">3,486 <span data-i18n="download.unit.rows">rows</span> · 755,279,343 B · SHA-256 <code>cc9e8f47…39a793cd</code></span></td>
+                <td><a href="https://github.com/ruiduobao/gtamap/releases/download/v1.1-adm1-erratum/gtamap_adm1_2000.geoparquet" download="">gtamap_adm1_2000.geoparquet</a><br><span class="small muted">3,471 <span data-i18n="download.unit.rows">rows</span> · 770,861,678 B · SHA-256 <code>8a26aede…3c1e6610</code></span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="row-title">2010</th>
+                <td><a href="https://data.gtamapdata.org/data/packages/v1.1/global/2010/gtamap_adm1_2010.geoparquet" data-dl-link="global/2010/gtamap_adm1_2010.geoparquet" data-dl-bytes="819178693" download="">gtamap_adm1_2010.geoparquet</a><br><span class="small muted">3,486 <span data-i18n="download.unit.rows">rows</span> · 819,178,693 B · SHA-256 <code>673d276a…975d1e53</code></span></td>
+                <td><a href="https://github.com/ruiduobao/gtamap/releases/download/v1.1-adm1-erratum/gtamap_adm1_2010.geoparquet" download="">gtamap_adm1_2010.geoparquet</a><br><span class="small muted">3,471 <span data-i18n="download.unit.rows">rows</span> · 834,999,274 B · SHA-256 <code>8cb1a69b…9b7527b0</code></span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="row-title">2020</th>
+                <td><a href="https://data.gtamapdata.org/data/packages/v1.1/global/2020/gtamap_adm1_2020.geoparquet" data-dl-link="global/2020/gtamap_adm1_2020.geoparquet" data-dl-bytes="892281215" download="">gtamap_adm1_2020.geoparquet</a><br><span class="small muted">3,476 <span data-i18n="download.unit.rows">rows</span> · 892,281,215 B · SHA-256 <code>c613b897…48d53345</code></span></td>
+                <td><a href="https://github.com/ruiduobao/gtamap/releases/download/v1.1-adm1-erratum/gtamap_adm1_2020.geoparquet" download="">gtamap_adm1_2020.geoparquet</a><br><span class="small muted">3,462 <span data-i18n="download.unit.rows">rows</span> · 908,435,614 B · SHA-256 <code>443861e2…e520925d</code></span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="row-title">2025</th>
+                <td><a href="https://data.gtamapdata.org/data/packages/v1.1/global/2025/gtamap_adm1_2025.geoparquet" data-dl-link="global/2025/gtamap_adm1_2025.geoparquet" data-dl-bytes="1296226235" download="">gtamap_adm1_2025.geoparquet</a><br><span class="small muted">3,492 <span data-i18n="download.unit.rows">rows</span> · 1,296,226,235 B · SHA-256 <code>6eb1f195…e81286ef</code></span></td>
+                <td><a href="https://github.com/ruiduobao/gtamap/releases/download/v1.1-adm1-erratum/gtamap_adm1_2025.geoparquet" download="">gtamap_adm1_2025.geoparquet</a><br><span class="small muted">3,478 <span data-i18n="download.unit.rows">rows</span> · 1,312,946,021 B · SHA-256 <code>524e8a5d…5d3f1c85</code></span></td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small faint" style="margin-top:0.6rem" data-i18n-html="download.adm1Compare.note">Research revision files are public GitHub Release attachments with filename <code>Content-Disposition: attachment</code> headers (release <a href="https://github.com/ruiduobao/gtamap/releases/tag/v1.1-adm1-erratum">v1.1-adm1-erratum</a>, published 2026-12-18; verified anonymously with a 302→206 range request). Old v1.1 R2 objects remain unchanged. Verify sizes and SHA-256 against the <a href="/open-data/v1.1-adm1-erratum-release-manifest.json" download="">release manifest</a> and <a href="https://github.com/ruiduobao/gtamap/releases/download/v1.1-adm1-erratum/SHA256SUMS" download="">SHA256SUMS</a>. Web map display counts 3,471 / 3,471 / 3,461 / 3,477 remove all 15 PRI rows and are not interchangeable with the research GeoParquet counts above.</p>
+
+      <p id="adm1-overview" class="file-meta" data-i18n-html="download.adm1Overview"><strong>Lightweight 2025 ADM1 overview:</strong> <a href="/open-data/v1.1-global-adm1-2025-overview.geojson" download="v1.1-global-adm1-2025-overview.geojson">v1.1-global-adm1-2025-overview.geojson</a> — 16.98 MB · 3,477 units · EPSG:4326 · simplified cartographic preview (minimum area, holes and detail generalized; not for measurement). Compare with the original 162.86 MB web GeoJSON (3,492 rows) and research GeoParquet (3,478 rows).</p>
+      <p id="global-adm1-errata-link" class="file-meta" hidden=""></p></div>
+    </div>
+
+    <div id="est-geometry-erratum" class="notice notice-info" role="note" style="margin-top:1rem">
+      <span class="notice-icon" aria-hidden="true">i</span>
+      <div>
+        <p data-i18n-html="download.estErratum"><strong>Estonia (EST) geometry revision:</strong> original v1.1 EST.zip (166,429,437 B; SHA-256 unchanged) contains 90 ADM1 GeometryCollection rows with non-polygon parts. The research revision published 2026-12-18 keeps the same 450 ADM1 rows / 15 units and replaces those 90 rows with polygonal geometry (360 pure-polygon rows byte-identical; 0 non-polygon parts remain). Old R2 objects and raw-detail offsets apply only to the original package; do not apply them to the revised ZIP or standalone layer.</p>
+        <div class="table-wrap" style="margin-top:0.6rem">
+          <table class="data-table">
+            <caption data-i18n="download.estCompare.caption">Estonia (EST) source vs research revision</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="download.estCompare.asset">Asset</th>
+              <th scope="col" data-i18n="download.estCompare.original">Original v1.1 source (frozen R2)</th>
+              <th scope="col" data-i18n="download.estCompare.revision">Research revision (GitHub Release, 2026-12-18)</th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="row-title">EST.zip</th>
+                <td><a href="https://data.gtamapdata.org/data/packages/v1.1/countries/EST.zip" download="">EST.zip</a><br><span class="small muted">166,429,437 B · SHA-256 <code>38e95af9…35ed016b</code></span></td>
+                <td><a href="https://github.com/ruiduobao/gtamap/releases/download/v1.1-est-geometry-erratum/EST.zip" download="">EST.zip</a><br><span class="small muted">161,374,523 B · SHA-256 <code>21237a12…0d1a0a4d</code></span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="row-title">ADM1 layer</th>
+                <td data-i18n="download.estOrigAdm1">Inside original EST.zip (90 GeometryCollection rows)</td>
+                <td><a href="https://github.com/ruiduobao/gtamap/releases/download/v1.1-est-geometry-erratum/EST_adm1_timeseries.parquet" download="">EST_adm1_timeseries.parquet</a><br><span class="small muted">40,885,750 B · 450 <span data-i18n="download.unit.rows">rows</span> · 15 units · SHA-256 <code>5bd6f232…e8466c96</code></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small faint" style="margin-top:0.5rem" data-i18n-html="download.estErratumNote">Verify against the <a href="/open-data/v1.1-est-geometry-erratum-release-manifest.json" download="">EST revision manifest</a>, <a href="https://github.com/ruiduobao/gtamap/releases/tag/v1.1-est-geometry-erratum">release page</a>, and <a href="https://github.com/ruiduobao/gtamap/releases/download/v1.1-est-geometry-erratum/SHA256SUMS" download="">SHA256SUMS</a>. Builder/verifier: <a href="https://github.com/ruiduobao/gtamap/releases/download/v1.1-est-geometry-erratum/revise_est_adm1.py" download="">revise_est_adm1.py</a>, <a href="https://github.com/ruiduobao/gtamap/releases/download/v1.1-est-geometry-erratum/verify_est_revision.py" download="">verify_est_revision.py</a>. The standalone layer is byte-identical to the EST.zip member.</p>
+      </div>
     </div>
   </section>
   <noscript><style>.simple-download #countries[hidden]{display:block!important}.simple-download #countries label,.simple-download #simple-country-results,.simple-download #simple-country-more{display:none}</style></noscript>
-  <section id="countries" hidden aria-labelledby="simple-countries-heading">
+  <section id="countries" hidden="" aria-labelledby="simple-countries-heading">
     <h2 id="simple-countries-heading" data-i18n="simple.download.countries" data-i18n-en="Country or territory">Country or territory</h2>
     <p data-i18n="simple.download.countryNote" data-i18n-en="One ZIP per country or territory, containing available time series.">One ZIP per country or territory, containing available time series.</p>
     <p><a href="/countries/">Browse country data</a></p>
     <label><span data-i18n="simple.download.search" data-i18n-en="Search by name or ISO3">Search by name or ISO3</span><input id="simple-country-search" type="search" autocomplete="off" placeholder="Brazil / BRA" aria-controls="simple-country-results"></label>
     <div id="simple-country-results" class="country-results" aria-live="polite"></div>
-    <button id="simple-country-more" class="btn" type="button" hidden data-i18n="simple.download.showMore" data-i18n-en="Show more">Show more</button>
+    <button id="simple-country-more" class="btn" type="button" hidden="" data-i18n="simple.download.showMore" data-i18n-en="Show more">Show more</button>
   </section>
-  <section id="events" hidden aria-labelledby="simple-events-heading">
+  <section id="events" hidden="" aria-labelledby="simple-events-heading">
     <h2 id="simple-events-heading" data-i18n="simple.download.events" data-i18n-en="Events">Events</h2>
     <div id="official-event-browser"></div>
-    <p><a href="data/all_events.csv" data-dl-path="all_events.csv" download>all_events.csv</a> · <a href="data/events_summary.csv" data-dl-path="events_summary.csv" download>events_summary.csv</a> · <a href="data/country_manifest.csv" data-dl-path="country_manifest.csv" download>country_manifest.csv</a></p>
+    <p><a href="https://data.gtamapdata.org/data/packages/v1.1/all_events.csv" data-dl-path="all_events.csv" download="">all_events.csv</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/events_summary.csv" data-dl-path="events_summary.csv" download="">events_summary.csv</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/country_manifest.csv" data-dl-path="country_manifest.csv" download="">country_manifest.csv</a></p>
   </section>
   <p><a href="#global-formats" data-i18n="simple.download.moreFormats" data-i18n-en="GeoJSON and PMTiles">GeoJSON and PMTiles</a> · <a href="#verify" data-i18n="simple.download.verify" data-i18n-en="Verification">Verification</a> · <a href="#citation" data-i18n="simple.download.citation" data-i18n-en="Citation">Citation</a> · <a href="#license" data-i18n="simple.download.license" data-i18n-en="Licence">Licence</a></p>
-  <p class="file-meta" data-i18n-html="simple.download.yearTables">Coverage & audit tables: <a href="/open-data/v1.1-country-year-coverage.csv" download>year coverage CSV</a> · <a href="/open-data/v1.1-country-year-provenance.csv" download>source provenance CSV</a> · <a href="/open-data/v1.1-temporal-quality.csv" download>temporal quality CSV</a> · <a href="/open-data/v1.1-unit-identity-audit.csv" download>unit identity audit CSV</a> · <a href="/open-data/v1.1-geometry-quality.csv" download>geometry quality CSV</a> · <a href="/open-data/v1.1-global-overlap.csv" download>global overlap CSV</a> · <a href="/open-data/v1.1-parent-corrections.csv" download>parent corrections CSV</a></p>
+  <p class="file-meta" data-i18n-html="simple.download.yearTables">Coverage &amp; audit tables: <a href="/open-data/v1.1-country-year-coverage.csv" download="">year coverage CSV</a> · <a href="/open-data/v1.1-country-year-provenance.csv" download="">source provenance CSV</a> · <a href="/open-data/v1.1-temporal-quality.csv" download="">temporal quality CSV</a> · <a href="/open-data/v1.1-unit-identity-audit.csv" download="">unit identity audit CSV</a> · <a href="/open-data/v1.1-geometry-quality.csv" download="">geometry quality CSV</a> · <a href="/open-data/v1.1-global-overlap.csv" download="">global overlap CSV</a> · <a href="/open-data/v1.1-parent-corrections.csv" download="">parent corrections CSV</a></p>
 </div>
   <details id="download-details"><summary class="container" data-i18n="simple.download.details" data-i18n-en="More download details">More download details</summary>
   <section class="section section-alt" id="global-formats" aria-labelledby="h-global">
@@ -134,6 +180,8 @@
           <h2 id="h-global" data-i18n="download.global.title" data-i18n-auto="1">Global packages</h2>
         </header>
         <p class="lead" data-i18n-html="download.global.webLead" data-i18n-auto="1">These simplified global GeoJSON files are ready to download and suit cross-country comparison and quick mapping. The 15 files below are the actual web releases; unsimplified research geometries are listed in the research-grade release section.</p>
+        <p class="small" data-i18n-html="download.global.adm1CountsNote">Original v1.1 ADM1 row counts (linked files, SHA-256 unchanged): 2000 <strong>3,486</strong>, 2010 <strong>3,486</strong>, 2020 <strong>3,476</strong>, 2025 <strong>3,492</strong>. PRI-corrected research counts are 3,471 / 3,471 / 3,462 / 3,478; see the <a href="#global-adm1-errata">PRI erratum</a>.</p>
+        <p class="small muted" data-i18n-html="download.adm0ScopeNote"><strong>2000 ADM0 scope:</strong> the research file (521,681,753 B; 243 rows) is unchanged; its single GeometryCollection row is Malaysia <code>u_b31571446dff</code> (mixed, <code>geom_year=2023</code>). Separately, the country-package quality audit (distinct from the global ADM0 243 rows): across the 816 <code>partial_vertex_budget</code> groups, 177,689 rows were structurally WKB-scanned and 174,429 eligible geometries were GEOS-checked; 3,259 budget-exceeded geometries were structurally scanned but not GEOS-measured (plus 1 empty geometry). Budget skipping does not assert them valid or invalid. See the <a href="/open-data/v1.1-geometry-quality-budget-scope-erratum.md" download="">scope erratum</a> (<a href="/open-data/v1.1-geometry-quality-budget-scope-erratum.csv" download="">CSV</a>, <a href="/open-data/v1.1-geometry-quality-budget-scope-erratum.json" download="">JSON</a>).</p>
 
         <div class="table-wrap">
           <table class="data-table open-table">
@@ -156,25 +204,25 @@
                 <td><span class="file-path">web/global_adm0_2025.geojson</span></td>
                 <td class="num">243</td>
                 <td><span class="chip chip-fmt">GeoJSON</span></td>
-                <td class="num">0.87 MB<div class="small faint eta" lang="zh-CN">50 Mbps 约 0.1 秒</div></td>
+                <td class="num">0.87 MB<div class="small faint eta">50 Mbps · about 0.1 s</div></td>
                 <td class="small muted" data-i18n-html="download.global.qgisPython" data-i18n-auto="1">Drag into QGIS or read with Python using <code>geopandas.read_file()</code></td>
                 <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2025.geojson" data-dl-path="web/global_adm0_2025.geojson" download="" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a></td>
               </tr>
               <tr>
                 <th scope="row" class="row-title">2025 <span class="badge badge-brand" data-i18n="download.global.recommended" data-i18n-auto="1">Recommended starting point</span></th><td>ADM1</td>
                 <td><span class="file-path">web/global_adm1_2025.geojson</span></td>
-                <td class="num">3,478</td>
+                <td class="num">3,492</td>
                 <td><span class="chip chip-fmt">GeoJSON</span></td>
-                <td class="num">162.86 MB<div class="small faint eta" lang="zh-CN">50 Mbps 约 26 秒</div></td>
+                <td class="num">162.86 MB<div class="small faint eta">50 Mbps · about 26 s</div></td>
                 <td class="small muted" data-i18n-html="download.global.qgisPython" data-i18n-auto="1">Drag into QGIS or read with Python using <code>geopandas.read_file()</code></td>
-                <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2025.geojson" data-dl-path="web/global_adm1_2025.geojson" download="" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a></td>
+                <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2025.geojson" data-dl-path="web/global_adm1_2025.geojson" download="" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a><div class="small faint"><a href="#global-adm1-errata" data-i18n="simple.download.adm1ErrataLink">PRI erratum</a></div></td>
               </tr>
               <tr>
                 <th scope="row" class="row-title">2020</th><td>ADM0</td>
                 <td><span class="file-path">web/global_adm0_2020.geojson</span></td>
                 <td class="num">243</td>
                 <td><span class="chip chip-fmt">GeoJSON</span></td>
-                <td class="num">0.97 MB<div class="small faint eta" lang="zh-CN">50 Mbps 约 0.2 秒</div></td>
+                <td class="num">0.97 MB<div class="small faint eta">50 Mbps · about 0.2 s</div></td>
                 <td class="small muted" data-i18n-html="download.global.qgisPython" data-i18n-auto="1">Drag into QGIS or read with Python using <code>geopandas.read_file()</code></td>
                 <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2020.geojson" data-dl-path="web/global_adm0_2020.geojson" download="" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a></td>
               </tr>
@@ -183,16 +231,16 @@
                 <td><span class="file-path">web/global_adm1_2020.geojson</span></td>
                 <td class="num">3,476</td>
                 <td><span class="chip chip-fmt">GeoJSON</span></td>
-                <td class="num">6.83 MB<div class="small faint eta" lang="zh-CN">50 Mbps 约 1.1 秒</div></td>
+                <td class="num">6.83 MB<div class="small faint eta">50 Mbps · about 1.1 s</div></td>
                 <td class="small muted" data-i18n-html="download.global.qgisPython" data-i18n-auto="1">Drag into QGIS or read with Python using <code>geopandas.read_file()</code></td>
-                <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2020.geojson" data-dl-path="web/global_adm1_2020.geojson" download="" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a></td>
+                <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2020.geojson" data-dl-path="web/global_adm1_2020.geojson" download="" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a><div class="small faint"><a href="#global-adm1-errata" data-i18n="simple.download.adm1ErrataLink">PRI erratum</a></div></td>
               </tr>
               <tr>
                 <th scope="row" class="row-title">2010</th><td>ADM0</td>
                 <td><span class="file-path">web/global_adm0_2010.geojson</span></td>
                 <td class="num">243</td>
                 <td><span class="chip chip-fmt">GeoJSON</span></td>
-                <td class="num">0.98 MB<div class="small faint eta" lang="zh-CN">50 Mbps 约 0.2 秒</div></td>
+                <td class="num">0.98 MB<div class="small faint eta">50 Mbps · about 0.2 s</div></td>
                 <td class="small muted" data-i18n-html="download.global.qgisPython" data-i18n-auto="1">Drag into QGIS or read with Python using <code>geopandas.read_file()</code></td>
                 <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2010.geojson" data-dl-path="web/global_adm0_2010.geojson" download="" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a></td>
               </tr>
@@ -201,16 +249,16 @@
                 <td><span class="file-path">web/global_adm1_2010.geojson</span></td>
                 <td class="num">3,486</td>
                 <td><span class="chip chip-fmt">GeoJSON</span></td>
-                <td class="num">13.09 MB<div class="small faint eta" lang="zh-CN">50 Mbps 约 2.1 秒</div></td>
+                <td class="num">13.09 MB<div class="small faint eta">50 Mbps · about 2.1 s</div></td>
                 <td class="small muted" data-i18n-html="download.global.qgisPython" data-i18n-auto="1">Drag into QGIS or read with Python using <code>geopandas.read_file()</code></td>
-                <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2010.geojson" data-dl-path="web/global_adm1_2010.geojson" download="" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a></td>
+                <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2010.geojson" data-dl-path="web/global_adm1_2010.geojson" download="" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a><div class="small faint"><a href="#global-adm1-errata" data-i18n="simple.download.adm1ErrataLink">PRI erratum</a></div></td>
               </tr>
               <tr>
                 <th scope="row" class="row-title">2000</th><td>ADM0</td>
                 <td><span class="file-path">web/global_adm0_2000.geojson</span></td>
                 <td class="num">243</td>
                 <td><span class="chip chip-fmt">GeoJSON</span></td>
-                <td class="num">0.98 MB<div class="small faint eta" lang="zh-CN">50 Mbps 约 0.2 秒</div></td>
+                <td class="num">0.98 MB<div class="small faint eta">50 Mbps · about 0.2 s</div></td>
                 <td class="small muted" data-i18n-html="download.global.qgisPython" data-i18n-auto="1">Drag into QGIS or read with Python using <code>geopandas.read_file()</code></td>
                 <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2000.geojson" data-dl-path="web/global_adm0_2000.geojson" download="" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a></td>
               </tr>
@@ -219,14 +267,15 @@
                 <td><span class="file-path">web/global_adm1_2000.geojson</span></td>
                 <td class="num">3,486</td>
                 <td><span class="chip chip-fmt">GeoJSON</span></td>
-                <td class="num">8.99 MB<div class="small faint eta" lang="zh-CN">50 Mbps 约 1.4 秒</div></td>
+                <td class="num">8.99 MB<div class="small faint eta">50 Mbps · about 1.4 s</div></td>
                 <td class="small muted" data-i18n-html="download.global.qgisPython" data-i18n-auto="1">Drag into QGIS or read with Python using <code>geopandas.read_file()</code></td>
-                <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2000.geojson" data-dl-path="web/global_adm1_2000.geojson" download="" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a></td>
+                <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2000.geojson" data-dl-path="web/global_adm1_2000.geojson" download="" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a><div class="small faint"><a href="#global-adm1-errata" data-i18n="simple.download.adm1ErrataLink">PRI erratum</a></div></td>
               </tr>
             </tbody>
           </table>
         </div>
 
+        <p class="small muted" data-i18n="download.global.anchorNote">Anchor year = target snapshot year; individual geometries may come from nearby years. Research GeoParquet records the actual vintage_year / geom_year per feature.</p>
         <h3 style="margin-top:2rem" data-i18n="download.global.adm2Title" data-i18n-auto="1">2025 ADM2 (second-level) · split by continent</h3>
         <p class="small muted" style="margin-top:0.35rem" data-i18n="download.global.adm2Note" data-i18n-auto="1">The 2025 snapshot contains 55,075 ADM2 units. The web-ready GeoJSON preview is split into seven files (including Other); ADM2 GeoParquet for all four anchor years is available below.</p>
         <div class="table-wrap">
@@ -247,7 +296,7 @@
                 <th scope="row" class="row-title" data-i18n="map.continent.europe" data-i18n-auto="1">Europe</th>
                 <td><span class="file-path">web/global_adm2_2025_europe.geojson</span></td>
                 <td><span class="chip chip-fmt">GeoJSON</span></td>
-                <td class="num">7.41 MB<div class="small faint eta" lang="zh-CN">50 Mbps 约 1.2 秒</div></td>
+                <td class="num">7.41 MB<div class="small faint eta">50 Mbps · about 1.2 s</div></td>
                 <td class="small muted" data-i18n="download.global.qgisEurope" data-i18n-auto="1">QGIS; 18,138 units (turn off the basemap first)</td>
                 <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_europe.geojson" data-dl-path="web/global_adm2_2025_europe.geojson" download="" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a></td>
               </tr>
@@ -255,7 +304,7 @@
                 <th scope="row" class="row-title" data-i18n="map.continent.asia" data-i18n-auto="1">Asia</th>
                 <td><span class="file-path">web/global_adm2_2025_asia.geojson</span></td>
                 <td><span class="chip chip-fmt">GeoJSON</span></td>
-                <td class="num">4.62 MB<div class="small faint eta" lang="zh-CN">50 Mbps 约 0.7 秒</div></td>
+                <td class="num">4.62 MB<div class="small faint eta">50 Mbps · about 0.7 s</div></td>
                 <td class="small muted" data-i18n-html="download.global.qgisPython" data-i18n-auto="1">Drag into QGIS or read with Python using <code>geopandas.read_file()</code></td>
                 <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_asia.geojson" data-dl-path="web/global_adm2_2025_asia.geojson" download="" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a></td>
               </tr>
@@ -263,7 +312,7 @@
                 <th scope="row" class="row-title" data-i18n="map.continent.northAmerica" data-i18n-auto="1">North America</th>
                 <td><span class="file-path">web/global_adm2_2025_north_america.geojson</span></td>
                 <td><span class="chip chip-fmt">GeoJSON</span></td>
-                <td class="num">11.90 MB<div class="small faint eta" lang="zh-CN">50 Mbps 约 1.9 秒</div></td>
+                <td class="num">11.90 MB<div class="small faint eta">50 Mbps · about 1.9 s</div></td>
                 <td class="small muted" data-i18n-html="download.global.qgisPython" data-i18n-auto="1">Drag into QGIS or read with Python using <code>geopandas.read_file()</code></td>
                 <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_north_america.geojson" data-dl-path="web/global_adm2_2025_north_america.geojson" download="" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a></td>
               </tr>
@@ -271,7 +320,7 @@
                 <th scope="row" class="row-title" data-i18n="map.continent.southAmerica" data-i18n-auto="1">South America</th>
                 <td><span class="file-path">web/global_adm2_2025_south_america.geojson</span></td>
                 <td><span class="chip chip-fmt">GeoJSON</span></td>
-                <td class="num">3.50 MB<div class="small faint eta" lang="zh-CN">50 Mbps 约 0.6 秒</div></td>
+                <td class="num">3.50 MB<div class="small faint eta">50 Mbps · about 0.6 s</div></td>
                 <td class="small muted" data-i18n-html="download.global.qgisPython" data-i18n-auto="1">Drag into QGIS or read with Python using <code>geopandas.read_file()</code></td>
                 <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_south_america.geojson" data-dl-path="web/global_adm2_2025_south_america.geojson" download="" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a></td>
               </tr>
@@ -279,7 +328,7 @@
                 <th scope="row" class="row-title" data-i18n="map.continent.africa" data-i18n-auto="1">Africa</th>
                 <td><span class="file-path">web/global_adm2_2025_africa.geojson</span></td>
                 <td><span class="chip chip-fmt">GeoJSON</span></td>
-                <td class="num">3.21 MB<div class="small faint eta" lang="zh-CN">50 Mbps 约 0.5 秒</div></td>
+                <td class="num">3.21 MB<div class="small faint eta">50 Mbps · about 0.5 s</div></td>
                 <td class="small muted" data-i18n-html="download.global.qgisPython" data-i18n-auto="1">Drag into QGIS or read with Python using <code>geopandas.read_file()</code></td>
                 <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_africa.geojson" data-dl-path="web/global_adm2_2025_africa.geojson" download="" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a></td>
               </tr>
@@ -287,7 +336,7 @@
                 <th scope="row" class="row-title" data-i18n="map.continent.oceania" data-i18n-auto="1">Oceania</th>
                 <td><span class="file-path">web/global_adm2_2025_oceania.geojson</span></td>
                 <td><span class="chip chip-fmt">GeoJSON</span></td>
-                <td class="num">0.70 MB<div class="small faint eta" lang="zh-CN">50 Mbps 约 0.1 秒</div></td>
+                <td class="num">0.70 MB<div class="small faint eta">50 Mbps · about 0.1 s</div></td>
                 <td class="small muted" data-i18n-html="download.global.qgisPython" data-i18n-auto="1">Drag into QGIS or read with Python using <code>geopandas.read_file()</code></td>
                 <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_oceania.geojson" data-dl-path="web/global_adm2_2025_oceania.geojson" download="" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a></td>
               </tr>
@@ -295,7 +344,7 @@
                 <th scope="row" class="row-title" data-i18n="map.continent.other" data-i18n-auto="1">Other</th>
                 <td><span class="file-path">web/global_adm2_2025_other.geojson</span></td>
                 <td><span class="chip chip-fmt">GeoJSON</span></td>
-                <td class="num">0.0034 MB<div class="small faint eta" lang="zh-CN">50 Mbps &lt;0.01 秒</div></td>
+                <td class="num">0.0034 MB<div class="small faint eta">50 Mbps · about &lt;0.01 s</div></td>
                 <td class="small muted" data-i18n-html="download.global.qgisPython" data-i18n-auto="1">Drag into QGIS or read with Python using <code>geopandas.read_file()</code></td>
                 <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm2_2025_other.geojson" data-dl-path="web/global_adm2_2025_other.geojson" download="" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a></td>
               </tr>
@@ -306,14 +355,14 @@
         <div class="card" id="global-research" style="margin-top:1rem">
           <h3 class="card-title" data-i18n="download.global.researchTitle" data-i18n-auto="1">Research-resolution global GeoParquet</h3>
           <p class="small muted" data-i18n-html="download.global.researchLead" data-i18n-auto="1">12 files (14.66 GB) across 2000 / 2010 / 2020 / 2025 × ADM0/ADM1/ADM2. Verified URLs, byte sizes and member SHA-256 values are in <a href="open-data/v1.1-assets.csv">open-data/v1.1-assets.csv</a>; the 12 member hashes are also listed in manifest.csv.</p>
+          <p class="small muted" data-i18n-html="download.adm0ScopeNote"><strong>2000 ADM0 scope:</strong> the research file (521,681,753 B; 243 rows) is unchanged; its single GeometryCollection row is Malaysia <code>u_b31571446dff</code> (mixed, <code>geom_year=2023</code>). Separately, the country-package quality audit (distinct from the global ADM0 243 rows): across the 816 <code>partial_vertex_budget</code> groups, 177,689 rows were structurally WKB-scanned and 174,429 eligible geometries were GEOS-checked; 3,259 budget-exceeded geometries were structurally scanned but not GEOS-measured (plus 1 empty geometry). Budget skipping does not assert them valid or invalid. See the <a href="/open-data/v1.1-geometry-quality-budget-scope-erratum.md" download="">scope erratum</a> (<a href="/open-data/v1.1-geometry-quality-budget-scope-erratum.csv" download="">CSV</a>, <a href="/open-data/v1.1-geometry-quality-budget-scope-erratum.json" download="">JSON</a>).</p>
           <ul class="check-list small">
-    <li><strong>2000:</strong> <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2000/gtamap_adm0_2000.geoparquet">ADM0</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2000/gtamap_adm1_2000.geoparquet">ADM1</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2000/gtamap_adm2_2000.geoparquet">ADM2</a></li>
-    <li><strong>2010:</strong> <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2010/gtamap_adm0_2010.geoparquet">ADM0</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2010/gtamap_adm1_2010.geoparquet">ADM1</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2010/gtamap_adm2_2010.geoparquet">ADM2</a></li>
-    <li><strong>2020:</strong> <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2020/gtamap_adm0_2020.geoparquet">ADM0</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2020/gtamap_adm1_2020.geoparquet">ADM1</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2020/gtamap_adm2_2020.geoparquet">ADM2</a></li>
-    <li><strong>2025:</strong> <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2025/gtamap_adm0_2025.geoparquet">ADM0</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2025/gtamap_adm1_2025.geoparquet">ADM1</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2025/gtamap_adm2_2025.geoparquet">ADM2</a></li>
+    <li><strong>2000:</strong> <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2000/gtamap_adm0_2000.geoparquet" data-dl-link="global/2000/gtamap_adm0_2000.geoparquet" data-dl-bytes="521681753" download="">ADM0</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2000/gtamap_adm1_2000.geoparquet" data-dl-link="global/2000/gtamap_adm1_2000.geoparquet" data-dl-bytes="755279343" download="">ADM1</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2000/gtamap_adm2_2000.geoparquet" data-dl-link="global/2000/gtamap_adm2_2000.geoparquet" data-dl-bytes="1682321676" download="">ADM2</a></li>
+    <li><strong>2010:</strong> <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2010/gtamap_adm0_2010.geoparquet" data-dl-link="global/2010/gtamap_adm0_2010.geoparquet" data-dl-bytes="581734521" download="">ADM0</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2010/gtamap_adm1_2010.geoparquet" data-dl-link="global/2010/gtamap_adm1_2010.geoparquet" data-dl-bytes="819178693" download="">ADM1</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2010/gtamap_adm2_2010.geoparquet" data-dl-link="global/2010/gtamap_adm2_2010.geoparquet" data-dl-bytes="1821253335" download="">ADM2</a></li>
+    <li><strong>2020:</strong> <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2020/gtamap_adm0_2020.geoparquet" data-dl-link="global/2020/gtamap_adm0_2020.geoparquet" data-dl-bytes="646818488" download="">ADM0</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2020/gtamap_adm1_2020.geoparquet" data-dl-link="global/2020/gtamap_adm1_2020.geoparquet" data-dl-bytes="892281215" download="">ADM1</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2020/gtamap_adm2_2020.geoparquet" data-dl-link="global/2020/gtamap_adm2_2020.geoparquet" data-dl-bytes="2018936790" download="">ADM2</a></li>
+    <li><strong>2025:</strong> <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2025/gtamap_adm0_2025.geoparquet" data-dl-link="global/2025/gtamap_adm0_2025.geoparquet" data-dl-bytes="1027982658" download="">ADM0</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2025/gtamap_adm1_2025.geoparquet" data-dl-link="global/2025/gtamap_adm1_2025.geoparquet" data-dl-bytes="1296226235" download="">ADM1</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/global/2025/gtamap_adm2_2025.geoparquet" data-dl-link="global/2025/gtamap_adm2_2025.geoparquet" data-dl-bytes="2599136737" download="">ADM2</a></li>
           </ul>
         </div>
-
 
         <h3 style="margin-top:2rem" data-i18n="download.global.pmtilesTitle" data-i18n-auto="1">Offline vector tiles (PMTiles) · for your own web map</h3>
         <p class="small muted" style="margin-top:0.35rem" data-i18n-html="download.global.pmtilesLeadHtml" data-i18n-auto="1">The 17 <code>.pmtiles</code> files total about <strong>240.6 MB</strong>. These frozen v1.1 offline tiles are Web Mercator (<strong>EPSG:3857</strong>) and work with MapLibre GL JS + PMTiles or a compatible client; the <a href="map.html">map explorer</a> renders its own native Equal Earth (<strong>EPSG:8857</strong>) tiles. <strong>They are not regular GIS layers</strong>; the GIS originals remain EPSG:4326. For viewing only, use GeoJSON.</p>
@@ -335,7 +384,7 @@
                 <th scope="row" class="row-title" data-i18n="download.pmtiles.row.adm0" data-i18n-auto="1">ADM0 · 4 anchor years</th>
                 <td><span class="file-path">pmtiles/map/adm0_{2000,2010,2020,2025}.pmtiles</span></td>
                 <td><span class="chip chip-fmt">PMTiles（MVT）</span></td>
-                <td class="num">4.2–22.5 MB<span data-i18n="download.pmtiles.perFile"> / file</span><div class="small faint eta" lang="zh-CN">50 Mbps 约 1–3.6 秒</div></td>
+                <td class="num">4.2–22.5 MB<span data-i18n="download.pmtiles.perFile"> / file</span><div class="small faint eta">50 Mbps · about 1–3.6 s</div></td>
                 <td class="small muted" data-i18n="download.pmtiles.open" data-i18n-auto="1">MapLibre with the PMTiles protocol</td>
                 <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm0_2000.pmtiles" data-dl-path="pmtiles/map/adm0_2000.pmtiles" download="">2000</a> · <a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm0_2010.pmtiles" data-dl-path="pmtiles/map/adm0_2010.pmtiles" download="">2010</a> · <a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm0_2020.pmtiles" data-dl-path="pmtiles/map/adm0_2020.pmtiles" download="">2020</a> · <a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm0_2025.pmtiles" data-dl-path="pmtiles/map/adm0_2025.pmtiles" download="">2025</a></td>
               </tr>
@@ -343,7 +392,7 @@
                 <th scope="row" class="row-title" data-i18n="download.pmtiles.row.adm1" data-i18n-auto="1">ADM1 · 4 anchor years</th>
                 <td><span class="file-path">pmtiles/map/adm1_{2000,2010,2020,2025}.pmtiles</span></td>
                 <td><span class="chip chip-fmt">PMTiles（MVT）</span></td>
-                <td class="num">8.8–13.3 MB<span data-i18n="download.pmtiles.perFile"> / file</span><div class="small faint eta" lang="zh-CN">50 Mbps 约 1.4–2.1 秒</div></td>
+                <td class="num">8.8–13.3 MB<span data-i18n="download.pmtiles.perFile"> / file</span><div class="small faint eta">50 Mbps · about 1.4–2.1 s</div></td>
                 <td class="small muted" data-i18n="download.pmtiles.open" data-i18n-auto="1">MapLibre with the PMTiles protocol</td>
                 <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm1_2000.pmtiles" data-dl-path="pmtiles/map/adm1_2000.pmtiles" download="">2000</a> · <a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm1_2010.pmtiles" data-dl-path="pmtiles/map/adm1_2010.pmtiles" download="">2010</a> · <a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm1_2020.pmtiles" data-dl-path="pmtiles/map/adm1_2020.pmtiles" download="">2020</a> · <a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm1_2025.pmtiles" data-dl-path="pmtiles/map/adm1_2025.pmtiles" download="">2025</a></td>
               </tr>
@@ -351,7 +400,7 @@
                 <th scope="row" class="row-title" data-i18n="download.pmtiles.row.adm2" data-i18n-auto="1">ADM2 · 2025 by continent</th>
                 <td><span class="file-path">pmtiles/map/adm2_2025_{africa,asia,europe,north_america,oceania,south_america,other}.pmtiles</span></td>
                 <td><span class="chip chip-fmt">PMTiles（MVT）</span></td>
-                <td class="num">0.04–27.2 MB<span data-i18n="download.pmtiles.perFile"> / file</span><div class="small faint eta" lang="zh-CN">50 Mbps 约 0.01–4.4 秒</div></td>
+                <td class="num">0.04–27.2 MB<span data-i18n="download.pmtiles.perFile"> / file</span><div class="small faint eta">50 Mbps · about 0.01–4.4 s</div></td>
                 <td class="small muted" data-i18n="download.pmtiles.open" data-i18n-auto="1">MapLibre with the PMTiles protocol</td>
                 <td><a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_africa.pmtiles" data-dl-path="pmtiles/map/adm2_2025_africa.pmtiles" download="" data-i18n="map.continent.africa">Africa</a> · <a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_asia.pmtiles" data-dl-path="pmtiles/map/adm2_2025_asia.pmtiles" download="" data-i18n="map.continent.asia">Asia</a> · <a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_europe.pmtiles" data-dl-path="pmtiles/map/adm2_2025_europe.pmtiles" download="" data-i18n="map.continent.europe">Europe</a> · <a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_north_america.pmtiles" data-dl-path="pmtiles/map/adm2_2025_north_america.pmtiles" download="" data-i18n="map.continent.northAmerica">North America</a> · <a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_oceania.pmtiles" data-dl-path="pmtiles/map/adm2_2025_oceania.pmtiles" download="" data-i18n="map.continent.oceania">Oceania</a> · <a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_south_america.pmtiles" data-dl-path="pmtiles/map/adm2_2025_south_america.pmtiles" download="" data-i18n="map.continent.southAmerica">South America</a> · <a class="btn btn-sm" href="https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_other.pmtiles" data-dl-path="pmtiles/map/adm2_2025_other.pmtiles" download="" data-i18n="map.continent.other">Other</a></td>
               </tr>
@@ -370,7 +419,7 @@
         <div class="grid grid-3" style="margin-top:1.5rem">
           <div class="card">
             <h3 class="card-title" data-i18n="download.global.card1.title" data-i18n-auto="1">Units (2025 snapshot)</h3>
-            <p class="card-body">ADM0 <strong>243</strong> · ADM1 <strong>3,478</strong> · ADM2 <strong>55,075</strong></p>
+            <p class="card-body">ADM0 <strong>243</strong> · ADM1 <strong>3,492</strong> · ADM2 <strong>55,075</strong></p>
           </div>
           <div class="card">
             <h3 class="card-title" data-i18n="download.global.card2.title" data-i18n-auto="1">Real geometry coverage</h3>
@@ -402,7 +451,7 @@
         </ol>
 
         <div id="wizard-body" aria-live="polite">
-          <!-- 由 assets/js/download-guide.js 注入题目与结果 -->
+
           <noscript>
             <div class="notice notice-info">
               <span class="notice-icon" aria-hidden="true">i</span>
@@ -427,7 +476,6 @@
     </div>
   </section>
 
-  <!-- ===================== 下载前必读 ===================== -->
   <section class="section section-alt" id="before" aria-labelledby="h-before">
     <div class="container">
       <div class="section-head">
@@ -435,7 +483,6 @@
         <h2 id="h-before" data-i18n="download.before.title">Three sentences: how big, what opens it, what if it fails</h2>
       </div>
 
-      <!-- 推荐下载顺序：全球包 → 常用大国 → 其他国家 -->
       <div class="start-here" role="group" aria-label="Recommended download order" data-i18n-attr="aria-label:download.start.groupLabel">
         <p class="start-here-title" data-i18n="download.start.title" data-i18n-auto="1">Not sure where to start? Download in this order (most recommended first)</p>
         <ol class="start-here-list">
@@ -444,7 +491,7 @@
             <div>
               <p class="sh-title"><a href="#global" data-i18n="download.start.s1" data-i18n-en="Global anchor year 2025 (ADM0 + ADM1)">Global anchor year 2025 (ADM0 + ADM1)</a>
                 <span class="badge badge-brand" data-i18n="download.start.s1.badge" data-i18n-en="Most recommended">Most recommended</span></p>
-              <p class="sh-meta small muted" id="global-2025-recommendation">GeoJSON · about 163.74 MB combined · roughly 26 sec at 50 Mbps. For ADM2 see the separate files below.</p>
+              <p class="sh-meta small muted" id="global-2025-recommendation">GeoJSON · these two original files total about 163.74 MB (~26 sec at 50 Mbps); the 16.98 MB overview is an optional cartographic alternative. For ADM2 see the separate files below.</p>
             </div>
           </li>
           <li>
@@ -467,7 +514,7 @@
             <div>
               <p class="sh-title"><a href="#events" data-i18n="download.start.s3" data-i18n-en="Change-event library all_events.csv">Change-event library all_events.csv</a>
                 <span class="badge badge-neutral" data-i18n="download.start.s3.badge" data-i18n-en="Optional">Optional</span></p>
-              <p class="sh-meta small muted" data-i18n="download.start.s3.meta" data-i18n-en="CSV · 5.7 MB (~1 s at 50 Mbps) · opens in Excel / WPS / pandas · download it when you need to know why a boundary changed in a given year.">CSV · 5.7 MB (~1 s at 50 Mbps) · opens in Excel / WPS / pandas · download it when you need to know why a boundary changed in a given year.</p>
+              <p class="sh-meta small muted" data-i18n="download.start.s3.meta" data-i18n-en="CSV · 5.95 MB (~1 s at 50 Mbps) · opens in Excel / WPS / pandas · download it when you need to know why a boundary changed in a given year.">CSV · 5.7 MB (~1 s at 50 Mbps) · opens in Excel / WPS / pandas · download it when you need to know why a boundary changed in a given year.</p>
             </div>
           </li>
         </ol>
@@ -530,7 +577,6 @@
     </div>
   </section>
 
-  <!-- ===================== 下载打不开？ ===================== -->
   <section class="section" id="trouble" aria-labelledby="h-trouble">
     <div class="container">
       <div class="section-head">
@@ -539,12 +585,6 @@
         <p data-i18n-html="download.trouble.lead">Every download link points at a real file under this site’s <code>data/</code> directory. When you click, the page probes the file once and only redirects if it exists; on failure it states the reason and an alternative right there.</p>
       </div>
 
-      <!-- 下载失败时由 download.js 注入提示 / injected on a failed download -->
-      
-
-      
-
-      
     <details data-progressive=""><summary data-i18n="site.details">More details</summary><div class="grid grid-2">
         <div class="card">
           <h3 class="card-title" data-i18n="download.trouble.orderTitle" data-i18n-auto="1">Troubleshoot in this order</h3>          <ol class="check-list" style="padding-left:1.4rem">
@@ -574,23 +614,23 @@
           <div class="code-block" style="margin:0">
             <div class="code-head">
               <span data-i18n="download.trouble.bashLabel" data-i18n-auto="1">bash / Git Bash — resume download</span>
-              <button class="copy-btn" type="button" data-copy-text="curl -C - -O -L https://data.gtamapdata.org/data/packages/v1.1/countries/CHN.zip" data-i18n="common.copy" data-i18n-auto="1">Copy</button>
+              <button class="copy-btn" type="button" data-copy-text="curl -L -O https://data.gtamapdata.org/data/packages/v1.1/countries/CHN.zip" data-i18n="common.copy" data-i18n-auto="1">Copy</button>
             </div>
-            <pre><code>curl -C - -O -L https://data.gtamapdata.org/data/packages/v1.1/countries/CHN.zip</code></pre>
+            <pre><code>curl -L -O https://data.gtamapdata.org/data/packages/v1.1/countries/CHN.zip</code></pre>
           </div>
           <div class="code-block" style="margin:0">
             <div class="code-head">
               <span data-i18n="download.trouble.powershellLabel" data-i18n-auto="1">PowerShell — resume download</span>
-              <button class="copy-btn" type="button" data-copy-text="curl.exe -C - -L -o CHN.zip https://data.gtamapdata.org/data/packages/v1.1/countries/CHN.zip" data-i18n="common.copy" data-i18n-auto="1">Copy</button>
+              <button class="copy-btn" type="button" data-copy-text="curl.exe -L -o CHN.zip https://data.gtamapdata.org/data/packages/v1.1/countries/CHN.zip" data-i18n="common.copy" data-i18n-auto="1">Copy</button>
             </div>
-            <pre><code>curl.exe -C - -L -o CHN.zip https://data.gtamapdata.org/data/packages/v1.1/countries/CHN.zip</code></pre>
+            <pre><code>curl.exe -L -o CHN.zip https://data.gtamapdata.org/data/packages/v1.1/countries/CHN.zip</code></pre>
           </div>
         </div>
         <p class="small faint" style="margin:0.8rem 0 0" data-i18n-html="download.trouble.urlNote" data-i18n-auto="1">These commands download the China package. For a different country, copy the full HTTPS link from the download list.</p>
+        <p class="small faint" data-i18n="download.trouble.rangeNote">Transfer behavior measured on 2026-12-18 with 6 package objects (JPN, BRA, CHN, USA, NOR, EST) and 31 header/small-range requests; no complete package was downloaded. HEAD returned 200. Middle/tail byte ranges returned 206 and adjacent ranges could be spliced; the first 0–255 byte request returned 200 on JPN, BRA, CHN, USA and NOR with a cold cache (EST returned 206). Range support depends on the CDN cache key and client; use a browser download manager or a retry-capable client and do not assume every interrupted transfer can resume.</p>
       </div></details></div>
   </section>
 
-  <!-- ===================== 引用 ===================== -->
   <section class="section section-alt" id="citation" aria-labelledby="h-citation">
     <div class="container">
       <div class="section-head">
@@ -648,7 +688,6 @@
     </div>
   </section>
 
-  <!-- ===================== 许可 ===================== -->
   <section class="section" id="license" aria-labelledby="h-license">
     <div class="container">
       <div class="section-head">
@@ -720,7 +759,6 @@
     </div>
   </section>
 
-  <!-- ===================== 校验 ===================== -->
   <section class="section section-alt" id="verify" aria-labelledby="h-verify">
     <div class="container">
       <div class="section-head">
@@ -729,9 +767,6 @@
         <p data-i18n-html="download.verify.webLead" data-i18n-auto="1">Checksums cover different scopes. <code>country_manifest.csv</code> gives exact <code>zip_bytes</code> for the 244 country ZIPs; whole-ZIP SHA-256 values are in <a href="open-data/v1.1-country-packages.csv">open-data/v1.1-country-packages.csv</a>. <code>manifest.csv</code> lists 712 unpacked member paths, 701 with SHA-256 (unpacked Parquet/GeoParquet only); it has no ZIP, web GeoJSON or PMTiles hashes. <a href="open-data/v1.1-release-members.csv">open-data/v1.1-release-members.csv</a> lists all 712 members with SHA-256.</p>
       </div>
 
-      
-
-      
     <details data-progressive=""><summary data-i18n="site.details">More details</summary><div class="grid grid-3">
         <div class="card">
           <h3 class="card-title">Linux / macOS / Git Bash</h3>
@@ -785,7 +820,6 @@ print(bad[["iso3", "zip_bytes", "local"]])</code></pre>
       </div><p class="small faint" style="margin-top:1rem" data-i18n-html="download.verify.note" data-i18n-auto="1">Scope note: <code>manifest.csv</code> has 712 records (689 Parquet + 12 global GeoParquet + 8 CSV + 2 Markdown + 1 GPKG). Its 701 non-empty SHA-256 values cover 683 country/crosswalk Parquet members plus 12 global GeoParquet members; 11 non-Parquet entries have no hash. It contains no <code>countries/*.zip</code>, web GeoJSON or PMTiles entries. Member paths use backslashes (staging paths), not flat ZIP names; match extracted member filenames by <code>iso3</code> and basename.</p><p class="small faint" style="margin-top:0.75rem" data-i18n-html="download.verify.openData" data-i18n-auto="1">Rights-clear open research subset: <a href="open-data/us-census/README.md">open-data/us-census/README.md</a> — 12 verbatim US Census TIGER/Line Parquet members (PRI/ASM/GUM/MNP, ADM0–ADM2) with manifests and reuse notes.</p></details></div>
   </section>
 
-  <!-- ===================== 数据接口 ===================== -->
   <section class="section" id="api" aria-labelledby="h-api">
     <div class="container">
       <div class="section-head">
@@ -794,11 +828,6 @@ print(bad[["iso3", "zip_bytes", "local"]])</code></pre>
         <p data-i18n-html="download.api.lead" data-i18n-auto="1">This site is <strong>purely static with no backend</strong>: every list and figure is read from three files under <code>data/</code>. If a read fails it falls back to the v1.0 snapshot bundled with the site (no error, just a note at the top of the page).</p>
       </div>
 
-      
-
-      
-
-      
     <details data-progressive=""><summary data-i18n="site.details">More details</summary><div class="table-wrap">
         <table class="data-table">
           <caption data-i18n="download.api.caption" data-i18n-auto="1">Data interface contract used by the site (for pipelines)</caption>
@@ -855,34 +884,12 @@ print(bad[["iso3", "zip_bytes", "local"]])</code></pre>
             </tr>
           </tbody>
         </table>
-      </div><div class="card" style="margin-top:1.5rem">
-        <h3 class="card-title" data-i18n="download.api.baseTitle">Unified download base (change one line at deployment)</h3>
-        <div class="code-block" style="margin:0.5rem 0 0">
-          <div class="code-head">
-            <span>html · download.html</span>
-            <button class="copy-btn" type="button" data-copy-text="<body data-download-base=&quot;data/&quot;>" data-i18n="common.copy" data-i18n-auto="1">Copy</button>
-          </div>
-            <pre><code>&lt;!-- <span data-i18n="download.api.example.local">Local / self-hosted (ready to use)</span> --&gt;
-&lt;body data-download-base="data/"&gt;
-
-&lt;!-- <span data-i18n="download.api.example.auto">Recommended: choose the base from the domain</span> --&gt;
-&lt;body data-download-base="auto"&gt;
-
-&lt;!-- <span data-i18n="download.api.example.r2">Set a Cloudflare R2 base URL explicitly</span> --&gt;
-&lt;body data-download-base="https://data.gtamapdata.org/data/packages/"&gt;
-
-&lt;!-- <span data-i18n="download.api.example.meta">Optional: set a separate base for page metadata</span> --&gt;
-&lt;body data-download-base="auto" data-meta-base="data/"&gt;</code></pre>
-        </div>
-        <p class="small muted" style="margin:0.8rem 0 0" data-i18n-html="download.api.footnote" data-i18n-auto="1">All three interfaces tolerate alternative column names (for example <code>size_bytes</code> / <code>bytes</code> / <code>size_mb</code>), and Chinese headers do not break parsing. The packaging root is controlled by <code>&lt;body data-download-base="…"&gt;</code>, currently <code>data/packages/</code>; the default filename for country downloads is <code>data/packages/countries/&lt;ISO3&gt;.zip</code>.</p>
-        <p class="small faint" style="margin:0.5rem 0 0" data-i18n-html="download.api.metaFootnote">Note on <code>data-meta-base</code>: <code>country_manifest.csv</code> and <code>index.json</code> are used only to <strong>render the page</strong> (they are not downloads). By default they remain under the site <code>data/</code>, so tables and counts continue to work when downloads move to R2. If you mirror the entire <code>data/</code> tree to R2, point <code>data-meta-base</code> to the same base. See <code>deploy/cloudflare.md</code> for deployment details.</p>
-      </div><div class="notice" style="margin-top:1.5rem" data-i18n-html="download.api.local" data-i18n-auto="1"><strong>Opening locally</strong>: if you double-click <code>index.html</code> (<code>file://</code>), browsers block local JSON/CSV reads for security, so the page automatically uses its built-in snapshot and says so. To see live data, serve the site root with any static server (for example <code>python -m http.server 8000</code>).</div></details></div>
+      </div></details></div>
   </section>
 
 </details>
 </main>
 
-<!-- ============================== 页脚 ============================== -->
 <footer class="site-footer footer-compact">
   <div class="container">
     <details class="footer-disclosure">
@@ -936,14 +943,13 @@ print(bad[["iso3", "zip_bytes", "local"]])</code></pre>
   </div>
 </footer>
 
-  <script src="assets/js/i18n.js?release=20261217-real1"></script>
-<script src="assets/js/i18n-extra.js?release=20261217-real1"></script>
-<script src="assets/js/countries.js?release=20261217-real1"></script>
-<script src="assets/js/main.js?release=20261217-real1"></script>
-<script defer src="assets/js/download.js?release=20261217-real1"></script>
-<script defer src="assets/js/source-terms-i18n.js?release=20261217-real1"></script>
-<script defer src="assets/js/official-events.js?release=20261217-real1"></script>
-<script defer src="assets/js/download-guide.js?release=20261217-real1"></script>
-
+  <script defer="" src="assets/js/i18n.js?release=20261217-real1&amp;v=20261218-site1"></script>
+<script defer="" src="assets/js/i18n-extra.js?v=20261218-site1"></script>
+<script defer="" src="assets/js/countries.js?release=20261217-real1"></script>
+<script defer="" src="assets/js/main.js?v=20261218-site1"></script>
+<script defer="" src="assets/js/download.js?release=20261217-real1&amp;v=20261218-site1"></script>
+<script defer="" src="assets/js/source-terms-i18n.js?release=20261217-real1"></script>
+<script defer="" src="assets/js/official-events.js?release=20261217-real1&amp;v=20261218-site1"></script>
+<script defer="" src="assets/js/download-guide.js?release=20261217-real1&amp;v=20261218-site1"></script>
 
 </body></html>

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5-minute quick start · GTAmap</title><meta name="description" content="Download the ZIP for one country, read its bundled README, then open the GeoParquet files in QGIS 3.28+ or Python/GeoPandas. Country packages are flat: the files are at the ZIP roo"><link rel="canonical" href="https://gtamapdata.org/docs/en/getting-started"><link rel="alternate" hreflang="en" href="https://gtamapdata.org/docs/en/getting-started">
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5-minute quick start · GTAmap</title><meta name="description" content="This guide uses a GTAmap v1.1 country package: download one ZIP, unpack its flat files, and read a GeoParquet layer in Python or QGIS. No account or API key is required for public "><link rel="canonical" href="https://gtamapdata.org/docs/en/getting-started"><link rel="alternate" hreflang="en" href="https://gtamapdata.org/docs/en/getting-started">
 <link rel="alternate" hreflang="zh-CN" href="https://gtamapdata.org/docs/zh/getting-started">
 <link rel="alternate" hreflang="ja" href="https://gtamapdata.org/docs/ja/getting-started">
 <link rel="alternate" hreflang="fr" href="https://gtamapdata.org/docs/fr/getting-started">
@@ -6,9 +6,97 @@
 <link rel="alternate" hreflang="pt" href="https://gtamapdata.org/docs/pt/getting-started">
 <link rel="alternate" hreflang="de" href="https://gtamapdata.org/docs/de/getting-started">
 <link rel="alternate" hreflang="hi" href="https://gtamapdata.org/docs/hi/getting-started">
-<link rel="alternate" hreflang="es" href="https://gtamapdata.org/docs/es/getting-started"><link rel="alternate" hreflang="x-default" href="https://gtamapdata.org/docs/en/getting-started"><link rel="license" href="https://creativecommons.org/licenses/by/4.0/"><link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="../../assets/css/style.css?release=20261217-real1"><link rel="stylesheet" href="../../assets/css/polish.css?release=20261217-real1"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"5-minute quick start","inLanguage":"en","url":"https://gtamapdata.org/docs/en/getting-started","dateModified":"2026-09-30","license":"https://creativecommons.org/licenses/by/4.0/","about":{"@id":"https://gtamapdata.org/#dataset"},"publisher":{"@type":"Organization","name":"GTAmap Project","url":"https://gtamapdata.org/"}}</script></head><body><header class="site-header"><div class="container"><a class="site-brand" href="../../index.html">GTAmap</a><nav><a href="../../download.html">Download data</a> · <a href="../../map.html">Map explorer</a> · <a href="../../docs.html">Documentation</a> · <a class="github-link" href="https://github.com/ruiduobao/gtamap" target="_blank" rel="noopener noreferrer" aria-label="GTAmap on GitHub" title="GTAmap on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></nav></div></header><main class="container section"><nav aria-label="Language"><a href="../../docs/en/getting-started.html" lang="en">English</a> · <a href="../../docs/zh/getting-started.html" lang="zh-CN">简体中文</a> · <a href="../../docs/ja/getting-started.html" lang="ja">日本語</a> · <a href="../../docs/fr/getting-started.html" lang="fr">Français</a> · <a href="../../docs/ko/getting-started.html" lang="ko">한국어</a> · <a href="../../docs/pt/getting-started.html" lang="pt">Português</a> · <a href="../../docs/de/getting-started.html" lang="de">Deutsch</a> · <a href="../../docs/hi/getting-started.html" lang="hi">हिन्दी</a> · <a href="../../docs/es/getting-started.html" lang="es">Español</a></nav><nav class="doc-static-links"><ul><li><a href="../../docs/en/getting-started.html" aria-current="page">5-minute quick start</a></li><li><a href="../../docs/en/data-format.html">Data format &amp; field dictionary</a></li><li><a href="../../docs/en/methods.html">Methods summary</a></li><li><a href="../../docs/en/attribution.html">Citation &amp; licence</a></li><li><a href="../../docs/en/faq.html">FAQ</a></li><li><a href="../../docs/en/changelog.html">Changelog</a></li><li><a href="../../docs/en/glossary.html">Glossary</a></li><li><a href="../../docs/en/cartographic-policy.html">Map standards &amp; boundary policy</a></li></ul></nav><article class="prose"><h1 id="getting-started-in-five-minutes">Getting started in five minutes</h1>
-<p>Download the ZIP for one country, read its bundled README, then open the GeoParquet files in QGIS 3.28+ or Python/GeoPandas. Country packages are flat: the files are at the ZIP root, not inside a country folder.</p>
-<p>Choose a year and administrative level before analysis. Compare units with unit_id rather than names, and use the event CSV to follow splits or mergers. Coverage varies by country; check the download table for the actual years and levels.</p>
-<p>Data-basis note: <code>current_carried_back</code> backfill covers 20 entities / 3,848 features and <code>official_via_gadm_anchor</code> covers 126 entities / 16,846 features, together 4.05% of v1.1 time-series features; 63 entities / 14,921 features are only a specific GADM licence label, not the full anchor total. The 2025 ADM1 snapshot has 3,492 uncorrected raw rows versus 3,478 corrected rows; do not mix the two counts. See <a href="/open-data/v1.1-country-year-provenance.csv">country-year provenance</a> for per-country provenance.</p><h2>5-minute quick start</h2><pre><code>import geopandas as gpd
-gdf = gpd.read_parquet("AFG_adm1_timeseries.parquet")
-print(gdf[["unit_id", "snapshot_year", "name"]].head())</code></pre><p><a href="../../map.html">SHP · GPKG · SVG · GeoJSON</a> · <a href="../../download.html">Download data</a></p></article></main></body></html>
+<link rel="alternate" hreflang="es" href="https://gtamapdata.org/docs/es/getting-started"><link rel="alternate" hreflang="x-default" href="https://gtamapdata.org/docs/en/getting-started"><link rel="license" href="https://creativecommons.org/licenses/by/4.0/"><link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="../../assets/css/style.css?v=20261218-site1"><link rel="stylesheet" href="../../assets/css/polish.css?v=20261218-site1"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"5-minute quick start","inLanguage":"en","url":"https://gtamapdata.org/docs/en/getting-started","dateModified":"2026-09-30","license":"https://creativecommons.org/licenses/by/4.0/","about":{"@id":"https://gtamapdata.org/#dataset"},"publisher":{"@type":"Organization","name":"GTAmap Project","url":"https://gtamapdata.org/"}}</script></head><body><header class="site-header"><div class="container"><a class="site-brand" href="../../index.html">GTAmap</a><nav><a href="../../download.html">Download data</a> · <a href="../../map.html">Map explorer</a> · <a href="../../docs.html">Documentation</a> · <a href="/api">API</a> · <a class="github-link" href="https://github.com/ruiduobao/gtamap" target="_blank" rel="noopener noreferrer" aria-label="GTAmap on GitHub" title="GTAmap on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></nav></div></header><main class="container section"><nav aria-label="Language"><a href="../../docs/en/getting-started.html" lang="en">English</a> · <a href="../../docs/zh/getting-started.html" lang="zh-CN">简体中文</a> · <a href="../../docs/ja/getting-started.html" lang="ja">日本語</a> · <a href="../../docs/fr/getting-started.html" lang="fr">Français</a> · <a href="../../docs/ko/getting-started.html" lang="ko">한국어</a> · <a href="../../docs/pt/getting-started.html" lang="pt">Português</a> · <a href="../../docs/de/getting-started.html" lang="de">Deutsch</a> · <a href="../../docs/hi/getting-started.html" lang="hi">हिन्दी</a> · <a href="../../docs/es/getting-started.html" lang="es">Español</a></nav><nav class="doc-static-links"><ul><li><a href="../../docs/en/getting-started.html" aria-current="page">5-minute quick start</a></li><li><a href="../../docs/en/data-format.html">Data format &amp; field dictionary</a></li><li><a href="../../docs/en/methods.html">Methods summary</a></li><li><a href="../../docs/en/attribution.html">Citation &amp; licence</a></li><li><a href="../../docs/en/faq.html">FAQ</a></li><li><a href="../../docs/en/changelog.html">Changelog</a></li><li><a href="../../docs/en/glossary.html">Glossary</a></li><li><a href="../../docs/en/cartographic-policy.html">Map standards &amp; boundary policy</a></li></ul></nav><article class="prose"><h1 id="getting-started-in-five-minutes">Getting started in five minutes</h1>
+<p>This guide uses a GTAmap v1.1 country package: download one ZIP, unpack its flat files, and read a GeoParquet layer in Python or QGIS. No account or API key is required for public files. A small Afghanistan package is used below so every command and output can be reproduced.</p>
+<h2 id="1-install-tools-and-get-a-package">1. Install tools and get a package</h2>
+<p>Python 3.9+ with <code>geopandas</code>, <code>pandas</code> and <code>pyarrow</code> is enough; <code>pyarrow</code> is required to read Parquet. <a href="https://qgis.org" target="_blank" rel="noopener">QGIS</a> 3.28+ with GDAL Parquet support can also open the GeoParquet layers directly through Data Source Manager → Vector (or drag the <code>.parquet</code> file onto the map); use EPSG:4326 if prompted for a CRS.</p>
+<div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" type="button" data-copy-target="#mdcode-0" data-i18n="docs.copyCode">Copy</button></div><pre><code id="mdcode-0">pip install geopandas pandas pyarrow
+curl -LO https://data.gtamapdata.org/data/packages/v1.1/countries/AFG.zip
+unzip AFG.zip -d AFG</code></pre></div>
+<p>Package sizes vary widely: <code>AFG.zip</code> is about 14.9 MB, while some large countries are several GB. Browse <a href="../../download.html#countries">Download data</a> for country packages and <a href="../../download.html#global">global anchor-year packages</a> for the four worldwide snapshots. If <code>curl</code> is unavailable, download the ZIP in a browser; the files are the same.</p>
+<h2 id="2-unpacked-layout">2. Unpacked layout</h2>
+<p>Country ZIPs are flat: the files sit at the ZIP root, not inside a country folder inside the ZIP. Unzipping into a folder of your choice gives:</p>
+<div class="code-block"><div class="code-head"><span>text</span><button class="copy-btn" type="button" data-copy-target="#mdcode-1" data-i18n="docs.copyCode">Copy</button></div><pre><code id="mdcode-1">AFG/
+├─ AFG_adm0_timeseries.parquet
+├─ AFG_adm1_timeseries.parquet
+├─ AFG_adm2_timeseries.parquet
+├─ AFG_timeline_events.csv
+└─ README.txt</code></pre></div>
+<p>The pattern is <code>&lt;ISO3&gt;_adm&lt;level&gt;_timeseries.parquet</code>, one file per available level, plus a <code>README.txt</code> and, where change events exist, <code>&lt;ISO3&gt;_timeline_events.csv</code>. Not every package has every level or an event file: 168 of the 244 v1.1 packages include a timeline events CSV. China also includes an ADM3 county layer and an additional GPKG claim-line file. Read the package <code>README.txt</code> before analysis.</p>
+<h2 id="3-read-a-layer-and-choose-a-snapshot-year">3. Read a layer and choose a snapshot year</h2>
+<p>Each row is one administrative unit in one package snapshot. Filter by <code>snapshot_year</code> and check the actual years present instead of assuming annual coverage.</p>
+<div class="code-block"><div class="code-head"><span>python</span><button class="copy-btn" type="button" data-copy-target="#mdcode-2" data-i18n="docs.copyCode">Copy</button></div><pre><code id="mdcode-2">import geopandas as gpd
+
+adm1 = gpd.read_parquet(&quot;AFG/AFG_adm1_timeseries.parquet&quot;)
+print(adm1.crs.to_epsg())                       # 4326 (WGS 84)
+print(sorted(adm1[&quot;snapshot_year&quot;].unique().tolist()))   # [2007, 2014, 2025]
+
+heads = adm1[adm1[&quot;snapshot_year&quot;] == 2025]
+print(len(heads), heads[&quot;geom_origin&quot;].value_counts().to_dict())
+print(heads[[&quot;unit_id&quot;, &quot;name&quot;, &quot;code&quot;, &quot;conf_grade&quot;]].head(3))</code></pre></div>
+<p>For <code>AFG_adm1_timeseries.parquet</code> this prints 34 rows for 2025 and <code>{&#39;dissolved_from_official&#39;: 34}</code>. <code>snapshot_year</code> is a package snapshot label, not necessarily the year the source geometry was acquired; <code>src_vintage</code> and <code>geom_origin</code> record provenance. Column definitions and all provenance values are in <a href="../../docs/en/data-format.html">Data format and field dictionary</a>.</p>
+<h2 id="4-follow-one-unit-across-snapshots">4. Follow one unit across snapshots</h2>
+<p>Use <code>unit_id</code> rather than names when comparing units over time. This example follows Kandahar in Afghanistan:</p>
+<div class="code-block"><div class="code-head"><span>python</span><button class="copy-btn" type="button" data-copy-target="#mdcode-3" data-i18n="docs.copyCode">Copy</button></div><pre><code id="mdcode-3">kandahar = adm1[adm1[&quot;name&quot;] == &quot;Kandahar&quot;].sort_values(&quot;snapshot_year&quot;)
+print(kandahar[[&quot;snapshot_year&quot;, &quot;unit_id&quot;, &quot;name&quot;, &quot;area_km2&quot;,
+                &quot;geom_origin&quot;, &quot;conf_grade&quot;]])</code></pre></div>
+<p>The three rows keep the same <code>unit_id</code> (<code>u_f47f88911577</code>) while <code>area_km2</code> and geometry provenance change across 2007, 2014 and 2025. <code>unit_id</code> is stable within a country and administrative level, but it is not globally unique across levels; include <code>iso3</code>, <code>level</code> and <code>snapshot_year</code> in joins (see <a href="../../docs/en/faq.html#how-should-i-join-units-across-years-and-levels">FAQ</a>). Splits, mergers and renames are recorded in the event table.</p>
+<h2 id="5-filter-by-geometry-provenance-and-confidence">5. Filter by geometry provenance and confidence</h2>
+<div class="code-block"><div class="code-head"><span>python</span><button class="copy-btn" type="button" data-copy-target="#mdcode-4" data-i18n="docs.copyCode">Copy</button></div><pre><code id="mdcode-4">adm2 = gpd.read_parquet(&quot;AFG/AFG_adm2_timeseries.parquet&quot;)
+official = adm2[adm2[&quot;geom_origin&quot;] == &quot;official_actual&quot;]
+strict = adm2[adm2[&quot;conf_grade&quot;].isin([&quot;A&quot;, &quot;B&quot;])]
+print(len(official), len(strict))   # 401 401</code></pre></div>
+<p><code>geom_origin</code> distinguishes official geometry, dissolved unions, research or compiled sources, GADM anchors and carried-back geometry; <code>conf_grade</code> summarizes confidence A–D. Check <code>geom_origin</code> before treating every row as an independent historical observation. The full value list and v1.1 counts are in <a href="../../docs/en/data-format.html#geometry-origin">Data format and field dictionary</a>; per-country evidence is in <a href="/open-data/v1.1-country-year-provenance.csv">country-year provenance</a>.</p>
+<h2 id="6-read-the-event-table">6. Read the event table</h2>
+<p>Where a package includes <code>&lt;ISO3&gt;_timeline_events.csv</code>, read it with pandas. The merged events table on the download page carries the same 11 event fields plus dataset identifiers.</p>
+<div class="code-block"><div class="code-head"><span>python</span><button class="copy-btn" type="button" data-copy-target="#mdcode-5" data-i18n="docs.copyCode">Copy</button></div><pre><code id="mdcode-5">import pandas as pd
+
+events = pd.read_csv(&quot;AFG/AFG_timeline_events.csv&quot;)
+print(events.columns.tolist())
+print(events[[&quot;event_id&quot;, &quot;event_type&quot;, &quot;effective_date&quot;, &quot;confidence&quot;]])</code></pre></div>
+<p>An empty or absent country event file means no second comparable base map was available for diffing, not that no boundary change occurred. Event dates and confidence are explained in <a href="../../docs/en/data-format.html#event-tables">Data format and field dictionary</a> and <a href="../../docs/en/faq.html">FAQ</a>.</p>
+<h2 id="7-next-steps">7. Next steps</h2>
+<ul><li><a href="../../docs/en/data-format.html">Data format and field dictionary</a>: all 20 country columns, CRS, provenance values, global 36-column schema and event fields.</li><li><a href="../../docs/en/methods.html">Methods summary</a>: sources, event generation, confidence grades and known limitations.</li><li><a href="../../docs/en/attribution.html">Citation and licence</a>: citation formats, no DOI assigned, project CC BY 4.0 versus source-specific terms.</li><li><a href="../../docs/en/faq.html">FAQ</a>: coverage gaps, area differences, joins, commercial use and correction workflow.</li><li><a href="../../feedback.html">Feedback and corrections</a>: report an issue with a source URL; include <code>iso3</code>, <code>level</code>, <code>unit_id</code> or <code>code</code>, and <code>snapshot_year</code>.</li></ul></article></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>GTAmap</h3>
+        <p data-i18n="footer.tagline">Global multi-year administrative divisions (focus 2000 onward; observed years 1986–2026 overall). Primarily ADM0–ADM2 with actual coverage varying by country/region and year; China additionally has ADM3. Per-feature provenance, event-driven.</p>
+        <div class="footer-cite">GTAmap Project (2026). GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026) [Data set].</div>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.pages">Pages</h3>
+        <ul>
+          <li><a href="../../index.html" data-i18n="footer.l.home">Home</a></li>
+          <li><a href="../../download.html" data-i18n="footer.l.download">Download data</a></li>
+          <li><a href="../../map.html" data-i18n="footer.l.map">Map explorer</a></li>
+          <li><a href="../../about.html" data-i18n="footer.l.about">About the project</a></li>
+          <li><a href="../../docs.html" data-i18n="footer.l.docs">Documentation</a></li>
+          <li><a href="../../feedback.html" data-i18n="footer.l.feedback">Feedback &amp; corrections</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.docs">Popular docs</h3>
+        <ul>
+          <li><a href="../../docs.html?doc=getting-started" data-i18n="footer.l.gettingStarted">5-minute quick start</a></li>
+          <li><a href="../../docs.html?doc=data-format" data-i18n="footer.l.dataFormat">Data format &amp; fields</a></li>
+          <li><a href="../../docs.html?doc=attribution" data-i18n="footer.l.attribution">Citation &amp; licence</a></li>
+          <li><a href="../../docs.html?doc=faq" data-i18n="footer.l.faq">FAQ</a></li>
+          <li><a href="../../docs.html?doc=methods" data-i18n="footer.l.methods">Methods summary</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.contact">Contact</h3>
+        <ul>
+          <li><a href="../../feedback.html" data-i18n="footer.l.contact">Report an issue / data correction</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year="">2026</span> GTAmap Project · </span><span data-i18n-html="footer.license.ccbyHtml">Project content &amp; code <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · third-party data and geometry retain their source terms (GADM/ODbL) — see <a href="../../docs.html?doc=attribution">attribution &amp; licence</a></span>
+      <span data-i18n="footer.credits">Credits: national statistical and mapping agencies, UN OCHA, GADM, OpenStreetMap contributors</span>
+    </div>
+  </div>
+</footer>
+</body></html>

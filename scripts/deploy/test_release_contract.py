@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import contextlib
+import csv
 import hashlib
 import io
 import json
@@ -386,6 +387,248 @@ class AuthRouteContractTests(unittest.TestCase):
                 encoding="utf-8",
             )
             mod.validate_private_header_isolation({"_headers": header})
+
+
+class NewStaticResourceContractTests(unittest.TestCase):
+    """Site-revision static assets: /api page, open-data notes/QA/manifests."""
+
+    def _assert_exit(self, func, *args, needle=None):
+        err = io.StringIO()
+        with self.assertRaises(SystemExit) as ctx:
+            with contextlib.redirect_stderr(err):
+                func(*args)
+        self.assertNotEqual(ctx.exception.code, 0)
+        if needle is not None:
+            self.assertIn(needle, err.getvalue())
+
+    def _header_rules(self, mod):
+        rules = []
+        for rule_path, content_type, extra in mod.ADDITIONAL_OPEN_DATA_EXACT_RULES.values():
+            rules.append((rule_path, content_type, extra))
+        for rule_path, content_type in mod.OPEN_DATA_PACKAGE_NOTE_HEADER_RULES.values():
+            rules.append((rule_path, content_type, ()))
+        rule_path, content_type = mod.OPEN_DATA_COUNTRY_CSV_HEADER_RULE
+        rules.append((rule_path, content_type, ()))
+        return rules
+
+    def _headers_without(self, mod, td, broken_rule, *, omit_cors=False, omit_extra=False):
+        lines = []
+        for rule_path, content_type, extra in self._header_rules(mod):
+            lines.append(rule_path)
+            lines.append(f"  Content-Type: {content_type}")
+            if not (rule_path == broken_rule and omit_cors):
+                lines.append("  Access-Control-Allow-Origin: *")
+            if not (rule_path == broken_rule and omit_extra):
+                lines.extend(f"  {line}" for line in extra)
+            lines.append("")
+        path = Path(td) / "_headers"
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return path
+
+    def _write_fixture(self, td):
+        root = Path(td)
+        files = {}
+
+        def put(rel, content):
+            target = root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content.encode("utf-8") if isinstance(content, str) else content)
+            files[rel] = target
+            return target
+
+        put("open-data/country-name-labels-244.csv", "iso3,label_en,label_cn\nABW,Aruba,阿鲁巴\n")
+        put("open-data/package-notes/ABW.md", "# ABW package notes\n")
+        put("open-data/package-notes/ABW.json", '{"schema":"gtamap.package_note/1","iso3":"ABW"}\n')
+        put("open-data/package-notes/index.json", '{"schema":"gtamap.package_note_index/1"}\n')
+        put(
+            "open-data/v1.1-geometry-quality-budget-scope-erratum.csv",
+            "iso3,level,year,parquet_member\nEST,ADM1,2000,x\n",
+        )
+        put(
+            "open-data/v1.1-geometry-quality-budget-scope-erratum.json",
+            '{"schema":"gtamap.geometry_quality_scope_erratum/1"}\n',
+        )
+        put("open-data/v1.1-geometry-quality-budget-scope-erratum.md", "# Geometry quality erratum\n")
+        put(
+            "open-data/v1.1-adm1-erratum-release-manifest.json",
+            '{"schema":"gtamap.revision_release_manifest/1"}\n',
+        )
+        put(
+            "open-data/v1.1-est-geometry-erratum-release-manifest.json",
+            '{"schema":"gtamap.revision_release_manifest/1"}\n',
+        )
+        overview_data = '{"type":"FeatureCollection","features":[]}\n'
+        overview_path = put("open-data/v1.1-global-adm1-2025-overview.geojson", overview_data)
+        overview_bytes = overview_path.read_bytes()
+        put(
+            "open-data/v1.1-global-adm1-2025-overview.json",
+            json.dumps(
+                {
+                    "schema": 1,
+                    "path": "open-data/v1.1-global-adm1-2025-overview.geojson",
+                    "bytes": len(overview_bytes),
+                    "sha256": hashlib.sha256(overview_bytes).hexdigest(),
+                },
+                indent=2,
+            )
+            + "\n",
+        )
+        put("open-data/countries/ABW-source-terms.csv", "iso3,name,license\nABW,Test,CC BY 4.0\n")
+        manifest_rows = (
+            ("/open-data/package-notes/ABW.md", "text/markdown; charset=utf-8"),
+            ("/open-data/package-notes/ABW.json", "application/json; charset=utf-8"),
+            ("/open-data/country-name-labels-244.csv", "text/csv; charset=utf-8"),
+        )
+        buffer = io.StringIO()
+        writer = csv.writer(buffer, lineterminator="\n")
+        writer.writerow(["path", "bytes", "sha256", "media_type", "description"])
+        for api_path, media_type in manifest_rows:
+            data = files[api_path.lstrip("/")].read_bytes()
+            writer.writerow([
+                api_path,
+                len(data),
+                hashlib.sha256(data).hexdigest(),
+                media_type,
+                "fixture",
+            ])
+        put("open-data/package-notes/MANIFEST.csv", buffer.getvalue())
+        files["_headers"] = SITE / "_headers"
+        return root, files
+
+    def test_new_header_rules_locked_in_both_templates(self):
+        root_text = (SITE / "_headers").read_text(encoding="utf-8")
+        template_text = (HERE / "_headers").read_text(encoding="utf-8")
+        self.assertEqual(root_text, template_text)
+        mod = _verify_module()
+        for rule_path, content_type, extra in self._header_rules(mod):
+            with self.subTest(rule=rule_path):
+                block = mod._header_rule_block(root_text, rule_path)
+                self.assertTrue(mod._block_has_header(block, f"Content-Type: {content_type}"))
+                self.assertTrue(mod._block_has_header(block, "Access-Control-Allow-Origin: *"))
+                for line in extra:
+                    self.assertTrue(mod._block_has_header(block, line))
+
+    def test_new_open_data_fixture_passes_headers_and_manifest(self):
+        mod = _verify_module()
+        with tempfile.TemporaryDirectory() as td:
+            _, files = self._write_fixture(td)
+            mod.validate_additional_open_data_assets(files)
+
+    def test_package_note_manifest_tamper_fails(self):
+        mod = _verify_module()
+        with tempfile.TemporaryDirectory() as td:
+            _, files = self._write_fixture(td)
+            manifest = files["open-data/package-notes/MANIFEST.csv"]
+            rows = list(csv.reader(io.StringIO(manifest.read_text(encoding="utf-8-sig"))))
+            rows[1][2] = "0" * 64
+            buffer = io.StringIO()
+            csv.writer(buffer, lineterminator="\n").writerows(rows)
+            manifest.write_text("\ufeff" + buffer.getvalue(), encoding="utf-8")
+            self._assert_exit(
+                mod.validate_additional_open_data_assets,
+                files,
+                needle="SHA256 mismatch",
+            )
+        with tempfile.TemporaryDirectory() as td:
+            _, files = self._write_fixture(td)
+            files.pop("open-data/package-notes/ABW.json")
+            self._assert_exit(
+                mod.validate_additional_open_data_assets,
+                files,
+                needle="lists missing file",
+            )
+
+    def test_missing_cors_or_disposition_fails(self):
+        mod = _verify_module()
+        with tempfile.TemporaryDirectory() as td:
+            _, files = self._write_fixture(td)
+            files["_headers"] = self._headers_without(
+                mod, td, "/open-data/package-notes/*.json", omit_cors=True
+            )
+            self._assert_exit(
+                mod.validate_additional_open_data_assets,
+                files,
+                needle="missing exact Access-Control-Allow-Origin",
+            )
+        with tempfile.TemporaryDirectory() as td:
+            _, files = self._write_fixture(td)
+            files["_headers"] = self._headers_without(
+                mod,
+                td,
+                "/open-data/v1.1-global-adm1-2025-overview.geojson",
+                omit_extra=True,
+            )
+            self._assert_exit(
+                mod.validate_additional_open_data_assets,
+                files,
+                needle="missing exact Content-Disposition",
+            )
+
+    def test_invalid_new_json_fails(self):
+        mod = _verify_module()
+        with tempfile.TemporaryDirectory() as td:
+            _, files = self._write_fixture(td)
+            files["open-data/v1.1-adm1-erratum-release-manifest.json"].write_text(
+                "{not-json\n", encoding="utf-8"
+            )
+            self._assert_exit(
+                mod.validate_additional_open_data_assets,
+                files,
+                needle="cannot parse open-data/v1.1-adm1-erratum-release-manifest.json",
+            )
+
+    def test_overview_metadata_hash_mismatch_fails(self):
+        mod = _verify_module()
+        with tempfile.TemporaryDirectory() as td:
+            _, files = self._write_fixture(td)
+            meta_path = files["open-data/v1.1-global-adm1-2025-overview.json"]
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            meta["sha256"] = "0" * 64
+            meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+            self._assert_exit(
+                mod.validate_additional_open_data_assets,
+                files,
+                needle="SHA256 mismatch",
+            )
+
+    def test_github_release_attachments_forbidden_in_dist(self):
+        mod = _verify_module()
+        for rel in (
+            "open-data/attachments/gtamap_adm1_2000.geoparquet",
+            "open-data/attachments/EST.zip",
+            "open-data/attachments/global_adm1_2000.parquet",
+        ):
+            with self.subTest(rel=rel):
+                with tempfile.TemporaryDirectory() as td:
+                    dist = Path(td) / "dist"
+                    target = dist / rel
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(b"x")
+                    self._assert_exit(
+                        mod.inventory,
+                        dist,
+                        needle="forbidden file extension in dist",
+                    )
+
+    def test_current_site_new_static_files_match_gate(self):
+        mod = _verify_module()
+        files = {"_headers": SITE / "_headers"}
+        exact = mod.ADDITIONAL_OPEN_DATA_EXACT_RULES
+        for rel in exact:
+            if (SITE / rel).is_file():
+                files[rel] = SITE / rel
+        notes_dir = SITE / "open-data" / "package-notes"
+        if notes_dir.is_dir():
+            for path in notes_dir.rglob("*"):
+                if path.is_file():
+                    files[path.relative_to(SITE).as_posix()] = path
+        mod.validate_additional_open_data_assets(files)
+        if (SITE / "api.html").is_file():
+            for rel in ("assets/css/api.css", "assets/js/api-page.js"):
+                self.assertTrue((SITE / rel).is_file(), rel)
+        overview = SITE / "open-data/v1.1-global-adm1-2025-overview.geojson"
+        if overview.is_file():
+            self.assertLessEqual(overview.stat().st_size, mod.MAX_FILE_BYTES)
 
 
 # ---------------------------------------------------------------------------

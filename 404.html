@@ -28,8 +28,9 @@
 <title data-i18n="meta.404.title">Page not found (404) · GTAmap</title>
 <meta name="description" data-i18n-attr="content:meta.404.desc" content="The page you requested does not exist. Return to the GTAmap home page, the download page or the map explorer.">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/assets/css/style.css?release=20261217-real1">
-<link rel="stylesheet" href="/assets/css/polish.css?release=20261217-real1">
+<link rel="canonical" href="https://gtamapdata.org/404">
+<link rel="stylesheet" href="/assets/css/style.css?release=20261217-real1&amp;v=20261218-site1">
+<link rel="stylesheet" href="assets/css/polish.css?v=20261218-site1">
 <style>
 /* ==========================================================================
    404 专用样式（复用 style.css 设计令牌；本页无 JS、无其他依赖）
@@ -78,8 +79,8 @@
   .e404-actions .btn { width: 100%; }
 }
 </style>
-<link rel="alternate" type="application/ld+json" href="/dataset.json" data-discovery-meta=""><link rel="service-desc" type="application/json" href="/openapi.json" data-discovery-meta=""><link rel="service-doc" type="text/markdown" href="/api.md" data-discovery-meta=""><script type="application/ld+json" data-discovery-meta="">{"@context":"https://schema.org","@type":"WebPage","url":"https://gtamapdata.org/404","name":"Page not found (404) · GTAmap","isPartOf":{"@type":"WebSite","name":"GTAmap","url":"https://gtamapdata.org/"},"about":{"@id":"https://gtamapdata.org/#dataset"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script><link rel="license" href="https://creativecommons.org/licenses/by/4.0/" title="Creative Commons Attribution 4.0 International">
-</head>
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/" title="Creative Commons Attribution 4.0 International">
+<link rel="alternate" type="application/ld+json" href="dataset.json" data-discovery-meta=""><link rel="service-desc" type="application/json" href="openapi.json" data-discovery-meta=""><link rel="service-doc" type="text/markdown" href="api.md" data-discovery-meta=""><script type="application/ld+json" data-discovery-meta="">{"@context":"https://schema.org","@type":"WebPage","url":"https://gtamapdata.org/404","name":"Page not found (404) · GTAmap","isPartOf":{"@type":"WebSite","name":"GTAmap","url":"https://gtamapdata.org/"},"about":{"@id":"https://gtamapdata.org/#dataset"}}</script></head>
 <body>
 <a class="skip-link" href="#main" data-i18n="common.skip" data-i18n-auto="1">Skip to main content</a>
 
@@ -101,16 +102,16 @@
         <summary class="nav-link" data-i18n="simple.nav.more" data-i18n-en="More">More</summary>
         <div class="nav-more-menu">
           <a class="nav-link" href="/docs" data-i18n="footer.l.docs">Documentation</a>
-          <a class="nav-link" href="/about" data-i18n="footer.l.about">About</a>
+          <a class="nav-link" href="/about" data-i18n="footer.l.about">About the project</a>
           <a class="nav-link" href="/feedback" data-i18n="fb.nav.feedback">Feedback</a>
-          <a class="nav-link" href="/api.md">API</a>
+          <a class="nav-link" href="/api" data-i18n="simple.nav.api" data-i18n-auto="1">API</a>
         </div>
       </details>
       <a class="nav-link github-link" href="https://github.com/ruiduobao/gtamap" target="_blank" rel="noopener noreferrer" aria-label="GTAmap on GitHub" title="GTAmap on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
     </nav>
   </div>
   <noscript><style>@media(max-width:900px){.site-header .nav-toggle{display:none}.site-header .site-nav{display:flex;position:static;flex-basis:100%}}</style></noscript>
-  <script src="/assets/js/main.js?release=20261217-real1" defer></script>
+  <script src="/assets/js/main.js?release=20261217-real1&amp;v=20261218-site1" defer=""></script>
 </header>
 
 <main id="main">
@@ -141,8 +142,37 @@
   </div>
 </footer>
 
-  <script src="/assets/js/i18n.js?release=20261217-real1"></script>
-<script src="/assets/js/i18n-extra.js?release=20261217-real1"></script>
-
+  <script src="/assets/js/i18n.js?release=20261217-real1&amp;v=20261218-site1"></script>
+<script src="assets/js/i18n-extra.js?v=20261218-site1"></script>
+<script>
+/* Legacy/case-variant country URLs canonicalize to the generated lowercase routes. */
+(function () {
+  "use strict";
+  var path = location.pathname || "";
+  function go(target) {
+    if (target && target !== path) location.replace(target + (location.search || "") + (location.hash || ""));
+  }
+  var m;
+  if ((m = /^\/countries\/index\.html$/i.exec(path))) { go("/countries/"); return; }
+  if ((m = /^\/countries\/(zh|ja|fr|ko|pt|de|hi|es)\/index\.html$/i.exec(path))) { go("/countries/" + m[1].toLowerCase() + "/"); return; }
+  /* No /countries/en/ route existed in the published contract; only the
+     lowercase unprefixed English and /countries/{lang}/ routes are canonical. */
+  if ((m = /^\/countries\/([A-Za-z]{3})\.html$/i.exec(path))) { go("/countries/" + m[1].toLowerCase() + "/"); return; }
+  if ((m = /^\/countries\/(zh|ja|fr|ko|pt|de|hi|es)\/([A-Za-z]{3})\.html$/i.exec(path))) { go("/countries/" + m[1].toLowerCase() + "/" + m[2].toLowerCase() + "/"); return; }
+  if ((m = /^\/countries\/(zh|ja|fr|ko|pt|de|hi|es)\/([A-Za-z]{3})\/?$/i.exec(path))) {
+    var l = m[1].toLowerCase(), iso = m[2].toLowerCase();
+    if (l !== m[1] || iso !== m[2] || !/\/$/.test(path)) go("/countries/" + l + "/" + iso + "/");
+    return;
+  }
+  if ((m = /^\/countries\/(zh|ja|fr|ko|pt|de|hi|es)\/?$/i.exec(path))) {
+    if (m[1] !== m[1].toLowerCase() || !/\/$/.test(path)) go("/countries/" + m[1].toLowerCase() + "/");
+    return;
+  }
+  if ((m = /^\/countries\/([A-Za-z]{3})\/?$/i.exec(path))) {
+    var lower = m[1].toLowerCase();
+    if (m[1] !== lower || !/\/$/.test(path)) go("/countries/" + lower + "/");
+  }
+})();
+</script>
 
 </body></html>

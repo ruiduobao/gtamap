@@ -1,0 +1,136 @@
+{
+  "schema": "gtamap.geometry_quality_scope_erratum/1",
+  "generated": "2026-12-18",
+  "source_legacy_table": "open-data/v1.1-geometry-quality.csv",
+  "source_legacy_table_sha256": "7a29b82c5196087bde07d2d27a964935031a1d13d095c36de4b3628d9690af4c",
+  "selection": "legacy rows where geos_scope == partial_vertex_budget (816 rows)",
+  "table_path": "open-data/v1.1-geometry-quality-budget-scope-erratum.csv",
+  "definitions_path": "open-data/v1.1-geometry-quality-budget-scope-erratum.json",
+  "note_path": "open-data/v1.1-geometry-quality-budget-scope-erratum.md",
+  "output_csv": "geometry-quality-budget-scope-erratum-816.csv",
+  "output_csv_sha256": "6ca9ab0310b553d78719df1398771f9b86cc39040d940bda8ffe3071720b6dfa",
+  "totals": {
+    "budget_group_rows": 816,
+    "rows_sum": 177689,
+    "geos_checked_count_sum": 174429,
+    "geos_skipped_large_count_sum": 3259,
+    "geos_eligible_count_sum": 177688,
+    "geos_unmeasured_count_sum": 3259,
+    "wkb_scan_complete_rows": 816,
+    "geos_check_complete_rows": 0,
+    "legacy_geos_scope_partial_vertex_budget_rows": 816,
+    "empty_geometry_count_sum": 1,
+    "legacy_invalid_collection_count_sum": 0
+  },
+  "measurement_boundaries": {
+    "wkb_structure_scan": "row-by-row structural WKB parse; complete for all 816 groups (wkb_scan_complete=1, wkb_scan_scope=all_rows_structural_wkb); covers every row, does not depend on GEOS",
+    "geos_is_valid": "budgeted GEOS is_valid only for non-empty, structurally valid geometries with vertices <= geos_vertex_budget (50000) AND WKB bytes <= geos_byte_budget (8000000 bytes per geometry, legacy generator default)",
+    "geos_eligible_count": "geos_checked_count + geos_skipped_large_count (no GEOS errors or structurally-invalid rows in these 816 legacy budget groups)",
+    "geos_unmeasured_count": "geos_skipped_large_count for these groups (3259 geometries across 816 groups); their GEOS validity was not measured; they are not asserted valid or invalid",
+    "geos_check_complete": "0 for every row in this erratum because at least one eligible geometry exceeded the budget",
+    "legacy_geos_scope": "partial_vertex_budget in legacy table; revised_geos_scope=partial_budget_skipped_geos_incomplete states the same boundary without implying a full GEOS pass"
+  },
+  "geometry_collection_caveat": {
+    "legacy_table_predates_revised_gc_contract": true,
+    "legacy_invalid_collection_count_sum": 0,
+    "legacy_budget_rows_with_GeometryCollection_observed": 3,
+    "rows_with_GeometryCollection_observed": [
+      {
+        "iso3": "IDN",
+        "level": "ADM1",
+        "year": "2023",
+        "parquet_member": "IDN_adm1_timeseries.parquet",
+        "legacy_geometry_types_observed": "GeometryCollection Z;MultiPolygon Z;Polygon Z",
+        "legacy_geos_skipped_large_count": 33
+      },
+      {
+        "iso3": "IDN",
+        "level": "ADM1",
+        "year": "2026",
+        "parquet_member": "IDN_adm1_timeseries.parquet",
+        "legacy_geometry_types_observed": "GeometryCollection Z;MultiPolygon Z;Polygon Z",
+        "legacy_geos_skipped_large_count": 33
+      },
+      {
+        "iso3": "MYS",
+        "level": "ADM0",
+        "year": "2023",
+        "parquet_member": "MYS_adm0_timeseries.parquet",
+        "legacy_geometry_types_observed": "GeometryCollection",
+        "legacy_geos_skipped_large_count": 1
+      }
+    ],
+    "note": "Legacy table reported invalid_collection_count=0 everywhere. The revised generator flags mixed GeometryCollection (non-polygon descendants) as invalid_collection with reason collection_non_polygon_child and counts pure-polygon GC as conversion-required without invalid_collection. This erratum is derived from the frozen legacy CSV and does not rescan frozen packages; those 3 rows are marked legacy_GeometryCollection_present_not_rescanned."
+  },
+  "coverage_note": {
+    "actual_targeted_v1_1_EST_rescanned": true,
+    "actual_targeted_v1_1_EST_result": "90/90 EST_adm1 GeometryCollection rows are mixed GC and flagged invalid_collection (30 years x 3 features); EST adm0/adm2 have no GC",
+    "actual_global_adm0_2000_object": {
+      "verified": true,
+      "manifest_path": "global/2000/gtamap_adm0_2000.geoparquet",
+      "manifest_bytes": 521681753,
+      "manifest_rows": 243,
+      "manifest_sha256": "c8a5ab884640e6263571a45135f37681b71764d5c0d24cad4dc0a3709368d125",
+      "local_verification": "Downloaded once from the published v1.1 URL to an isolated staging directory; exact 521,681,753 bytes and SHA-256 c8a5ab884640e6263571a45135f37681b71764d5c0d24cad4dc0a3709368d125 confirmed. Initial local frozen publish root lacked this object; frozen directories were not replaced.",
+      "footer_metadata_first": "GeoParquet footer range-read before full fetch: num_rows=243, num_row_groups=243, geo.geometry_types=['GeometryCollection','MultiPolygon','MultiPolygon Z','Polygon'], CRS WGS 84 / EPSG:4326. Metadata did not identify which row is the unique GeometryCollection, so the single object was then fully streamed.",
+      "scan_method": "Python -I, pyarrow batch_size=1, 243 top-level rows; key columns + WKB header first bytes for every row; full WKB structural parser only for the GeometryCollection row; no GEOS; peak RSS 908.7 MiB (<1 GiB), elapsed 1.9 s.",
+      "top_type_counts": {
+        "Polygon": 23,
+        "MultiPolygon": 211,
+        "MultiPolygon Z": 8,
+        "GeometryCollection": 1
+      },
+      "geometry_collection_rows": 1,
+      "geometry_collection_unit_id": "u_b31571446dff",
+      "geometry_collection_iso3": "MYS",
+      "geometry_collection_name": "Malaysia",
+      "geometry_collection_row_index": 144,
+      "geometry_collection_keys": {
+        "snapshot_year": "2000",
+        "geom_year": "2023",
+        "geom_origin": "official_actual",
+        "src_id": "SRC-MYS-DATAGOVMY-2023",
+        "src_vintage": "2023",
+        "src_type": "official",
+        "src_url": "https://storage.data.gov.my/boundaries/admin_2_district.geojson"
+      },
+      "geometry_collection_classification": "mixed (0 pure-polygon, 1 mixed, invalid_collection=1, reason=collection_non_polygon_child)",
+      "geometry_collection_vertices": 71251,
+      "geometry_collection_wkb_bytes": 1151505,
+      "epsg_4326_verified": true,
+      "global_scope_note": "CRS metadata is WGS 84 / EPSG:4326. The schema has no literal global_scope column and variant/std_level/shape_group are blank on the GC row; object-level global scope is established by the frozen manifest row (path global/2000/..., iso3=GLOBAL, level=ADM0, years_covered=2000).",
+      "full_geos_run": false
+    },
+    "actual_country_native_adm0_year2000_comparison": {
+      "performed": true,
+      "scope": "separate country-package comparison only: all 244 frozen v1.1 country packages, ADM0 member only, snapshot_year=2000 rows; read-only in-place ZIP/Parquet slice, WKB header bytes only, no copying, no network, no GEOS",
+      "packages_scanned": 244,
+      "packages_with_adm0_year2000": 19,
+      "adm0_year2000_rows": 19,
+      "adm0_year2000_top_type_counts": {
+        "MultiPolygon": 17,
+        "MultiPolygon Z": 2
+      },
+      "geometry_collection_rows": 0,
+      "geometry_collection_unique_unit_ids": [],
+      "full_geos_run": false,
+      "note": "These 19 rows are country_native package snapshot labels for year 2000, NOT the global ADM0 2000 geoparquet object and NOT a substitute for it. Top-level types: 17 MultiPolygon + 2 MultiPolygon Z (DEU, HMD); 0 GeometryCollection; keys/provenance captured for 19 rows in internal evidence."
+    },
+    "synthetic_targeted_sample": "EST/ABW/synthetic ADM0 2000 fixture validates mixed GC contract, GEOS budget skip, GEOS invalid, read-error/missing fields; it is not a substitute for the missing actual global ADM0 2000 geoparquet object"
+  },
+  "column_definitions": {
+    "legacy_scan_scope": "original scan_scope value from frozen v1.1 CSV (census_all_244_packages_full_wkb_scan)",
+    "legacy_geos_scope": "original geos_scope from frozen v1.1 CSV",
+    "revised_geos_scope": "explicit revised scope label for these budget-skipped rows",
+    "measurement_scope": "constant declaration separating structural WKB scope from GEOS budgeted scope",
+    "geos_byte_budget": "per-geometry WKB byte budget used by legacy generator default (8000000); legacy table did not have this column",
+    "geos_eligible_count": "non-empty, structurally valid rows eligible for GEOS in legacy CSV; equals checked + skipped_large for these 816 rows",
+    "geos_unmeasured_count": "eligible rows whose GEOS validity result is missing; equals skipped_large here",
+    "wkb_scan_scope": "all_rows_structural_wkb: every row in the group was structurally WKB parsed",
+    "geometry_type_counts": "schema v2 generator field for new scans; not available from legacy frozen CSV",
+    "geometry_collection_count": "schema v2 generator field; for new scans only; legacy frozen CSV did not classify pure/mixed GC",
+    "geometry_collection_pure_polygon_count": "schema v2 generator field: pure-polygon GC is legal WKB, counted conversion-required (lossless polygon extraction), not invalid_collection",
+    "geometry_collection_mixed_count": "schema v2 generator field: mixed GC has non-polygon descendants; counted invalid_collection area-contract anomaly",
+    "geometry_collection_conversion_required_count": "schema v2 generator field: top-level GC rows needing polygon conversion for Shapefile/polygon-only consumers"
+  }
+}

@@ -18,17 +18,56 @@ byte range is a Parquet member byte range):
   types, unsupported WKB types, non-finite coordinates, longitude/latitude
   range, suspicious bbox (out of range, degenerate area bbox, >180 deg
   longitude / >90 deg latitude span, antimeridian span, Null-Island bbox).
+* Collection structure is checked for every nesting level:
+    - MultiPoint/MultiLineString/MultiPolygon children must match the parent
+      member type; any mismatch sets ``invalid_collection`` with reason
+      ``collection_wrong_child_type``.
+    - WKB legality is kept distinct from the Shapefile/polygon-area contract.
+      A pure-polygon GeometryCollection (only Polygon/MultiPolygon, or nested
+      GeometryCollection made only of those) is valid WKB and contributes
+      area; it is NOT flagged as ``invalid_collection``.  It is still counted
+      as a top-level GeometryCollection that needs conversion (lossless
+      polygon extraction) before Shapefile/polygon-only consumers:
+      ``geometry_collection_conversion_required_count``.
+    - A mixed GeometryCollection (any Point/LineString/MultiPoint/
+      MultiLineString descendant, including inside nested GeometryCollections)
+      is syntactically legal WKB but violates this audit's polygon-area
+      contract and cannot be converted to Shapefile polygons without dropping
+      parts; it sets ``invalid_collection`` with reason
+      ``collection_non_polygon_child``.
+    - Top-level type identity is never replaced by nested child types:
+      ``geometry_types_observed`` lists the top-level WKB types and
+      ``geometry_type_counts`` gives their readable top-level counts
+      (``Type=count;...``); pure/mixed GeometryCollection counts are reported
+      separately.
 * CRS metadata: GeoParquet ``geo`` metadata and geometry-column CRS, WGS 84 /
   EPSG:4326 check, and missing GeoArrow extension metadata / geometry_types.
-* GEOS ``is_valid`` only for structurally valid, non-empty geometries below a
-  vertex/byte budget.  Giant geometries are explicitly counted, listed by
-  unit_id, and marked skipped so a partial GEOS check is never reported as a
-  full GEOS validity pass.  The structural WKB scan always covers every row.
+* These are two deliberately separate measurements:
+    1. Row-by-row structural WKB scan: every read row is parsed by this
+       module (``wkb_scan_complete=1`` and ``wkb_scan_scope=
+       all_rows_structural_wkb`` only when all rows in the output row were
+       parsed; no GEOS object is required).
+    2. GEOS ``is_valid``: only non-empty, structurally valid geometries below
+       both the vertex and byte budgets are checked.  ``geos_eligible_count``
+       is the post-structural candidate count; ``geos_unmeasured_count`` is
+       the eligible-but-missing count (budget-skipped + GEOS errors);
+       ``geos_check_complete`` is 1 only when read status is ok and that
+       missing count is 0.  Giant geometries are explicitly counted, listed by
+       unit_id, and marked skipped so a partial/budgeted GEOS pass is never
+       reported as a full GEOS validity pass.
 
-The CSV is one row per country-year-level and carries public, reusable counts
-plus limited anomaly unit_id lists/samples.  Full per-unit evidence (row_index,
-name/code, geometry_type, bbox, GEOS reason) is streamed to a JSONL under the
-caller-supplied temporary directory, never next to the published packages.
+The CSV keeps the historical v1 row identity and all legacy columns in their
+legacy order (``iso3, level, year, parquet_member`` and the historical
+manifest reconciliation fields), then appends explicitly named scope/missing
+columns: ``geos_byte_budget, geos_eligible_count, geos_unmeasured_count,
+geos_check_complete, wkb_scan_scope, manifest_member_present,
+geometry_type_counts, geometry_collection_count,
+geometry_collection_pure_polygon_count, geometry_collection_mixed_count,
+geometry_collection_conversion_required_count``.
+It carries public, reusable counts plus limited anomaly unit_id lists/samples.
+Full per-unit evidence (row_index, name/code, geometry_type, bbox, GEOS reason)
+is streamed to a JSONL under the caller-supplied temporary directory, never
+next to the published packages.
 
 Run isolated, single worker (example; all paths are caller-supplied):
   python -I -B -X utf8 audit_geometry_quality.py \
@@ -67,8 +106,8 @@ for _k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
     os.environ.setdefault(_k, "1")
 os.environ.setdefault("GDAL_CACHEMAX", "256")
 
-SCRIPT_VERSION = "a48-geometry-audit-1.0.0"
-AUDIT_VERSION = 1
+SCRIPT_VERSION = "t06-geometry-audit-1.1.0"
+AUDIT_VERSION = 2
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUTPUT = REPO_ROOT / "open-data" / "v1.1-geometry-quality.csv"
 DEFAULT_TEMP = REPO_ROOT.parent / "tmp" / "geometry-audit"
@@ -115,6 +154,14 @@ CSV_COLUMNS = [
     "anomaly_ids_truncated",
     "coverage_features", "coverage_match",
     "manifest_member_rows", "manifest_rows_match", "expected_year_listed",
+    # New in schema v2, appended after the legacy columns so historical row
+    # identity and existing column order remain stable.
+    "geos_byte_budget", "geos_eligible_count", "geos_unmeasured_count",
+    "geos_check_complete", "wkb_scan_scope", "manifest_member_present",
+    "geometry_type_counts", "geometry_collection_count",
+    "geometry_collection_pure_polygon_count",
+    "geometry_collection_mixed_count",
+    "geometry_collection_conversion_required_count",
 ]
 
 np = None  # imported in main, after the caller's temp dir is installed
@@ -397,6 +444,7 @@ def analyze_wkb(value, *, check_ring_area=True):
         "invalid_ring": False, "invalid_collection": False,
         "invalid_other": False, "reasons": set(), "has_area": False,
         "top_type": None, "top_has_z": False, "top_has_m": False,
+        "top_is_gc": False, "gc_non_polygon": False,
     }
     dtype_le = np.dtype("<f8")
     dtype_be = np.dtype(">f8")
@@ -420,7 +468,7 @@ def analyze_wkb(value, *, check_ring_area=True):
             state["maxy"] = y
         state["has_coords"] = True
 
-    def parse_geom(pos, expected_base, depth):
+    def parse_geom(pos, expected_base, depth, parent_collection_base=None):
         if depth > 64:
             raise WkbStructureError("collection nesting deeper than 64")
         if pos >= n:
@@ -459,11 +507,20 @@ def analyze_wkb(value, *, check_ring_area=True):
         if expected_base is not None and base != expected_base:
             state["invalid_collection"] = True
             add_reason("collection_wrong_child_type")
+        # GeometryCollection is polygon-only for this administrative geometry
+        # audit.  Detect non-polygon parts at every nesting level, including
+        # Point/LineString/Multi* hidden inside a nested GeometryCollection.
+        if (parent_collection_base == 7
+                and base not in (3, 6, 7)):  # only Polygon/MultiPolygon/GC allowed
+            state["invalid_collection"] = True
+            state["gc_non_polygon"] = True
+            add_reason("collection_non_polygon_child")
         label = GEOM_NAMES[base]
         if depth == 0:
             state["top_type"] = label
             state["top_has_z"] = has_z
             state["top_has_m"] = has_m
+            state["top_is_gc"] = (base == 7)
         dim = 2 + int(has_z) + int(has_m)
         stride = 8 * dim
 
@@ -556,7 +613,8 @@ def analyze_wkb(value, *, check_ring_area=True):
             any_nonempty = False
             any_area = bool(base == 6)
             for _ in range(count):
-                pos, child_empty, child_area = parse_geom(pos, expected, depth + 1)
+                pos, child_empty, child_area = parse_geom(
+                    pos, expected, depth + 1, parent_collection_base=base)
                 if not child_empty:
                     any_nonempty = True
                 if child_area:
@@ -592,6 +650,13 @@ def analyze_wkb(value, *, check_ring_area=True):
             "invalid_other": bool(state["invalid_other"]),
             "reasons": sorted(state["reasons"]),
             "geometry_type": top_label,
+            "geometry_collection": bool(state["top_is_gc"]),
+            "geometry_collection_pure_polygon": bool(
+                state["top_is_gc"] and not state["gc_non_polygon"]
+                and not state["invalid_collection"]),
+            "geometry_collection_mixed": bool(
+                state["top_is_gc"] and state["gc_non_polygon"]),
+            "geometry_collection_conversion_required": bool(state["top_is_gc"]),
             "has_area": bool(state["has_area"] or top_area),
             "vertices": int(state["vertices"]),
             "wkb_bytes": int(n),
@@ -609,6 +674,10 @@ def _malformed_wkb_result(wkb_bytes, message):
         "invalid_ring": False, "invalid_collection": False,
         "invalid_other": False, "reasons": [f"wkb_malformed:{message}"],
         "geometry_type": "Malformed", "has_area": False,
+        "geometry_collection": False,
+        "geometry_collection_pure_polygon": False,
+        "geometry_collection_mixed": False,
+        "geometry_collection_conversion_required": False,
         "vertices": 0, "wkb_bytes": int(wkb_bytes), "bbox": None,
     }
 
@@ -832,13 +901,18 @@ def new_stats():
         "geos_checked_count": 0, "geos_valid_count": 0, "geos_invalid_count": 0,
         "geos_skipped_large_count": 0, "geos_skipped_invalid_count": 0,
         "geos_error_count": 0,
+        "geos_eligible_count": 0, "geos_unmeasured_count": 0,
         "suspicious_bbox_count": 0, "bbox_degenerate_count": 0,
         "bbox_large_span_count": 0, "bbox_antimeridian_count": 0,
         "bbox_null_island_count": 0,
         "bbox": [float("inf"), float("inf"), float("-inf"), float("-inf")],
         "bbox_any": False,
         "total_vertices": 0, "max_vertices": 0,
-        "geometry_types": set(),
+        "geometry_types": set(), "geometry_type_counts": {},
+        "geometry_collection_count": 0,
+        "geometry_collection_pure_polygon_count": 0,
+        "geometry_collection_mixed_count": 0,
+        "geometry_collection_conversion_required_count": 0,
         "seen_unit_ids": set(), "duplicate_unit_id_rows": 0,
         "missing_unit_id_rows": 0, "attribute_mismatch_rows": 0,
         "null_year_rows": 0,
@@ -1032,8 +1106,18 @@ def scan_member(ctx, iso3, zip_path, info, level, emit_evidence):
                     acc["total_vertices"] += verts
                     if verts > acc["max_vertices"]:
                         acc["max_vertices"] = verts
-                    if res["geometry_type"] and res["geometry_type"] not in ("Unknown", "Malformed"):
-                        acc["geometry_types"].add(res["geometry_type"])
+                    gtype = res["geometry_type"]
+                    if gtype and gtype not in ("Unknown", "Malformed"):
+                        acc["geometry_types"].add(gtype)
+                        acc["geometry_type_counts"][gtype] = (
+                            acc["geometry_type_counts"].get(gtype, 0) + 1)
+                        if res.get("geometry_collection"):
+                            acc["geometry_collection_count"] += 1
+                            acc["geometry_collection_conversion_required_count"] += 1
+                            if res.get("geometry_collection_mixed"):
+                                acc["geometry_collection_mixed_count"] += 1
+                            elif res.get("geometry_collection_pure_polygon"):
+                                acc["geometry_collection_pure_polygon_count"] += 1
 
                     if res["malformed"] is not None:
                         acc["malformed_wkb_count"] += 1
@@ -1108,47 +1192,56 @@ def scan_member(ctx, iso3, zip_path, info, level, emit_evidence):
                                                 "antimeridian", "null_island") if flags[k]]
                             bbox_reasons.append("suspicious_bbox:" + "+".join(tags))
 
-                    # GEOS is deliberately budgeted; giant/unparseable geometries
-                    # are counted/listed rather than forced through GEOS.
+                    # GEOS is deliberately budgeted and is a separate
+                    # measurement from the row-by-row structural WKB scan.
+                    # Non-empty, structurally valid rows are GEOS-eligible;
+                    # rows over the vertex/byte budget or failing GEOS are
+                    # counted as unmeasured rather than silently treated as
+                    # checked.  Giant geometries are counted/listed too.
                     if res["empty"]:
                         pass
                     elif structural_bad:
                         acc["geos_skipped_invalid_count"] += 1
-                    elif verts > geos_max_vertices or wkb_bytes > geos_max_bytes:
-                        acc["geos_skipped_large_count"] += 1
-                        geom_skip_large = True
-                        skip_set = acc["geos_skip_ids_set"]
-                        if uid not in skip_set:
-                            skip_set.add(uid)
-                            if len(acc["geos_skip_ids_list"]) < MAX_EVIDENCE_ID_IDS:
-                                acc["geos_skip_ids_list"].append(uid)
-                            else:
-                                acc["geos_skip_ids_truncated"] = True
-                    elif not geos_on:
-                        acc["geos_error_count"] += 1
-                        geos_reason = "shapely unavailable"
-                        geom_reasons.append("geos_error")
-                        geom_issue = True
                     else:
-                        try:
-                            geom_obj = shapely.from_wkb(bytes(buffer))
-                            is_valid = bool(shapely.is_valid(geom_obj))
-                            if is_valid:
-                                acc["geos_checked_count"] += 1
-                                acc["geos_valid_count"] += 1
-                            else:
-                                acc["geos_checked_count"] += 1
-                                acc["geos_invalid_count"] += 1
-                                geos_reason = str(shapely.is_valid_reason(geom_obj))
-                                invalid_union = True
-                                geom_reasons.append("geos_invalid")
-                                geom_issue = True
-                            del geom_obj
-                        except Exception as exc:
+                        acc["geos_eligible_count"] += 1
+                        if verts > geos_max_vertices or wkb_bytes > geos_max_bytes:
+                            acc["geos_skipped_large_count"] += 1
+                            acc["geos_unmeasured_count"] += 1
+                            geom_skip_large = True
+                            skip_set = acc["geos_skip_ids_set"]
+                            if uid not in skip_set:
+                                skip_set.add(uid)
+                                if len(acc["geos_skip_ids_list"]) < MAX_EVIDENCE_ID_IDS:
+                                    acc["geos_skip_ids_list"].append(uid)
+                                else:
+                                    acc["geos_skip_ids_truncated"] = True
+                        elif not geos_on:
                             acc["geos_error_count"] += 1
-                            geos_reason = f"GEOS exception: {type(exc).__name__}: {exc}"
+                            acc["geos_unmeasured_count"] += 1
+                            geos_reason = "shapely unavailable"
                             geom_reasons.append("geos_error")
                             geom_issue = True
+                        else:
+                            try:
+                                geom_obj = shapely.from_wkb(bytes(buffer))
+                                is_valid = bool(shapely.is_valid(geom_obj))
+                                if is_valid:
+                                    acc["geos_checked_count"] += 1
+                                    acc["geos_valid_count"] += 1
+                                else:
+                                    acc["geos_checked_count"] += 1
+                                    acc["geos_invalid_count"] += 1
+                                    geos_reason = str(shapely.is_valid_reason(geom_obj))
+                                    invalid_union = True
+                                    geom_reasons.append("geos_invalid")
+                                    geom_issue = True
+                                del geom_obj
+                            except Exception as exc:
+                                acc["geos_error_count"] += 1
+                                acc["geos_unmeasured_count"] += 1
+                                geos_reason = f"GEOS exception: {type(exc).__name__}: {exc}"
+                                geom_reasons.append("geos_error")
+                                geom_issue = True
 
                     if invalid_union:
                         acc["invalid_geometry_count"] += 1
@@ -1247,6 +1340,8 @@ def make_row(iso3, level, year, member, acc, meta, ctx, coverage, manifest_membe
     row["read_status"] = read_status
     row["read_error"] = read_error
     row["geos_vertex_budget"] = ctx["geos_max_vertices"]
+    row["geos_byte_budget"] = ctx["geos_max_bytes"]
+    row["manifest_member_present"] = 1 if manifest_member is not None else 0
     if meta:
         for k in ("crs_present", "crs_wgs84", "crs_id_missing",
                   "geo_metadata_present", "arrow_extension_present",
@@ -1268,7 +1363,16 @@ def make_row(iso3, level, year, member, acc, meta, ctx, coverage, manifest_membe
         row["rows"] = 0
         row["geometry_checked_rows"] = 0
         row["wkb_scan_complete"] = 0
+        row["wkb_scan_scope"] = "not_run_read_error"
         row["geos_scope"] = "not_run_read_error"
+        row["geos_eligible_count"] = 0
+        row["geos_unmeasured_count"] = 0
+        row["geos_check_complete"] = 0
+        row["geometry_type_counts"] = ""
+        row["geometry_collection_count"] = 0
+        row["geometry_collection_pure_polygon_count"] = 0
+        row["geometry_collection_mixed_count"] = 0
+        row["geometry_collection_conversion_required_count"] = 0
         row["anomaly_unit_count"] = 0
         row["geometry_anomaly_unit_count"] = 0
         row["bbox_anomaly_unit_count"] = 0
@@ -1291,6 +1395,11 @@ def make_row(iso3, level, year, member, acc, meta, ctx, coverage, manifest_membe
               "invalid_collection_count", "invalid_other_count", "invalid_geometry_count",
               "geos_checked_count", "geos_valid_count", "geos_invalid_count",
               "geos_skipped_large_count", "geos_skipped_invalid_count", "geos_error_count",
+              "geos_eligible_count", "geos_unmeasured_count",
+              "geometry_collection_count",
+              "geometry_collection_pure_polygon_count",
+              "geometry_collection_mixed_count",
+              "geometry_collection_conversion_required_count",
               "suspicious_bbox_count", "bbox_degenerate_count", "bbox_large_span_count",
               "bbox_antimeridian_count", "bbox_null_island_count",
               "duplicate_unit_id_rows", "missing_unit_id_rows",
@@ -1299,10 +1408,25 @@ def make_row(iso3, level, year, member, acc, meta, ctx, coverage, manifest_membe
     row["rows"] = rows_n
     row["geometry_checked_rows"] = checked
     row["wkb_scan_complete"] = 1 if (read_status == "ok" and checked == rows_n) else 0
+    if read_status != "ok":
+        wkb_scope = "not_run_read_error"
+    elif checked == rows_n:
+        wkb_scope = "all_rows_structural_wkb"
+    else:
+        wkb_scope = "partial_rows_structural_wkb"
+    row["wkb_scan_scope"] = wkb_scope
+    row["geos_check_complete"] = 1 if (
+        read_status == "ok"
+        and int(acc["geos_unmeasured_count"]) == 0
+        and int(acc["geos_error_count"]) == 0
+        and int(acc["geos_skipped_large_count"]) == 0
+    ) else 0
     row["total_vertices"] = int(acc["total_vertices"])
     row["max_vertices"] = int(acc["max_vertices"])
     row["unique_unit_ids"] = len(acc["seen_unit_ids"])
     row["geometry_types_observed"] = ";".join(sorted(acc["geometry_types"]))
+    row["geometry_type_counts"] = ";".join(
+        f"{k}={v}" for k, v in sorted(acc["geometry_type_counts"].items()))
 
     if (read_status != "ok" or nonnull_nonempty <= 0):
         if read_status != "ok":
@@ -1958,6 +2082,12 @@ def main(argv=None):
             "geos_skipped_large_count": isum("geos_skipped_large_count"),
             "geos_skipped_invalid_count": isum("geos_skipped_invalid_count"),
             "geos_error_count": isum("geos_error_count"),
+            "geos_eligible_count": isum("geos_eligible_count"),
+            "geos_unmeasured_count": isum("geos_unmeasured_count"),
+            "geometry_collection_count": isum("geometry_collection_count"),
+            "geometry_collection_pure_polygon_count": isum("geometry_collection_pure_polygon_count"),
+            "geometry_collection_mixed_count": isum("geometry_collection_mixed_count"),
+            "geometry_collection_conversion_required_count": isum("geometry_collection_conversion_required_count"),
             "suspicious_bbox_count": isum("suspicious_bbox_count"),
             "bbox_degenerate_count": isum("bbox_degenerate_count"),
             "bbox_large_span_count": isum("bbox_large_span_count"),
@@ -1976,10 +2106,17 @@ def main(argv=None):
         cum_peak = max([ctx["peak_rss_mib"]] +
                        [float(s.get("peak_rss_mib") or 0.0) for s in all_summaries])
         pkg_elapsed_sum = sum(float(s.get("elapsed_sec") or 0.0) for s in all_summaries)
+        wkb_scan_all_complete = int(bool(all_rows) and all(
+            int(r.get("wkb_scan_complete") or 0) == 1 for r in all_rows))
+        geos_check_all_complete = int(bool(all_rows) and all(
+            int(r.get("geos_check_complete") or 0) == 1 for r in all_rows))
         summary_doc = {
             "script_version": SCRIPT_VERSION, "audit_version": AUDIT_VERSION,
             "generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
             "scan_scope": scope_label, "coverage_complete": not sample_mode,
+            "sample_mode": bool(sample_mode), "scope_isos": list(scope_isos),
+            "wkb_scan_complete_all_rows": wkb_scan_all_complete,
+            "geos_check_complete_all_rows": geos_check_all_complete,
             "data_root": str(data_root.resolve()), "output": str(output.resolve()),
             "temp_dir": str(temp_dir.resolve()),
             "packages_in_scope": len(scope_isos), "packages_in_inventory": len(zips),

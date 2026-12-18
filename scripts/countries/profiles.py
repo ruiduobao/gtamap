@@ -95,6 +95,156 @@ def _country_names(path):
     return names
 
 
+def _load_zip_contents(root: Path) -> dict:
+    """Read the observed ZIP central-directory member names when available."""
+    path = root / "data/country_zip_contents.json"
+    if not path.is_file():
+        return {}
+    with path.open(encoding="utf-8-sig") as stream:
+        payload = json.load(stream)
+    countries = payload.get("countries") if isinstance(payload, dict) else None
+    if not isinstance(countries, dict):
+        return {}
+    result = {}
+    for iso, names in countries.items():
+        if isinstance(iso, str) and isinstance(names, list) and all(isinstance(n, str) for n in names):
+            result[iso] = names
+    return result
+
+
+def _load_release_members(root: Path) -> dict:
+    """Index trusted multi-year layer members from the release manifest."""
+    path = root / "open-data/v1.1-release-members.csv"
+    if not path.is_file():
+        return {}
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        lines = [line for line in stream if not line.lstrip().startswith("#")]
+    reader = csv.DictReader(lines)
+    if reader.fieldnames is None or not {"path", "bytes", "sha256", "n_rows", "level"}.issubset(reader.fieldnames):
+        return {}
+    result = {}
+    for row in reader:
+        if None in row or any(value is None for value in row.values()):
+            continue
+        raw_path = row["path"].replace("\\", "/")
+        match = re.fullmatch(r"countries/([A-Z]{3})/([A-Z]{3})_adm([0-3])_timeseries\.parquet", raw_path)
+        if not match or match.group(1) != match.group(2):
+            continue
+        iso, _, level = match.groups()
+        try:
+            size = int(row["bytes"])
+            n_rows = int(row["n_rows"])
+            years = sorted({int(y) for y in row["years_covered"].split(";") if y.strip()})
+        except (TypeError, ValueError):
+            continue
+        if not _SHA256.fullmatch(row["sha256"].strip()) or size <= 0:
+            continue
+        result[(iso, level)] = {
+            "name": raw_path.rsplit("/", 1)[1],
+            "url": f"https://data.gtamapdata.org/data/packages/v1.1/{raw_path}",
+            "bytes": size,
+            "sha256": row["sha256"].strip(),
+            "n_rows": n_rows,
+            "years": years,
+        }
+    return result
+
+
+def _load_raw_years(root: Path):
+    """Return {(iso, level): set(years)} from the geometry index, or None if absent."""
+    path = root / "assets/data/raw-geometry/v1/index.json"
+    if not path.is_file():
+        return None
+    with path.open(encoding="utf-8-sig") as stream:
+        payload = json.load(stream)
+    files = payload.get("files") if isinstance(payload, dict) else None
+    if not isinstance(files, list):
+        return None
+    result = {}
+    for entry in files:
+        if not isinstance(entry, dict):
+            continue
+        iso, level, year = entry.get("iso3"), entry.get("level"), entry.get("year")
+        if isinstance(iso, str) and isinstance(level, str) and type(year) is int:
+            result.setdefault((iso, level.lower()), set()).add(year)
+    return result
+
+
+def _package_notes(root: Path, iso: str) -> dict:
+    """Link only package-note files that actually exist in the source tree."""
+    links = {}
+    for kind, ext in (("md", ".md"), ("json", ".json")):
+        rel = f"open-data/package-notes/{iso}{ext}"
+        if (root / rel).is_file():
+            links[kind] = "/" + rel
+    return links
+
+
+def _load_revisions(root: Path, iso: str) -> list:
+    """Load published, non-frozen revision references as additive API fields."""
+    if iso != "EST":
+        return []
+    path = root / "open-data/v1.1-est-geometry-erratum-release-manifest.json"
+    if not path.is_file():
+        return []
+    with path.open(encoding="utf-8-sig") as stream:
+        payload = json.load(stream)
+    if not isinstance(payload, dict) or payload.get("release_id") != "v1.1-est-geometry-erratum":
+        return []
+    if payload.get("status") != "published_verified":
+        return []
+    assets = payload.get("assets")
+    if not isinstance(assets, list):
+        return []
+    by_role = {a.get("role"): a for a in assets if isinstance(a, dict)}
+    selected = []
+    for role in ("revised_est_country_package", "standalone_revised_adm1_layer"):
+        asset = by_role.get(role)
+        if not isinstance(asset, dict) or asset.get("state") != "uploaded":
+            return []
+        url, sha256, size = asset.get("url"), asset.get("sha256"), asset.get("bytes")
+        if not _http_url(url) or not _SHA256.fullmatch(str(sha256)) or _bytes(size, role) <= 0:
+            return []
+        selected.append({"role": role, "scope": asset.get("scope"), "url": url,
+                         "bytes": size, "sha256": sha256})
+    frozen = payload.get("frozen_original")
+    if not isinstance(frozen, dict):
+        frozen_multi = payload.get("frozen_originals") or {}
+        frozen = frozen_multi.get("object") if isinstance(frozen_multi, dict) else {}
+    original = frozen if isinstance(frozen, dict) else {}
+    if not _http_url(original.get("url")) or not _SHA256.fullmatch(str(original.get("sha256"))):
+        return []
+    revised = by_role["revised_est_country_package"]
+    package = selected[0]
+    return [{
+        "release_id": payload["release_id"],
+        "parent_release_id": payload.get("parent_release_id", "v1.1"),
+        "status": payload["status"],
+        "release_date": payload.get("release_date"),
+        "manifest_url": "/open-data/v1.1-est-geometry-erratum-release-manifest.json",
+        "release_notes_url": payload.get("release_notes_url") or payload.get("github_release_url"),
+        "github_release_url": payload.get("github_release_url"),
+        "levels": revised.get("levels"),
+        "snapshot_count": revised.get("snapshot_count"),
+        "snapshot_years": revised.get("snapshot_years"),
+        "row_counts": revised.get("row_counts"),
+        "changed_members": revised.get("changed_members"),
+        "added_members": revised.get("added_members"),
+        "adm1_fix": revised.get("adm1_fix"),
+        "assets": selected,
+        "original_package": {
+            "url": original["url"],
+            "bytes": int(original["bytes"]),
+            "sha256": original["sha256"],
+            "modified_by_this_revision": False,
+        },
+        "raw_preview_scope_note": (
+            "Old exact-year raw-geometry preview links and offsets apply only to the frozen "
+            "original v1.1 EST package, not to the revised ZIP or standalone ADM1 layer."
+        ),
+    }]
+
+
 def _levels(value, iso):
     if not isinstance(value, dict) or set(value) != set(_LEVELS):
         raise ValueError(f"invalid levels for {iso}")
@@ -154,6 +304,9 @@ def load_profiles(source_root: Path) -> tuple[str, list[dict]]:
         raise ValueError("source terms ISO3 set does not match country keys")
 
     names = _country_names(root / "assets/js/countries.js")
+    zip_contents = _load_zip_contents(root)
+    release_members = _load_release_members(root)
+    raw_years = _load_raw_years(root)
     profiles = []
     for iso in sorted(keys):
         country, manifest, package = countries[iso], manifests[iso], packages[iso]
@@ -174,6 +327,27 @@ def load_profiles(source_root: Path) -> tuple[str, list[dict]]:
         if not _SHA256.fullmatch(sha256) or not _http_url(download_url):
             raise ValueError(f"invalid package checksum or URL: {iso}")
         lower = iso.lower()
+        revisions = _load_revisions(root, iso)
+        levels = _levels(country.get("levels"), iso)
+        actual_members = zip_contents.get(iso)
+        trusted_members = {}
+        for level in _LEVELS:
+            member = release_members.get((iso, level))
+            cov = levels[level]
+            if not member or cov["status"] != "features":
+                continue
+            if not (member["n_rows"] == cov["rows"] and member["years"] == sorted(cov["years"])):
+                continue
+            if actual_members is not None and member["name"] not in actual_members:
+                continue
+            trusted_members[level] = member
+        level_raw_years = {}
+        for level in _LEVELS:
+            # Only advertise exact-year preview links when the source tree
+            # actually carries the raw-geometry index (the staged release does;
+            # sparse checkouts may omit it and must not emit dead links).
+            years = sorted(raw_years.get((iso, "adm" + level), set())) if raw_years is not None else []
+            level_raw_years[level] = years
         profiles.append({
             "release_version": coverage["release_version"],
             "iso3": iso,
@@ -183,7 +357,12 @@ def load_profiles(source_root: Path) -> tuple[str, list[dict]]:
             "page_url": f"/countries/{lower}/",
             "api_url": f"/api/v1/countries/{lower}.json",
             "package": {"download_url": download_url, "bytes": size, "sha256": sha256},
-            "levels": _levels(country.get("levels"), iso),
+            "levels": levels,
             "sources": [{"name": name, "url": None, "license": license_text or None} for name, license_text in sorted(sources[iso])],
+            "_members": trusted_members,
+            "_raw_years": level_raw_years,
+            "_zip_members": actual_members,
+            "_package_notes": _package_notes(root, iso),
+            **({"revisions": revisions} if revisions else {}),
         })
     return coverage["release_version"], profiles

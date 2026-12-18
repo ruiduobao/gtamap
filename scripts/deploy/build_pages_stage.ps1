@@ -123,7 +123,7 @@ function Test-DeniedPath([string]$rel, [bool]$allowParquet = $false) {
         throw "Forbidden filename in release include: $rel"
     }
     $ext = [System.IO.Path]::GetExtension($name).ToLowerInvariant()
-    $deniedExt = @('.py', '.pyc', '.sql', '.sqlite', '.sqlite3', '.db', '.env', '.key', '.pem', '.crt', '.bak', '.orig', '.tmp', '.log', '.map')
+    $deniedExt = @('.py', '.pyc', '.sql', '.sqlite', '.sqlite3', '.db', '.env', '.key', '.pem', '.crt', '.bak', '.orig', '.tmp', '.log', '.map', '.zip', '.geoparquet', '.tar', '.gz', '.tgz', '.7z')
     if ($deniedExt -contains $ext) {
         throw "Forbidden extension in release include: $rel"
     }
@@ -388,7 +388,7 @@ foreach ($rawRel in $tracked) {
         # CSVs and optional research audit CSVs (v1.1-unit-identity-audit.csv,
         # v1.1-geometry-quality.csv, v1.1-temporal-quality.csv) when present.
         $ext = [System.IO.Path]::GetExtension($rel).ToLowerInvariant()
-        if (@('.csv', '.json', '.md') -contains $ext) {
+        if (@('.csv', '.json', '.md', '.geojson') -contains $ext) {
             Copy-Relative $SourceRoot $rel $distRoot
             $openDataFiles.Add($rel)
         }
@@ -719,7 +719,7 @@ if (-not [string]::IsNullOrWhiteSpace($manifestPath)) {
             Copy-Relative $SourceRoot $rel $distRoot
         } elseif ($rel.StartsWith('open-data/')) {
             $ext = [System.IO.Path]::GetExtension($rel).ToLowerInvariant()
-            if (@('.csv', '.json', '.md') -notcontains $ext) { throw "Open-data release include must be public text manifest: $rel" }
+            if (@('.csv', '.json', '.md', '.geojson') -notcontains $ext) { throw "Open-data release include must be public text manifest: $rel" }
             Copy-Relative $SourceRoot $rel $distRoot
             $openDataFiles.Add($rel)
         } else {

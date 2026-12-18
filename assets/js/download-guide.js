@@ -30,12 +30,103 @@
       if (!declared) return 'data/';
       if (declared.toLowerCase() !== 'auto') return declared;
       var host = String(window.location.hostname || '').toLowerCase();
-      return (host === 'gtamapdata.org' || host === 'www.gtamapdata.org')
-        ? 'https://data.gtamapdata.org/data/packages/' : 'data/';
+      var official = host === 'gtamapdata.org' || host === 'www.gtamapdata.org' ||
+        host === 'gtamap-7wu.pages.dev' || /\.gtamap-7wu\.pages\.dev$/i.test(host);
+      return official
+        ? 'https://data.gtamapdata.org/data/packages/v1.1/' : 'data/';
     })();
 
   /* 多语言桥接：i18n.js 未加载或 key 缺失时返回 fallback，绝不把 key 名显示给用户 */
+  var GUIDE_I18N = {
+    "download.guide.file.adm1Overview": {
+      "en": "2025 ADM1 lightweight cartographic overview",
+      "zh": "2025 ADM1 轻量制图概览",
+      "ja": "2025 ADM1 軽量地図概覧",
+      "fr": "Aperçu cartographique léger ADM1 2025",
+      "ko": "2025 ADM1 경량 지도 개요",
+      "pt": "Visão geral cartográfica leve ADM1 2025",
+      "de": "Leichte kartografische ADM1-Übersicht 2025",
+      "hi": "2025 ADM1 हल्का कार्टोग्राफिक अवलोकन",
+      "es": "Vista general cartográfica ligera ADM1 2025"
+    },
+    "download.guide.desc.adm1Overview": {
+      "en": "16.98 MB · 3,477 units · EPSG:4326 · simplified cartographic preview, not for measurement",
+      "zh": "16.98 MB · 3,477 个单元 · EPSG:4326 · 简化制图预览，不用于量算",
+      "ja": "16.98 MB · 3,477 ユニット · EPSG:4326 · 簡略地図プレビュー（計測用ではありません）",
+      "fr": "16,98 Mo · 3 477 unités · EPSG:4326 · aperçu cartographique simplifié, pas pour la mesure",
+      "ko": "16.98 MB · 3,477개 단위 · EPSG:4326 · 단순화 지도 미리보기(측정용 아님)",
+      "pt": "16,98 MB · 3.477 unidades · EPSG:4326 · prévia cartográfica simplificada, não para medição",
+      "de": "16,98 MB · 3.477 Einheiten · EPSG:4326 · vereinfachte kartografische Vorschau, nicht für Messungen",
+      "hi": "16.98 MB · 3,477 इकाइयाँ · EPSG:4326 · सरलीकृत कार्टोग्राफिक पूर्वावलोकन, मापन के लिए नहीं",
+      "es": "16,98 MB · 3.477 unidades · EPSG:4326 · vista previa cartográfica simplificada, no para medición"
+    },
+    "download.guide.open.adm1Overview": {
+      "en": "Open in QGIS or a browser; cartographic preview only, not for measurement or fine-scale analysis",
+      "zh": "可用 QGIS 或浏览器打开；仅作制图预览，不用于量算或精细分析",
+      "ja": "QGIS またはブラウザで開けます。地図プレビュー専用で、計測や詳細分析には使えません",
+      "fr": "Ouvrir dans QGIS ou un navigateur ; aperçu cartographique uniquement, pas pour la mesure ni l’analyse fine",
+      "ko": "QGIS 또는 브라우저에서 열 수 있습니다. 지도 미리보기 전용이며 측정이나 정밀 분석용이 아닙니다",
+      "pt": "Abra no QGIS ou no navegador; apenas prévia cartográfica, não para medição ou análise fina",
+      "de": "In QGIS oder einem Browser öffnen; nur kartografische Vorschau, nicht für Messungen oder Detailanalysen",
+      "hi": "QGIS या ब्राउज़र में खोलें; केवल कार्टोग्राफिक पूर्वावलोकन, मापन या सूक्ष्म विश्लेषण के लिए नहीं",
+      "es": "Abrir en QGIS o un navegador; solo vista previa cartográfica, no para medición ni análisis detallado"
+    },
+    "download.guide.title.globalCurrent": {
+      "en": "Start with these global 2025 GeoJSON files",
+      "zh": "先从这里这些 2025 全球 GeoJSON 文件开始",
+      "ja": "まずこれらの 2025 グローバル GeoJSON ファイルから",
+      "fr": "Commencez par ces fichiers GeoJSON mondiaux 2025",
+      "ko": "이 2025 글로벌 GeoJSON 파일부터 시작하세요",
+      "pt": "Comece por estes arquivos GeoJSON globais de 2025",
+      "de": "Beginnen Sie mit diesen globalen GeoJSON-Dateien 2025",
+      "hi": "इन वैश्विक 2025 GeoJSON फ़ाइलों से शुरू करें",
+      "es": "Empiece por estos archivos GeoJSON globales de 2025"
+    },
+    "download.guide.etaAt50": {
+      "en": "{value} at 50 Mbps",
+      "zh": "50 Mbps 下约 {value}",
+      "ja": "50 Mbps で {value}",
+      "fr": "{value} à 50 Mbps",
+      "ko": "50 Mbps 기준 {value}",
+      "pt": "{value} a 50 Mbps",
+      "de": "{value} bei 50 Mbps",
+      "hi": "50 Mbps पर {value}",
+      "es": "{value} a 50 Mbps"
+    },
+    "download.guide.sub.globalCurrent": {
+      "en": "These two original GeoJSON files total about {size} ({etaPhrase}); the 16.98 MB overview is an optional cartographic alternative. For ADM2, see the separate files below.",
+      "zh": "这两份原始 GeoJSON 合计约 {size}（{etaPhrase}）；16.98 MB 概览是可选制图替代。ADM2 见下方分区文件。",
+      "ja": "これら 2 つの元 GeoJSON は合計約 {size}（{etaPhrase}）。16.98 MB 概覧は地図用の任意代替です。ADM2 は下の個別ファイルを参照してください。",
+      "fr": "Ces deux fichiers GeoJSON d’origine totalisent environ {size} ({etaPhrase}) ; l’aperçu de 16,98 Mo est une alternative cartographique facultative. Pour ADM2, voir les fichiers séparés ci-dessous.",
+      "ko": "이 두 원본 GeoJSON 파일의 합계는 약 {size}({etaPhrase})입니다. 16.98 MB 개요는 선택적 지도 대안입니다. ADM2는 아래 개별 파일을 참조하세요.",
+      "pt": "Estes dois arquivos GeoJSON originais somam cerca de {size} ({etaPhrase}); a visão geral de 16,98 MB é uma alternativa cartográfica opcional. Para ADM2, veja os arquivos separados abaixo.",
+      "de": "Diese beiden ursprünglichen GeoJSON-Dateien umfassen zusammen etwa {size} ({etaPhrase}); die 16,98-MB-Übersicht ist eine optionale kartografische Alternative. Für ADM2 siehe die separaten Dateien unten.",
+      "hi": "ये दो मूल GeoJSON फ़ाइलें कुल लगभग {size} ({etaPhrase}) हैं; 16.98 MB अवलोकन एक वैकल्पिक कार्टोग्राफिक विकल्प है। ADM2 के लिए नीचे अलग फ़ाइलें देखें।",
+      "es": "Estos dos archivos GeoJSON originales suman unos {size} ({etaPhrase}); la vista general de 16,98 MB es una alternativa cartográfica opcional. Para ADM2, vea los archivos separados abajo."
+    },
+    "download.guide.file.adm1": {
+      "en": "Global first-level boundaries · 2025 (original full web GeoJSON)",
+      "zh": "2025 全球一级边界（原始完整网页 GeoJSON）",
+      "ja": "グローバル一次境界・2025（元の完全 Web GeoJSON）",
+      "fr": "Limites mondiales de premier niveau · 2025 (GeoJSON web complet d’origine)",
+      "ko": "글로벌 1차 경계 · 2025(원본 전체 웹 GeoJSON)",
+      "pt": "Limites globais de primeiro nível · 2025 (GeoJSON web completo original)",
+      "de": "Globale Grenzen der ersten Ebene · 2025 (ursprüngliches vollständiges Web-GeoJSON)",
+      "hi": "वैश्विक प्रथम-स्तर सीमाएँ · 2025 (मूल पूर्ण वेब GeoJSON)",
+      "es": "Límites globales de primer nivel · 2025 (GeoJSON web completo original)"
+    }
+  };
   function tr(key, fallback, params) {
+    var row = GUIDE_I18N[key];
+    if (row) {
+      var lang = 'en';
+      try { lang = (window.GTAMAP_I18N && window.GTAMAP_I18N.getLang && window.GTAMAP_I18N.getLang()) || 'en'; } catch (e) { lang = 'en'; }
+      var lv = Object.prototype.hasOwnProperty.call(row, lang) ? row[lang] : row.en;
+      if (lv !== undefined && lv !== null) {
+        if (params && lv.indexOf('{') >= 0) lv = lv.replace(/\{(\w+)\}/g, function (m, k) { return params[k] !== undefined ? params[k] : m; });
+        return lv;
+      }
+    }
     if (typeof window.t === 'function') {
       try { var v = window.t(key, params); if (v !== key) return v; } catch (e) { /* 降级 */ }
     }
@@ -51,7 +142,10 @@
     if (/^https?:\/\//i.test(path)) return path;
     return String(base || '').replace(/\/+$/, '') + '/' + String(path).replace(/^\/+/, '');
   }
-  function fileUrl(path) { return joinUrl(BASE, path); }
+  function fileUrl(path) {
+    if (window.GTAMAP_DL && typeof window.GTAMAP_DL.fileUrl === 'function') return window.GTAMAP_DL.fileUrl(path);
+    return joinUrl(BASE, path);
+  }
 
   function etaText(bytes) {
     var b = Number(bytes);
@@ -70,33 +164,54 @@
     return tr('download.eta.hours', hours + ' hr', { n: hours });
   }
 
+  function fmtBytes(bytes) {
+    var b = Number(bytes);
+    if (!isFinite(b) || b <= 0) return '—';
+    if (b < 1000) return Math.round(b) + ' B';
+    if (b < 100000) return (b / 1000).toFixed(1) + ' KB';
+    var units = ['MB', 'GB', 'TB'];
+    b /= 1e6;
+    var i = 0;
+    while (b >= 1000 && i < units.length - 1) { b /= 1000; i++; }
+    return b.toFixed(2) + ' ' + units[i];
+  }
+  function continentLabel(code) {
+    var keys = {
+      NA: 'map.continent.northAmerica', SA: 'map.continent.southAmerica', AF: 'map.continent.africa',
+      AS: 'map.continent.asia', EU: 'map.continent.europe', OC: 'map.continent.oceania'
+    };
+    var fb = { NA: 'North America', SA: 'South America', AF: 'Africa', AS: 'Asia', EU: 'Europe', OC: 'Oceania' };
+    if (keys[code]) return tr(keys[code], fb[code] || code);
+    return G.continentName(code);
+  }
+
   /* ----------------------------------------------------------------------
      本站真实文件表 / Real files hosted on this site（体积为实测字节数）
      ---------------------------------------------------------------------- */
   var F = {
     adm0: {
-      2000: { path: 'web/global_adm0_2000.geojson', bytes: 1029173, units: 243 },
-      2010: { path: 'web/global_adm0_2010.geojson', bytes: 1023150, units: 243 },
-      2020: { path: 'web/global_adm0_2020.geojson', bytes: 986401, units: 243 },
+      2000: { path: 'web/global_adm0_2000.geojson', bytes: 979852, units: 243 },
+      2010: { path: 'web/global_adm0_2010.geojson', bytes: 980250, units: 243 },
+      2020: { path: 'web/global_adm0_2020.geojson', bytes: 972543, units: 243 },
       2025: { path: 'web/global_adm0_2025.geojson', bytes: 874563, units: 243 }
     },
     adm1: {
-      2000: { path: 'web/global_adm1_2000.geojson', bytes: 7176214, units: 3434 },
-      2010: { path: 'web/global_adm1_2010.geojson', bytes: 11301810, units: 3434 },
-      2020: { path: 'web/global_adm1_2020.geojson', bytes: 7189984, units: 3424 },
+      2000: { path: 'web/global_adm1_2000.geojson', bytes: 8987402, units: 3486 },
+      2010: { path: 'web/global_adm1_2010.geojson', bytes: 13090346, units: 3486 },
+      2020: { path: 'web/global_adm1_2020.geojson', bytes: 6828340, units: 3476 },
       2025: { path: 'web/global_adm1_2025.geojson', bytes: 162862622, units: 3492 }
     },
     adm2_2025: [
-      { path: 'web/global_adm2_2025_europe.geojson', bytes: 7941904, cont: 'EU' },
-      { path: 'web/global_adm2_2025_asia.geojson', bytes: 3758246, cont: 'AS' },
-      { path: 'web/global_adm2_2025_north_america.geojson', bytes: 2938001, cont: 'NA' },
-      { path: 'web/global_adm2_2025_south_america.geojson', bytes: 2928349, cont: 'SA' },
-      { path: 'web/global_adm2_2025_africa.geojson', bytes: 2351574, cont: 'AF' },
-      { path: 'web/global_adm2_2025_oceania.geojson', bytes: 637693, cont: 'OC' }
+      { path: 'web/global_adm2_2025_europe.geojson', bytes: 7412600, cont: 'EU' },
+      { path: 'web/global_adm2_2025_asia.geojson', bytes: 4615264, cont: 'AS' },
+      { path: 'web/global_adm2_2025_north_america.geojson', bytes: 11897946, cont: 'NA' },
+      { path: 'web/global_adm2_2025_south_america.geojson', bytes: 3499331, cont: 'SA' },
+      { path: 'web/global_adm2_2025_africa.geojson', bytes: 3214202, cont: 'AF' },
+      { path: 'web/global_adm2_2025_oceania.geojson', bytes: 700762, cont: 'OC' }
     ],
     events: { path: 'all_events.csv', bytes: 5946889 },
     summary: { path: 'events_summary.csv', bytes: 1677 },
-    manifest: { path: 'country_manifest.csv', bytes: 5829 }
+    manifest: { path: 'country_manifest.csv', bytes: 12034 }
   };
   var YEARS = [2000, 2010, 2020, 2025];
 
@@ -121,9 +236,10 @@
   function currentSummary() {
     var total = currentGlobal[0].bytes + currentGlobal[1].bytes;
     var size = releaseSize(total), eta = etaText(total);
+    var etaPhrase = tr('download.guide.etaAt50', eta + ' at 50 Mbps', { value: eta });
     return tr('download.guide.sub.globalCurrent',
-      'Together about ' + size + '; at 50 Mbps, roughly ' + eta + '. For ADM2, see the separate files below.',
-      { size: size, eta: eta });
+      'These two original GeoJSON files total about ' + size + ' (' + etaPhrase + '); the 16.98 MB overview is an optional cartographic alternative. For ADM2, see the separate files below.',
+      { size: size, etaPhrase: etaPhrase });
   }
   function updateCurrentSummary() {
     var elem = document.getElementById('global-2025-recommendation');
@@ -204,7 +320,7 @@
      ---------------------------------------------------------------------- */
   function fmtSize(bytes, path) {
     var eta = etaText(bytes);
-    return (currentGlobal.some(function (item) { return item.path === path; }) ? releaseSize(bytes) : G.fmtBytes(bytes)) + ' (' + tr('download.eta.approx', 'about ' + eta, { value: eta }) + ')';
+    return (currentGlobal.some(function (item) { return item.path === path; }) ? releaseSize(bytes) : fmtBytes(bytes)) + ' (' + tr('download.eta.approx', 'about ' + eta, { value: eta }) + ')';
   }
 
   function recommend(ans) {
@@ -216,15 +332,24 @@
       var files = [
         fileItem(tr('download.guide.file.adm0', 'Global country/territory boundaries · 2025'), F.adm0[2025].path, F.adm0[2025].bytes,
           tr('download.guide.desc.units', G.fmtInt(F.adm0[2025].units) + ' units', { n: G.fmtInt(F.adm0[2025].units) }), openWord),
-        fileItem(tr('download.guide.file.adm1', 'Global first-level boundaries · 2025'), F.adm1[2025].path, F.adm1[2025].bytes,
-          tr('download.guide.desc.units', G.fmtInt(F.adm1[2025].units) + ' units', { n: G.fmtInt(F.adm1[2025].units) }), openWord)
+        fileItem(tr('download.guide.file.adm1', 'Global first-level boundaries · 2025 (original full web GeoJSON)'), F.adm1[2025].path, F.adm1[2025].bytes,
+          tr('download.guide.desc.units', G.fmtInt(F.adm1[2025].units) + ' units', { n: G.fmtInt(F.adm1[2025].units) }), openWord),
+        {
+          label: tr('download.guide.file.adm1Overview', '2025 ADM1 lightweight cartographic overview'),
+          path: 'open-data/v1.1-global-adm1-2025-overview.geojson',
+          bytes: 16976356,
+          desc: tr('download.guide.desc.adm1Overview', '16.98 MB · 3,477 units · EPSG:4326 · simplified cartographic preview, not for measurement'),
+          open: tr('download.guide.open.adm1Overview', 'Open in QGIS or a browser; cartographic preview only, not for measurement or fine-scale analysis'),
+          url: '/open-data/v1.1-global-adm1-2025-overview.geojson',
+          direct: true
+        }
       ];
       return {
-        title: tr('download.guide.title.globalCurrent', 'Start with these two global 2025 GeoJSON files'),
+        title: tr('download.guide.title.globalCurrent', 'Start with these global 2025 GeoJSON files'),
         sub: currentSummary(),
         files: files,
         extraFiles: F.adm2_2025.map(function (c) {
-          return fileItem(tr('download.guide.file.adm2', '{year} ADM2 · {continent}', { year: 2025, continent: G.continentName(c.cont) }),
+          return fileItem(tr('download.guide.file.adm2', '{year} ADM2 · {continent}', { year: 2025, continent: continentLabel(c.cont) }),
             c.path, c.bytes, tr('download.guide.desc.continentSplit', 'Files split by continent'), openWord);
         }),
         extraTitle: tr('download.global.adm2Title', 'Global ADM2 boundaries'),
@@ -250,10 +375,10 @@
       return {
         title: tr('download.guide.title.globalKey', 'Compare global boundaries across four anchor years'),
         sub: tr('download.guide.sub.globalKey', 'Eight ADM0/ADM1 files cover 2000, 2010, 2020 and 2025; about {size}, estimated {eta} at 50 Mbps.',
-          { size: G.fmtBytes(total), eta: etaText(total) }),
+          { size: fmtBytes(total), eta: etaText(total) }),
         files: key,
         extraFiles: F.adm2_2025.map(function (c) {
-          return fileItem(tr('download.guide.file.adm2', '{year} ADM2 · {continent}', { year: 2025, continent: G.continentName(c.cont) }),
+          return fileItem(tr('download.guide.file.adm2', '{year} ADM2 · {continent}', { year: 2025, continent: continentLabel(c.cont) }),
             c.path, c.bytes, tr('download.guide.desc.adm2Only', 'Global ADM2 is available for 2025 only'), openWord);
         }),
         extraTitle: tr('download.global.adm2Title', 'Global ADM2 boundaries'),
@@ -416,8 +541,11 @@
     var meta = f.desc ? '<div class="wf-meta">' + G.escapeHtml(f.desc) + '</div>' : '';
     var open = f.open ? '<div class="wf-open"><strong>' + G.escapeHtml(tr('download.guide.result.openLabel', 'How to open:')) + '</strong> ' + f.open + '</div>' : '';
     var actions = f.url
-      ? '<div class="wf-actions"><a class="btn btn-primary btn-sm" href="' + G.escapeHtml(f.url) +
-        '" data-dl-link="' + G.escapeHtml(f.path) + '" rel="noopener" download>' + G.escapeHtml(tr('download.guide.result.download', 'Download')) + '</a>' +
+      ? '<div class="wf-actions"><a class="btn btn-primary btn-sm" href="' + G.escapeHtml(f.url) + '"' +
+        (f.direct
+          ? ' download="' + G.escapeHtml(String(f.path).split('/').pop()) + '"'
+          : ' data-dl-link="' + G.escapeHtml(f.path) + '"' + (Number(f.bytes) > 0 ? ' data-dl-bytes="' + Math.round(Number(f.bytes)) + '"' : '') + ' rel="noopener" download') +
+        '>' + G.escapeHtml(tr('download.guide.result.download', 'Download')) + '</a>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-copy-text="' + G.escapeHtml(f.url) + '">' +
           G.escapeHtml(tr('download.guide.result.copyLink', 'Copy direct link')) + '</button></div>'
       : '';
@@ -614,7 +742,7 @@
       : (row.levels || []).map(function (lv) { return row.iso3 + '_' + String(lv).toLowerCase() + '_timeseries.parquet'; }).concat(['README.txt']);
 
     var gradeTxt = row.grade ? ('<span class="badge badge-' + String(row.grade).toLowerCase() + '">' + row.grade + '</span>') : '—';
-    var size = row.bytes ? G.fmtBytes(row.bytes) : (row.mb ? G.fmtMb(row.mb) : '—');
+    var size = row.bytes ? fmtBytes(row.bytes) : (row.mb ? G.fmtMb(row.mb) : '—');
     var eta = row.bytes ? (ETA ? ETA(row.bytes) : etaText(row.bytes)) : '—';
     var yearTxt = (row.y0 && row.y1) ? (row.y0 === row.y1 ? String(row.y0) : row.y0 + '–' + row.y1) : '—';
     var levelTxt = (row.levels && row.levels.length) ? row.levels.map(function (s) { return String(s).toUpperCase(); }).join(' / ')
@@ -650,12 +778,12 @@
         '<div><dt>' + G.escapeHtml(tr('download.guide.preview.events', 'Change events')) + '</dt><dd>' + (row.events ? G.fmtInt(row.events) : '0') + '</dd></div>' +
         '<div><dt>' + G.escapeHtml(tr('download.guide.preview.size', 'Package size')) + '</dt><dd>' + G.escapeHtml(size) + '</dd></div>' +
         '<div><dt>' + G.escapeHtml(tr('download.guide.preview.eta', 'Transfer time at 50 Mbps')) + '</dt><dd>' + G.escapeHtml(String(eta)) + '</dd></div>' +
-        '<div><dt>' + G.escapeHtml(tr('download.guide.preview.continent', 'Continent')) + '</dt><dd>' + G.escapeHtml(G.continentName(row.cont)) + '</dd></div>' +
+        '<div><dt>' + G.escapeHtml(tr('download.guide.preview.continent', 'Continent')) + '</dt><dd>' + G.escapeHtml(continentLabel(row.cont)) + '</dd></div>' +
       '</dl>' +
       '<p class="small muted" style="margin:0 0 0.4rem">' + fileSummary + '</p>' +
       '<ul class="cp-files">' + files.map(function (f) { return '<li>' + G.escapeHtml(f) + '</li>'; }).join('') + unknownFileNote + '</ul>' +
       '<div class="cp-actions">' +
-        '<a class="btn btn-primary btn-sm" href="' + G.escapeHtml(url) + '" data-dl-link="' + G.escapeHtml(zipPath) + '" rel="noopener" download>' + G.escapeHtml(zipName) + '</a>' +
+        '<a class="btn btn-primary btn-sm" href="' + G.escapeHtml(url) + '" data-dl-link="' + G.escapeHtml(zipPath) + '"' + (Number(row.bytes) > 0 ? ' data-dl-bytes="' + Math.round(Number(row.bytes)) + '"' : '') + ' rel="noopener" download>' + G.escapeHtml(zipName) + '</a>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-copy-text="' + G.escapeHtml(url) + '">' + G.escapeHtml(tr('download.guide.result.copyLink', 'Copy direct link')) + '</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-copy-text="' + G.escapeHtml(
           'import geopandas as gpd\n\ndf = gpd.read_parquet("' + row.iso3 + '_adm' + Math.max(0, (row.levels || []).length - 1) + '_timeseries.parquet")\nprint(df.snapshot_year.value_counts().sort_index())') + '">' +

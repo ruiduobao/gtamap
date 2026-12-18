@@ -1,0 +1,216 @@
+{
+  "schema": "gtamap.package_note/1",
+  "iso3": "ABW",
+  "label_cn": "阿鲁巴",
+  "label_en": "Aruba",
+  "package": {
+    "version": "v1.1",
+    "release_date": "2026-09-29",
+    "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ABW.zip",
+    "bytes": 41982,
+    "sha256": "28eea2a820f69de5e8689b879ad334f9be4c5bf84b06bed5222bfaa52358e7de",
+    "manifest_files_count": 1,
+    "levels_present": [
+      "ADM0"
+    ],
+    "levels_absent": [
+      "ADM1",
+      "ADM2",
+      "ADM3"
+    ]
+  },
+  "members": [
+    {
+      "name": "ABW_adm0_timeseries.parquet",
+      "role": "data_geoparquet",
+      "bytes": 41179,
+      "sha256": "ebcdd08388b83dd002807741c343abc2078b08369f6a217a5e2810b817544ac5",
+      "rows": 2,
+      "levels": [
+        "ADM0"
+      ],
+      "snapshot_years": [
+        2018,
+        2022
+      ],
+      "unique_unit_ids": 1
+    },
+    {
+      "name": "README.txt",
+      "role": "bundled_readme",
+      "bytes": 764,
+      "sha256": "2cf1722e48a2694dd4c80e4ed657e84c20613fc18b0363788e219d3557a2ad5c"
+    }
+  ],
+  "reading_example": {
+    "member": "ABW_adm0_timeseries.parquet",
+    "tested_with": "geopandas 1.1.1",
+    "tested_result": {
+      "rows": 2,
+      "columns": 20,
+      "crs": "EPSG:4326",
+      "snapshot_years": [
+        2018,
+        2022
+      ],
+      "geometry_types_observed": [
+        "Polygon",
+        "MultiPolygon"
+      ]
+    },
+    "code": "import geopandas as gpd\n\ndf = gpd.read_parquet('ABW_adm0_timeseries.parquet')\ndf_2018 = df[df.snapshot_year == 2018]\ndf_2022 = df[df.snapshot_year == 2022]\nprint(df[['snapshot_year', 'name', 'unit_id', 'geom_origin', 'conf_grade']])"
+  },
+  "citation": {
+    "dataset": "GTAmap Project. (2026). GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026) [Data set]. Version 1.1. https://gtamapdata.org/",
+    "version": "v1.1",
+    "release_date": "2026-09-29",
+    "url": "https://gtamapdata.org/",
+    "doi": null,
+    "doi_status": "not_assigned",
+    "note": "Record release version, administrative level, snapshot year and access date. No GTAmap DOI has been assigned; cite the project URL and release version v1.1. Do not invent or substitute another project's DOI."
+  },
+  "source_terms": [
+    {
+      "src_id": "SRC-ABW-GADM",
+      "src_name": "GADM（替代源）",
+      "src_url": "https://gadm.org/",
+      "src_license": "GADM 学术/非商业限制",
+      "src_type": "official_via_gadm",
+      "geom_origin": "official_via_gadm_anchor",
+      "date_precision": "version_year",
+      "conf_grade": "B",
+      "conf_note": "无本国官方多年份序列，采用 GADM 双版本锚点（≈2018/≈2022）",
+      "src_vintages": [
+        "2018",
+        "2022"
+      ]
+    }
+  ],
+  "rights_note": "GADM-derived geometry retains GADM's original terms: academic/non-commercial use, with prior permission required for redistribution or commercial use. See https://gadm.org/license.html and [DATA_RIGHTS.md](/DATA_RIGHTS.md). Only GTAmap project-created documentation, arrangement and metadata are offered under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); the per-feature src_license is authoritative.",
+  "bundled_readme_note": "The frozen README.txt is retained unchanged. Its reading example refers to a member that is not present in this ADM0-only package; use the actual member list and reading example above. Its licensing/citation sentence predates the current no-DOI wording; use the source terms and citation above.",
+  "content_notes": [
+    "ADM0 only: the package contains exactly one data member, ABW_adm0_timeseries.parquet (2 rows).",
+    "Snapshot years 2018 and 2022 are GADM dual-version anchor labels (approximately 2018 / approximately 2022), not annual observations; date_precision is version_year.",
+    "The 2018 row has raw name 'Aruba'; the 2022 row has raw name 'ABW' (a code placeholder). Confirmed display labels are English 'Aruba' and Chinese '阿鲁巴'."
+  ],
+  "links": {
+    "note_markdown": "/open-data/package-notes/ABW.md",
+    "index": "/open-data/package-notes/index.json",
+    "country_labels": "/open-data/country-name-labels-244.csv",
+    "country_packages": "/open-data/v1.1-country-packages.csv",
+    "source_terms": "/open-data/v1.1-source-terms.csv",
+    "data_rights": "/DATA_RIGHTS.md"
+  },
+  "geoparquet_schema": {
+    "columns": [
+      {
+        "name": "snapshot_year",
+        "dtype": "int64",
+        "nullable": true
+      },
+      {
+        "name": "iso3",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "level",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "unit_id",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "name",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "code",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "parent_unit_id",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "parent_name",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "area_km2",
+        "dtype": "double",
+        "nullable": true
+      },
+      {
+        "name": "geom_origin",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "date_precision",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "src_id",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "src_name",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "src_url",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "src_license",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "src_vintage",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "src_type",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "conf_grade",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "conf_note",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "geometry",
+        "dtype": "binary",
+        "nullable": true
+      }
+    ],
+    "crs": "EPSG:4326",
+    "crs_name": "WGS 84",
+    "geometry_encoding": "WKB",
+    "geometry_extension": "geoarrow.wkb",
+    "geometry_types_metadata": [
+      "MultiPolygon",
+      "Polygon"
+    ]
+  }
+}

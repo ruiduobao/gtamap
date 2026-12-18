@@ -1,0 +1,224 @@
+{
+  "schema": "gtamap.package_note_index/1",
+  "release_version": "v1.1",
+  "generated": "2026-12-18",
+  "purpose": "Small user-facing English package notes and README corrections; frozen package ZIP bytes and hashes are unchanged.",
+  "notes": [
+    {
+      "iso3": "ABW",
+      "label_cn": "阿鲁巴",
+      "label_en": "Aruba",
+      "markdown": "/open-data/package-notes/ABW.md",
+      "metadata": "/open-data/package-notes/ABW.json",
+      "package_url": "https://data.gtamapdata.org/data/packages/v1.1/countries/ABW.zip",
+      "package_bytes": 41982,
+      "package_sha256": "28eea2a820f69de5e8689b879ad334f9be4c5bf84b06bed5222bfaa52358e7de",
+      "members": [
+        {
+          "name": "ABW_adm0_timeseries.parquet",
+          "bytes": 41179,
+          "sha256": "ebcdd08388b83dd002807741c343abc2078b08369f6a217a5e2810b817544ac5",
+          "role": "data_geoparquet"
+        },
+        {
+          "name": "README.txt",
+          "bytes": 764,
+          "sha256": "2cf1722e48a2694dd4c80e4ed657e84c20613fc18b0363788e219d3557a2ad5c",
+          "role": "bundled_readme"
+        }
+      ],
+      "levels_present": [
+        "ADM0"
+      ],
+      "snapshot_years": [
+        2018,
+        2022
+      ]
+    },
+    {
+      "iso3": "EST",
+      "label_cn": "爱沙尼亚",
+      "label_en": "Estonia",
+      "markdown": "/open-data/package-notes/EST.md",
+      "metadata": "/open-data/package-notes/EST.json",
+      "package_url": "https://data.gtamapdata.org/data/packages/v1.1/countries/EST.zip",
+      "package_bytes": 166429437,
+      "package_sha256": "38e95af978b51b59405bffc8ee5f900719892cf6efc2abf957480e9a35ed016b",
+      "members": [
+        {
+          "name": "EST_adm0_timeseries.parquet",
+          "bytes": 44620315,
+          "sha256": "fdfef373baa57e2e672180796bbae58e2dd4de473cb12024a392ff24ad546788",
+          "role": "data_geoparquet"
+        },
+        {
+          "name": "EST_adm1_timeseries.parquet",
+          "bytes": 45941792,
+          "sha256": "615744744d1bf334560a64791c8de0322eb9dcb81a6258b9fb6afd6c71837960",
+          "role": "data_geoparquet"
+        },
+        {
+          "name": "EST_adm2_timeseries.parquet",
+          "bytes": 75856058,
+          "sha256": "74104c68baeb738b480a51e5fa4149714709791bcf524eb8d55662be4eead32a",
+          "role": "data_geoparquet"
+        },
+        {
+          "name": "EST_timeline_events.csv",
+          "bytes": 137847,
+          "sha256": "e55266a1ea3542ae9b7457a33652634bcbbfaeae19c31cf478dae678bbfea188",
+          "role": "events_csv"
+        },
+        {
+          "name": "README.txt",
+          "bytes": 875,
+          "sha256": "745b2f35b10081dc3056b7d30c6de93420559f6f26c72bdf50f9aadca56b4eca",
+          "role": "bundled_readme"
+        }
+      ],
+      "levels_present": [
+        "ADM0",
+        "ADM1",
+        "ADM2"
+      ],
+      "snapshot_years": [
+        1994,
+        1997,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "revision": {
+        "release_id": "v1.1-est-geometry-erratum",
+        "status": "published_verified",
+        "release_manifest": {
+          "path": "/open-data/v1.1-est-geometry-erratum-release-manifest.json",
+          "canonical_path": "https://gtamapdata.org/open-data/v1.1-est-geometry-erratum-release-manifest.json",
+          "bytes": 12313,
+          "sha256": "815296ba01dd6fdec598f370d1bd8bbde07b30cf6ff81088204c4208897dce05"
+        },
+        "revised_package": {
+          "role": "revised_est_country_package",
+          "scope": "est_country_package_geometry_corrected",
+          "url": "https://github.com/ruiduobao/gtamap/releases/download/v1.1-est-geometry-erratum/EST.zip",
+          "bytes": 161374523,
+          "sha256": "21237a1262215314e76afbed3e44723491c1d50a620e3847d51f3ad80d1a0a4d",
+          "state": "uploaded"
+        },
+        "revised_adm1_layer": {
+          "role": "standalone_revised_adm1_layer",
+          "scope": "est_adm1_layer_geometry_corrected",
+          "url": "https://github.com/ruiduobao/gtamap/releases/download/v1.1-est-geometry-erratum/EST_adm1_timeseries.parquet",
+          "bytes": 40885750,
+          "sha256": "5bd6f232602a0856337188c5484ee33e4e0e4b306cb2ebeda1e45d83e8466c96",
+          "state": "uploaded"
+        },
+        "frozen_original": {
+          "scope": "est_country_package_frozen_v1.1",
+          "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/EST.zip",
+          "bytes": 166429437,
+          "sha256": "38e95af978b51b59405bffc8ee5f900719892cf6efc2abf957480e9a35ed016b",
+          "modified_by_this_revision": false
+        },
+        "old_raw_offsets_do_not_apply_to": [
+          "revised EST.zip",
+          "EST_adm1_timeseries.parquet"
+        ]
+      }
+    }
+  ],
+  "country_name_labels": {
+    "path": "/open-data/country-name-labels-244.csv",
+    "rows": 244,
+    "source": "assets/data/country-names-i18n.json",
+    "source_sha256": "47f057e5e0d5bc5945cb7c22f16a9b54aa95fafeed2224c087c61a442f367538",
+    "description": "Trusted English/Chinese display-label table for all 244 ISO3 entries; includes TWN official labels."
+  },
+  "files": [
+    {
+      "path": "/open-data/package-notes/ABW.md",
+      "file": "open-data/package-notes/ABW.md",
+      "bytes": 4239,
+      "sha256": "451f76218c4817e791b82fc5234932a2e3ca20f23c58684c53a50e889d97bd9b",
+      "media_type": "text/markdown; charset=utf-8",
+      "description": "User-facing English notes for the frozen v1.1 ABW package (ADM0 only), including the corrected reading example."
+    },
+    {
+      "path": "/open-data/package-notes/ABW.json",
+      "file": "open-data/package-notes/ABW.json",
+      "bytes": 6507,
+      "sha256": "ae2ee1b767f0ed6729d7e9bcf51334e7e3fd389d2b49fb94d212da0fba4da0fe",
+      "media_type": "application/json; charset=utf-8",
+      "description": "Field, member, source-term and citation metadata for ABW."
+    },
+    {
+      "path": "/open-data/package-notes/EST.md",
+      "file": "open-data/package-notes/EST.md",
+      "bytes": 7123,
+      "sha256": "7a45772cf41f9a6ef309bce38cf42e2f5ffba54ae64b989336f855fe1814dc34",
+      "media_type": "text/markdown; charset=utf-8",
+      "description": "User-facing English notes for the frozen v1.1 EST package and the published v1.1-est-geometry-erratum links."
+    },
+    {
+      "path": "/open-data/package-notes/EST.json",
+      "file": "open-data/package-notes/EST.json",
+      "bytes": 12776,
+      "sha256": "ae4e339452cef6579036adfd00ba6753695105b456f2b97be44ae1653402a877",
+      "media_type": "application/json; charset=utf-8",
+      "description": "Field, event, member, source-term, citation and published erratum metadata for EST."
+    },
+    {
+      "path": "/open-data/country-name-labels-244.csv",
+      "file": "open-data/country-name-labels-244.csv",
+      "bytes": 31340,
+      "sha256": "d9e8a5f86810a67c77381c0e476158a6f7dac94804319811c63a97b71ee4a566",
+      "media_type": "text/csv; charset=utf-8",
+      "description": "Trusted 244-row English/Chinese display-label table generated from the checked-in country-names-i18n.json asset."
+    }
+  ],
+  "manifest": {
+    "path": "/open-data/package-notes/MANIFEST.csv",
+    "bytes": 1195,
+    "sha256": "04cc8d3668f44c3623afb7358f1ed9b64c72b72f173e271070f4605ecb036d85"
+  },
+  "related": [
+    "/open-data/v1.1-country-packages.csv",
+    "/open-data/v1.1-source-terms.csv",
+    "/open-data/v1.1-geometry-quality.csv",
+    "/open-data/v1.1-est-geometry-erratum-release-manifest.json",
+    "/DATA_RIGHTS.md",
+    "/feedback.html"
+  ],
+  "revision_manifest": {
+    "path": "/open-data/v1.1-est-geometry-erratum-release-manifest.json",
+    "bytes": 12313,
+    "sha256": "815296ba01dd6fdec598f370d1bd8bbde07b30cf6ff81088204c4208897dce05",
+    "release_id": "v1.1-est-geometry-erratum",
+    "status": "published_verified"
+  }
+}

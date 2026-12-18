@@ -24,8 +24,10 @@
     ? R2_GEOJSON_BASE
     : LOCAL_GEOJSON_BASE;                         // 非 ADM0 的 GeoJSON 回退沿用原路径（生产走 R2）
   var PMTILES_MAXZOOM = 8;                       // 总览瓦片只到 z8，更高缩放由原始精度细节层承接
-  var VECTOR_LOAD_TIMEOUT_MS = 12000;            // 矢量源加载看门狗（超时即回退）
+  var VECTOR_LOAD_TIMEOUT_MS = 12000;            // 矢量源加载看门狗（仅无在途请求时的失败判定超时）
   var VECTOR_ERROR_GRACE_MS = 2500;              // 收到瓦片错误后加速判定
+  var VECTOR_PENDING_POLL_MS = 250;              // 超时时仍有在途块请求：保持 loading 短轮询，不把 pending 当 missing
+  var VECTOR_PENDING_MAX_WAIT_MS = 60000;        // 明确在途请求的兜底上限（不是把失败超时整体调大）
   var ADM2_SRC = 'gta-adm2-';                    // ADM2 每大洲一个 source：gta-adm2-<continent>
   var DETAIL_SRC = 'gta-detail';                 // 视口原始精度细节层（独立 GeoJSON source）
   var DETAIL_MIN_ZOOM = 7;                       // 达到该缩放后自动请求可见区域原始精度要素
@@ -282,19 +284,18 @@
 
   function tr(key, fallback, params) {
     var out = '';
-    if (typeof window.t === 'function') {
+    /* 本页 9 语 pack 优先：MAP_LOCAL_TEXTS 覆盖 map 页 46 个专用键（不含于 i18n.js，
+       仅一个 map.basemap.aria 在冻结的 i18n-extra 中且九语一致）。先查本页 pack 可避免
+       为这些键调用共享 window.t 触发 missing key 警告；其余键仍走共享 window.t。 */
+    var row = MAP_LOCAL_TEXTS[key];
+    if (row) {
+      var lang = 'en';
+      try { if (window.GTAMAP_I18N && window.GTAMAP_I18N.getLang) lang = window.GTAMAP_I18N.getLang() || 'en'; } catch (e) { /* ignore */ }
+      out = row[lang] || row.en || fallback || key;
+    } else if (typeof window.t === 'function') {
       try { var v = window.t(key, params); if (typeof v === 'string' && v && v !== key) out = v; } catch (e) { /* 降级 */ }
     }
-    if (!out) {
-      var row = MAP_LOCAL_TEXTS[key];
-      if (row) {
-        var lang = 'en';
-        try { if (window.GTAMAP_I18N && window.GTAMAP_I18N.getLang) lang = window.GTAMAP_I18N.getLang() || 'en'; } catch (e) { /* ignore */ }
-        out = row[lang] || row.en || fallback || key;
-      } else {
-        out = fallback || key;
-      }
-    }
+    if (!out) out = fallback || key;
     if (params && typeof out === 'string') {
       out = out.replace(/\{\{\s*([A-Za-z0-9_.-]+)\s*\}\}|\{([A-Za-z0-9_.-]+)\}/g, function (m, a, b) {
         var k = a || b;
@@ -327,10 +328,15 @@
     if (countryNameState.names) return Promise.resolve(countryNameState.names);
     if (countryNameState.failed) return Promise.resolve(null);
     if (countryNameState.pending) return countryNameState.pending;
-    countryNameState.pending = fetch(COUNTRY_NAMES_URL, { cache: 'no-cache' }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status + ' · ' + COUNTRY_NAMES_URL);
-      return res.json();
-    }).then(function (json) {
+    /* map.html 在 <head> 提前发起同一请求，减少首屏中文/日文等本地化名称等待。 */
+    var early = (typeof window !== 'undefined') ? window.__GTAMAP_COUNTRY_NAMES_PROMISE__ : null;
+    var request = (early && typeof early.then === 'function')
+      ? early
+      : fetch(COUNTRY_NAMES_URL, { cache: 'no-cache' }).then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status + ' · ' + COUNTRY_NAMES_URL);
+          return res.json();
+        });
+    countryNameState.pending = Promise.resolve(request).then(function (json) {
       if (!json || !json.names || typeof json.names !== 'object') throw new Error('invalid country names · ' + COUNTRY_NAMES_URL);
       countryNameState.names = json.names;
       countryNameState.pending = null;
@@ -354,6 +360,10 @@
       if (el.search && el.search.value.trim() && el.searchResults && !el.searchResults.hidden) {
         var q2 = el.search.value.trim();
         renderSearchResults(searchAll(q2), q2);
+      }
+      if (currentPanel && normalizeRawLevel(currentPanel.level) === 'adm0') {
+        var failedPanel = currentPanel;
+        showFeaturePanel(failedPanel.props, failedPanel.level, failedPanel.year, failedPanel.feature, panelMetaFrom(failedPanel));
       }
       return null;
     });
@@ -470,6 +480,155 @@
     entry.href = buildCommunityUrl(state.level, state.year, null, 'map');
   }
 
+  /* --------------------------------------------------------------------
+     选中身份持久化 / Selection identity persistence
+     打开面板时写入 URL（id/iso3/name + level/year）和 sessionStorage，返回地图
+     （浏览器后退，或社区页顶栏的 Map explorer 链接）时恢复同一 unit/level/year。
+     -------------------------------------------------------------------- */
+  function persistSelectionState() {
+    var panel = currentPanel;
+    var uid = panel && panel.props && panel.props.unit_id !== undefined && panel.props.unit_id !== null ? String(panel.props.unit_id).trim() : '';
+    var iso = panel && panel.props && panel.props.iso3 !== undefined && panel.props.iso3 !== null ? String(panel.props.iso3).trim().toUpperCase() : '';
+    var name = panel && panel.props && panel.props.name !== undefined && panel.props.name !== null ? String(panel.props.name).trim() : '';
+    var level = panel ? normalizeRawLevel(panel.level) : normalizeRawLevel(state.level);
+    var year = panel ? Number(panel.year) : Number(state.year);
+    try {
+      if (panel && (uid || iso)) {
+        sessionStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify({ unit_id: uid, iso3: iso, name: name, level: level, year: year }));
+      } else if (!panel) {
+        sessionStorage.removeItem(SELECTION_STORAGE_KEY);
+      }
+    } catch (e) { /* storage unavailable */ }
+    try {
+      var sp = new URLSearchParams(window.location.search || '');
+      sp.set('level', level);
+      sp.set('year', String(year));
+      if (panel && (uid || iso)) {
+        if (uid) sp.set('id', uid); else sp.delete('id');
+        sp.delete('unit_id');
+        if (iso) sp.set('iso3', iso); else sp.delete('iso3');
+        sp.delete('iso');
+        if (name) sp.set('name', name); else sp.delete('name');
+      } else {
+        sp.delete('id'); sp.delete('unit_id'); sp.delete('iso3'); sp.delete('iso'); sp.delete('name');
+      }
+      if (window.history && typeof window.history.replaceState === 'function') {
+        var q = sp.toString();
+        window.history.replaceState(null, '', window.location.pathname + (q ? '?' + q : '') + (window.location.hash || ''));
+      }
+    } catch (e) { /* history unavailable */ }
+  }
+
+  function readInitialSelectionState() {
+    var sp;
+    try { sp = new URLSearchParams(window.location.search || ''); } catch (e) { sp = new URLSearchParams(); }
+    var rawLevel = String(sp.get('level') || '').toLowerCase();
+    var rawYear = Number(sp.get('year'));
+    var hasExplicitScope = sp.has('level') || sp.has('year');
+    var level = LEVELS.indexOf(rawLevel) !== -1 ? rawLevel : null;
+    var year = YEARS.indexOf(rawYear) !== -1 ? rawYear : null;
+    if (level && year === null && level === 'adm2') year = ADM2_ONLY_YEAR;
+    if (level === 'adm2' && year !== null && year !== ADM2_ONLY_YEAR) level = 'adm1';
+    if (level) state.level = level;
+    if (year !== null) state.year = year;
+    var uid = String(sp.get('id') || sp.get('unit_id') || '').trim();
+    var iso = String(sp.get('iso3') || sp.get('iso') || '').trim().toUpperCase();
+    var name = String(sp.get('name') || '').trim();
+    var rec = null;
+    if (!uid && !iso && !hasExplicitScope) {
+      try {
+        var raw = sessionStorage.getItem(SELECTION_STORAGE_KEY);
+        if (raw) rec = JSON.parse(raw);
+      } catch (e) { rec = null; }
+    }
+    if (rec && (rec.unit_id || rec.iso3)) {
+      var recLevel = normalizeRawLevel(rec.level);
+      var recYear = Number(rec.year);
+      if (LEVELS.indexOf(recLevel) !== -1) state.level = recLevel;
+      if (YEARS.indexOf(recYear) !== -1) state.year = recYear;
+      if (state.level === 'adm2' && state.year !== ADM2_ONLY_YEAR) state.level = 'adm1';
+      uid = String(rec.unit_id || '').trim();
+      iso = String(rec.iso3 || '').trim().toUpperCase();
+      if (!name) name = String(rec.name || '').trim();
+    }
+    if (uid || iso) pendingRestore = { unitId: uid, iso3: iso, name: name, level: state.level, year: state.year };
+  }
+
+  function findRestoreItem(pr) {
+    if (!pr) return null;
+    function matches(item) {
+      if (!item) return false;
+      var p = item.props || item.properties || {};
+      var uid = String(p.unit_id !== undefined && p.unit_id !== null ? p.unit_id : (item.unit_id || '')).trim();
+      var iso = String(p.iso3 !== undefined && p.iso3 !== null ? p.iso3 : (item.iso3 || '')).trim().toUpperCase();
+      if (pr.unitId) return uid ? uid === pr.unitId : (!!pr.iso3 && iso === pr.iso3);
+      return !!pr.iso3 && iso === pr.iso3;
+    }
+    var lists = [];
+    if (gazetteer[pr.year]) lists.push(gazetteer[pr.year]);
+    try { if (state.mode === 'pmtiles' || state.mapReady) lists.push(mergedFeatureIndex(pr.level, pr.year)); } catch (e) { /* ignore */ }
+    try {
+      var entry = cache[cacheKey(pr.level, pr.year)];
+      if (entry) lists.push(getSearchIndex(entry, pr.level, pr.year));
+    } catch (e) { /* ignore */ }
+    for (var i = 0; i < lists.length; i++) {
+      var list = lists[i] || [];
+      for (var j = 0; j < list.length; j++) {
+        if (matches(list[j])) return list[j];
+      }
+    }
+    return null;
+  }
+
+  function openRestoredSelection(pr, item) {
+    var props = Object.assign({}, (item && item.props) || {}, {});
+    var uid = props.unit_id !== undefined && props.unit_id !== null && props.unit_id !== '' ? String(props.unit_id).trim() : (item && item.unit_id) || pr.unitId || '';
+    var iso = String((props.iso3 !== undefined && props.iso3 !== null ? props.iso3 : '') || (item && item.iso3) || pr.iso3 || '').trim().toUpperCase();
+    if (!props.name) props.name = (item && item.name) || pr.name || iso || '';
+    if (uid) props.unit_id = uid; else if (props.unit_id === undefined) props.unit_id = null;
+    if (iso) props.iso3 = iso;
+    if (props.snapshot_year === undefined || props.snapshot_year === null || props.snapshot_year === '') props.snapshot_year = pr.year;
+    var it = {
+      name: props.name || '', iso3: props.iso3 || '',
+      unit_id: props.unit_id || '',
+      level: pr.level, year: pr.level === 'adm2' ? ADM2_ONLY_YEAR : pr.year,
+      props: props, feature: (item && item.feature) || null,
+      bbox: (item && item.bbox) || null
+    };
+    selectSearchResult(it);
+  }
+
+  function openRestoredFallback(pr) {
+    var props = {
+      unit_id: pr.unitId || null,
+      iso3: String(pr.iso3 || '').trim().toUpperCase(),
+      name: pr.name || pr.iso3 || ''
+    };
+    openSelection(props, pr.level, pr.year, null, 'preview', false, true);
+  }
+
+  var restoreWaitTicks = 0;
+  function waitPendingRestore() {
+    if (!pendingRestore) return;
+    if (!(state.mapReady || state.degraded || fatalKey) && restoreWaitTicks++ < 120) {
+      setTimeout(waitPendingRestore, 150);
+      return;
+    }
+    var pr = pendingRestore;
+    pendingRestore = null;
+    var baseSeq = state.selectionSeq;
+    var tries = 0;
+    function attempt() {
+      if (state.selectionSeq !== baseSeq) return; // 用户已自行选择/关闭，不覆盖
+      var item = findRestoreItem(pr);
+      if (item) { openRestoredSelection(pr, item); return; }
+      if (tries++ < 10) { setTimeout(attempt, 250); return; }
+      if (state.selectionSeq !== baseSeq) return;
+      openRestoredFallback(pr);
+    }
+    attempt();
+  }
+
   var RETRY_DELAY_MS = 8000; // 数据生成中的场景：失败后等待一次再重试（GeoJSON 回退路径）
 
   var GRADE_COLORS = { A: '#2e7d32', B: '#1565c0', C: '#ef6c00', D: '#c62828' };
@@ -481,6 +640,24 @@
   var HIGHLIGHT_COLOR = '#b45309';
 
   var GRADE_META = { A: 'grade.a.short', B: 'grade.b.short', C: 'grade.c.short', D: 'grade.d.short' };
+  /* 图例口径：PMTiles 视窗只含已加载瓦片的显示单位；显式显示「已加载显示单位 / 清单总数」，
+     不把低缩放/未加载部分伪装成清单全量（例如 ADM0 243 总、图例合计 235）。 */
+  var LEGEND_SCOPE_TEXT = {
+    en: 'Confidence · loaded displayed units in view: {loaded} / {total}',
+    zh: '置信度 · 当前视图已加载的显示单位：{loaded} / {total}',
+    ja: '信頼度 · 表示範囲で読み込んだ表示単位：{loaded} / {total}',
+    fr: 'Confiance · unités affichées chargées dans la vue : {loaded} / {total}',
+    ko: '신뢰도 · 현재 화면에 로드된 표시 단위: {loaded} / {total}',
+    pt: 'Confiança · unidades exibidas carregadas na vista: {loaded} / {total}',
+    de: 'Vertrauen · geladene angezeigte Einheiten in der Ansicht: {loaded} / {total}',
+    hi: 'विश्वास · दृश्य में लोड की गई प्रदर्शित इकाइयाँ: {loaded} / {total}',
+    es: 'Confianza · unidades mostradas cargadas en la vista: {loaded} / {total}'
+  };
+  function legendScopeText(loaded, total) {
+    var lang = currentUiLang();
+    var tpl = LEGEND_SCOPE_TEXT[lang] || LEGEND_SCOPE_TEXT.en;
+    return tpl.replace('{loaded}', fmtInt(loaded)).replace('{total}', fmtInt(total));
+  }
 
   /* --------------------------------------------------------------------
      状态
@@ -523,6 +700,12 @@
   };
   var fatalKey = '';
   var currentPanel = null;
+  var SELECTION_STORAGE_KEY = 'gtmSel';
+  var pendingRestore = null;
+  /* 同一次打开/导出的原始精度解析复用同一 Promise，并短暂缓存失败结果，
+     避免 repeated 点击导出时每次重走网络、重绘面板（高延迟/折叠问题）。 */
+  var rawResolveCache = {};
+  var RAW_RESOLVE_FAIL_TTL_MS = 20000;
 
   var pmtilesIndex = null;    // Equal Earth manifest（configure 后的校验来源）
   var vectorWatchdog = null;  // 矢量源加载看门狗 timer
@@ -902,6 +1085,39 @@
         return null;
       });
     });
+  }
+
+  function rawResolveCacheKey(level, year, props, opts) {
+    var lv = normalizeRawLevel(level);
+    var ry = rawYearFor(lv, year);
+    props = props || {};
+    return [lv, ry, String(props.unit_id || '').trim(), String(props.iso3 || '').trim().toUpperCase(), opts && opts.countryPackage ? 'cp' : 'auto'].join('|');
+  }
+  /* 原始精度解析复用/失败短期缓存：避免同一要素在面板补全和连续导出时重复等待网络。 */
+  function resolveRawFeatureCached(level, year, props, opts) {
+    var key = rawResolveCacheKey(level, year, props, opts);
+    var now = Date.now();
+    var entry = rawResolveCache[key];
+    if (entry && entry.promise && (entry.pending || entry.ok || (now - entry.ts) < RAW_RESOLVE_FAIL_TTL_MS)) return entry.promise;
+    entry = { promise: null, pending: true, ok: false, ts: now };
+    rawResolveCache[key] = entry;
+    var signal = opts && opts.signal;
+    var p = resolveRawFeature(level, year, props, opts).then(function (res) {
+      entry.pending = false;
+      entry.ok = !!res;
+      entry.ts = Date.now();
+      if (signal && signal.aborted && rawResolveCache[key] === entry) delete rawResolveCache[key];
+      return res;
+    }, function () {
+      entry.pending = false;
+      entry.ok = false;
+      entry.ts = Date.now();
+      if (signal && signal.aborted && rawResolveCache[key] === entry) delete rawResolveCache[key];
+      return null;
+    });
+    entry.promise = p;
+    if (signal && signal.aborted) delete rawResolveCache[key];
+    return p;
   }
 
   function currentRawBBox(map) {
@@ -2324,11 +2540,12 @@
     delete state.vectorUrls[sid];
   }
 
-  /** 对已建 source 换 URL：成功（不抛错）才记账；失败则移除旧 source，避免旧年数据残留 */
-  function applySourceUrl(map, sid, url) {
+  /** 对已建 source 换 URL：成功（不抛错）才记账；失败则移除旧 source，避免旧年数据残留。
+   *  forceReload=true 用于 Retry：即使 URL 未变也重建 source，真实重取此前失败的块/清除 errorTiles。 */
+  function applySourceUrl(map, sid, url, forceReload) {
     var src = map.getSource(sid);
     if (!src || typeof src.setUrl !== 'function') return false;
-    if (state.vectorUrls[sid] === url) return true;
+    if (!forceReload && state.vectorUrls[sid] === url) return true;
     try {
       src.setUrl(url);
       state.vectorUrls[sid] = url;
@@ -2634,11 +2851,29 @@
     return !!(src && typeof src.loaded === 'function' && src.loaded());
   }
 
+  /** 适配器公开的源加载状态；按「在途 pending / 已失败 / 就绪」区分，慢但未失败不能算 missing。 */
+  function sourceLoadState(sid) {
+    var src = state.map && state.map.getSource(sid);
+    if (!src) return null;
+    if (typeof src.getLoadState === 'function') {
+      try { return src.getLoadState(); } catch (e) { /* fall through */ }
+    }
+    return {
+      loaded: !!(typeof src.loaded === 'function' && src.loaded()),
+      started: true, pending: 0, errorTiles: 1, cleanLoads: 0, tilesLoading: 0, sourceState: '', disposed: false
+    };
+  }
+  function isSourcePending(sid) {
+    var st = sourceLoadState(sid);
+    if (!st || st.disposed) return false;
+    return (Number(st.pending) || 0) > 0 || (Number(st.tilesLoading) || 0) > 0;
+  }
+
   function disarmVectorWatchdog() {
     if (vectorWatchdog) { clearTimeout(vectorWatchdog); vectorWatchdog = null; }
   }
 
-  function armVectorWatchdog(ms, epoch) {
+  function armVectorWatchdog(ms, epoch, pendingSince) {
     disarmVectorWatchdog();
     var guardEpoch = (epoch === undefined) ? state.epoch : epoch;
     var level = displayedLevel();                    // 缺失层级回退到 ADM0 时按实际显示层判定
@@ -2650,6 +2885,16 @@
       var ids = sourceIds(level);
       var notReady = ids.filter(function (id) { return !isSourceReady(id); });
       if (!notReady.length) { onVectorReady(level, year, guardEpoch); return; }
+      /* 慢网络下块请求可能仍在途（T26 冷缓存 ~15s）：只要存在 pending/tilesLoading，
+         就继续诚实 loading 并短轮询，绝不把 pending 说成 missing/部分完成。 */
+      var pendingIds = notReady.filter(isSourcePending);
+      if (pendingIds.length) {
+        var since = pendingSince || Date.now();
+        if (Date.now() - since < VECTOR_PENDING_MAX_WAIT_MS) {
+          armVectorWatchdog(VECTOR_PENDING_POLL_MS, guardEpoch, since);
+          return;
+        }
+      }
       if (level === 'adm2' && notReady.length < ids.length) {
         // 部分分洲不可用：沿用 GeoJSON 版语义（提示缺失大洲，显示其余大洲）
         state.missingContinents = {};
@@ -2705,10 +2950,18 @@
     }
   }
 
-  /** 重试：强制重新加载当前层级的矢量源。缺层不写账、不抛错（applySourceUrl 失败移除旧源），
-   *  一律交由 selectVector 按 active manifest 重建/回退。 */
+  /** 重试：强制重新加载当前层级失败的矢量源（ADM2 仅重试失败/缺失的大洲，已就绪区域不重复请求）。
+   *  缺层不写账、不抛错（applySourceUrl 失败移除旧源），一律交由 selectVector 按 active manifest 重建/回退。
+   *  epoch 在 selectVector 前递增，随后切换层级/年份会让旧重试回调因 epoch 不匹配被丢弃。 */
   function forceReloadVector() {
     var level = state.level;
+    var failedContinents = [];
+    if (level === 'adm2') {
+      failedContinents = adm2Continents().filter(function (c) {
+        var sid = ADM2_SRC + c;
+        return state.map.getSource(sid) && (!isSourceReady(sid) || state.missingContinents[c] === true);
+      });
+    }
     state.epoch++;
     state.overviewStatus = null;
     resetDetail();
@@ -2716,11 +2969,11 @@
     state.missingLevels = {};
     if (level !== 'adm2') {
       var sid = 'gta-' + level;
-      if (state.map.getSource(sid)) applySourceUrl(state.map, sid, pmtilesUrlFor(level, state.year));
+      if (state.map.getSource(sid)) applySourceUrl(state.map, sid, pmtilesUrlFor(level, state.year), true);
     } else {
-      adm2Continents().forEach(function (c) {
+      failedContinents.forEach(function (c) {
         var sid = ADM2_SRC + c;
-        if (state.map.getSource(sid)) applySourceUrl(state.map, sid, pmtilesAdm2Url(c));
+        applySourceUrl(state.map, sid, pmtilesAdm2Url(c), true);
       });
     }
     selectVector(level, state.year);
@@ -2935,7 +3188,10 @@
     if (!el.legend || !el.legendList) return;
     if (state.colorMode !== 'grade') { updateLegend(null); return; }   // 单色模式：隐藏图例
     if (state.mode === 'pmtiles') {
-      updateLegend({ grades: countGradesOfFeatures(renderedFeatures(displayedLevel())), approx: true });
+      var lvl = displayedLevel();
+      var grades = countGradesOfFeatures(renderedFeatures(lvl));
+      var loaded = (grades.A || 0) + (grades.B || 0) + (grades.C || 0) + (grades.D || 0) + (grades.other || 0);
+      updateLegend({ grades: grades, approx: true, loaded: loaded, total: vectorUnitCount(lvl, state.year) });
       return;
     }
     updateLegend(cache[cacheKey(displayedLevel(), state.year)]);
@@ -2946,24 +3202,38 @@
     if (state.colorMode !== 'grade') { el.legend.hidden = true; return; }
     el.legend.hidden = false;
 
+    var g = (entry && entry.grades) || { A: 0, B: 0, C: 0, D: 0, other: 0 };
     if (el.legendHead) {
-      el.legendHead.textContent = (entry && entry.approx)
-        ? tr('map.legend.titleInView', 'Confidence (in view)')
-        : tr('map.legend.title', 'Confidence');
+      if (entry && entry.approx) {
+        var loaded = (entry.loaded === undefined || entry.loaded === null)
+          ? ((g.A || 0) + (g.B || 0) + (g.C || 0) + (g.D || 0) + (g.other || 0)) : Number(entry.loaded);
+        if (!isFinite(loaded)) loaded = (g.A || 0) + (g.B || 0) + (g.C || 0) + (g.D || 0) + (g.other || 0);
+        var total = Number(entry.total);
+        if (!isFinite(total)) total = loaded;
+        var scopeText = legendScopeText(loaded, total);
+        el.legendHead.textContent = scopeText;
+        el.legendHead.setAttribute('title', scopeText);
+      } else {
+        el.legendHead.textContent = tr('map.legend.title', 'Confidence');
+        el.legendHead.removeAttribute('title');
+      }
     }
 
-    var g = (entry && entry.grades) || { A: 0, B: 0, C: 0, D: 0, other: 0 };
     var html = '';
     ['A', 'B', 'C', 'D'].forEach(function (k) {
+      var metaKey = GRADE_META[k];
+      /* 显式 data-i18n 防止全局自动本地化把动态图例行（尤其 0 计数时）当成翻译文本整行扁平化 */
       html += '<li>' +
         '<span class="map-legend-swatch" style="background:' + GRADE_COLORS[k] + '"></span>' +
-        '<span class="map-legend-label">' + k + ' · ' + escapeHtml(tr(GRADE_META[k], GRADE_META[k])) + '</span>' +
+        '<span class="map-legend-label">' + k + ' · <span data-i18n="' + metaKey + '">' +
+        escapeHtml(tr(metaKey, metaKey)) + '</span></span>' +
         '<span class="map-legend-count">' + fmtInt(g[k]) + '</span></li>';
     });
     if (g.other > 0) {
       html += '<li>' +
         '<span class="map-legend-swatch" style="background:' + GRADE_FALLBACK_COLOR + '"></span>' +
-        '<span class="map-legend-label">' + tr('map.legend.other', 'Other') + '</span>' +
+        '<span class="map-legend-label" data-i18n="map.legend.other">' +
+        escapeHtml(tr('map.legend.other', 'Other')) + '</span>' +
         '<span class="map-legend-count">' + fmtInt(g.other) + '</span></li>';
     }
     el.legendList.innerHTML = html;
@@ -3170,6 +3440,7 @@
         type: 'Feature', properties: Object.assign({}, panel.props || {}), geometry: null
       };
       var quality = panel.quality || 'preview';
+      var startedLoading = quality === 'loading';
       var source = panel.source || null;
       var sourceYear = quality === 'full' ? (validYearValue(panel.sourceYear) || featureSourceYear(feature, panel.year)) : null;
       var policySensitive = !!panel.policySensitive;
@@ -3184,7 +3455,7 @@
           showToast(tr('map.toast.policyPreview', 'Policy-sensitive feature: showing/exporting the global overview preview. Use “View original country package geometry” to load the original explicitly.'));
         } else {
           showToast(tr('map.feature.preparing', 'Preparing {format}…', { format: format.toUpperCase() }));
-          var res = await resolveRawFeature(panel.level, panel.year, panel.props || (feature && feature.properties) || {}, {
+          var res = await resolveRawFeatureCached(panel.level, panel.year, panel.props || (feature && feature.properties) || {}, {
             countryPackage: panelLevel === 'adm0' && explicitOriginal
           });
           if (res && res.feature) {
@@ -3207,17 +3478,21 @@
             }
           } else {
             if (quality === 'loading') quality = 'preview';
-            if (globalDefault) {
-              showToast(tr('map.toast.globalAdm0Fallback', 'Global CN_standard ADM0 original is unavailable or failed strict validation — showing global overview preview (not a country package).'));
-            } else {
-              showToast(tr('map.toast.rawFallback', 'Full-resolution geometry is unavailable for this feature; showing/exporting the generalized preview.'));
-            }
-            if (currentPanel && currentPanel.token === panel.token) {
-              showFeaturePanel(currentPanel.props, currentPanel.level, currentPanel.year, currentPanel.feature, {
-                quality: 'preview', source: null, token: panel.token,
-                policySensitive: policySensitive, explicitOriginal: false
-              });
-              dispatchSelectionEvent('preview');
+            /* 面板已经是 preview 时不再重绘 DOM（否则导出区会折叠、后续按钮点击空等）；
+               仅在 loading→preview 状态迁移时更新面板并提示一次。 */
+            if (startedLoading) {
+              if (globalDefault) {
+                showToast(tr('map.toast.globalAdm0Fallback', 'Global CN_standard ADM0 original is unavailable or failed strict validation — showing global overview preview (not a country package).'));
+              } else {
+                showToast(tr('map.toast.rawFallback', 'Full-resolution geometry is unavailable for this feature; showing/exporting the generalized preview.'));
+              }
+              if (currentPanel && currentPanel.token === panel.token) {
+                showFeaturePanel(currentPanel.props, currentPanel.level, currentPanel.year, currentPanel.feature, {
+                  quality: 'preview', source: null, token: panel.token,
+                  policySensitive: policySensitive, explicitOriginal: false
+                });
+                dispatchSelectionEvent('preview');
+              }
             }
           }
         }
@@ -3250,9 +3525,13 @@
       }
       // 真实反映本次导出是否由用户显式请求的原件；自动原件/实际回退均为 false
       feature.properties.explicit_original = !!(quality === 'full' && explicitOriginal);
-      var idPart = safeFilenamePart(panel.props && (panel.props.unit_id || panel.props.iso3 || panel.props.name)) || 'feature';
-      var basename = 'gtamap_' + idPart + '_' + panel.level + '_' + panel.year;
-      var filename = basename + (format === 'shp' ? '_shp.zip' : '.' + format);
+      var exportApi = window.GTAMAP_FEATURE_EXPORT || {};
+      var basename = (typeof exportApi.buildBasename === 'function')
+        ? exportApi.buildBasename(feature, { level: panel.level, year: panel.year })
+        : ('gtamap_' + (safeFilenamePart(panel.props && (panel.props.iso3 || panel.props.unit_id || panel.props.name)) || 'feature') + '_' + panel.level + '_' + panel.year);
+      var filename = (typeof exportApi.buildFilename === 'function')
+        ? exportApi.buildFilename(feature, { level: panel.level, year: panel.year, format: format })
+        : basename + (format === 'shp' ? '_shp.zip' : '.' + format);
       showToast(tr('map.feature.preparing', 'Preparing {format}…', { format: format.toUpperCase() }));
       var blob = await window.GTAMAP_FEATURE_EXPORT.create(feature, format, basename);
       var url = URL.createObjectURL(blob);
@@ -3345,6 +3624,15 @@
     if (!el.panel || !el.panelBody) return;
     meta = meta || {};
     var panelToken = (meta.token !== undefined) ? meta.token : (++state.selectionSeq);
+    /* 同一选中项的重绘（补全原件、语言切换、导出）保留展开的详情区，避免导出按钮突然折叠。 */
+    var samePanelRender = !!(currentPanel && currentPanel.token === panelToken && el.panel && !el.panel.hidden && el.panelBody);
+    var prevExportOpen = false, prevAttrsOpen = false;
+    if (samePanelRender) {
+      var oldExport = el.panelBody.querySelector('.map-feature-export');
+      if (oldExport) prevExportOpen = !!oldExport.open;
+      var oldAttrs = el.panelBody.querySelector('.map-feature-attrs');
+      if (oldAttrs) prevAttrsOpen = !!oldAttrs.open;
+    }
     var featureQuality = (feature && feature.properties && feature.properties.geometry_quality) || '';
     var quality = meta.quality || (featureQuality === 'full' ? 'full' : 'preview');
     var geomSource = meta.source || (feature && feature.properties && feature.properties.geometry_source) || null;
@@ -3374,9 +3662,11 @@
     }
 
     var displayName = localizedFeatureName(props, level);
-    el.panelTitle.textContent = displayName || tr('map.panel.unnamed', '(未命名 / unnamed)');
+    var localizedNamesPending = normalizeRawLevel(level) === 'adm0' && currentUiLang() !== 'en' && !countryNameState.names && !countryNameState.failed;
+    if (localizedNamesPending) loadCountryNames();
+    el.panelTitle.textContent = displayName || (localizedNamesPending ? '…' : tr('map.panel.unnamed', '(未命名 / unnamed)'));
 
-    row(tr('map.row.name', '名称 / Name'), '<strong>' + escapeHtml(displayName || '—') + '</strong>');
+    row(tr('map.row.name', '名称 / Name'), '<strong>' + escapeHtml(displayName || (localizedNamesPending ? '…' : '—')) + '</strong>');
     if (props.iso3) row('ISO3', '<span class="tag">' + escapeHtml(props.iso3) + '</span>');
     row(tr('map.row.level', 'Level'), name.tag + ' · ' + tr(name.key, name.tag));
     row(tr('map.row.year', 'Year'), String(year));
@@ -3515,7 +3805,13 @@
     if (currentPanel.feature) {
       var selectedPanel = currentPanel;
       var exportDetails = document.createElement('details');
-      exportDetails.className = 'map-feature-details';
+      exportDetails.className = 'map-feature-details map-feature-export';
+      if (prevExportOpen) exportDetails.open = true;
+      exportDetails.addEventListener('toggle', function () {
+        if (exportDetails.open && typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 760px)').matches) {
+          try { exportDetails.scrollIntoView({ block: 'nearest', behavior: 'auto' }); } catch (e) { /* ignore */ }
+        }
+      });
       var heading = document.createElement('summary');
       heading.textContent = tr('simple.map.exportFeature', 'Export this feature');
       exportDetails.appendChild(heading);
@@ -3544,14 +3840,20 @@
       try { if (window.GTAMAP_FEATURE_EXPORT && typeof window.GTAMAP_FEATURE_EXPORT.warmup === 'function') window.GTAMAP_FEATURE_EXPORT.warmup(); } catch (e) { /* ignore */ }
     }
     var details = document.createElement('details');
-    details.className = 'map-feature-details';
+    details.className = 'map-feature-details map-feature-attrs';
+    if (prevAttrsOpen) details.open = true;
     var summary = document.createElement('summary');
     summary.textContent = tr('simple.map.attributes', 'More attributes');
     details.appendChild(summary);
     var attributes = document.createElement('dl');
     attributes.innerHTML = detailRows; details.appendChild(attributes);
     el.panelBody.appendChild(details);
+    var panelWasHidden = !!el.panel.hidden;
     el.panel.hidden = false;
+    if (panelWasHidden && typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 760px)').matches) {
+      try { el.panel.scrollIntoView({ block: 'nearest', behavior: 'auto' }); } catch (e) { /* ignore */ }
+    }
+    persistSelectionState();
   }
 
   function selectionPayload() {
@@ -3699,7 +4001,7 @@
     state.selectionAbort = ctrl;
     var rawOpts = { countryPackage: countryPackage };
     if (ctrl) rawOpts.signal = ctrl.signal;
-    resolveRawFeature(level, year, props || {}, rawOpts).then(function (res) {
+    resolveRawFeatureCached(level, year, props || {}, rawOpts).then(function (res) {
       if (token !== state.selectionSeq) return;
       if (!currentPanel || currentPanel.token !== token) return;
       state.selectionAbort = null;
@@ -3775,6 +4077,7 @@
     state.selectionSeq++;
     if (state.selectionAbort) { try { state.selectionAbort.abort(); } catch (e) { /* ignore */ } state.selectionAbort = null; }
     if (el.panel) el.panel.hidden = true;
+    persistSelectionState();
     clearHighlight();
     dispatchSelectionEvent('clear');
   }
@@ -4049,6 +4352,7 @@
   function selectSearchResult(it) {
     if (!it) return;
     if (el.searchResults) el.searchResults.hidden = true;
+    if (el.search && typeof el.search.blur === 'function') { try { el.search.blur(); } catch (e) { /* ignore */ } }
 
     // 严格身份选中：补齐 unit_id / iso3 / name / snapshot_year 后再查询原件
     var selProps = Object.assign({}, (it && it.props) || {}, {
@@ -4110,7 +4414,9 @@
         var items = searchAll(q);
         var waitingApi = reqLevel !== 'adm0' && apiSearch.key === reqLevel + '|' + reqYear && apiSearch.q === q && apiSearch.pending;
         var hasLevelItems = reqLevel === 'adm0' || items.some(function (it) { return it.level === reqLevel; });
-        if ((!items.length || (waitingApi && !hasLevelItems)) && (waitingApi || gazetteerPending[state.year] || namesPending)) {
+        /* 非英文界面九语国名尚未到位时先显示“搜索中”，避免先闪出英文国名再替换。 */
+        var namesPendingLocalized = namesPending && currentUiLang() !== 'en' && items.some(function (it) { return it && normalizeRawLevel(it.level) === 'adm0'; });
+        if (((!items.length || (waitingApi && !hasLevelItems)) && (waitingApi || gazetteerPending[state.year] || namesPending)) || namesPendingLocalized) {
           el.searchResults.innerHTML = '<div class="map-search-empty">' +
             escapeHtml(tr('map.search.loading', 'Searching…')) + '</div>';
           el.searchResults.hidden = false;
@@ -4265,6 +4571,7 @@
 
   function init() {
     exposeSelectionApi();
+    readInitialSelectionState();
     updateCommunityEntry();
     syncBasemapUiAvailability();
     setTimeout(syncBasemapUiAvailability, 0);
@@ -4282,6 +4589,7 @@
     loadCountryNames();
 
     initMap();
+    waitPendingRestore();
   }
 
   if (window.GTAMAP_I18N && window.GTAMAP_I18N.onLangChange) {

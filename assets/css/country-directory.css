@@ -1,0 +1,139 @@
+/* Country/territory directory only: search, type filter, live status and
+   accessible name/ISO3 spacing. Loaded after style.css and country-pages.css. */
+
+/* Keep the country name and ISO3 code separated visually and in the accessible
+   name. The template preserves a literal space between the two spans; the grid
+   column-gap adds a stable gap even when a long name wraps. */
+.country-directory a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: .55rem;
+  min-width: 0;
+}
+.country-directory .country-name { min-width: 0; overflow-wrap: anywhere; }
+.country-directory .country-code {
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: .82em;
+  letter-spacing: .01em;
+}
+
+.country-directory-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: .75rem 1rem;
+  margin: 1rem 0 1.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+.country-directory-search { flex: 1 1 20rem; min-width: min(100%, 16rem); }
+.country-directory-filter { flex: 0 1 12rem; min-width: min(100%, 10rem); }
+.country-directory-sort { flex: 0 1 8.5rem; min-width: min(100%, 8rem); }
+.country-directory-label {
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--text-muted);
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.country-directory-search-row { display: flex; flex-wrap: wrap; gap: .5rem; min-width: 0; }
+.country-directory-input,
+.country-directory-select {
+  min-height: 2.75rem;
+  padding: .5rem .7rem;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.35;
+  min-width: 0;
+  max-width: 100%;
+}
+.country-directory-input { flex: 1 1 14rem; }
+.country-directory-select { width: 100%; }
+.country-directory-input::placeholder { color: var(--text-muted); opacity: 1; }
+.country-directory-input:hover,
+.country-directory-select:hover { border-color: var(--brand); }
+.country-directory-clear,
+.country-directory-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .45rem .85rem;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.country-directory-clear:hover,
+.country-directory-reset:hover { border-color: var(--brand); color: var(--brand); text-decoration: none; }
+.country-directory-tools :is(input, select, button):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.country-directory-status {
+  flex: 1 0 100%;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .88rem;
+  line-height: 1.45;
+}
+.country-directory-empty {
+  flex: 1 0 100%;
+  margin: 0;
+  padding: .85rem 1rem;
+  border: 1px dashed var(--border-strong, var(--border));
+  border-radius: var(--radius-sm);
+  background: var(--surface-2, var(--bg-alt));
+}
+.country-directory-empty p { margin: 0 0 .35rem; }
+.country-directory-empty .country-directory-empty-title { color: var(--text); font-weight: 700; }
+.country-directory-empty .country-directory-empty-hint { color: var(--text-muted); font-size: .9rem; }
+.country-directory-empty .country-directory-reset { margin-top: .4rem; }
+
+/* Filtering must remove the item from layout/accessibility tree without
+   removing it from the DOM, so the static 244 links and no-JS fallback stay. */
+.country-group[hidden],
+.country-directory[hidden],
+.country-directory li[hidden],
+.country-letter-nav a[hidden],
+.country-directory-clear[hidden],
+.country-directory-empty[hidden] { display: none !important; }
+
+/* Directory pages keep the shared main navigation visible on small screens
+   without duplicating the site's menu-toggle script; links wrap in place. */
+@media (max-width: 900px) {
+  .site-header .container { flex-wrap: wrap; padding-top: .5rem; padding-bottom: .5rem; }
+  .site-header .site-nav {
+    display: flex; position: static; flex: 1 0 100%; flex-direction: row;
+    flex-wrap: wrap; align-items: center; gap: .15rem .25rem;
+    padding: .15rem 0 0; background: transparent; border: 0; box-shadow: none;
+    min-width: 0;
+  }
+  .site-header .nav-link { padding: .35rem .5rem; white-space: normal; overflow-wrap: anywhere; }
+  .site-header .nav-more-menu { position: static; min-width: 0; max-width: none; box-shadow: none; }
+}
+
+@media (max-width: 480px) {
+  .country-directory-tools { padding: .85rem; gap: .65rem; }
+  .country-directory-search,
+  .country-directory-filter,
+  .country-directory-sort { flex-basis: 100%; }
+  .country-directory-search-row { flex-wrap: nowrap; }
+  .country-directory-clear { flex: none; }
+}

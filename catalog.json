@@ -31,6 +31,40 @@
     "global_adm0_index": "/assets/data/global-adm0/v1/index.json",
     "global_detail_policy": "/assets/data/global-detail-policy.json",
     "equal_earth_manifest": "/assets/data/equal-earth/v1/index.json",
+    "overview_geojson_2025_adm1": {
+      "path": "open-data/v1.1-global-adm1-2025-overview.geojson",
+      "manifest_path": "open-data/v1.1-global-adm1-2025-overview.json",
+      "url": "https://gtamapdata.org/open-data/v1.1-global-adm1-2025-overview.geojson",
+      "manifest_url": "https://gtamapdata.org/open-data/v1.1-global-adm1-2025-overview.json",
+      "bytes": 16976356,
+      "sha256": "451a081d10e74f156ae02de1a606f19c72d0726768f4e4649470929b520324e9",
+      "format": "GeoJSON",
+      "crs": "EPSG:4326",
+      "level": "ADM1",
+      "year": 2025,
+      "feature_count": 3477,
+      "scope": "overview preview",
+      "geometry_quality": "simplified cartographic overview (not research precision)"
+    },
+    "overview_geojson_2025_adm1_manifest": "/open-data/v1.1-global-adm1-2025-overview.json",
+    "revision_manifests": [
+      {
+        "id": "v1.1-adm1-erratum",
+        "url": "open-data/v1.1-adm1-erratum-release-manifest.json",
+        "parent_release": "v1.1",
+        "release_date": "2026-12-18",
+        "status": "published_verified",
+        "release_url": "https://github.com/ruiduobao/gtamap/releases/tag/v1.1-adm1-erratum"
+      },
+      {
+        "id": "v1.1-est-geometry-erratum",
+        "url": "open-data/v1.1-est-geometry-erratum-release-manifest.json",
+        "parent_release": "v1.1",
+        "release_date": "2026-12-18",
+        "status": "published_verified",
+        "release_url": "https://github.com/ruiduobao/gtamap/releases/tag/v1.1-est-geometry-erratum"
+      }
+    ],
     "release_contract_date": "2026-09-29"
   },
   "stats": {
@@ -64,7 +98,7 @@
       "D": 625
     },
     "events_total": 20006,
-    "event_datasets": 177,
+    "event_datasets": 80,
     "map_files": [
       "events_summary.json",
       "global_adm0_2000.geojson",
@@ -84,6 +118,7 @@
       "global_adm2_2025_south_america.geojson"
     ],
     "files": 297,
+    "event_datasets_note": "event_datasets counts the published non-empty datasets in data/events_summary.csv; it is not the broader EVT source-table scope that includes empty tables.",
     "adm2_not_current_carried_back_units_2025": 54160,
     "adm2_official_actual_units_2025": 54151,
     "geometry_count_note": "adm2_not_current_carried_back_units_2025 includes all 2025 ADM2 geometries whose geom_origin is not current_carried_back; it is broader than official_actual. adm2_official_actual_units_2025 counts only geom_origin=official_actual."
@@ -96,7 +131,7 @@
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "license_note": "GTAmap project-created content and software are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Third-party and upstream data/geometry retain their source-specific terms (e.g. GADM non-commercial/redistribution-restricted; OSM ODbL); per-feature src_license is authoritative. No blanket CC BY applies to third-party data packages.",
   "checksum_manifest": "https://data.gtamapdata.org/data/packages/v1.1/manifest.csv",
-  "checksum_scope": "manifest.csv lists 712 unpacked member paths; 701 carry SHA-256 (683 country/crosswalk Parquet + 12 global GeoParquet); no country ZIP, web GeoJSON or PMTiles hashes. Country ZIP sizes are in country_manifest.csv; whole-ZIP SHA-256 values are in open-data/v1.1-country-packages.csv; all 712 member hashes are in open-data/v1.1-release-members.csv. Repository-relative paths resolve from the site root; upstream v1.1 data objects remain at their verified data.gtamapdata.org URLs.",
+  "checksum_scope": "manifest.csv lists 712 unpacked member paths; 701 carry SHA-256 (683 country + 6 crosswalk + 12 global = 701); no country ZIP, web GeoJSON or PMTiles hashes. Country ZIP sizes are in country_manifest.csv; whole-ZIP SHA-256 values are in open-data/v1.1-country-packages.csv; all 712 member hashes are in open-data/v1.1-release-members.csv. Repository-relative paths resolve from the site root; upstream v1.1 data objects remain at their verified data.gtamapdata.org URLs.",
   "country_manifest": "https://data.gtamapdata.org/data/packages/v1.1/country_manifest.csv",
   "verification_tables": {
     "country_packages": "open-data/v1.1-country-packages.csv",
@@ -107,6 +142,7 @@
     "country_year_provenance": "open-data/v1.1-country-year-provenance.csv",
     "coverage_latam2_addendum": "open-data/coverage_latam2_addendum.csv",
     "geometry_quality": "open-data/v1.1-geometry-quality.csv",
+    "geometry_quality_budget_scope_erratum": "open-data/v1.1-geometry-quality-budget-scope-erratum.json",
     "unit_identity_audit": "open-data/v1.1-unit-identity-audit.csv",
     "temporal_quality": "open-data/v1.1-temporal-quality.csv",
     "parent_corrections": "open-data/v1.1-parent-corrections.csv",

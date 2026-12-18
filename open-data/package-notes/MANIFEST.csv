@@ -1,0 +1,6 @@
+﻿path,bytes,sha256,media_type,description
+/open-data/package-notes/ABW.md,4239,451f76218c4817e791b82fc5234932a2e3ca20f23c58684c53a50e889d97bd9b,text/markdown; charset=utf-8,"User-facing English notes for the frozen v1.1 ABW package (ADM0 only), including the corrected reading example."
+/open-data/package-notes/ABW.json,6507,ae2ee1b767f0ed6729d7e9bcf51334e7e3fd389d2b49fb94d212da0fba4da0fe,application/json; charset=utf-8,"Field, member, source-term and citation metadata for ABW."
+/open-data/package-notes/EST.md,7123,7a45772cf41f9a6ef309bce38cf42e2f5ffba54ae64b989336f855fe1814dc34,text/markdown; charset=utf-8,User-facing English notes for the frozen v1.1 EST package and the published v1.1-est-geometry-erratum links.
+/open-data/package-notes/EST.json,12776,ae4e339452cef6579036adfd00ba6753695105b456f2b97be44ae1653402a877,application/json; charset=utf-8,"Field, event, member, source-term, citation and published erratum metadata for EST."
+/open-data/country-name-labels-244.csv,31340,d9e8a5f86810a67c77381c0e476158a6f7dac94804319811c63a97b71ee4a566,text/csv; charset=utf-8,Trusted 244-row English/Chinese display-label table generated from the checked-in country-names-i18n.json asset.

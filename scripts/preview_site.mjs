@@ -29,7 +29,7 @@ const ROOT_FILES = new Set([
 ]);
 const ROOT_MD = new Set(['README.md', 'DATA_RIGHTS.md', 'THIRD_PARTY_NOTICES.md', 'api.md']);
 const VENDOR_FILES = new Set(['assets/vendor/sqljs/LICENSE', ALLOWED_MJS]);
-const OPEN_DATA_EXTS = new Set(['.csv', '.json', '.md', '.parquet']);
+const OPEN_DATA_EXTS = new Set(['.csv', '.json', '.md', '.parquet', '.geojson']);
 const ASSET_EXTS = new Set([
   '.js', '.css', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.ico',
   '.woff', '.woff2', '.ttf', '.otf', '.wasm', '.json', '.geojson', '.txt', '.map',
@@ -67,15 +67,19 @@ function publicFile(urlPath, inData) {
   if (/^\/countries\/?$/.test(path) || path === '/countries/index.html') {
     return resolve(root, 'countries', 'index.html');
   }
-  const countryLocaleDir = new RegExp('^/countries/(' + countryLocales + ')(?:/?|/index\.html)$').exec(path);
+  const countryLocaleDir = new RegExp('^/countries/(' + countryLocales + ')(?:/?|/index\\.html)$').exec(path);
   if (countryLocaleDir) return resolve(root, 'countries', countryLocaleDir[1], 'index.html');
-  const countryLocalePage = new RegExp('^/countries/(' + countryLocales + ')/([a-z]{3})(?:/?|/index\.html)$').exec(path);
+  const countryLocalePage = new RegExp('^/countries/(' + countryLocales + ')/([a-z]{3})(?:/?|/index\\.html)$').exec(path);
   if (countryLocalePage) return resolve(root, 'countries', countryLocalePage[1], countryLocalePage[2], 'index.html');
   const countryPage = /^\/countries\/([a-z]{3})(?:\/?|\/index\.html)$/.exec(path);
   if (countryPage) return resolve(root, 'countries', countryPage[1], 'index.html');
   if (path === '/api/v1/countries.json') return resolve(root, 'api', 'v1', 'countries.json');
   const countryApi = /^\/api\/v1\/countries\/([a-z]{3})\.json$/.exec(path);
   if (countryApi) return resolve(root, 'api', 'v1', 'countries', countryApi[1] + '.json');
+  // Human-readable API guide: clean /api serves the static root api.html.
+  // This does not shadow /api/v1/* static endpoints above or the separate
+  // Cloudflare Functions route /api/community/* (not simulated by this preview).
+  if (/^\/api\/?$/.test(path)) return resolve(root, 'api.html');
   const first = parts[0];
   if (first === 'countries' || first === 'api') return null;
   if (parts.length === 1) {

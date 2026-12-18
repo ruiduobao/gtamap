@@ -64,6 +64,13 @@ FORBIDDEN_EXTS = {
     ".tmp",
     ".log",
     ".map",
+    ".zip",
+    ".parquet",
+    ".geoparquet",
+    ".tar",
+    ".gz",
+    ".tgz",
+    ".7z",
 }
 FORBIDDEN_NAME_RE = re.compile(r"^(credentials.*|\.env.*|.*\.bak(_|\.|$).*)$", re.IGNORECASE)
 
@@ -179,6 +186,57 @@ FEATURE_PROVENANCE_SOURCE_KEYS = (
     "src_license", "src_vintage", "src_type", "conf_grade", "conf_note",
 )
 OPTIONAL_OPEN_DATA_JSON = ("open-data/v1.1-pri-adm1-row-evidence.json",)
+# Additional public static resources on the site revision. Exact rules carry
+# their own header path and media type; package notes/country CSV directories
+# use extension-scoped wildcard rules so every released file gets CORS.
+ADDITIONAL_OPEN_DATA_EXACT_RULES = {
+    "open-data/country-name-labels-244.csv": (
+        "/open-data/country-name-labels-244.csv",
+        "text/csv; charset=utf-8",
+        (),
+    ),
+    "open-data/v1.1-geometry-quality-budget-scope-erratum.csv": (
+        "/open-data/v1.1-geometry-quality-budget-scope-erratum.csv",
+        "text/csv; charset=utf-8",
+        (),
+    ),
+    "open-data/v1.1-geometry-quality-budget-scope-erratum.json": (
+        "/open-data/v1.1-geometry-quality-budget-scope-erratum.json",
+        "application/json; charset=utf-8",
+        (),
+    ),
+    "open-data/v1.1-geometry-quality-budget-scope-erratum.md": (
+        "/open-data/v1.1-geometry-quality-budget-scope-erratum.md",
+        "text/markdown; charset=utf-8",
+        (),
+    ),
+    "open-data/v1.1-adm1-erratum-release-manifest.json": (
+        "/open-data/v1.1-adm1-erratum-release-manifest.json",
+        "application/json; charset=utf-8",
+        (),
+    ),
+    "open-data/v1.1-est-geometry-erratum-release-manifest.json": (
+        "/open-data/v1.1-est-geometry-erratum-release-manifest.json",
+        "application/json; charset=utf-8",
+        (),
+    ),
+    "open-data/v1.1-global-adm1-2025-overview.geojson": (
+        "/open-data/v1.1-global-adm1-2025-overview.geojson",
+        "application/geo+json; charset=utf-8",
+        ('Content-Disposition: attachment; filename="v1.1-global-adm1-2025-overview.geojson"',),
+    ),
+    "open-data/v1.1-global-adm1-2025-overview.json": (
+        "/open-data/v1.1-global-adm1-2025-overview.json",
+        "application/json; charset=utf-8",
+        (),
+    ),
+}
+OPEN_DATA_PACKAGE_NOTE_HEADER_RULES = {
+    ".csv": ("/open-data/package-notes/*.csv", "text/csv; charset=utf-8"),
+    ".json": ("/open-data/package-notes/*.json", "application/json; charset=utf-8"),
+    ".md": ("/open-data/package-notes/*.md", "text/markdown; charset=utf-8"),
+}
+OPEN_DATA_COUNTRY_CSV_HEADER_RULE = ("/open-data/countries/*.csv", "text/csv; charset=utf-8")
 GLOBAL_DETAIL_POLICY_REL = "assets/data/global-detail-policy.json"
 GLOBAL_ADM0_PREFIX = "assets/data/global-adm0/"
 GLOBAL_ADM0_INDEX = "assets/data/global-adm0/v1/index.json"
@@ -1252,6 +1310,119 @@ def validate_optional_open_data_json(files: dict[str, Path]) -> None:
             fail(f"_headers {rel} missing exact Access-Control-Allow-Origin: *")
 
 
+def _require_open_data_header(
+    headers_text: str,
+    rule_path: str,
+    content_type: str,
+    extra_headers: tuple[str, ...],
+    label: str,
+) -> None:
+    block = _header_rule_block(headers_text, rule_path)
+    if not _block_has_header(block, f"Content-Type: {content_type}"):
+        fail(f"_headers {rule_path} missing exact {content_type} for {label}")
+    if not _block_has_header(block, "Access-Control-Allow-Origin: *"):
+        fail(f"_headers {rule_path} missing exact Access-Control-Allow-Origin: * for {label}")
+    for expected in extra_headers:
+        if not _block_has_header(block, expected):
+            fail(f"_headers {rule_path} missing exact {expected} for {label}")
+
+
+def _validate_open_data_text(path: Path, rel: str, suffix: str) -> None:
+    if path.stat().st_size == 0:
+        fail(f"open-data resource is empty: {rel}")
+    if suffix in (".json", ".geojson"):
+        parse_json(path, rel)
+    elif suffix == ".csv":
+        validate_csv_table(path, rel)
+    else:
+        try:
+            if not path.read_text(encoding="utf-8").strip():
+                fail(f"open-data resource is empty: {rel}")
+        except Exception as exc:
+            fail(f"{rel} is not valid UTF-8 text: {exc}")
+
+
+def validate_additional_open_data_assets(files: dict[str, Path]) -> None:
+    headers_text = files["_headers"].read_text(encoding="utf-8")
+    for rel, (rule_path, content_type, extra_headers) in ADDITIONAL_OPEN_DATA_EXACT_RULES.items():
+        path = files.get(rel)
+        if path is None:
+            continue
+        _validate_open_data_text(path, rel, Path(rel).suffix.lower())
+        _require_open_data_header(headers_text, rule_path, content_type, extra_headers, rel)
+    for rel in sorted(files):
+        if not rel.startswith("open-data/package-notes/"):
+            continue
+        suffix = Path(rel).suffix.lower()
+        rule = OPEN_DATA_PACKAGE_NOTE_HEADER_RULES.get(suffix)
+        if rule is None:
+            fail(f"unexpected open-data package note extension: {rel}")
+        _validate_open_data_text(files[rel], rel, suffix)
+        _require_open_data_header(headers_text, rule[0], rule[1], (), rel)
+    for rel in sorted(files):
+        if not rel.startswith("open-data/countries/"):
+            continue
+        if Path(rel).suffix.lower() != ".csv":
+            fail(f"unexpected file in open-data/countries: {rel}")
+        validate_csv_table(files[rel], rel)
+        _require_open_data_header(
+            headers_text,
+            OPEN_DATA_COUNTRY_CSV_HEADER_RULE[0],
+            OPEN_DATA_COUNTRY_CSV_HEADER_RULE[1],
+            (),
+            rel,
+        )
+    overview_meta = files.get("open-data/v1.1-global-adm1-2025-overview.json")
+    if overview_meta is not None:
+        meta = parse_json(overview_meta, "open-data/v1.1-global-adm1-2025-overview.json")
+        geo_rel = meta.get("path")
+        if geo_rel != "open-data/v1.1-global-adm1-2025-overview.geojson":
+            fail("open-data/v1.1-global-adm1-2025-overview.json path is not the exact overview GeoJSON")
+        geo_path = files.get(geo_rel)
+        if geo_path is None:
+            fail(f"open-data/v1.1-global-adm1-2025-overview.json references missing file: {geo_rel}")
+        if meta.get("bytes") != geo_path.stat().st_size:
+            fail("open-data/v1.1-global-adm1-2025-overview.json byte count mismatch")
+        digest = meta.get("sha256")
+        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest.lower()):
+            fail("open-data/v1.1-global-adm1-2025-overview.json has invalid sha256")
+        if sha256_file(geo_path) != digest.lower():
+            fail("open-data/v1.1-global-adm1-2025-overview.json SHA256 mismatch")
+    manifest = files.get("open-data/package-notes/MANIFEST.csv")
+    if manifest is not None:
+        try:
+            with manifest.open("r", encoding="utf-8-sig", newline="") as stream:
+                reader = csv.DictReader(stream)
+                rows = list(reader)
+                fieldnames = reader.fieldnames
+        except Exception as exc:
+            fail(f"cannot read open-data/package-notes/MANIFEST.csv: {exc}")
+        if set(fieldnames or []) != {"path", "bytes", "sha256", "media_type", "description"}:
+            fail("open-data/package-notes/MANIFEST.csv has unexpected columns")
+        content_types = {
+            ".csv": "text/csv; charset=utf-8",
+            ".json": "application/json; charset=utf-8",
+            ".md": "text/markdown; charset=utf-8",
+        }
+        for row in rows:
+            raw_path = (row.get("path") or "").strip()
+            if not raw_path.startswith("/open-data/"):
+                fail(f"open-data/package-notes/MANIFEST.csv has unsafe path: {raw_path!r}")
+            rel = raw_path.lstrip("/")
+            target = files.get(rel)
+            if target is None:
+                fail(f"open-data/package-notes/MANIFEST.csv lists missing file: {rel}")
+            raw_bytes = (row.get("bytes") or "").strip()
+            if not raw_bytes.isdigit() or int(raw_bytes) != target.stat().st_size:
+                fail(f"open-data/package-notes/MANIFEST.csv byte mismatch: {rel}")
+            digest = (row.get("sha256") or "").strip().lower()
+            if not re.fullmatch(r"[0-9a-f]{64}", digest) or sha256_file(target) != digest:
+                fail(f"open-data/package-notes/MANIFEST.csv SHA256 mismatch: {rel}")
+            expected_media = content_types.get(Path(rel).suffix.lower())
+            if expected_media is None or (row.get("media_type") or "").strip() != expected_media:
+                fail(f"open-data/package-notes/MANIFEST.csv media_type mismatch: {rel}")
+
+
 def validate_optional_public_assets(files: dict[str, Path], raw_geometry_required: bool) -> None:
     headers_text = files["_headers"].read_text(encoding="utf-8")
     for rel in OPTIONAL_AUDIT_CSVS:
@@ -2002,6 +2173,7 @@ def main(argv: list[str] | None = None) -> int:
         validate_feature_headers(files)
     validate_optional_public_assets(files, raw_geometry_required)
     validate_optional_open_data_json(files)
+    validate_additional_open_data_assets(files)
     equal_earth_summary = validate_equal_earth_dist(dist, files, info)
     validate_equal_earth_headers(files, equal_earth_summary is not None)
 

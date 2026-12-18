@@ -187,6 +187,17 @@
       'ऑफ़लाइन · केवल पढ़ने योग्य',
       'Sin conexión · solo lectura'
     ],
+    'community.conn.unavailable': [
+      'Read-only · editing unavailable',
+      '只读 · 编辑暂不可用',
+      '読み取り専用 · 編集利用不可',
+      'Lecture seule · édition indisponible',
+      '읽기 전용 · 편집 사용 불가',
+      'Somente leitura · edição indisponível',
+      'Schreibgeschützt · Bearbeitung nicht verfügbar',
+      'केवल-पढ़ने योग्य · संपादन अनुपलब्ध',
+      'Solo lectura · edición no disponible'
+    ],
     'community.banner.static': [
       'Static site: no editing backend is connected. Browsing is read-only; changes cannot be saved.',
       '静态站点：未连接编辑后端。当前仅可浏览，更改无法保存。',
@@ -1414,6 +1425,17 @@
       'Vorschaugeometrie (vereinfacht oder zugeschnitten) ist im statischen Modus schreibgeschützt: Eckpunktziehen, Neuerzeichnen und GeoJSON-Import benötigen das Bearbeitungs-Backend. Das veröffentlichte Original bleibt v0.',
       'पूर्वावलोकन ज्यामिति (सरलीकृत या क्लिप की गई) स्थिर मोड में केवल-पढ़ने योग्य है: शीर्ष खींचना, दोबारा बनाना और GeoJSON आयात के लिए संपादन बैकएंड आवश्यक है। प्रकाशित मूल v0 ही रहता है।',
       'La geometría de vista previa (simplificada o recortada) es de solo lectura en modo estático: arrastrar vértices, redibujar e importar GeoJSON requieren el backend de edición. El original publicado permanece en v0.'
+    ],
+    'community.geom.previewInfo': [
+      'Preview geometry (simplified or clipped) from the published baseline preview; this historical version is read-only.',
+      '预览几何（简化或裁剪）来自已发布基线的预览底图；该历史版本为只读。',
+      'プレビュージオメトリ（簡略化またはクリップ済み）は公開ベースラインのプレビュー由来です。この履歴バージョンは読み取り専用です。',
+      'La géométrie d’aperçu (simplifiée ou découpée) provient de l’aperçu de la base publiée ; cette version historique est en lecture seule.',
+      '미리 보기 지오메트리(단순화 또는 잘림)는 게시된 기준선 미리 보기에서 파생됩니다. 이 이전 버전은 읽기 전용입니다.',
+      'A geometria de visualização (simplificada ou recortada) deriva da prévia da linha de base publicada; esta versão histórica é somente leitura.',
+      'Vorschaugeometrie (vereinfacht oder zugeschnitten) stammt aus der Vorschau der veröffentlichten Basislinie; diese historische Version ist schreibgeschützt.',
+      'पूर्वावलोकन ज्यामिति (सरलीकृत या क्लिप की गई) प्रकाशित आधाररेखा पूर्वावलोकन से व्युत्पन्न है; यह ऐतिहासिक संस्करण केवल-पढ़ने योग्य है।',
+      'La geometría de vista previa (simplificada o recortada) proviene de la vista previa de la línea base publicada; esta versión histórica es de solo lectura.'
     ],
     'community.geom.editVertices': [
       'Edit vertices',

@@ -15,17 +15,22 @@
 
 /* --------------------------------------------------------------------------
    1. 锚点落点 / Anchor offsets
-   sticky 顶栏高 62px：直接跳到 #section 会把标题压在顶栏下面。
+   sticky 顶栏高度由 main.js 实测写入 --site-header-h（含导航换行/语言切换）；
+   无 JS 或非 sticky 页面回退到 62px（移动 54px），偏移 = 页眉高 + 呼吸空间。
    scroll-margin-top 让所有可跳转目标自动让出顶栏高度 + 一点呼吸空间。
    -------------------------------------------------------------------------- */
+:root {
+  --site-header-h: 62px;
+  --site-anchor-gap: 22px;
+  --site-anchor-offset: calc(var(--site-header-h) + var(--site-anchor-gap));
+}
 :target,
 [id] {
-  scroll-margin-top: 84px;
+  scroll-margin-top: var(--site-anchor-offset);
 }
-h1[id], h2[id], h3[id], h4[id] { scroll-margin-top: 92px; }
+h1[id], h2[id], h3[id], h4[id] { scroll-margin-top: calc(var(--site-anchor-offset) + 8px); }
 @media (max-width: 900px) {
-  :target, [id] { scroll-margin-top: 76px; }
-  h1[id], h2[id], h3[id], h4[id] { scroll-margin-top: 84px; }
+  :root { --site-header-h: 54px; }
 }
 
 /* --------------------------------------------------------------------------

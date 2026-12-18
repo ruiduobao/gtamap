@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "v1.1-global-adm1-2025-overview",
+  "dataset": "GTAmap v1.1 global ADM1 2025 cartographic overview",
+  "release_version": "v1.1",
+  "level": "ADM1",
+  "year": 2025,
+  "status": "overview preview",
+  "geometry_quality": "simplified cartographic overview (not research precision)",
+  "crs": "EPSG:4326",
+  "computation_projection": "EPSG:8857",
+  "path": "open-data/v1.1-global-adm1-2025-overview.geojson",
+  "bytes": 16976356,
+  "sha256": "451a081d10e74f156ae02de1a606f19c72d0726768f4e4649470929b520324e9",
+  "feature_count": 3477,
+  "unique_unit_ids": 3477,
+  "properties": [
+    "unit_id",
+    "iso3",
+    "name",
+    "parent_unit_id",
+    "conf_grade",
+    "area_km2",
+    "political_view",
+    "disputed"
+  ],
+  "properties_note": "area_km2 is a preserved original release attribute; the overview geometry area is not used to derive or replace it.",
+  "uid_policy": "The raw frozen web layer has 15 synthetic PRI rows (unit u_90e016649460, annual snapshots 2011-2025): 14 anchor-year duplicate/time-misaligned rows plus 1 2025-matching row kept by the research time correction. This overview removes all 15 synthetic PRI rows and retains the complete USA Puerto Rico row u_222853f1568c.",
+  "synthetic_pri_rows": 0,
+  "usa_puerto_rico_rows": 1,
+  "counts_note": "overview/display=3477; research time-corrected=3478 (1 matching PRI row kept, 14 removed); raw frozen web=3492",
+  "parameters": {
+    "base_simplification": "per-feature EPSG:8857 projected simplification: tolerance 0.01-degree equivalent (1111.95 m), minimum polygon part area 1e-4 deg2 equivalent (1,236,431.2 m2), topology-preserving",
+    "conservative_fallback": "185 units fall back to normalized original geometry inverse-projected to EPSG:4326 and rounded to 4 decimals when area ratio would leave [0.95, 1.05], all holes would be lost, or a small unit (<100 km2) would lose parts or holes",
+    "topology_preserving_scope": "per-feature base simplification only; not claimed for fallback round-trip, repair, or final 4-decimal rounding",
+    "coordinate_decimals": 4,
+    "base_tolerance_note": "base tolerance is 1111.95 m in EPSG:8857; maximum vertex displacement is not promised once part dropping, 4-decimal rounding and repair are applied"
+  },
+  "accuracy": {
+    "area_ratio_min": 0.95686879,
+    "area_ratio_max": 1.04746695,
+    "area_ratio_median": 1.0,
+    "small_units_lt_100km2_count": 444,
+    "small_units_min_area_ratio": 0.96893514,
+    "holes_in": 85055,
+    "holes_out": 77443,
+    "holes_units_changed": 60,
+    "holes_units_all_lost": 1,
+    "holes_all_lost_note": "SLE North Western u_1e5fa8f7772b loses its single ~1120 m2 sliver hole because it collapses below the 4-decimal coordinate grid; accepted for this explicitly simplified overview",
+    "coords_in": 5779038,
+    "coords_out": 844417,
+    "coord_reduction_percent": 85.39,
+    "all_geometry_valid": true
+  },
+  "source_input": {
+    "description": "release-inputs data-root web layer, default-display deduplicated (data/web/global_adm1_2025.geojson)",
+    "bytes": 162225801,
+    "sha256": "ebfd13ddcd93d8101336c4b062fc41fb36d221614cbac7c41e07bda325beb1b3",
+    "legacy_raw_layer_sha256": "a9c5cb87ff8b7a59d522a1f56c23c80175817550235bed8d6ecb73b7b2829b8d",
+    "relation": "the release-inputs layer removes all 15 synthetic PRI rows from the frozen 3492-feature web layer; the research time correction keeps 1 matching row and drops 14; all other features including USA Puerto Rico remain unchanged"
+  },
+  "boundary_policy": "global layer preserves the CN_standard/CTAmap cartographic convention and per-unit properties; this overview is not a legal boundary determination",
+  "usage": "Simplified EPSG:4326 overview/cartographic preview for quick mapping and visual comparison only; not for measurement, area/length statistics, legal boundaries or fine-scale analysis. Use unsimplified global GeoParquet or country packages for research and analysis.",
+  "rebuild": {
+    "existing_repository_scripts": [
+      "scripts/site_data/correct_global_web_adm1.py",
+      "scripts/site_data/build_site_data.py",
+      "scripts/site_data/build_equal_earth_tiles.py"
+    ],
+    "existing_upstream_cache": "an existing upstream Equal Earth EPSG:8857 projected geometry cache for the 3477 non-PRI features; it is not included in this download and its build/verification details are not independently verifiable from this manifest",
+    "reproducibility": "The documented procedure uses the existing repository scripts and the projected-cache workflow; exact byte-for-byte reproduction also depends on the pre-existing upstream cache and the 4-decimal rounding/repair implementation. No dedicated public generator script is included for this overview, and an exact single-command rebuild from the raw web layer alone is not claimed."
+  }
+}

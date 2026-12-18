@@ -1055,3 +1055,22 @@ p code, li code, td code, dd code {
   }
   .card-hover:hover { transform: none; }
 }
+
+/* --------------------------------------------------------------------------
+   18. 共享入口/品牌与边界间距 / Shared chrome (T20)
+   公共品牌统一 GTAMAP；等级标题用 flex gap 保证压缩/i18n 后视觉不粘连；
+   旧引擎不支持 flex gap 时页脚两段仍保留间距。
+   -------------------------------------------------------------------------- */
+.site-brand,
+.site-footer .footer-col:first-child > h3:first-child { text-transform: uppercase; }
+.grade-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.35rem;
+  row-gap: 0.1rem;
+}
+.grade-title .grade-count { white-space: normal; }
+@supports not (gap: 1rem) {
+  .footer-bottom > * + * { margin-left: 1.5rem; }
+}

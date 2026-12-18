@@ -22,6 +22,7 @@
     'community.conn.ok': 'Shared editing online',
     'community.conn.static': 'Static site · read-only',
     'community.conn.offline': 'Offline · read-only',
+    'community.conn.unavailable': 'Read-only · editing unavailable',
     'community.banner.static': 'Static site: no editing backend is connected. Browsing is read-only; changes cannot be saved.',
     'community.banner.offline': 'Cannot reach the editing server. Your draft stays in this tab.',
     'community.banner.unavailable': 'Editing service unavailable — browsing is read-only.',
@@ -131,6 +132,7 @@
     'community.geom.source.community': 'Community revision',
     'community.geom.previewWarning': 'Preview geometry (simplified or clipped) cannot be vertex-edited or saved. Redraw the complete polygon or import an exact boundary.',
     'community.geom.previewStatic': 'Preview geometry (simplified or clipped) is read-only in static mode: vertex drag, redraw and GeoJSON import require the editing backend. The published original remains v0.',
+    'community.geom.previewInfo': 'Preview geometry (simplified or clipped) from the published baseline preview; this historical version is read-only.',
     'community.geom.editVertices': 'Edit vertices',
     'community.geom.stopVertices': 'Done',
     'community.geom.redraw': 'Redraw from scratch',
@@ -370,6 +372,7 @@
     el.panelBody = $('cm-panel-body');
     el.conn = $('cm-conn');
     el.connText = $('cm-conn-text');
+    el.mapLink = $('cm-map-link');
     el.banner = $('cm-banner');
     el.auth = $('cm-auth');
     el.authDialog = $('cm-auth-dialog');
@@ -668,6 +671,8 @@
   var revisionRequested = null;
   var revisionAnchorPending = '';
   var revisionBaselineEvidence = null;
+  var baselineEvidenceToken = 0;
+  var baselineEvidenceInflightKey = '';
   function openRevisionAnchor(hash, detailsId) {
     if (window.location.hash !== hash || revisionAnchorPending !== hash) return;
     var details = document.getElementById(detailsId);
@@ -685,6 +690,74 @@
     revisionAnchorPending = hash === '#history' || hash === '#changes' ? hash : '';
     if (revisionAnchorPending) openRevisionAnchor(hash, hash === '#history' ? 'cm-history-details' : 'cm-recent-details');
   }
+  function isCommunityPagePath(path) {
+    return /(?:^|\/)community(?:\.html)?\/?$/i.test(String(path || ''));
+  }
+  function openRevisionLink(url, event) {
+    if (state.backend !== 'ok') return false;
+    if (!isCommunityPagePath(url.pathname) || !isCommunityPagePath(window.location.pathname)) return false;
+    var sp = url.searchParams;
+    var id = sp.get('id') || sp.get('unit_id') || '';
+    if (!id) return false;
+    var ys = sp.get('year');
+    if (ys !== null && ys !== '') {
+      var yn = Number(ys);
+      if (!isFinite(yn) || yn !== Number(state.year)) return false;
+    }
+    var ls = sp.get('level');
+    if (ls !== null && ls !== '') {
+      if (normalizeLevel(ls) !== normalizeLevel(state.level)) return false;
+    }
+    var vs = sp.get('version');
+    var ver = null;
+    if (vs !== null && vs !== '') {
+      if (!/^\d+$/.test(vs)) return false;
+      ver = Number(vs);
+      if (!Number.isSafeInteger(ver) || ver < 0) return false;
+    }
+    if (event) event.preventDefault();
+    var hash = (url.hash === '#history' || url.hash === '#changes') ? url.hash : '';
+    var sameUnit = !!(state.selected && state.selected.unit_id === id);
+    var fit = !sameUnit;
+    var prevRevision = revisionRequested;
+    var prevHref = window.location.pathname + window.location.search + window.location.hash;
+    revisionRequested = ver !== null ? { id: id, year: state.year, level: state.level, version: ver } : null;
+    try {
+      var out = new URLSearchParams();
+      out.set('year', String(state.year));
+      out.set('level', normalizeLevel(state.level));
+      out.set('id', id);
+      var iso = sp.get('iso3') || sp.get('iso') || (sameUnit && state.selected.baseIso3) || '';
+      if (iso) out.set('iso3', String(iso).toUpperCase());
+      if (ver !== null) out.set('version', String(ver));
+      var nextParam = sp.get('next') || (state.deepLink && state.deepLink.next) || '';
+      if (nextParam) {
+        out.set('next', nextParam);
+        state.deepLink = state.deepLink || {};
+        state.deepLink.next = nextParam;
+      }
+      if (window.history && history.replaceState) history.replaceState(null, '', url.pathname + '?' + out.toString() + hash);
+      else window.location.hash = hash;
+    } catch (e) { /* ignore */ }
+    if (hash === '#history') state.ui.historyOpen = true;
+    else if (hash === '#changes') state.ui.recentOpen = true;
+    if (hash) revisionAnchorPending = hash;
+    var p = loadUnit(id, { version: ver !== null ? ver : undefined, fit: fit });
+    if (p && p.then) {
+      p.then(function (ok) {
+        if (ok === false) {
+          revisionRequested = prevRevision;
+          try { if (window.history && history.replaceState) history.replaceState(null, '', prevHref); } catch (e) { /* ignore */ }
+          return;
+        }
+        if (hash) {
+          revisionAnchorPending = hash;
+          openRevisionAnchor(hash, hash === '#history' ? 'cm-history-details' : 'cm-recent-details');
+        }
+      });
+    }
+    return true;
+  }
   function bindRevisionAnchors() {
     window.addEventListener('hashchange', requestRevisionAnchor);
     document.addEventListener('click', function (event) {
@@ -693,6 +766,10 @@
       if (link.classList.contains('cm-revision-version-link') && !guardSwitch()) { event.preventDefault(); return; }
       var url;
       try { url = new URL(link.href, window.location.href); } catch (e) { return; }
+      if (url.origin === window.location.origin && link.classList.contains('cm-revision-version-link') &&
+          openRevisionLink(url, event)) {
+        return;
+      }
       if (url.origin === window.location.origin && url.pathname === window.location.pathname && url.search === window.location.search &&
           url.hash === window.location.hash && (url.hash === '#history' || url.hash === '#changes')) {
         event.preventDefault();
@@ -708,6 +785,7 @@
     sp.set('id', String(unitId));
     if (iso) sp.set('iso3', String(iso).toUpperCase());
     if (version !== null && version !== undefined && version !== '' && /^\d+$/.test(String(version))) sp.set('version', String(version));
+    if (state.deepLink && state.deepLink.next) sp.set('next', state.deepLink.next);
     return 'community.html?' + sp.toString() + '#history';
   }
   function localizedSourceName(raw) {
@@ -721,10 +799,16 @@
   }
   function revisionSourceHtml(url, baseline, name, known) {
     var label = baseline ? communityT('community.simple.baselineSource', 'Published baseline source') : communityT('community.simple.communitySource', 'Community source');
-    var evidence = isHttpUrl(url)
-      ? '<a href="' + escAttr(url.trim()) + '" target="_blank" rel="noopener noreferrer">' + esc(communityT('community.simple.viewSource', 'View source')) + '</a>'
-      : esc(known === false ? communityT('community.simple.sourceUnavailable', 'Source unavailable') : communityT('community.simple.noSourceLink', 'No source link provided'));
-    return '<span class="cm-revision-source">' + esc(label) + (name ? ': ' + esc(localizedSourceName(name)) : '') + ' · ' + evidence + '</span>';
+    var head = esc(label) + (name ? ': ' + esc(localizedSourceName(name)) : '');
+    var evidence = '';
+    if (isHttpUrl(url)) {
+      evidence = '<a href="' + escAttr(url.trim()) + '" target="_blank" rel="noopener noreferrer">' + esc(communityT('community.simple.viewSource', 'View source')) + '</a>';
+    } else if (known === false) {
+      evidence = esc(communityT('community.simple.sourceUnavailable', 'Source unavailable'));
+    } else if (known !== null) {
+      evidence = esc(communityT('community.simple.noSourceLink', 'No source link provided'));
+    }
+    return '<span class="cm-revision-source">' + head + (evidence ? ' · ' + evidence : '') + '</span>';
   }
   function parseUrlParams() {
     var out = {};
@@ -776,6 +860,7 @@
       }
     } catch (e) { /* ignore */ }
     updateFeedbackLink();
+    updateMapLink();
   }
   function updateFeedbackLink() {
     if (!el.feedbackLink) return;
@@ -787,6 +872,22 @@
     params.push('year=' + encodeURIComponent(String(state.year)));
     params.push('level=' + encodeURIComponent(normalizeLevel(state.level)));
     el.feedbackLink.setAttribute('href', '/feedback?' + params.join('&'));
+  }
+  function safeMapReturnHref() {
+    var next = state.deepLink && state.deepLink.next ? String(state.deepLink.next).trim() : '';
+    if (!next || next.length > 2048 || next.charAt(0) !== '/' || next.charAt(1) === '/' ||
+        next.indexOf('\\') !== -1 || /[\u0000-\u001f\u007f]/.test(next) || /^[A-Za-z][A-Za-z0-9+.-]*:/.test(next)) {
+      return 'map.html';
+    }
+    var u;
+    try { u = new URL(next, window.location.origin); } catch (e) { return 'map.html'; }
+    if (u.origin !== window.location.origin) return 'map.html';
+    if (!/(?:^|\/)(?:map|map\.html)\/?$/i.test(u.pathname)) return 'map.html';
+    return u.pathname + u.search + u.hash;
+  }
+  function updateMapLink() {
+    if (!el.mapLink) el.mapLink = document.getElementById('cm-map-link');
+    if (el.mapLink) el.mapLink.setAttribute('href', safeMapReturnHref());
   }
 
   /* ----------------------------------------------------------------------
@@ -2400,43 +2501,52 @@
   }
   function loadUnit(unitId, opts) {
     opts = opts || {};
-    if (!unitId) return;
-    if (!opts.force && !guardSwitch()) return;
-    if (state.backend !== 'ok') return;
+    if (!unitId) return Promise.resolve(false);
+    if (!opts.force && !guardSwitch()) return Promise.resolve(false);
+    if (state.backend !== 'ok') return Promise.resolve(false);
     clearRawSelection();
     var reqId = ++state.unitReqId;
     var params = { year: state.year, level: levelToApi(state.level), id: unitId };
     if (opts.version !== undefined && opts.version !== null) params.version = opts.version;
-    apiFetch('GET', '/unit', params, null, 18000).then(function (res) {
-      if (reqId !== state.unitReqId) return;
+    return apiFetch('GET', '/unit', params, null, 18000).then(function (res) {
+      if (reqId !== state.unitReqId) return false;
       if (res.network) {
         var netMsg = T('community.error.unit') + ' ' + T('community.error.network');
         state.actionError = netMsg;
         toast(netMsg);
         if (!state.selected) { state.resetPanelScroll = true; renderPanel(); }
-        return;
+        return false;
       }
       if (res.status === 409 && errorCode(res) === 'ambiguous_unit_id') {
         var ambMsg = T('community.error.ambiguous');
         state.actionError = ambMsg;
         toast(ambMsg);
         if (!state.selected) { state.resetPanelScroll = true; renderPanel(); }
-        return;
+        return false;
       }
       if (res.status === 401) {
         state.username = null;
         renderAuth();
         openAuth('login', T('community.auth.sessionExpired'));
-        return;
+        return false;
       }
       if (!res.ok || !res.json || !res.json.feature) {
         var msg = res.status === 404 ? T('community.error.unit') : (extractServerMessage(res) || T('community.error.unit'));
         state.actionError = msg;
         toast(msg);
         if (!state.selected) { state.resetPanelScroll = true; renderPanel(); }
-        return;
+        return false;
+      }
+      var rv = Number(res.json.version);
+      if (!isFinite(rv) || rv < 0 || Math.floor(rv) !== rv) {
+        var vmsg = T('community.error.unit');
+        state.actionError = vmsg;
+        toast(vmsg);
+        if (!state.selected) { state.resetPanelScroll = true; renderPanel(); }
+        return false;
       }
       buildSelectedFromUnit(res.json, unitId, opts);
+      return true;
     });
   }
   function buildSelectedFromUnit(j, fallbackId, opts) {
@@ -2447,10 +2557,11 @@
     if (gq !== 'preview' && gq !== 'full' && gq !== 'community') gq = props.geometry_quality || 'preview';
     if (gq !== 'preview' && gq !== 'full' && gq !== 'community') gq = 'preview';
     var version = Number(j.version);
-    if (!isFinite(version)) version = 0;
-    var currentVersion = Number(j.current_version);
-    if (!isFinite(currentVersion)) currentVersion = version;
-    var viewingOld = (j.is_latest !== undefined) ? !j.is_latest : (version !== currentVersion);
+    if (!isFinite(version) || version < 0 || Math.floor(version) !== version) version = 0;
+    var rawCur = (j.current_version !== undefined && j.current_version !== null && j.current_version !== '') ? Number(j.current_version) : NaN;
+    var hasCur = isFinite(rawCur) && rawCur >= 0 && Math.floor(rawCur) === rawCur;
+    var currentVersion = hasCur ? rawCur : version;
+    var viewingOld = (j.is_latest !== undefined) ? !j.is_latest : (hasCur ? (version !== currentVersion) : false);
     var editableReason = j.editable_reason || '';
     var iso3 = String(props.iso3 || '').trim().toUpperCase();
     var restricted = isoRestricted(iso3) || !isPolygonal(feature.geometry);
@@ -2458,8 +2569,8 @@
     var built = buildPathAndBBox(feature.geometry);
     var unitId = String(props.unit_id || j.unit_id || fallbackId || '').trim();
     var geomSource = j.geometry_source || props.geometry_source ||
-      ((version === 0 || j.has_baseline === true) ? 'baseline' : 'community');
-    if (geomSource !== 'community' && geomSource !== 'baseline') geomSource = version === 0 ? 'baseline' : 'community';
+      ((gq === 'community' || props.geometry_quality === 'community' || (j.has_baseline === false && version > 0)) ? 'community' : 'baseline');
+    if (geomSource !== 'community' && geomSource !== 'baseline') geomSource = 'baseline';
     var geomSimplified = (gq === 'preview' || props.geometry_simplified === true ||
       (props.geometry_simplification !== undefined && props.geometry_simplification !== null &&
        props.geometry_simplification !== false && props.geometry_simplification !== ''));
@@ -2533,7 +2644,8 @@
   function geometrySourceOf(s) {
     if (!s) return '';
     if (s.geometrySource === 'community' || s.geometrySource === 'baseline') return s.geometrySource;
-    return Number(s.version) > 0 ? 'community' : 'baseline';
+    if (s.props && (s.props.geometry_source === 'community' || s.props.geometry_source === 'baseline')) return s.props.geometry_source;
+    return (s.geometry_quality === 'community' || (s.props && s.props.geometry_quality === 'community')) ? 'community' : 'baseline';
   }
   function selectionKeyOf(s) {
     if (!s || !s.unit_id) return '';
@@ -2702,6 +2814,8 @@
     if (!el.geomPill) return;
     var parts = [];
     var s = state.selected;
+    var ctxQuality = '';
+    var ctxSourceLabel = '';
     if (s) {
       var q = s.geometry_quality || 'preview';
       var src = geometrySourceOf(s) || 'baseline';
@@ -2714,13 +2828,26 @@
       parts.push('<span class="cm-pill-main" data-geom-quality="' + escAttr(q) + '" data-geom-source="' + escAttr(src) + '" data-geom-version="' + escAttr(String(s.version)) + '">' + esc(items.join(' · ')) + '</span>');
     } else if (state.viewItems && state.viewItems.length) {
       var qs = {};
+      var srcs = {};
       for (var i = 0; i < state.viewItems.length; i++) {
-        var iq = state.viewItems[i] && state.viewItems[i].quality;
+        var it = state.viewItems[i] || {};
+        var iq = it.quality;
         if (iq) qs[iq] = 1;
+        var ip = it.props || {};
+        var isrc = ip.geometry_source === 'community' ? 'community' :
+          (ip.geometry_source === 'baseline' ? 'baseline' : (iq === 'community' ? 'community' : 'baseline'));
+        srcs[isrc] = 1;
       }
       var qkeys = Object.keys(qs);
+      var skeys = Object.keys(srcs);
       if (qkeys.length === 1) {
-        parts.push('<span class="cm-pill-main" data-geom-quality="' + escAttr(qkeys[0]) + '" data-geom-source="context">' + esc(qualityLabel(qkeys[0])) + '</span>');
+        ctxQuality = qkeys[0];
+        if (skeys.length === 1) {
+          ctxSourceLabel = skeys[0] === 'community' ? T('community.geom.source.community') : T('community.geom.source.baseline');
+        }
+        var ctxText = qualityLabel(ctxQuality) + (ctxSourceLabel ? ' · ' + ctxSourceLabel : '');
+        parts.push('<span class="cm-pill-main" data-geom-quality="' + escAttr(ctxQuality) +
+          '" data-geom-source="' + escAttr(skeys.length === 1 ? skeys[0] : 'mixed') + '">' + esc(ctxText) + '</span>');
       }
     }
     if (state.raw.loading) {
@@ -2748,7 +2875,18 @@
     el.geomPill.innerHTML = parts.join('<span class="cm-pill-sep" aria-hidden="true"> | </span>');
     el.geomPill.hidden = false;
     var tip = '';
-    if (s && (s.geometry_quality === 'preview' || s.geometrySimplified)) tip = T('community.geom.previewWarning');
+    if (s && (s.geometry_quality === 'preview' || s.geometrySimplified)) {
+      tip = T('community.geom.previewWarning');
+      var psrc = geometrySourceOf(s) || 'baseline';
+      tip += ' — ' + (psrc === 'community' ? T('community.geom.source.community') : T('community.geom.source.baseline'));
+      if (psrc === 'baseline' && s.props) {
+        var bname = s.props.src_name || s.props.source_name || '';
+        if (bname && typeof bname === 'string' && !isHttpUrl(bname)) tip += ': ' + localizedSourceName(bname);
+      }
+    } else if (!s && ctxQuality === 'preview') {
+      tip = T('community.geom.previewWarning') + ' — ' +
+        (ctxSourceLabel || T('community.geom.source.baseline'));
+    }
     if (state.raw.feature && s && state.raw.key === selectionKeyOf(s)) {
       tip += (tip ? ' ' : '') + T('community.geom.rawShort') + ' · ' + T('community.geom.rawLoad');
       if (state.raw.meta && state.raw.meta.source) tip += ' · ' + state.raw.meta.source;
@@ -2841,24 +2979,24 @@
         if (state.selected.hasBaseline === true) hasBaseline = true;
         else if (state.selected.hasBaseline === false) hasBaseline = false;
         else if (Number(state.selected.version) === 0) hasBaseline = true;
-        else if (items.length) {
-          // Old API without has_baseline: only the oldest revision action is
-          // authoritative (create = community-created, update = baseline unit).
-          var oldest = items[items.length - 1] || {};
-          if (oldest.action === 'update') hasBaseline = true;
-          else if (oldest.action === 'create') hasBaseline = false;
-        }
+        // If the server did not state has_baseline and the unit is not at v0,
+        // do not guess a historical baseline from old revision actions.
       }
       if (hasBaseline && !hasV0) {
         var viewingV0 = Number(state.selected.version) === 0;
         var baseKey = String(state.year) + '/' + normalizeLevel(state.level) + '/' + state.selected.unit_id;
-        var baseProps = viewingV0 ? state.selected.props : (revisionBaselineEvidence && revisionBaselineEvidence.key === baseKey ? revisionBaselineEvidence.props : null);
+        var baseEv = revisionBaselineEvidence && revisionBaselineEvidence.key === baseKey ? revisionBaselineEvidence : null;
+        var baseReady = viewingV0 || !!(baseEv && baseEv.status === 'ok');
+        var baseFailed = !viewingV0 && !!(baseEv && baseEv.status === 'error');
+        var baseProps = viewingV0 ? state.selected.props : (baseReady ? baseEv.props : null);
+        var baseKnown = baseReady ? true : (baseFailed ? false : null);
+        var baseUrl = baseProps ? (isHttpUrl(baseProps.src_url) ? baseProps.src_url : (isHttpUrl(baseProps.source_url) ? baseProps.source_url : '')) : '';
         baselineRow = '<div class="cm-baseline-row" id="cm-baseline-row">' +
           (viewingV0 ? '<span class="cm-history-version">v0</span>' : '<button type="button" class="cm-history-version" data-act="view-version" data-version="0" title="' +
           escAttr(T('community.history.baseline')) + '" aria-label="' + escAttr(T('community.history.baseline')) + '">v0</button>') +
           '<span class="cm-history-user">' + esc(T('community.history.baseline')) + '</span>' +
           (Number(state.selected.currentVersion) === 0 ? '<span class="cm-history-current-tag">' + esc(T('community.history.current')) + '</span>' : '') +
-          revisionSourceHtml(baseProps && (isHttpUrl(baseProps.src_url) ? baseProps.src_url : baseProps.source_url), true, baseProps && baseProps.src_name, !!baseProps) +
+          revisionSourceHtml(baseUrl, true, baseProps && baseProps.src_name, baseKnown) +
           ' <a class="cm-revision-version-link" href="' + escAttr(revisionLink(state.selected.unit_id, 0, state.year, state.level, state.selected.baseIso3)) + '">' +
           esc(communityT('community.simple.viewVersion', 'View version')) + '</a></div>';
       }
@@ -3062,9 +3200,9 @@
     if (state.level !== 'adm0' && state.locatorMode && state.context.data && state.context.data.source === 'api') {
       notes += '<div class="cm-note">' + esc(T('community.map.selectedNote', { version: s.version })) + '</div>';
     }
-    var previewNote = s.geometry_quality === 'preview' && !s.viewingOld
+    var previewNote = s.geometry_quality === 'preview'
       ? '<div class="cm-note cm-note-warn">' +
-        esc(T(structural ? 'community.geom.previewWarning' : 'community.geom.previewStatic')) + '</div>' : '';
+        esc(T(s.viewingOld ? 'community.geom.previewInfo' : (structural ? 'community.geom.previewWarning' : 'community.geom.previewStatic'))) + '</div>' : '';
     if (s.remoteGeomWarn && !state.conflict) {
       notes += '<div class="cm-note cm-note-warn">' + esc(T('community.conflict.remoteGeom')) + '</div>';
     }
@@ -3372,13 +3510,17 @@
     if (state.backend === 'loading') {
       st = 'loading'; text = T('community.conn.loading');
     } else if (state.backend === 'ok') {
-      if (!state.available || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+      if (!state.available) {
+        st = 'offline'; text = T('community.conn.unavailable');
+      } else if (typeof navigator !== 'undefined' && navigator.onLine === false) {
         st = 'offline'; text = T('community.conn.offline');
       } else {
         st = 'ok'; text = T('community.conn.ok');
       }
     } else if (state.backend === 'static') {
       st = 'static'; text = T('community.conn.static');
+    } else if (state.backend === 'unavailable') {
+      st = 'offline'; text = T('community.conn.unavailable');
     } else {
       st = 'offline'; text = T('community.conn.offline');
     }
@@ -3396,7 +3538,15 @@
       updateBanner();
       return Promise.resolve();
     }
-    return apiFetch('GET', '/status', null, null, 9000).then(function (res) {
+    var req;
+    try {
+      req = apiFetch('GET', '/status', null, null, 9000);
+    } catch (e) {
+      state.backend = 'offline';
+      updateConnectionUI(); updateBanner();
+      return Promise.resolve();
+    }
+    return req.then(function (res) {
       if (res.network) {
         state.backend = 'offline';
         updateConnectionUI(); updateBanner();
@@ -3406,7 +3556,11 @@
       if (res.ok && j && typeof j === 'object' && !j.error &&
           (Array.isArray(j.years) || j.levels !== undefined || j.matrix !== undefined || 'available' in j)) {
         state.backend = 'ok';
-        normalizeStatus(j);
+        try {
+          normalizeStatus(j);
+        } catch (e) {
+          state.backend = 'unavailable';
+        }
         updateConnectionUI(); updateBanner();
         return;
       }
@@ -3415,6 +3569,9 @@
       } else {
         state.backend = 'unavailable';
       }
+      updateConnectionUI(); updateBanner();
+    }).catch(function () {
+      state.backend = 'offline';
       updateConnectionUI(); updateBanner();
     });
   }
@@ -3459,6 +3616,10 @@
      Toolbar
      ---------------------------------------------------------------------- */
   function renderToolbar() {
+    // Recover if a translation pass or DOM mutation removed the control wrappers.
+    if (!el.levelSeg || !el.levelSeg.isConnected || !el.yearSeg || !el.yearSeg.isConnected) {
+      try { repairToolbarStructure(); cacheEls(); } catch (e) { /* ignore */ }
+    }
     if (el.levelSeg) {
       var lHtml = [];
       state.levels.forEach(function (l) {
@@ -3470,6 +3631,8 @@
           esc(LEVEL_TAGS[l] || l) + '</button>');
       });
       el.levelSeg.innerHTML = lHtml.join('');
+      var lgroup = el.levelSeg.closest ? el.levelSeg.closest('.cm-ctrl-group') : null;
+      if (lgroup) lgroup.hidden = false;
     }
     if (el.yearSeg) {
       var yHtml = [];
@@ -3478,6 +3641,8 @@
           '" aria-pressed="' + (Number(y) === Number(state.year) ? 'true' : 'false') + '">' + esc(y) + '</button>');
       });
       el.yearSeg.innerHTML = yHtml.join('');
+      var ygroup = el.yearSeg.closest ? el.yearSeg.closest('.cm-ctrl-group') : null;
+      if (ygroup) ygroup.hidden = false;
     }
     var lbl = document.getElementById('cm-level-label');
     if (lbl) lbl.textContent = T('community.level.label');
@@ -3746,17 +3911,29 @@
     }
     var baseYear = state.year, baseLevel = state.level;
     var baseKey = String(baseYear) + '/' + normalizeLevel(baseLevel) + '/' + id;
-    if (state.selected && Number(state.selected.version) !== 0 && state.selected.hasBaseline !== false &&
-        (!revisionBaselineEvidence || revisionBaselineEvidence.key !== baseKey)) {
-      apiFetch('GET', '/unit', { year: baseYear, level: levelToApi(baseLevel), id: id, version: 0 }, null, 18000).then(function (res) {
-        if (reqId !== state.historyReqId || !state.selected || state.selected.unit_id !== id ||
-            Number(state.year) !== Number(baseYear) || normalizeLevel(state.level) !== normalizeLevel(baseLevel)) return;
-        if (res.ok && res.json && res.json.feature && res.json.feature.properties) {
-          revisionBaselineEvidence = { key: baseKey, props: res.json.feature.properties };
+    if (state.selected && Number(state.selected.version) !== 0 && state.selected.hasBaseline !== false) {
+      var ev = revisionBaselineEvidence;
+      var needEvidence = !ev || ev.key !== baseKey || ev.status === 'error';
+      // Reuse an in-flight request for the same view key; let the newest
+      // response settle by generation, independent of historyReqId retries.
+      if (needEvidence && baselineEvidenceInflightKey !== baseKey) {
+        var evToken = ++baselineEvidenceToken;
+        baselineEvidenceInflightKey = baseKey;
+        revisionBaselineEvidence = { key: baseKey, status: 'pending', props: null };
+        apiFetch('GET', '/unit', { year: baseYear, level: levelToApi(baseLevel), id: id, version: 0 }, null, 18000).then(function (res) {
+          if (evToken !== baselineEvidenceToken) return;
+          baselineEvidenceInflightKey = '';
+          var ok = res.ok && res.json && res.json.feature && res.json.feature.properties;
+          revisionBaselineEvidence = { key: baseKey, status: ok ? 'ok' : 'error', props: ok ? res.json.feature.properties : null };
           updateHistorySection();
           openRevisionAnchor('#history', 'cm-history-details');
-        }
-      });
+        }, function () {
+          if (evToken !== baselineEvidenceToken) return;
+          baselineEvidenceInflightKey = '';
+          revisionBaselineEvidence = { key: baseKey, status: 'error', props: null };
+          updateHistorySection();
+        });
+      }
     }
     apiFetch('GET', '/history', { year: state.year, level: levelToApi(state.level), id: id }, null, 12000).then(function (res) {
       if (reqId !== state.historyReqId) return;
@@ -4383,7 +4560,9 @@
     var isCreate = payload.unit_id === null;
     var unitId = j.unit_id || payload.unit_id || (state.selected && state.selected.unit_id) || '';
     var version = Number(j.version);
-    if (!isFinite(version)) version = isCreate ? 1 : (state.selected ? Number(state.selected.version) + 1 : 0);
+    var versionKnown = isFinite(version) && version >= 0 && Math.floor(version) === version;
+    if (!versionKnown) version = state.selected ? Number(state.selected.version) : 0;
+    version = isFinite(version) ? version : 0;
     state.reviewOpen = false;
     state.pendingSummary = null;
     state.conflict = null;
@@ -4396,7 +4575,7 @@
     if (isCreate) {
       state.create = null;
       state.selected = null;
-      toast(T('community.toast.created', { version: version }));
+      if (versionKnown) toast(T('community.toast.created', { version: version }));
     } else if (state.selected) {
       var s = state.selected;
       s.draftGeometry = null;
@@ -4414,8 +4593,10 @@
       s.baseIso3 = payload.iso3;
       s.name = payload.name;
       s.iso3 = payload.iso3;
-      s.version = version;
-      s.currentVersion = version;
+      if (versionKnown) {
+        s.version = version;
+        s.currentVersion = version;
+      }
       s.viewingOld = false;
       s.remoteGeomWarn = false;
       if (payload.geometry) {
@@ -4429,7 +4610,7 @@
         s.geometrySimplificationTolerance = null;
         s.geometryRepaired = false;
       }
-      toast(T('community.save.success', { version: version }));
+      if (versionKnown) toast(T('community.save.success', { version: version }));
     }
     renderPanel();
     renderOverlay();
@@ -4548,9 +4729,13 @@
       try { remoteChanged = JSON.stringify(oldGeom || null) !== JSON.stringify(feature.geometry || null); }
       catch (e) { remoteChanged = oldD !== (built ? built.d : ''); }
       var newVersion = Number(j.version);
-      if (!isFinite(newVersion)) newVersion = Number(s.version) + 1;
-      var curVersion = Number(j.current_version);
-      if (!isFinite(curVersion)) curVersion = newVersion;
+      if (!isFinite(newVersion) || newVersion < 0 || Math.floor(newVersion) !== newVersion) {
+        state.actionError = T('community.error.unit');
+        renderPanel();
+        return;
+      }
+      var ckCur = (j.current_version !== undefined && j.current_version !== null && j.current_version !== '') ? Number(j.current_version) : NaN;
+      var curVersion = (isFinite(ckCur) && ckCur >= 0 && Math.floor(ckCur) === ckCur) ? ckCur : newVersion;
       var iso3 = String(props.iso3 || '').trim().toUpperCase();
       s.unit_id = String(props.unit_id || j.unit_id || s.unit_id);
       s.iso3 = iso3;
@@ -4567,8 +4752,8 @@
       s.geometry_quality = gq;
       s.baseQuality = gq;
       var keptSource = j.geometry_source || props.geometry_source ||
-        ((newVersion === 0 || j.has_baseline === true) ? 'baseline' : 'community');
-      if (keptSource !== 'community' && keptSource !== 'baseline') keptSource = newVersion === 0 ? 'baseline' : 'community';
+        ((gq === 'community' || props.geometry_quality === 'community') ? 'community' : 'baseline');
+      if (keptSource !== 'community' && keptSource !== 'baseline') keptSource = 'baseline';
       s.geometrySource = keptSource;
       s.geometrySimplified = (gq === 'preview' || props.geometry_simplified === true ||
         (props.geometry_simplification !== undefined && props.geometry_simplification !== null &&
@@ -5295,50 +5480,71 @@
     // the control wrappers using class + data attributes, not HTML markers.
     var groups = document.querySelectorAll('.cm-map-toolbar .cm-ctrl-group');
     if (!groups || !groups.length) return;
-    function ensure(group, labelId, segId, labelKey, labelText) {
-      if (!group || document.getElementById(segId)) return;
+    function ensure(group, labelId, segId, labelKey, labelText, i18nKey) {
+      if (!group) return;
+      if (document.getElementById(labelId) && document.getElementById(segId)) {
+        group.removeAttribute('hidden');
+        return;
+      }
       group.removeAttribute('data-i18n');
       group.removeAttribute('data-i18n-html');
       group.removeAttribute('data-i18n-auto');
-      group.innerHTML = '<span class="cm-ctrl-label" id="' + labelId + '" data-community-i18n="' + labelKey + '">' +
+      group.innerHTML = '<span class="cm-ctrl-label" id="' + labelId + '" data-community-i18n="' + labelKey +
+        '" data-i18n="' + i18nKey + '" data-i18n-en="' + escAttr(labelText) + '">' +
         esc(labelText) + '</span><div class="seg cm-seg" id="' + segId + '" role="group" aria-labelledby="' + labelId + '"></div>';
+      group.hidden = false;
     }
     var levelGroup = null, yearGroup = null;
     for (var i = 0; i < groups.length; i++) {
       var attr = groups[i].getAttribute('data-i18n') || '';
       var txt = (groups[i].textContent || '').trim().toLowerCase();
-      if (!levelGroup && (attr.indexOf('level') !== -1 || txt === 'level' || groups[i].querySelector('#cm-level-seg'))) levelGroup = groups[i];
-      else if (!yearGroup && (attr.indexOf('year') !== -1 || txt === 'year' || groups[i].querySelector('#cm-year-seg'))) yearGroup = groups[i];
+      if (!levelGroup && (groups[i].id === 'cm-level-group' || attr.indexOf('level') !== -1 || txt === 'level' || groups[i].querySelector('#cm-level-seg'))) levelGroup = groups[i];
+      else if (!yearGroup && (groups[i].id === 'cm-year-group' || attr.indexOf('year') !== -1 || txt === 'year' || groups[i].querySelector('#cm-year-seg'))) yearGroup = groups[i];
     }
     if (!levelGroup && groups[0]) levelGroup = groups[0];
     if (!yearGroup && groups[1]) yearGroup = groups[1];
-    ensure(levelGroup, 'cm-level-label', 'cm-level-seg', 'community.level.label', 'Level');
-    ensure(yearGroup, 'cm-year-label', 'cm-year-seg', 'community.year.label', 'Year');
+    ensure(levelGroup, 'cm-level-label', 'cm-level-seg', 'community.level.label', 'Level', 'community.level.label');
+    ensure(yearGroup, 'cm-year-label', 'cm-year-seg', 'community.year.label', 'Year', 'community.year.label');
+    // Keep the i18n.js auto-annotator away from the control containers: it must
+    // never flatten a wrapper that contains explicit data-i18n children.
+    var lspan = levelGroup && levelGroup.querySelector('#cm-level-label');
+    if (lspan && !lspan.hasAttribute('data-i18n-en')) lspan.setAttribute('data-i18n-en', 'Level');
+    var yspan = yearGroup && yearGroup.querySelector('#cm-year-label');
+    if (yspan && !yspan.hasAttribute('data-i18n-en')) yspan.setAttribute('data-i18n-en', 'Year');
   }
   function boot() {
-    repairToolbarStructure();
-    cacheEls();
+    var dl = {};
     try {
+      repairToolbarStructure();
+      cacheEls();
       if (el.graticule && el.world && el.graticule.parentNode === el.world) {
         el.world.parentNode.insertBefore(el.graticule, el.world);
       }
-    } catch (e) { /* ignore */ }
-    state.panelOpen = window.innerWidth > 980;
-    updatePanelToggle();
-    bindEvents();
-    applyStatic();
-    initBasemap();
-    updateRawControl();
-    renderAuth();
-    state.deepLink = parseUrlParams();
-    var dl = state.deepLink;
-    var initYear = dl.year !== undefined ? Number(dl.year) : 2025;
-    var initLevel = dl.level !== undefined ? normalizeLevel(dl.level) : 'adm0';
-    state.year = initYear;
-    state.level = initLevel;
-    updateConnectionUI();
-    updateBanner();
-    resizeMap();
+      state.panelOpen = window.innerWidth > 980;
+      updatePanelToggle();
+      bindEvents();
+      applyStatic();
+      initBasemap();
+      updateRawControl();
+      renderAuth();
+      state.deepLink = parseUrlParams();
+      dl = state.deepLink || {};
+      var initYear = dl.year !== undefined ? Number(dl.year) : 2025;
+      var initLevel = dl.level !== undefined ? normalizeLevel(dl.level) : 'adm0';
+      state.year = initYear;
+      state.level = initLevel;
+      updateMapLink();
+      // Render usable default controls while the status check is in flight;
+      // the status result re-renders them with the real year/level matrix.
+      renderToolbar();
+      updateConnectionUI();
+      updateBanner();
+      resizeMap();
+    } catch (e) {
+      state.backend = 'offline';
+      updateConnectionUI();
+      updateBanner();
+    }
     state.contextPromise = checkStatus().then(function () {
       var explicitYear = dl.year !== undefined;
       var explicitLevel = dl.level !== undefined;
@@ -5379,6 +5585,12 @@
         if (state.deepLink && (state.deepLink.id || state.deepLink.q || state.deepLink.iso)) resolveDeepLink();
         else if (!state.selected) renderPanel();
       });
+    }).catch(function () {
+      if (state.backend === 'loading') state.backend = 'offline';
+      updateConnectionUI();
+      updateBanner();
+      state.actionError = T('community.error.generic');
+      if (el.panelBody) renderPanel();
     });
   }
 

@@ -1,0 +1,349 @@
+{
+  "schema": "gtamap.revision_release_manifest/1",
+  "path": "/open-data/v1.1-est-geometry-erratum-release-manifest.json",
+  "canonical_url": "https://gtamapdata.org/open-data/v1.1-est-geometry-erratum-release-manifest.json",
+  "release_id": "v1.1-est-geometry-erratum",
+  "parent_release_id": "v1.1",
+  "status": "published_verified",
+  "release_date": "2026-12-18",
+  "publication_backend": "github_public_release",
+  "github_release_id": 487804221,
+  "github_tag": "v1.1-est-geometry-erratum",
+  "github_tag_target_commit": "cd88a0d5199218069b0b4c424fb13b5e9ada7aba",
+  "github_release_url": "https://github.com/ruiduobao/gtamap/releases/tag/v1.1-est-geometry-erratum",
+  "github_release_published_at": "2026-12-18T11:40:03Z",
+  "draft": false,
+  "prerelease": false,
+  "release_notes_url": "https://github.com/ruiduobao/gtamap/releases/tag/v1.1-est-geometry-erratum",
+  "crs": "EPSG:4326",
+  "levels": [
+    "ADM0",
+    "ADM1",
+    "ADM2"
+  ],
+  "snapshot_count": 30,
+  "snapshot_years": [
+    1994,
+    1997,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "assets": [
+    {
+      "role": "revised_est_country_package",
+      "scope": "est_country_package_geometry_corrected",
+      "github_asset_name": "EST.zip",
+      "github_asset_id": 900816440,
+      "url": "https://github.com/ruiduobao/gtamap/releases/download/v1.1-est-geometry-erratum/EST.zip",
+      "bytes": 161374523,
+      "sha256": "21237a1262215314e76afbed3e44723491c1d50a620e3847d51f3ad80d1a0a4d",
+      "digest": "sha256:21237a1262215314e76afbed3e44723491c1d50a620e3847d51f3ad80d1a0a4d",
+      "state": "uploaded",
+      "anonymous_verification": {
+        "anonymous_status_chain": [
+          302,
+          206
+        ],
+        "final_status": 206,
+        "accept_ranges": "bytes",
+        "content_range": "bytes 0-255/161374523",
+        "body_bytes_read": 256,
+        "first_segment_256_sha256": "2870fc9d29af8f6cb7a627569453f73d6afe3e99d59bb107558ba1ed04e5b000"
+      },
+      "api_size_digest_state_match": true,
+      "crs": "EPSG:4326",
+      "levels": [
+        "ADM0",
+        "ADM1",
+        "ADM2"
+      ],
+      "snapshot_count": 30,
+      "snapshot_years": [
+        1994,
+        1997,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "row_counts": {
+        "ADM0": 30,
+        "ADM1": 450,
+        "ADM2": 5561
+      },
+      "changed_members": [
+        "EST_adm1_timeseries.parquet"
+      ],
+      "added_members": [
+        "EST_REVISION_v1.1.txt"
+      ],
+      "adm1_fix": {
+        "rows_before": 450,
+        "rows_after": 450,
+        "changed_rows": 90,
+        "pure_polygon_rows_byte_identical": 360,
+        "geometry_types_before": {
+          "GeometryCollection": 90,
+          "MultiPolygon": 247,
+          "Polygon": 113
+        },
+        "geometry_types_after": {
+          "MultiPolygon": 337,
+          "Polygon": 113
+        },
+        "nonpolygon_parts_before": 180,
+        "nonpolygon_parts_after": 0
+      }
+    },
+    {
+      "role": "standalone_revised_adm1_layer",
+      "scope": "est_adm1_layer_geometry_corrected",
+      "github_asset_name": "EST_adm1_timeseries.parquet",
+      "github_asset_id": 900818145,
+      "url": "https://github.com/ruiduobao/gtamap/releases/download/v1.1-est-geometry-erratum/EST_adm1_timeseries.parquet",
+      "bytes": 40885750,
+      "sha256": "5bd6f232602a0856337188c5484ee33e4e0e4b306cb2ebeda1e45d83e8466c96",
+      "digest": "sha256:5bd6f232602a0856337188c5484ee33e4e0e4b306cb2ebeda1e45d83e8466c96",
+      "state": "uploaded",
+      "anonymous_verification": {
+        "anonymous_status_chain": [
+          302,
+          206
+        ],
+        "final_status": 206,
+        "accept_ranges": "bytes",
+        "content_range": "bytes 0-255/40885750",
+        "body_bytes_read": 256,
+        "first_segment_256_sha256": "60ce48daa0dbcf51f4a8b6969b5edc7084e46db411769a0c0366bc4070f8f732"
+      },
+      "api_size_digest_state_match": true,
+      "repository_layout_path": "layers/EST_adm1_timeseries.parquet",
+      "byte_identical_to_member": "EST_adm1_timeseries.parquet in EST.zip",
+      "crs": "EPSG:4326",
+      "rows": 450,
+      "adm1_units": 15,
+      "snapshot_count": 30,
+      "snapshot_years": [
+        1994,
+        1997,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "role": "reviewed_builder_source",
+      "scope": "reproduction_source",
+      "github_asset_name": "revise_est_adm1.py",
+      "github_asset_id": 900820067,
+      "url": "https://github.com/ruiduobao/gtamap/releases/download/v1.1-est-geometry-erratum/revise_est_adm1.py",
+      "bytes": 56278,
+      "sha256": "3c3db39133997d778a175c2510e005f76618a601b62011e6220e40458b8c6415",
+      "digest": "sha256:3c3db39133997d778a175c2510e005f76618a601b62011e6220e40458b8c6415",
+      "state": "uploaded",
+      "anonymous_verification": {
+        "anonymous_status_chain": [
+          302,
+          206
+        ],
+        "final_status": 206,
+        "accept_ranges": "bytes",
+        "content_range": "bytes 0-255/56278",
+        "body_bytes_read": 256,
+        "first_segment_256_sha256": "2a91980812f2fc4745fcac195f9f657ba1305e3f1aba4e239ab06caef19403b9"
+      },
+      "api_size_digest_state_match": true,
+      "repository_layout_path": "scripts/site_data/revise_est_adm1.py"
+    },
+    {
+      "role": "reviewed_verifier_source",
+      "scope": "reproduction_source",
+      "github_asset_name": "verify_est_revision.py",
+      "github_asset_id": 900820490,
+      "url": "https://github.com/ruiduobao/gtamap/releases/download/v1.1-est-geometry-erratum/verify_est_revision.py",
+      "bytes": 43648,
+      "sha256": "a89a923577f80fd8eadb8285900543f40f2d6557d004e824585e5d718d62b8fe",
+      "digest": "sha256:a89a923577f80fd8eadb8285900543f40f2d6557d004e824585e5d718d62b8fe",
+      "state": "uploaded",
+      "anonymous_verification": {
+        "anonymous_status_chain": [
+          302,
+          206
+        ],
+        "final_status": 206,
+        "accept_ranges": "bytes",
+        "content_range": "bytes 0-255/43648",
+        "body_bytes_read": 256,
+        "first_segment_256_sha256": "0b9b3aeaa5399ba5e9cea6570610a0d66cc209d92e8fc4dd6702afe9f0518c71"
+      },
+      "api_size_digest_state_match": true,
+      "repository_layout_path": "scripts/site_data/verify_est_revision.py"
+    }
+  ],
+  "code_attachments": {
+    "builder": {
+      "github_asset_name": "revise_est_adm1.py",
+      "repository_layout_path": "scripts/site_data/revise_est_adm1.py",
+      "sha256": "3c3db39133997d778a175c2510e005f76618a601b62011e6220e40458b8c6415",
+      "url": "https://github.com/ruiduobao/gtamap/releases/download/v1.1-est-geometry-erratum/revise_est_adm1.py"
+    },
+    "verifier": {
+      "github_asset_name": "verify_est_revision.py",
+      "repository_layout_path": "scripts/site_data/verify_est_revision.py",
+      "sha256": "a89a923577f80fd8eadb8285900543f40f2d6557d004e824585e5d718d62b8fe",
+      "url": "https://github.com/ruiduobao/gtamap/releases/download/v1.1-est-geometry-erratum/verify_est_revision.py"
+    },
+    "target_code_baseline_commit": "cd88a0d5199218069b0b4c424fb13b5e9ada7aba",
+    "target_code_baseline_url": "https://github.com/ruiduobao/gtamap/commit/cd88a0d5199218069b0b4c424fb13b5e9ada7aba",
+    "note": "Reviewed exact builder/verifier sources are attached to this release with the SHA-256 values recorded here; they are not claimed to be committed in the target baseline commit."
+  },
+  "checksum_asset": {
+    "role": "release_checksum_manifest",
+    "scope": "v1.1-est-geometry-erratum release assets",
+    "github_asset_name": "SHA256SUMS",
+    "github_asset_id": 900819152,
+    "url": "https://github.com/ruiduobao/gtamap/releases/download/v1.1-est-geometry-erratum/SHA256SUMS",
+    "bytes": 342,
+    "sha256": "6d3a617f55b67ce6254ab60bd5a89f7c34575e89eab2c71eeb25cdec87a00847",
+    "digest": "sha256:6d3a617f55b67ce6254ab60bd5a89f7c34575e89eab2c71eeb25cdec87a00847",
+    "state": "uploaded",
+    "content_scope": "only actual artifact SHA-256 values and release asset basenames; same-directory sha256sum -c SHA256SUMS verified rc=0",
+    "anonymous_verification": {
+      "status_chain": [
+        302,
+        200
+      ],
+      "final_status": 200,
+      "body_bytes_read": 342,
+      "matches_local_sums": true,
+      "content_has_only_expected_basename_and_sha_lines": true
+    }
+  },
+  "frozen_originals": {
+    "r2_original_base_url": "https://data.gtamapdata.org/data/packages/v1.1/",
+    "r2_original_links_preserved": true,
+    "object": {
+      "scope": "est_country_package_frozen_v1.1",
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/EST.zip",
+      "bytes": 166429437,
+      "sha256": "38e95af978b51b59405bffc8ee5f900719892cf6efc2abf957480e9a35ed016b",
+      "modified_by_this_revision": false
+    },
+    "old_raw_offsets_and_links": {
+      "apply_to": "original frozen v1.1 EST.zip only",
+      "do_not_apply_to": [
+        "revised EST.zip",
+        "EST_adm1_timeseries.parquet"
+      ],
+      "note": "The revised ADM1 member size changed from 45,941,792 to 40,885,750 bytes; old v1.1 parquet/raw-detail offsets must not be applied to the revised ZIP or standalone layer. Existing original raw-detail links and offsets remain valid for the frozen v1.1 package."
+    }
+  },
+  "revision_evidence": {
+    "original_v1_1_url": "https://data.gtamapdata.org/data/packages/v1.1/countries/EST.zip",
+    "release_page": "https://github.com/ruiduobao/gtamap/releases/tag/v1.1-est-geometry-erratum",
+    "target_code_baseline_commit": "cd88a0d5199218069b0b4c424fb13b5e9ada7aba",
+    "target_code_baseline_url": "https://github.com/ruiduobao/gtamap/commit/cd88a0d5199218069b0b4c424fb13b5e9ada7aba",
+    "builder_sha256": "3c3db39133997d778a175c2510e005f76618a601b62011e6220e40458b8c6415",
+    "verifier_sha256": "a89a923577f80fd8eadb8285900543f40f2d6557d004e824585e5d718d62b8fe",
+    "verification_checks_total": 59,
+    "verification_all_checks_passed": true,
+    "note": "Revised package preserves 450/450 ADM1 rows, 15 ADM1 units, 30 snapshot years, three levels, and WGS 84 (EPSG:4326); original README/citation notice retained."
+  },
+  "verification": {
+    "verified_at": "2026-12-18T19:41:01+08:00",
+    "prepublish_assets_5_of_5_ok": true,
+    "anonymous_release_page_status": 200,
+    "anonymous_release_page_contains_tag_and_title": true,
+    "anonymous_sha256sums_matches_local": true,
+    "anonymous_asset_first_segments_ok": true,
+    "anonymous_api_assets_match": true,
+    "public_tag_commit": "cd88a0d5199218069b0b4c424fb13b5e9ada7aba",
+    "public_tag_commit_matches_target": true,
+    "all_expected_ok": true
+  },
+  "integration_notes": {
+    "owners": [
+      "T16",
+      "T25",
+      "T13"
+    ],
+    "preserve_r2_original_links": true,
+    "site_main_coordination": "Use this manifest as the verified EST revision-release record; do not rewrite old v1.1 CSV/index entries or old data.gtamapdata.org URLs.",
+    "t06_scope_note": "T06 corrected public scope/coverage file is separate and is not bundled into this EST manifest; include only after T06 correction is final."
+  }
+}

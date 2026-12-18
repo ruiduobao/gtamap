@@ -1,0 +1,325 @@
+{
+  "schema": "gtamap.revision_release_manifest/1",
+  "path": "/open-data/v1.1-adm1-erratum-release-manifest.json",
+  "canonical_url": "https://gtamapdata.org/open-data/v1.1-adm1-erratum-release-manifest.json",
+  "release_id": "v1.1-adm1-erratum",
+  "parent_release_id": "v1.1",
+  "status": "published_verified",
+  "release_date": "2026-12-18",
+  "publication_backend": "github_public_release",
+  "github_release_id": 487779682,
+  "github_tag": "v1.1-adm1-erratum",
+  "github_tag_target_commit": "6605c6604c671c8fa2697e5eba050ddd0c84eda3",
+  "github_release_url": "https://github.com/ruiduobao/gtamap/releases/tag/v1.1-adm1-erratum",
+  "github_release_published_at": "2026-12-18T11:29:07Z",
+  "draft": false,
+  "prerelease": false,
+  "release_notes_url": "https://github.com/ruiduobao/gtamap/releases/tag/v1.1-adm1-erratum",
+  "mainline_object_scope": "global_adm1_research_corrected",
+  "asset_count": 5,
+  "assets": [
+    {
+      "anchor_year": "2000",
+      "revision_id": "GLOBAL-ADM1-PRI-2000",
+      "role": "research_corrected_parquet",
+      "scope": "global_adm1_research_corrected",
+      "crs": "EPSG:4326",
+      "mainline_object_name": "global/2000/gtamap_adm1_2000.geoparquet",
+      "github_asset_name": "gtamap_adm1_2000.geoparquet",
+      "github_asset_id": 900729224,
+      "url": "https://github.com/ruiduobao/gtamap/releases/download/v1.1-adm1-erratum/gtamap_adm1_2000.geoparquet",
+      "bytes": 770861678,
+      "sha256": "8a26aede0baff5c88bd40866ba58f7dde4391501a34df3656231f4f53c1e6610",
+      "digest": "sha256:8a26aede0baff5c88bd40866ba58f7dde4391501a34df3656231f4f53c1e6610",
+      "state": "uploaded",
+      "research_corrected_rows": 3471,
+      "raw_source_rows": 3486,
+      "frozen_original": {
+        "scope": "global_adm1_research_frozen_v1.1",
+        "url": "https://data.gtamapdata.org/data/packages/v1.1/global/2000/gtamap_adm1_2000.geoparquet",
+        "bytes": 755279343,
+        "sha256": "cc9e8f47f6724f1aa89f7d1b95aeda4d6be870fed5210903dd0127d839a793cd",
+        "rows": 3486,
+        "modified_by_this_revision": false,
+        "note": "Frozen original v1.1 object; R2 original link retained unchanged; corrected asset is a separate accession."
+      },
+      "anonymous_verification": {
+        "anonymous_status_chain": [
+          302,
+          206
+        ],
+        "final_status": 206,
+        "accept_ranges": "bytes",
+        "content_range": "bytes 0-255/770861678",
+        "content_length": "256",
+        "body_bytes_read": 256,
+        "first_segment_256_sha256": "3d67ba487f14e595d403d71b189e0af73bc42c84d46b563ec7052967be75b968",
+        "method": "Range: bytes=0-255; redirects followed manually; if HTTP 200 would close headers-only without body"
+      },
+      "api_size_digest_state_match": true,
+      "license": {
+        "per_feature_field": "src_license",
+        "authority": "per-row src_license and upstream terms are authoritative; no blanket CC BY 4.0 for third-party/global-source geometry",
+        "license_notice_url": "https://gtamapdata.org/docs/en/attribution",
+        "source_terms_url": "https://gtamapdata.org/open-data/v1.1-source-terms.csv"
+      },
+      "revision_links": {
+        "correction_record": "https://gtamapdata.org/open-data/v1.1-global-adm1-corrections.csv",
+        "correction_script": "https://github.com/ruiduobao/gtamap/blob/main/scripts/site_data/correct_global_adm1.py",
+        "release_page": "https://github.com/ruiduobao/gtamap/releases/tag/v1.1-adm1-erratum"
+      }
+    },
+    {
+      "anchor_year": "2010",
+      "revision_id": "GLOBAL-ADM1-PRI-2010",
+      "role": "research_corrected_parquet",
+      "scope": "global_adm1_research_corrected",
+      "crs": "EPSG:4326",
+      "mainline_object_name": "global/2010/gtamap_adm1_2010.geoparquet",
+      "github_asset_name": "gtamap_adm1_2010.geoparquet",
+      "github_asset_id": 900735849,
+      "url": "https://github.com/ruiduobao/gtamap/releases/download/v1.1-adm1-erratum/gtamap_adm1_2010.geoparquet",
+      "bytes": 834999274,
+      "sha256": "8cb1a69b30fb77575f8be3b12fb237090c14ebb6daceb926de8b5c409b7527b0",
+      "digest": "sha256:8cb1a69b30fb77575f8be3b12fb237090c14ebb6daceb926de8b5c409b7527b0",
+      "state": "uploaded",
+      "research_corrected_rows": 3471,
+      "raw_source_rows": 3486,
+      "frozen_original": {
+        "scope": "global_adm1_research_frozen_v1.1",
+        "url": "https://data.gtamapdata.org/data/packages/v1.1/global/2010/gtamap_adm1_2010.geoparquet",
+        "bytes": 819178693,
+        "sha256": "673d276af847117183c15d3095d49985d0c02a226b3c9215d4e014f5975d1e53",
+        "rows": 3486,
+        "modified_by_this_revision": false,
+        "note": "Frozen original v1.1 object; R2 original link retained unchanged; corrected asset is a separate accession."
+      },
+      "anonymous_verification": {
+        "anonymous_status_chain": [
+          302,
+          206
+        ],
+        "final_status": 206,
+        "accept_ranges": "bytes",
+        "content_range": "bytes 0-255/834999274",
+        "content_length": "256",
+        "body_bytes_read": 256,
+        "first_segment_256_sha256": "3d67ba487f14e595d403d71b189e0af73bc42c84d46b563ec7052967be75b968",
+        "method": "Range: bytes=0-255; redirects followed manually; if HTTP 200 would close headers-only without body"
+      },
+      "api_size_digest_state_match": true,
+      "license": {
+        "per_feature_field": "src_license",
+        "authority": "per-row src_license and upstream terms are authoritative; no blanket CC BY 4.0 for third-party/global-source geometry",
+        "license_notice_url": "https://gtamapdata.org/docs/en/attribution",
+        "source_terms_url": "https://gtamapdata.org/open-data/v1.1-source-terms.csv"
+      },
+      "revision_links": {
+        "correction_record": "https://gtamapdata.org/open-data/v1.1-global-adm1-corrections.csv",
+        "correction_script": "https://github.com/ruiduobao/gtamap/blob/main/scripts/site_data/correct_global_adm1.py",
+        "release_page": "https://github.com/ruiduobao/gtamap/releases/tag/v1.1-adm1-erratum"
+      }
+    },
+    {
+      "anchor_year": "2020",
+      "revision_id": "GLOBAL-ADM1-PRI-2020",
+      "role": "research_corrected_parquet",
+      "scope": "global_adm1_research_corrected",
+      "crs": "EPSG:4326",
+      "mainline_object_name": "global/2020/gtamap_adm1_2020.geoparquet",
+      "github_asset_name": "gtamap_adm1_2020.geoparquet",
+      "github_asset_id": 900744083,
+      "url": "https://github.com/ruiduobao/gtamap/releases/download/v1.1-adm1-erratum/gtamap_adm1_2020.geoparquet",
+      "bytes": 908435614,
+      "sha256": "443861e29a516151292252c1eaf5340dadb29f593167af5382645911e520925d",
+      "digest": "sha256:443861e29a516151292252c1eaf5340dadb29f593167af5382645911e520925d",
+      "state": "uploaded",
+      "research_corrected_rows": 3462,
+      "raw_source_rows": 3476,
+      "frozen_original": {
+        "scope": "global_adm1_research_frozen_v1.1",
+        "url": "https://data.gtamapdata.org/data/packages/v1.1/global/2020/gtamap_adm1_2020.geoparquet",
+        "bytes": 892281215,
+        "sha256": "c613b897339307dfcfae054134b354769272c6773e83bfea172cbda048d53345",
+        "rows": 3476,
+        "modified_by_this_revision": false,
+        "note": "Frozen original v1.1 object; R2 original link retained unchanged; corrected asset is a separate accession."
+      },
+      "anonymous_verification": {
+        "anonymous_status_chain": [
+          302,
+          206
+        ],
+        "final_status": 206,
+        "accept_ranges": "bytes",
+        "content_range": "bytes 0-255/908435614",
+        "content_length": "256",
+        "body_bytes_read": 256,
+        "first_segment_256_sha256": "3d67ba487f14e595d403d71b189e0af73bc42c84d46b563ec7052967be75b968",
+        "method": "Range: bytes=0-255; redirects followed manually; if HTTP 200 would close headers-only without body"
+      },
+      "api_size_digest_state_match": true,
+      "license": {
+        "per_feature_field": "src_license",
+        "authority": "per-row src_license and upstream terms are authoritative; no blanket CC BY 4.0 for third-party/global-source geometry",
+        "license_notice_url": "https://gtamapdata.org/docs/en/attribution",
+        "source_terms_url": "https://gtamapdata.org/open-data/v1.1-source-terms.csv"
+      },
+      "revision_links": {
+        "correction_record": "https://gtamapdata.org/open-data/v1.1-global-adm1-corrections.csv",
+        "correction_script": "https://github.com/ruiduobao/gtamap/blob/main/scripts/site_data/correct_global_adm1.py",
+        "release_page": "https://github.com/ruiduobao/gtamap/releases/tag/v1.1-adm1-erratum"
+      }
+    },
+    {
+      "anchor_year": "2025",
+      "revision_id": "GLOBAL-ADM1-PRI-2025",
+      "role": "research_corrected_parquet",
+      "scope": "global_adm1_research_corrected",
+      "crs": "EPSG:4326",
+      "mainline_object_name": "global/2025/gtamap_adm1_2025.geoparquet",
+      "github_asset_name": "gtamap_adm1_2025.geoparquet",
+      "github_asset_id": 900754101,
+      "url": "https://github.com/ruiduobao/gtamap/releases/download/v1.1-adm1-erratum/gtamap_adm1_2025.geoparquet",
+      "bytes": 1312946021,
+      "sha256": "524e8a5df219cec3d5de332fb97c6baeb0bec908cfde66351d8ebccd5d3f1c85",
+      "digest": "sha256:524e8a5df219cec3d5de332fb97c6baeb0bec908cfde66351d8ebccd5d3f1c85",
+      "state": "uploaded",
+      "research_corrected_rows": 3478,
+      "raw_source_rows": 3492,
+      "frozen_original": {
+        "scope": "global_adm1_research_frozen_v1.1",
+        "url": "https://data.gtamapdata.org/data/packages/v1.1/global/2025/gtamap_adm1_2025.geoparquet",
+        "bytes": 1296226235,
+        "sha256": "6eb1f19500b8d415d46bc0ed7d6900dc42acddd71335ff5f2db1cc8ce81286ef",
+        "rows": 3492,
+        "modified_by_this_revision": false,
+        "note": "Frozen original v1.1 object; R2 original link retained unchanged; corrected asset is a separate accession."
+      },
+      "anonymous_verification": {
+        "anonymous_status_chain": [
+          302,
+          206
+        ],
+        "final_status": 206,
+        "accept_ranges": "bytes",
+        "content_range": "bytes 0-255/1312946021",
+        "content_length": "256",
+        "body_bytes_read": 256,
+        "first_segment_256_sha256": "3d67ba487f14e595d403d71b189e0af73bc42c84d46b563ec7052967be75b968",
+        "method": "Range: bytes=0-255; redirects followed manually; if HTTP 200 would close headers-only without body"
+      },
+      "api_size_digest_state_match": true,
+      "license": {
+        "per_feature_field": "src_license",
+        "authority": "per-row src_license and upstream terms are authoritative; no blanket CC BY 4.0 for third-party/global-source geometry",
+        "license_notice_url": "https://gtamapdata.org/docs/en/attribution",
+        "source_terms_url": "https://gtamapdata.org/open-data/v1.1-source-terms.csv"
+      },
+      "revision_links": {
+        "correction_record": "https://gtamapdata.org/open-data/v1.1-global-adm1-corrections.csv",
+        "correction_script": "https://github.com/ruiduobao/gtamap/blob/main/scripts/site_data/correct_global_adm1.py",
+        "release_page": "https://github.com/ruiduobao/gtamap/releases/tag/v1.1-adm1-erratum"
+      }
+    }
+  ],
+  "checksum_asset": {
+    "role": "release_checksum_manifest",
+    "scope": "v1.1-adm1-erratum release assets",
+    "github_asset_name": "SHA256SUMS",
+    "github_asset_id": 900763061,
+    "url": "https://github.com/ruiduobao/gtamap/releases/download/v1.1-adm1-erratum/SHA256SUMS",
+    "bytes": 376,
+    "sha256": "f09d8bf3ed9c2450f8d674fb21bbe53c83cdb8c9d5ca22ccd329f28f58f448e7",
+    "digest": "sha256:f09d8bf3ed9c2450f8d674fb21bbe53c83cdb8c9d5ca22ccd329f28f58f448e7",
+    "state": "uploaded",
+    "content_scope": "only actual file SHA-256 and release asset basenames",
+    "anonymous_verification": {
+      "status_chain": [
+        302,
+        200
+      ],
+      "final_status": 200,
+      "body_bytes_read": 376,
+      "matches_local_sums": true
+    }
+  },
+  "frozen_originals": {
+    "r2_original_base_url": "https://data.gtamapdata.org/data/packages/v1.1/",
+    "r2_original_links_preserved": true,
+    "objects": [
+      {
+        "anchor_year": "2000",
+        "scope": "global_adm1_research_frozen_v1.1",
+        "url": "https://data.gtamapdata.org/data/packages/v1.1/global/2000/gtamap_adm1_2000.geoparquet",
+        "bytes": 755279343,
+        "sha256": "cc9e8f47f6724f1aa89f7d1b95aeda4d6be870fed5210903dd0127d839a793cd",
+        "rows": 3486,
+        "modified_by_this_revision": false
+      },
+      {
+        "anchor_year": "2010",
+        "scope": "global_adm1_research_frozen_v1.1",
+        "url": "https://data.gtamapdata.org/data/packages/v1.1/global/2010/gtamap_adm1_2010.geoparquet",
+        "bytes": 819178693,
+        "sha256": "673d276af847117183c15d3095d49985d0c02a226b3c9215d4e014f5975d1e53",
+        "rows": 3486,
+        "modified_by_this_revision": false
+      },
+      {
+        "anchor_year": "2020",
+        "scope": "global_adm1_research_frozen_v1.1",
+        "url": "https://data.gtamapdata.org/data/packages/v1.1/global/2020/gtamap_adm1_2020.geoparquet",
+        "bytes": 892281215,
+        "sha256": "c613b897339307dfcfae054134b354769272c6773e83bfea172cbda048d53345",
+        "rows": 3476,
+        "modified_by_this_revision": false
+      },
+      {
+        "anchor_year": "2025",
+        "scope": "global_adm1_research_frozen_v1.1",
+        "url": "https://data.gtamapdata.org/data/packages/v1.1/global/2025/gtamap_adm1_2025.geoparquet",
+        "bytes": 1296226235,
+        "sha256": "6eb1f19500b8d415d46bc0ed7d6900dc42acddd71335ff5f2db1cc8ce81286ef",
+        "rows": 3492,
+        "modified_by_this_revision": false
+      }
+    ],
+    "note": "Original v1.1 objects, old manifest/CSV entries, and old R2 links are unchanged; corrected assets are separate GitHub release objects."
+  },
+  "revision_evidence": {
+    "correction_record": "https://gtamapdata.org/open-data/v1.1-global-adm1-corrections.csv",
+    "correction_script": "https://github.com/ruiduobao/gtamap/blob/main/scripts/site_data/correct_global_adm1.py",
+    "source_commit": "6605c6604c671c8fa2697e5eba050ddd0c84eda3",
+    "changelog": "https://gtamapdata.org/docs/en/changelog",
+    "kept_pri_rows": {
+      "2000": 0,
+      "2010": 0,
+      "2020": 1,
+      "2025": 1
+    },
+    "usa_puerto_rico_unit_id": "u_222853f1568c",
+    "note": "USA Puerto Rico (u_222853f1568c) is separate from PRI (u_90e016649460) and is not summed across ISO3."
+  },
+  "verification": {
+    "verified_at": "2026-12-18T19:30:40+08:00",
+    "anonymous_release_page_status": 200,
+    "anonymous_release_page_contains_tag_and_title": true,
+    "anonymous_sha256sums_matches_local": true,
+    "anonymous_four_asset_first_segments_ok": true,
+    "anonymous_api_assets_match": true,
+    "public_tag_commit": "6605c6604c671c8fa2697e5eba050ddd0c84eda3",
+    "public_tag_commit_matches_target": true,
+    "all_expected_ok": true
+  },
+  "integration_notes": {
+    "owners": [
+      "T13",
+      "T03",
+      "T01"
+    ],
+    "preserve_r2_original_links": true,
+    "site_main_coordination": "Use this manifest as the verified revision-release record; do not rewrite old v1.1 CSV/index entries or old data.gtamapdata.org URLs.",
+    "est": "EST candidate is not part of this revision release; wait T05 frozen object readback and main review before separate draft/action."
+  }
+}

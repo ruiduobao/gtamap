@@ -1,0 +1,595 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://gtamapdata.org/api">
+<!-- ---- 图标 / Icons（SVG 优先，ICO 兜底老浏览器） ---- -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/img/og-cover.png">
+<!-- ---- 主题色 / Theme colour（与 CSS 品牌色一致） ---- -->
+<meta name="theme-color" content="#0b6b6b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e141b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<!-- ---- 分享卡片 / Open Graph + Twitter Card ---- -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GTAmap">
+<meta property="og:title" content="API guide · GTAmap Global Administrative Divisions Dataset">
+<meta property="og:description" content="Human-readable guide to GTAmap public discovery files and the /api/community API: endpoints, links, authentication, errors, limits and examples. OpenAPI and the Markdown agent guide remain available as machine-readable contracts.">
+<meta property="og:url" content="https://gtamapdata.org/api">
+<meta property="og:image" content="https://gtamapdata.org/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GTAmap — 全球多年度行政区划数据集 / Global Multi-year Administrative Divisions Dataset">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="API guide · GTAmap Global Administrative Divisions Dataset">
+<meta name="twitter:description" content="Human-readable guide to GTAmap public discovery files and the /api/community API: endpoints, links, authentication, errors, limits and examples.">
+<meta name="twitter:image" content="https://gtamapdata.org/assets/img/og-cover.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API guide · GTAmap Global Administrative Divisions Dataset</title>
+<meta name="description" content="Human-readable guide to GTAmap public discovery files and the /api/community API: endpoints, links, authentication, errors, limits and examples. OpenAPI and the Markdown agent guide remain available as machine-readable contracts.">
+<meta name="author" content="GTAmap Project">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="assets/css/style.css?release=20261217-real1&amp;v=20261218-site1">
+<link rel="stylesheet" href="assets/css/polish.css?release=20261217-real1&amp;v=20261218-site1">
+<link rel="stylesheet" href="assets/css/api.css?release=20261217-real1&amp;v=20261218-site1">
+<noscript><style>#api-check-btn,#api-check-output{display:none}@media(max-width:900px){.site-header .site-nav{flex-direction:row;flex-wrap:wrap;gap:.2rem}.site-header .nav-toggle,.site-header .theme-toggle,.site-header .lang-select{display:none}.site-header .nav-link{padding:.3rem .45rem;font-size:.85rem}}</style></noscript>
+<link rel="alternate" type="application/ld+json" href="dataset.json" data-discovery-meta=""><link rel="service-desc" type="application/json" href="openapi.json" data-discovery-meta=""><link rel="service-doc" type="text/markdown" href="api.md" data-discovery-meta=""><script type="application/ld+json" data-discovery-meta="">{"@context":"https://schema.org","@type":"WebPage","url":"https://gtamapdata.org/api","name":"API guide · GTAmap Global Administrative Divisions Dataset","isPartOf":{"@type":"WebSite","name":"GTAmap","url":"https://gtamapdata.org/"},"about":{"@id":"https://gtamapdata.org/#dataset"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script><link rel="license" href="https://creativecommons.org/licenses/by/4.0/" title="Creative Commons Attribution 4.0 International">
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="common.skip" data-i18n-auto="1">Skip to main content</a>
+
+<!-- ============================ 顶部导航 ============================ -->
+<header class="site-header">
+  <div class="container">
+    <a class="site-brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">GT</span><span>GTAmap</span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle="" aria-expanded="false" aria-controls="site-nav" data-i18n="common.menu">☰ Menu</button>
+    <button class="theme-toggle" type="button" data-theme-toggle="">◐ Theme</button>
+    <select class="lang-select" data-lang-select="" data-i18n-attr="aria-label:common.lang.aria" aria-label="Choose interface language"></select>
+    <nav class="site-nav" id="site-nav" data-i18n-attr="aria-label:common.nav.aria" aria-label="Main navigation">
+      <a class="nav-link" href="map.html" data-i18n="simple.nav.map" data-i18n-en="Map">Map</a>
+      <a class="nav-link" href="download.html" data-i18n="simple.nav.download" data-i18n-en="Download">Download</a>
+      <a class="nav-link" href="community.html?year=2025&amp;level=adm0" data-i18n="simple.nav.edit" data-i18n-en="Edit">Edit</a>
+      <a class="nav-link" href="community.html#changes" data-i18n="simple.nav.changes" data-i18n-en="Changes">Changes</a>
+      <details class="nav-more">
+        <summary class="nav-link" data-i18n="simple.nav.more" data-i18n-en="More">More</summary>
+        <div class="nav-more-menu">
+          <a class="nav-link" href="docs.html" data-i18n="footer.l.docs">Documentation</a>
+          <a class="nav-link" href="about.html" data-i18n="footer.l.about">About</a>
+          <a class="nav-link" href="feedback.html" data-i18n="fb.nav.feedback">Feedback</a>
+          <a class="nav-link" href="/api" aria-current="page">API</a>
+        </div>
+      </details>
+      <a class="nav-link github-link" href="https://github.com/ruiduobao/gtamap" target="_blank" rel="noopener noreferrer" aria-label="GTAmap on GitHub" title="GTAmap on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
+    </nav>
+  </div>
+  <noscript><style>@media(max-width:900px){.site-header .nav-toggle{display:none}.site-header .site-nav{display:flex;position:static;flex-basis:100%}}</style></noscript>
+</header>
+
+<main id="main" class="api-main" lang="en">
+  <!-- ============================ API 页头 ============================ -->
+  <section class="api-hero" aria-labelledby="api-title">
+    <div class="container">
+      <span class="eyebrow">GTAmap API</span>
+      <h1 id="api-title">Build with GTAmap data and the community API</h1>
+      <p class="lead">Start with static discovery files, then use the optional <code>/api/community/*</code> read and write endpoints when the deployment enables them. <a href="#quickstart">Check availability before acting</a>: a static-only preview can return 404 for the community API.</p>
+      <div class="api-companions" role="group" aria-label="Machine-readable companions">
+        <a class="api-companion" href="openapi.json" target="_blank" rel="noopener">
+          <span class="api-companion-name">OpenAPI 3.1 contract</span>
+          <code>/openapi.json</code>
+        </a>
+        <a class="api-companion" href="api.md" target="_blank" rel="noopener">
+          <span class="api-companion-name">Agent guide (Markdown)</span>
+          <code>/api.md</code>
+        </a>
+        <a class="api-companion" href="catalog.json" target="_blank" rel="noopener">
+          <span class="api-companion-name">File catalog</span>
+          <code>/catalog.json</code>
+        </a>
+        <a class="api-companion" href="dataset.json" target="_blank" rel="noopener">
+          <span class="api-companion-name">Dataset JSON-LD</span>
+          <code>/dataset.json</code>
+        </a>
+      </div>
+      <nav class="pill-row api-jump" aria-label="On this page">
+        <a class="pill" href="#overview">Overview</a>
+        <a class="pill" href="#quickstart" data-i18n="api.nav.quickstart" data-i18n-en="Quick start">Quick start</a>
+        <a class="pill" href="#discovery">Discovery files</a>
+        <a class="pill" href="#community">Read API</a>
+        <a class="pill" href="#writes">Accounts &amp; writes</a>
+        <a class="pill" href="#feedback" data-i18n="api.nav.feedback" data-i18n-en="Feedback">Feedback</a>
+        <a class="pill" href="#errors">Errors &amp; limits</a>
+        <a class="pill" href="#examples">Examples</a>
+      </nav>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="api-layout">
+      <aside class="api-sidebar" aria-label="API guide contents">
+        <h2 data-i18n="api.toc.title" data-i18n-en="Contents">Contents</h2>
+        <ul class="api-toc" id="api-toc">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#quickstart" data-i18n="api.nav.quickstart" data-i18n-en="Quick start">Quick start</a></li>
+          <li><a href="#discovery">Public discovery files</a></li>
+          <li><a href="#community">Community read API</a></li>
+          <li><a href="#writes">Accounts &amp; programmatic writes</a></li>
+          <li><a href="#feedback">Feedback &amp; attachments</a></li>
+          <li><a href="#errors">Errors, limits &amp; conventions</a></li>
+          <li><a href="#examples">Examples &amp; local development</a></li>
+        </ul>
+      </aside>
+
+      <article class="api-article">
+
+        <!-- ============================ 1. 概述 ============================ -->
+        <section class="api-section" id="overview" aria-labelledby="h-overview">
+          <h2 id="h-overview">Overview</h2>
+          <p>GTAmap exposes two complementary surfaces under the same deployment origin:</p>
+          <div class="api-rule-grid">
+            <div class="api-rule">
+              <h3>Static discovery files</h3>
+              <p>Read-only JSON, CSV, GeoJSON and Markdown assets served directly by the site. They need no account. Many carry anonymous CORS headers where the deployment <code>_headers</code> policy allows; follow the URLs and media types in <a href="catalog.json">/catalog.json</a>.</p>
+            </div>
+            <div class="api-rule">
+              <h3>Community API <code>/api/community/*</code></h3>
+              <p>Cloudflare Pages Functions providing anonymous community reads plus same-origin account, write and feedback routes. Availability depends on the deployment and its storage binding. Always inspect <a href="/api/community/status" target="_blank" rel="noopener"><code>/api/community/status</code></a> first instead of inferring availability from documentation.</p>
+            </div>
+          </div>
+          <p>All paths in this guide are relative to the deployment origin (production: <code>https://gtamapdata.org</code>; previews and local deployments have their own origins). Package download URLs can point to the separate data domain and need their own CORS checks. The response contract is described by <a href="openapi.json">/openapi.json</a> (OpenAPI 3.1) and the agent-oriented <a href="api.md">/api.md</a>; this page is a readable entry point, not a replacement contract.</p>
+          <div class="api-callout">
+            <strong>Licence and attribution.</strong> Project-created API documentation, metadata, catalog and software are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Third-party and upstream data or geometry keep their source-specific terms (for example GADM non-commercial/redistribution-restricted; OSM ODbL); per-feature <code>src_license</code> is authoritative and no blanket CC BY applies to third-party packages. See <a href="docs/en/attribution.html">citation &amp; licence</a>.</div>
+        </section>
+
+        <!-- ============================ 2. 快速开始 ============================ -->
+        <section class="api-section" id="quickstart" aria-labelledby="h-quickstart">
+          <h2 id="h-quickstart" data-i18n="api.h.quickstart" data-i18n-en="Quick start">Quick start</h2>
+          <p>Reads are anonymous. Start by checking what the deployment actually offers, then fetch a discovery file or a community read endpoint.</p>
+
+          <div class="code-block">
+            <div class="code-head"><span>Check deployment status</span></div>
+            <pre><code>curl -sS https://gtamapdata.org/api/community/status</code></pre>
+          </div>
+          <p class="api-small">Inspect <code>available</code>, <code>baseline_available</code>, <code>frozen</code>, <code>years</code>, <code>levels</code>, <code>matrix</code> and <code>community.writable</code>. A static-only deployment can return HTTP 404 for every <code>/api/community/*</code> path; that means unavailable here, not empty data.</p>
+
+          <div class="api-check" data-api-check>
+            <div class="api-check-head">
+              <div>
+                <h3>This deployment: live status check</h3>
+                <p class="api-small">Runs one anonymous GET to <code>/api/community/status</code> in your browser and prints the JSON response.</p>
+              </div>
+              <button class="btn btn-primary" type="button" id="api-check-btn" data-api-check-btn>Check status</button>
+            </div>
+            <pre class="api-check-output" id="api-check-output" role="status" aria-live="polite" tabindex="0">Not checked yet — click “Check status”.</pre>
+            <noscript><p class="api-small">JavaScript is disabled. <a href="/api/community/status" target="_blank" rel="noopener">Open <code>/api/community/status</code></a> directly to inspect the response.</p></noscript>
+            <p class="api-small"><a href="/api/community/status" target="_blank" rel="noopener">Open raw <code>/api/community/status</code> in a new tab</a> (requires Functions on this deployment).</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-head"><span>Fetch a public discovery file</span></div>
+            <pre><code>curl -sS https://gtamapdata.org/catalog.json</code></pre>
+          </div>
+          <p class="api-small">The generated country directory (<code>/api/v1/countries.json</code>) and per-country profiles (<code>/api/v1/countries/{iso3}.json</code>, lowercase ISO3) are separate static JSON endpoints produced for staged releases. When present they follow the same anonymous static-read model; if a deployment does not include them, the path returns 404.</p>
+        </section>
+
+        <!-- ============================ 3. 公共发现文件 ============================ -->
+        <section class="api-section" id="discovery" aria-labelledby="h-discovery">
+          <h2 id="h-discovery">Public discovery files</h2>
+          <p>These static files are useful before touching the community API. Use <a href="api.md">/api.md</a> for the complete machine table, including release-gated files and their caveats; the entries below are a curated entry point.</p>
+
+          <h3>Release metadata and inventories</h3>
+          <div class="api-file-grid">
+            <div class="api-file">
+              <a href="catalog.json" target="_blank" rel="noopener"><code>/catalog.json</code></a>
+              <p>Machine-readable file catalog with paths, URLs, media types, sizes, geometry scope, checksums and verification tables. Follow <code>files[].url</code> for downloads.</p>
+            </div>
+            <div class="api-file">
+              <a href="dataset.json" target="_blank" rel="noopener"><code>/dataset.json</code></a>
+              <p>Schema.org <code>Dataset</code> JSON-LD: title, version, coverage, citation, access conditions and distributions.</p>
+            </div>
+            <div class="api-file">
+              <a href="data/stats.json" target="_blank" rel="noopener"><code>/data/stats.json</code></a>
+              <p>Release statistics summary generated from the release manifest. Read values from the file rather than hard-coding counts.</p>
+            </div>
+            <div class="api-file">
+              <a href="data/index.json" target="_blank" rel="noopener"><code>/data/index.json</code></a>
+              <p>Data-tree inventory (<code>path</code>, <code>bytes</code>). It includes non-public research paths; use <code>catalog.json</code> for public download URLs.</p>
+            </div>
+            <div class="api-file">
+              <a href="llms.txt" target="_blank" rel="noopener"><code>/llms.txt</code></a>
+              <p>Agent-oriented plain-text overview of the site, data and discovery endpoints.</p>
+            </div>
+            <div class="api-file">
+              <a href="openapi.json" target="_blank" rel="noopener"><code>/openapi.json</code></a>
+              <p>OpenAPI 3.1 contract for static discovery and community routes, including parameters, response shapes and security notes.</p>
+            </div>
+            <div class="api-file">
+              <a href="api.md" target="_blank" rel="noopener"><code>/api.md</code></a>
+              <p>Machine-facing Markdown guide for agents, served as <code>text/markdown</code>.</p>
+            </div>
+          </div>
+
+          <h3>Open-data verification tables</h3>
+          <div class="api-file-grid">
+            <div class="api-file">
+              <a href="open-data/v1.1-assets.csv" target="_blank" rel="noopener"><code>/open-data/v1.1-assets.csv</code></a>
+              <p>Public asset inventory: release paths, canonical URLs, media types, sizes, SHA-256, availability and verification status. Use it to choose and verify a downloadable asset.</p>
+            </div>
+            <div class="api-file">
+              <a href="open-data/v1.1-release-members.csv" target="_blank" rel="noopener"><code>/open-data/v1.1-release-members.csv</code></a>
+              <p>Complete member manifest with per-member SHA-256, row counts, ISO3, level and covered years.</p>
+            </div>
+            <div class="api-file">
+              <a href="open-data/v1.1-country-packages.csv" target="_blank" rel="noopener"><code>/open-data/v1.1-country-packages.csv</code></a>
+              <p>Country ZIP inventory: entity type, ZIP bytes, SHA-256 and download URL. Use for whole-ZIP validation, not member-level hashes.</p>
+            </div>
+            <div class="api-file">
+              <a href="open-data/v1.1-source-terms.csv" target="_blank" rel="noopener"><code>/open-data/v1.1-source-terms.csv</code></a>
+              <p>Aggregated provenance/licence counts by ISO3, level, source id/name/licence and rows. Counts are an index, not a legal conclusion or a replacement for per-feature fields.</p>
+            </div>
+            <div class="api-file">
+              <a href="open-data/v1.1-country-year-coverage.csv" target="_blank" rel="noopener"><code>/open-data/v1.1-country-year-coverage.csv</code></a>
+              <p>Release-gated country-package coverage table (<code>iso3,level,year,features</code>). A snapshot label is a lookup key, not necessarily an actual observation. 404 means unavailable.</p>
+            </div>
+            <div class="api-file">
+              <a href="open-data/v1.1-country-year-provenance.csv" target="_blank" rel="noopener"><code>/open-data/v1.1-country-year-provenance.csv</code></a>
+              <p>Release-gated geometry provenance evidence (<code>geom_origin,src_vintage</code>). Use it to distinguish originals, fallbacks, OSM, dissolved variants and carried-back geometry. 404 means unavailable.</p>
+            </div>
+          </div>
+
+          <h3>Coverage, provenance and map contracts</h3>
+          <div class="api-file-grid">
+            <div class="api-file">
+              <a href="assets/country-coverage.json" target="_blank" rel="noopener"><code>/assets/country-coverage.json</code></a>
+              <p>Static country coverage matrix used by the site to compare available levels and years per entity.</p>
+            </div>
+            <div class="api-file">
+              <a href="assets/data/global-adm0/v1/index.json" target="_blank" rel="noopener"><code>/assets/data/global-adm0/v1/index.json</code></a>
+              <p>Global ADM0 geometry locator index for the published global anchor ADM0 objects, with per-year URLs, hashes and unit offsets.</p>
+            </div>
+            <div class="api-file">
+              <a href="assets/data/global-detail-policy.json" target="_blank" rel="noopener"><code>/assets/data/global-detail-policy.json</code></a>
+              <p>Fail-closed allowlist for global detail by level/year and ISO3. Unapproved combinations must be treated as blocked or unavailable, not as automatic coverage.</p>
+            </div>
+            <div class="api-file">
+              <a href="assets/data/equal-earth/v1/index.json" target="_blank" rel="noopener"><code>/assets/data/equal-earth/v1/index.json</code></a>
+              <p>Manifest for the native EPSG:8857 Equal Earth map display tiles: projection, tile grid, chunked file list, sizes and SHA-256. Research GIS packages remain EPSG:4326; legacy offline PMTiles remain EPSG:3857.</p>
+            </div>
+          </div>
+          <div class="api-callout">
+            <strong>Release-gated and snapshot caveats.</strong> Files marked release-gated must exist and pass release validation before being treated as online; a 404 means unavailable, not empty data. Package snapshot years (and the <code>year</code> column in coverage/provenance tables) are labels, not necessarily observations or legal effective dates; never infer an annual series or legal date from them. The site additionally documents per-country provenance indexes and raw-geometry shards in <a href="api.md">/api.md</a>; check the staged release before relying on them.</div>
+        </section>
+
+        <!-- ============================ 4. 社区读 API ============================ -->
+        <section class="api-section" id="community" aria-labelledby="h-community">
+          <h2 id="h-community">Community read API</h2>
+          <p>Anonymous <code>GET</code> endpoints under <code>/api/community/*</code>. JSON responses send <code>Cache-Control: no-store</code> and a <code>Link</code> header pointing to <code>/openapi.json</code> (<code>service-desc</code>) and <code>/api.md</code> (<code>service-doc</code>). The public read routes return <code>Access-Control-Allow-Origin: *</code> with <code>Access-Control-Expose-Headers: Link</code> and no credential allowance; <code>/api/community/me</code> and all <code>POST</code> routes are not CORS-enabled.</p>
+
+          <div class="api-endpoint-list">
+            <div class="api-endpoint">
+              <div class="api-endpoint-head">
+                <span class="api-method api-method-get">GET</span>
+                <a class="api-path" href="/api/community/status" target="_blank" rel="noopener"><code>/api/community/status</code></a>
+                <span class="api-endpoint-name">Deployment status and capability matrix</span>
+              </div>
+              <p>Returns <code>available</code>, <code>baseline_available</code>, <code>years</code>, <code>levels</code>, <code>matrix</code>, <code>view</code>, <code>frozen</code>, <code>version</code>, <code>generated</code>, <code>geometry_quality</code>, <code>anchors</code> and <code>community: {storage, binding, storage_available, writable}</code>. <code>available</code> requires both the published baseline and community storage; <code>writable</code> means storage exists and the service is not frozen, not that every unit is editable.</p>
+            </div>
+            <div class="api-endpoint">
+              <div class="api-endpoint-head">
+                <span class="api-method api-method-get">GET</span>
+                <a class="api-path" href="/api/community/health" target="_blank" rel="noopener"><code>/api/community/health</code></a>
+                <span class="api-endpoint-name">Service health</span>
+              </div>
+              <p>Health object with <code>baseline.available</code>, <code>storage.available</code>, <code>storage.binding</code> and <code>schema_version</code>; returns HTTP 503 when unavailable.</p>
+            </div>
+            <div class="api-endpoint">
+              <div class="api-endpoint-head">
+                <span class="api-method api-method-get">GET</span>
+                <a class="api-path" href="/api/community/context?year=2025" target="_blank" rel="noopener"><code>/api/community/context</code></a>
+                <span class="api-endpoint-name">ADM0 locator features for one year</span>
+              </div>
+              <p>Requires <code>year</code>. Returns a GeoJSON <code>FeatureCollection</code> of ADM0 locator features (<code>level</code> 0 only). It is a locator layer, not a list of all units and not research-resolution geometry.</p>
+            </div>
+            <div class="api-endpoint">
+              <div class="api-endpoint-head">
+                <span class="api-method api-method-get">GET</span>
+                <code class="api-path-static">/api/community/units</code>
+                <span class="api-endpoint-name">Merged unit summaries</span>
+              </div>
+              <p>Requires <code>year</code> and <code>level</code>; optional <code>q</code> (max 100 characters) and <code>limit</code> (1–1000, default 100). Returns <code>{items: [...]}</code> of merged effective unit summaries. No geometry is included. Items carry <code>unit_id</code>, <code>name</code>, <code>iso3</code>, <code>version</code>, <code>snapshot_year</code>, <code>level</code>, <code>geometry_quality</code>, <code>origin</code> (<code>baseline</code> or <code>community</code>), <code>editable</code> and sometimes <code>editable_reason</code> or <code>ambiguous</code>.</p>
+            </div>
+            <div class="api-endpoint">
+              <div class="api-endpoint-head">
+                <span class="api-method api-method-get">GET</span>
+                <code class="api-path-static">/api/community/unit</code>
+                <span class="api-endpoint-name">One unit feature and metadata</span>
+              </div>
+              <p>Requires <code>year</code>, <code>level</code> and <code>id</code>; optional <code>version</code> (defaults to current; <code>version=0</code> reads the published baseline when it exists). Returns one GeoJSON <code>Feature</code> plus fields such as <code>version</code>, <code>current_version</code>, <code>is_latest</code>, <code>geometry_quality</code>, <code>geometry_source</code>, <code>editable</code>, <code>editable_reason</code>, <code>frozen</code>, <code>has_baseline</code>, <code>unit_id</code>, <code>year</code>, <code>level</code>, <code>username</code>, <code>source_url</code>, <code>comment</code> and <code>created_at</code>.</p>
+            </div>
+            <div class="api-endpoint">
+              <div class="api-endpoint-head">
+                <span class="api-method api-method-get">GET</span>
+                <code class="api-path-static">/api/community/history</code>
+                <span class="api-endpoint-name">Community revision history</span>
+              </div>
+              <p>Requires <code>year</code>, <code>level</code> and <code>id</code>. Returns <code>{items: [...]}</code> of community revisions, newest first: version/parent, author, timestamp, action, name, source, comment, <code>geometry_changed</code>, quality, geometry SHA-256 and changed fields. The v0 baseline is not an item; read it with <code>/api/community/unit?...&amp;version=0</code>.</p>
+            </div>
+            <div class="api-endpoint">
+              <div class="api-endpoint-head">
+                <span class="api-method api-method-get">GET</span>
+                <a class="api-path" href="/api/community/recent?limit=5" target="_blank" rel="noopener"><code>/api/community/recent</code></a>
+                <span class="api-endpoint-name">Recent community records across units</span>
+              </div>
+              <p>Optional <code>year</code>, <code>level</code> and <code>limit</code> (1–200, default 20). Returns <code>{items: [...]}</code> of recent effective community records (latest revision per unit), newest first, without geometry. This is not the release change-event library.</p>
+            </div>
+            <div class="api-endpoint">
+              <div class="api-endpoint-head">
+                <span class="api-method api-method-get">GET</span>
+                <code class="api-path-static">/api/community/me</code>
+                <span class="api-endpoint-name">Current session identity</span>
+              </div>
+              <p>Returns <code>{"username": "..."}</code> or <code>{"username": null}</code>. Same-origin only and not CORS-enabled.</p>
+            </div>
+          </div>
+
+          <h3>Reading the API correctly</h3>
+          <div class="api-rule-grid">
+            <div class="api-rule">
+              <h3>Scopes and levels</h3>
+              <p><code>level</code> is <code>0</code> (ADM0), <code>1</code> (ADM1) or <code>2</code> (ADM2). Read <code>status.years</code>, <code>status.levels</code> and <code>status.matrix[level][year].available</code> before choosing a scope. A cell can be unavailable with a <code>reason</code> (for example <code>not_published</code>); do not assume every level exists for every year.</p>
+            </div>
+            <div class="api-rule">
+              <h3>Join key</h3>
+              <p>Use the canonical join key <code>(scope, iso3, level, snapshot_year, unit_id)</code>, not names, and never join on <code>unit_id</code> alone because the same ID can occur at different levels. List rows are summaries; call <code>/unit</code> for one feature and <code>/history</code> for revision metadata.</p>
+            </div>
+            <div class="api-rule">
+              <h3>Versions</h3>
+              <p><code>version=0</code> is the published baseline and exists only for a published unit. Community revisions start at <code>version=1</code>; a new custom unit starts at v1 with no v0. <code>/unit</code> returns the latest by default. There is no API endpoint to delete a revision or roll back; submit a new revision instead.</p>
+            </div>
+            <div class="api-rule">
+              <h3>Geometry quality</h3>
+              <p><code>preview</code> is simplified/clipped web baseline geometry; <code>full</code> is a quality label for a complete source geometry supplied as such; <code>community</code> is geometry accepted through the community edit API. Preview geometry is not research resolution — country packages provide the research geometry.</p>
+            </div>
+            <div class="api-rule">
+              <h3>Time semantics</h3>
+              <p><code>snapshot_year</code> (and the <code>year</code> column in the country-year CSVs) is a package snapshot label/look-up key, not necessarily an actual observation or legal effective date. Use per-feature <code>geom_origin</code>/<code>src_vintage</code> and the coverage/provenance tables; do not treat carried-back geometry as a historical observation.</p>
+            </div>
+            <div class="api-rule">
+              <h3>Detail scope</h3>
+              <p><code>/assets/data/global-adm0/v1/index.json</code> covers only the published global ADM0 objects, and <code>/assets/data/global-detail-policy.json</code> is a fail-closed allowlist for global detail. Neither guarantees automatic coverage of all regions; unapproved combinations are blocked/unavailable.</p>
+            </div>
+          </div>
+          <p class="api-small">Query parameters: a required parameter is checked once; duplicate parameters are rejected with HTTP 400. Supported parameters must match <code>status.matrix</code>. All JSON errors use <code>{"error": "&lt;code&gt;", "message": "&lt;text&gt;"}</code> with optional extra fields such as <code>current_version</code> on conflicts.</p>
+        </section>
+
+        <!-- ============================ 5. 账号与写入 ============================ -->
+        <section class="api-section" id="writes" aria-labelledby="h-writes">
+          <h2 id="h-writes">Accounts and programmatic writes</h2>
+          <p>Reads are anonymous. To write, register or sign in to obtain a same-origin session cookie. The browser sign-in and account experience lives at <a href="login.html">/login</a>; the API below is the underlying contract. Access to an API is not authorization to change shared or production data — any real change requires explicit authorization from the user or data owner, and credentials must come from an environment variable or secret store.</p>
+
+          <div class="api-endpoint-list">
+            <div class="api-endpoint">
+              <div class="api-endpoint-head">
+                <span class="api-method api-method-post">POST</span>
+                <code class="api-path-static">/api/community/register</code>
+                <span class="api-endpoint-name">Create an account and start a session</span>
+              </div>
+              <p>JSON with <code>password</code> plus <code>email</code> and/or <code>username</code> (at least one identity field required; unknown fields rejected). Email is an unverified login identifier; username is optional and generated when omitted. Success is HTTP 200 with <code>{"username": "..."}</code> (public handle only; email never echoed) and sets the session cookie immediately. No verification message is sent and there is no email-based recovery.</p>
+            </div>
+            <div class="api-endpoint">
+              <div class="api-endpoint-head">
+                <span class="api-method api-method-post">POST</span>
+                <code class="api-path-static">/api/community/login</code>
+                <span class="api-endpoint-name">Sign in with exactly one identity field</span>
+              </div>
+              <p>JSON with <code>password</code> plus exactly one of <code>email</code>, <code>username</code> or <code>identifier</code> (identifier is treated as email when it contains <code>@</code>, otherwise username; supplying more than one identity field returns 400 <code>invalid_request</code>). Success returns <code>{"username": "..."}</code> and <code>Set-Cookie</code>. The cookie is <code>HttpOnly</code>, <code>SameSite=Lax</code>, <code>Path=/</code>, seven-day lifetime and <code>Secure</code> on HTTPS; a browser manages it, a Python client should use a cookie jar.</p>
+            </div>
+            <div class="api-endpoint">
+              <div class="api-endpoint-head">
+                <span class="api-method api-method-post">POST</span>
+                <code class="api-path-static">/api/community/logout</code>
+                <span class="api-endpoint-name">Clear the session cookie</span>
+              </div>
+              <p>Accepts <code>{}</code> (an empty body with <code>Content-Type: application/json</code> is also allowed), clears the session cookie and returns HTTP 200 <code>{}</code>. The same-origin rule still applies.</p>
+            </div>
+            <div class="api-endpoint">
+              <div class="api-endpoint-head">
+                <span class="api-method api-method-post">POST</span>
+                <code class="api-path-static">/api/community/changes</code>
+                <span class="api-endpoint-name">Submit a community revision</span>
+              </div>
+              <p>JSON fields <code>year</code>, <code>level</code>, <code>unit_id</code>, <code>expected_version</code>, <code>name</code>, <code>iso3</code>, <code>source_url</code>, <code>comment</code> and optional <code>geometry</code>; unknown fields rejected. <code>unit_id</code> must be an existing string ID or explicit <code>null</code> for a new unit. <code>source_url</code> must be an absolute <code>http(s)</code> URL; <code>comment</code> is 1–2000 characters. For an update, set <code>expected_version</code> to the version you read; for a create use <code>unit_id: null</code>, <code>expected_version: 0</code> and include <code>geometry</code>. Success is HTTP 200 <code>{"unit_id": "...", "version": N}</code>.</p>
+            </div>
+          </div>
+
+          <h3>Write safety rules</h3>
+          <div class="api-rule-grid">
+            <div class="api-rule">
+              <h3>Same-origin writes</h3>
+              <p>Every <code>POST</code> is checked for same-origin access: send <code>Origin</code> (or <code>Referer</code>) equal to the deployment origin; if <code>Sec-Fetch-Site</code> is present it must be <code>same-origin</code> or <code>none</code>. Cross-site browser writes return 403. A Python client must set <code>Origin</code> explicitly. This is CSRF protection, not a substitute for the session cookie.</p>
+            </div>
+            <div class="api-rule">
+              <h3>Optimistic concurrency</h3>
+              <p><code>expected_version</code> is the optimistic lock. If another client has advanced the unit, the server returns 409 <code>version_conflict</code> with <code>expected_version</code>, <code>current_version</code> and current metadata; it does not overwrite. Re-read <code>/unit</code>, merge deliberately and submit again with the new version.</p>
+            </div>
+            <div class="api-rule">
+              <h3>Idempotency (optional, recommended)</h3>
+              <p>Add the optional <code>Idempotency-Key</code> header to <code>/changes</code>. Keys are 1–128 ASCII characters: first alphanumeric, then letters, digits, <code>_</code>, <code>.</code>, <code>:</code> or <code>-</code>. Reuse one key for network retries of the same logical request and body; the same user/key/body returns the stored success, while the same key with a different body returns 409 <code>idempotency_key_conflict</code>. Use a fresh key for each logical edit; without it retries are not deduplicated.</p>
+            </div>
+            <div class="api-rule">
+              <h3>Read-only protection</h3>
+              <p>CHN and TWN are always read-only; units with non-polygon protected geometry, ambiguous IDs, or a globally frozen service are also read-only. Check <code>editable</code>/<code>editable_reason</code> on <code>/unit</code>, and <code>community.writable</code>/<code>frozen</code> on <code>/status</code>. There is no account role or admin bypass exposed by this API; rejected writes return 401, 403, 409, 400/413 or 503 as applicable.</p>
+            </div>
+            <div class="api-rule">
+              <h3>Geometry rules and limits</h3>
+              <p>WGS 84 (EPSG:4326), positions as <code>[longitude, latitude]</code>; GeoJSON <code>Polygon</code> or <code>MultiPolygon</code>; every linear ring closed; no self-intersections, zero-area rings or overlapping polygon interiors/parts. Pages/Workerd limits: at most 1,500,000 bytes of packed geometry, 5,000 polygons, 20,000 rings, 300,000 positions and 2 MiB per complete HTTP request. Invalid geometry returns 400 <code>invalid_geometry</code>; exceeding community-geometry limits returns 400 <code>geometry_too_large</code>; only a complete request body over 2 MiB returns 413 <code>payload_too_large</code>.</p>
+            </div>
+            <div class="api-rule">
+              <h3>Account and GitHub sign-in notes</h3>
+              <p>Registration and login are rate-limited (HTTP 429 <code>rate_limited</code> with <code>Retry-After</code>). Passwords are 8–128 characters; usernames are 3–32 characters matching <code>[A-Za-z0-9][A-Za-z0-9_.-]{2,31}</code>. Optional GitHub sign-in is deployment-dependent — do not assume it is active until the status route reports <code>enabled: true</code>; check <code>/api/community/github/status</code> and the sign-in page.</p>
+            </div>
+          </div>
+
+          <div class="code-block">
+            <div class="code-head"><span>Python: read status (no credentials)</span></div>
+            <pre id="api-status-python"><code>import json, os
+from urllib.request import urlopen
+
+base = os.environ.get("GTAMAP_BASE", "https://gtamapdata.org").rstrip("/")
+with urlopen(base + "/api/community/status", timeout=30) as response:
+    status = json.load(response)
+print(status.get("available"), status.get("version"))</code></pre>
+          </div>
+          <p class="api-small">The example above only reads status. For a complete runnable client (including the guarded, preview-only write demo), follow the code in <a href="api.md">/api.md</a>.</p>
+        </section>
+
+        <!-- ============================ 6. 反馈 ============================ -->
+        <section class="api-section" id="feedback" aria-labelledby="h-feedback">
+          <h2 id="h-feedback">Feedback and clue submissions</h2>
+          <p>Feedback routes live under <code>/api/community/feedback</code> and are private same-origin API routes, not public community reads: no <code>Access-Control-Allow-Origin</code>, no CORS preflight, and responses use <code>Cache-Control: no-store</code>. For the browser form and local draft handling, use the <a href="feedback.html">feedback page</a>.</p>
+
+          <ol class="api-steps">
+            <li><strong>Check availability.</strong> <a href="/api/community/feedback/status" target="_blank" rel="noopener"><code>GET /api/community/feedback/status</code></a> never writes; it returns <code>available</code>, <code>initialized</code>, <code>authenticated</code>, <code>username</code>, <code>can_review</code>, <code>limits</code>, <code>allowed_extensions</code>, <code>types</code> and <code>levels</code>. <code>available</code> requires the storage binding, base <code>schema_version=1</code> and an unfrozen service; <code>can_review</code> is true only for an explicit reviewer row.</li>
+            <li><strong>Upload optional attachments directly.</strong> <code>POST /api/community/feedback/uploads</code> initializes an upload with <code>{"filename","size_bytes","content_type","sha256"}</code>; then send raw binary chunks with <code>POST .../uploads/{upload_id}/chunks/{index}</code> and header <code>X-Upload-Token</code>, check progress with <code>GET .../uploads/{upload_id}</code>, finalize with <code>POST .../complete</code> (or <code>.../abort</code>). Non-final chunks are exactly 524,288 bytes; uploads expire after 24 hours; keep <code>upload_token</code> private.</li>
+            <li><strong>Submit the report.</strong> <code>POST /api/community/feedback</code> requires headers <code>Idempotency-Key</code> and <code>X-Receipt-Token</code> (the token is client-generated from at least 32 cryptographically random bytes, kept locally, accepted only in that header, stored hashed by the server and never returned). JSON body fields include <code>feedback_type</code>, <code>description</code>, optional <code>attachments</code> (0–3 ready uploads), required <code>consent: true</code>, optional <code>iso3</code>, <code>country</code>, <code>level</code>, <code>year</code>, <code>source_url</code>, <code>contact_email</code> and honeypots <code>website</code>/<code>company</code>. First creation returns HTTP 201 with a receipt; same-key retry returns HTTP 200 and the same <code>receipt_id</code>.</li>
+            <li><strong>Read a receipt.</strong> <code>GET /api/community/feedback/receipts/{receipt_id}</code> with header <code>X-Receipt-Token</code>. A wrong or missing token returns 404 <code>receipt_not_found</code> (no existence leak). Receipts never include <code>contact_email</code>, review notes, receipt token or upload tokens.</li>
+            <li><strong>Reviewer and download routes.</strong> <code>GET /api/community/feedback/reports</code>, <code>.../reports/{receipt_id}</code> and <code>POST .../reports/{receipt_id}/review</code> require an explicit D1 <code>feedback_admins</code> entry matching <code>users.id</code>; there is no public endpoint to claim reviewer access. <code>GET /api/community/feedback/attachments/{attachment_id}/download</code> is authorized only for a reviewer session or matching <code>X-Receipt-Token</code>, is never public/inline/CORS-enabled, and sends attachment security headers.</li>
+          </ol>
+
+          <div class="api-rule-grid">
+            <div class="api-rule">
+              <h3>Limits</h3>
+              <p>Feedback contract limits: <code>max_files=3</code>, <code>max_file_bytes=4,194,304</code>, <code>max_total_bytes=8,388,608</code>, <code>chunk_size=524,288</code>, <code>max_chunks_per_file=8</code>, <code>max_description_chars=5000</code>, <code>upload_ttl_seconds=86,400</code>. Allowed extensions: <code>png jpg jpeg webp gif pdf txt csv json geojson zip</code>; feedback types: <code>data_error missing boundary attribute feature other</code>; levels: <code>adm0 adm1 adm2</code>. Over-limit requests return 429 <code>rate_limited</code> or <code>capacity_reached</code> with <code>Retry-After</code>.</p>
+            </div>
+            <div class="api-rule">
+              <h3>Privacy and file safety</h3>
+              <p><code>contact_email</code> is used only for reviewer list/detail and is never included in status, receipt lookup, downloads, logs or error responses. No request bodies, emails, upload tokens or receipt tokens are logged; raw IPs are not stored (rate limits use private keyed HMAC-SHA-256 digests); tokens are stored only as SHA-256 hashes. Files are verified on completion (magic bytes, UTF-8, JSON); SVG/HTML/JS/WASM/executable content is rejected, and ZIP files are stored as-is and never unpacked or served inline.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ 7. 错误与约定 ============================ -->
+        <section class="api-section" id="errors" aria-labelledby="h-errors">
+          <h2 id="h-errors">Errors, limits and conventions</h2>
+          <p>JSON errors use the shape <code>{"error": "&lt;code&gt;", "message": "&lt;text&gt;"}</code>, with optional extra fields such as <code>current_version</code> on conflicts. Malformed/non-object JSON, duplicate object keys, non-finite numbers or trailing data return 400 <code>invalid_json</code>; a <code>POST</code> without <code>Content-Type: application/json</code> returns 415 <code>unsupported_media_type</code>; unknown fields return 400 <code>unknown_field</code>; oversized requests return 413 <code>payload_too_large</code>.</p>
+          <div class="api-error-grid">
+            <div class="api-error"><span class="api-status api-status-4xx">400</span><p><code>invalid_request</code>, <code>invalid_json</code>, <code>unknown_field</code>, <code>invalid_geometry</code>, <code>geometry_too_large</code>; duplicate parameters or an unsupported scope.</p></div>
+            <div class="api-error"><span class="api-status api-status-4xx">401</span><p><code>auth_required</code> (no session) for account-protected write/feedback routes.</p></div>
+            <div class="api-error"><span class="api-status api-status-4xx">403</span><p><code>cross_origin_forbidden</code>, <code>frozen_jurisdiction</code>, <code>protected_geometry</code>, <code>service_frozen</code>, <code>forbidden</code>, <code>maintainer_required</code>.</p></div>
+            <div class="api-error"><span class="api-status api-status-4xx">404</span><p><code>receipt_not_found</code>, <code>attachment_not_found</code>, or a route unavailable on a static-only deployment (which can return plain 404, not JSON).</p></div>
+            <div class="api-error"><span class="api-status api-status-4xx">409</span><p><code>version_conflict</code>, <code>idempotency_key_conflict</code>, <code>upload_incomplete</code>, <code>upload_already_attached</code>.</p></div>
+            <div class="api-error"><span class="api-status api-status-4xx">410</span><p><code>upload_expired</code> for pending uploads past their 24-hour lifetime.</p></div>
+            <div class="api-error"><span class="api-status api-status-4xx">413</span><p><code>payload_too_large</code> for a complete HTTP request body over 2 MiB.</p></div>
+            <div class="api-error"><span class="api-status api-status-4xx">415</span><p><code>unsupported_media_type</code> when <code>POST</code> lacks <code>Content-Type: application/json</code>.</p></div>
+            <div class="api-error"><span class="api-status api-status-4xx">422</span><p><code>checksum_mismatch</code>, <code>invalid_file_content</code> for attachment verification failures.</p></div>
+            <div class="api-error"><span class="api-status api-status-4xx">429</span><p><code>rate_limited</code> or <code>capacity_reached</code> with a <code>Retry-After</code> header in seconds.</p></div>
+            <div class="api-error"><span class="api-status api-status-5xx">503</span><p>Dependency/storage unavailable; <code>/api/community/health</code> returns 503 when unavailable.</p></div>
+          </div>
+          <h3>Query and response conventions</h3>
+          <ul class="check-list">
+            <li>Required query parameters are checked once; duplicate parameters are rejected with HTTP 400. Parameter values must be supported by <code>status.matrix</code> before choosing a scope.</li>
+            <li>Community read responses are JSON with <code>Cache-Control: no-store</code>; the seven public read routes expose CORS with <code>Access-Control-Allow-Origin: *</code> and <code>Access-Control-Expose-Headers: Link</code>, including error responses, with no credential allowance.</li>
+            <li>List endpoints return summaries only; call <code>/unit</code> for one feature or <code>/history</code> for revision metadata. Use the canonical join key <code>(scope, iso3, level, snapshot_year, unit_id)</code> rather than names or <code>unit_id</code> alone.</li>
+            <li>Static discovery files are read-only and take no query parameters; package downloads may live on the separate data domain with their own CORS policy.</li>
+          </ul>
+        </section>
+
+        <!-- ============================ 8. 示例与本地开发 ============================ -->
+        <section class="api-section" id="examples" aria-labelledby="h-examples">
+          <h2 id="h-examples">Examples and local development</h2>
+          <h3>Browse the community read API</h3>
+          <div class="code-block">
+            <div class="code-head"><span>Example requests</span></div>
+            <pre><code>curl -sS https://gtamapdata.org/api/community/status
+curl -sS 'https://gtamapdata.org/api/community/units?year=2025&amp;level=0&amp;q=BRA&amp;limit=5'
+curl -sS 'https://gtamapdata.org/api/community/recent?limit=10'</code></pre>
+          </div>
+          <p class="api-small">Replace years or levels with values that <code>status.matrix</code> reports as available. For one feature, search <code>/units</code> for a <code>unit_id</code>, then call <code>/unit?year=…&amp;level=…&amp;id=…</code>.</p>
+
+          <h3>Python read-only example</h3>
+          <div class="code-block">
+            <div class="code-head"><span>Standard library only</span></div>
+            <pre id="api-read-python"><code>import json, os
+from urllib.parse import urlencode
+from urllib.request import urlopen
+
+base = os.environ.get("GTAMAP_BASE", "https://gtamapdata.org").rstrip("/")
+
+def get(path, params=None):
+    url = base + path
+    if params:
+        url += "?" + urlencode(params)
+    with urlopen(url, timeout=30) as response:
+        return json.load(response)
+
+status = get("/api/community/status")
+print("available:", status.get("available"), "version:", status.get("version"))
+if status.get("matrix", {}).get("0", {}).get("2025", {}).get("available"):
+    units = get("/api/community/units", {"year": 2025, "level": 0, "q": "BRA", "limit": 5})
+    print("matches:", len(units.get("items", [])))</code></pre>
+          </div>
+          <p class="api-small">The full Python client, including the preview-only write demonstration and environment-variable handling, lives in <a href="api.md">/api.md</a>.</p>
+
+          <h3>Local development</h3>
+          <p>Static files can be previewed from a prepared staging site with the repository's <code>node scripts/preview_site.mjs</code>; the community Functions require a same-origin Cloudflare Pages or local Wrangler/Workerd deployment. The older standalone Python demo server is not contract-equivalent and must not be used to verify Pages behavior. For builders, country pages and JSON are generated into a separate staging output; see the staging guide in the repository.</p>
+
+          <div class="api-callout">
+            <strong>Machine-readable sources stay authoritative.</strong> If a detail on this page differs from <a href="api.md">/api.md</a> or <a href="openapi.json">/openapi.json</a>, follow the machine contract and report the discrepancy.</div>
+        </section>
+
+      </article>
+    </div>
+  </div>
+</main>
+
+<!-- ============================== 页脚 ============================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>GTAmap</h3>
+        <p data-i18n="footer.tagline">Global multi-year administrative divisions (2000–2026). Three levels, per-feature provenance, event-driven.</p>
+        <div class="footer-cite">GTAmap Project (2026). GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026) [Data set].</div>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.pages">Pages</h3>
+        <ul>
+          <li><a href="index.html" data-i18n="footer.l.home">Home</a></li>
+          <li><a href="download.html" data-i18n="footer.l.download">Download data</a></li>
+          <li><a href="map.html" data-i18n="footer.l.map">Map explorer</a></li>
+          <li><a href="about.html" data-i18n="footer.l.about">About the project</a></li>
+          <li><a href="docs.html" data-i18n="footer.l.docs">Documentation</a></li>
+          <li><a href="feedback.html" data-i18n="footer.l.feedback">Feedback &amp; corrections</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.docs">Popular docs</h3>
+        <ul>
+          <li><a href="docs.html?doc=getting-started" data-i18n="footer.l.gettingStarted">5-minute quick start</a></li>
+          <li><a href="docs.html?doc=data-format" data-i18n="footer.l.dataFormat">Data format &amp; fields</a></li>
+          <li><a href="docs.html?doc=attribution" data-i18n="footer.l.attribution">Citation &amp; licence</a></li>
+          <li><a href="docs.html?doc=faq" data-i18n="footer.l.faq">FAQ</a></li>
+          <li><a href="docs.html?doc=methods" data-i18n="footer.l.methods">Methods summary</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.contact">Contact</h3>
+        <ul>
+          <li><a href="feedback.html" data-i18n="footer.l.contact">Report an issue / data correction</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year="">2026</span> GTAmap Project · </span><span data-i18n-html="footer.license.ccbyHtml">Project content &amp; code <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · third-party data and geometry retain their source terms (GADM/ODbL) — see <a href="docs.html?doc=attribution">attribution &amp; licence</a></span>
+      <span data-i18n="footer.credits">Credits: national statistical and mapping agencies, UN OCHA, GADM, OpenStreetMap contributors</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="assets/js/i18n.js?release=20261217-real1&amp;v=20261218-site1"></script>
+<script src="assets/js/i18n-extra.js?release=20261217-real1&amp;v=20261218-site1"></script>
+<script src="assets/js/main.js?release=20261217-real1&amp;v=20261218-site1"></script>
+<script src="assets/js/api-page.js?release=20261217-real1&amp;v=20261218-site1"></script>
+</body></html>

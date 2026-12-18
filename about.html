@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GTAmap">
 <meta property="og:title" data-i18n-attr="content:meta.about.title" content="About · GTAmap Global Administrative Divisions Dataset">
-<meta property="og:description" content="GTAmap 项目介绍：全球 244 个国家/区域 2000–2026 年三级行政区划时间序列。含数据来源构成（A/B/C/D 四级分别多少国家）、方法与局限的诚实声明、待补清单与版本历史。">
+<meta property="og:description" content="GTAmap v1.1 dataset overview: 244 packages (243 country/territory entities + 1 region, China Taiwan region, TWN) for 2000–2026 at ADM0–ADM2; provenance grades A/B/C/D, methods and limitations, known gaps and version history.">
 <meta property="og:url" content="https://gtamapdata.org/about">
 <meta property="og:image" content="https://gtamapdata.org/assets/img/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -23,16 +23,34 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" data-i18n-attr="content:meta.about.title" content="About · GTAmap Global Administrative Divisions Dataset">
-<meta name="twitter:description" content="GTAmap 项目介绍：全球 244 个国家/区域 2000–2026 年三级行政区划时间序列。含数据来源构成（A/B/C/D 四级分别多少国家）、方法与局限的诚实声明、待补清单与版本历史。">
+<meta name="twitter:description" content="GTAmap v1.1 dataset overview: 244 packages (243 country/territory entities + 1 region, China Taiwan region, TWN) for 2000–2026 at ADM0–ADM2; provenance grades A/B/C/D, methods and limitations, known gaps and version history.">
 <meta name="twitter:image" content="https://gtamapdata.org/assets/img/og-cover.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="meta.about.title">About · GTAmap Global Administrative Divisions Dataset</title>
-<meta name="description" content="GTAmap 项目介绍：全球 244 个国家/区域 2000–2026 年三级行政区划时间序列。含数据来源构成（A/B/C/D 四级分别多少国家）、方法与局限的诚实声明、待补清单与版本历史。">
+<meta name="description" content="GTAmap v1.1 dataset overview: 244 packages (243 country/territory entities + 1 region, China Taiwan region, TWN) for 2000–2026 at ADM0–ADM2; provenance grades A/B/C/D, methods and limitations, known gaps and version history.">
 <meta name="author" content="GTAmap Project">
-<link rel="stylesheet" href="assets/css/style.css?release=20261217-real1">
-<link rel="stylesheet" href="assets/css/polish.css?release=20261217-real1">
-<link rel="alternate" type="application/ld+json" href="dataset.json" data-discovery-meta=""><link rel="service-desc" type="application/json" href="openapi.json" data-discovery-meta=""><link rel="service-doc" type="text/markdown" href="api.md" data-discovery-meta=""><script type="application/ld+json" data-discovery-meta="">{"@context":"https://schema.org","@type":"WebPage","url":"https://gtamapdata.org/about","name":"About · GTAmap Global Administrative Divisions Dataset","isPartOf":{"@type":"WebSite","name":"GTAmap","url":"https://gtamapdata.org/"},"about":{"@id":"https://gtamapdata.org/#dataset"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script><link rel="license" href="https://creativecommons.org/licenses/by/4.0/" title="Creative Commons Attribution 4.0 International">
-</head>
+<link rel="stylesheet" href="assets/css/style.css?release=20261217-real1&amp;v=20261218-site1">
+<link rel="stylesheet" href="assets/css/polish.css?v=20261218-site1">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/" title="Creative Commons Attribution 4.0 International">
+<style id="about-page-style">
+  /* About page only: keep the source-channel table readable on narrow screens. */
+  @media (max-width: 600px) {
+    .about-channel-wrap { overflow-x: visible; }
+    .about-channel-wrap table { width: 100%; min-width: 0; table-layout: fixed; }
+    .about-channel-wrap th,
+    .about-channel-wrap td { overflow-wrap: anywhere; word-break: break-word; white-space: normal; padding-left: .35rem; padding-right: .35rem; }
+    .about-channel-wrap th:first-child,
+    .about-channel-wrap td:first-child { width: 40%; }
+    .about-channel-wrap th:nth-child(2),
+    .about-channel-wrap td:nth-child(2) { width: 14%; }
+    .about-channel-wrap th:last-child,
+    .about-channel-wrap td:last-child { width: 46%; }
+  }
+  @media (max-width: 600px) {
+    .table-wrap { -webkit-overflow-scrolling: touch; }
+  }
+</style>
+<link rel="alternate" type="application/ld+json" href="dataset.json" data-discovery-meta=""><link rel="service-desc" type="application/json" href="openapi.json" data-discovery-meta=""><link rel="service-doc" type="text/markdown" href="api.md" data-discovery-meta=""><script type="application/ld+json" data-discovery-meta="">{"@context":"https://schema.org","@type":"WebPage","url":"https://gtamapdata.org/about","name":"About · GTAmap Global Administrative Divisions Dataset","isPartOf":{"@type":"WebSite","name":"GTAmap","url":"https://gtamapdata.org/"},"about":{"@id":"https://gtamapdata.org/#dataset"}}</script></head>
 <body>
 <a class="skip-link" href="#main" data-i18n="common.skip" data-i18n-auto="1">Skip to main content</a>
 
@@ -54,9 +72,9 @@
         <summary class="nav-link" data-i18n="simple.nav.more" data-i18n-en="More">More</summary>
         <div class="nav-more-menu">
           <a class="nav-link" href="docs.html" data-i18n="footer.l.docs">Documentation</a>
-          <a class="nav-link" href="about.html" aria-current="page" data-i18n="footer.l.about">About</a>
+          <a class="nav-link" href="about.html" aria-current="page" data-i18n="footer.l.about">About the project</a>
           <a class="nav-link" href="feedback.html" data-i18n="fb.nav.feedback">Feedback</a>
-          <a class="nav-link" href="api.md">API</a>
+          <a class="nav-link" href="/api" data-i18n="simple.nav.api" data-i18n-auto="1">API</a>
         </div>
       </details>
       <a class="nav-link github-link" href="https://github.com/ruiduobao/gtamap" target="_blank" rel="noopener noreferrer" aria-label="GTAmap on GitHub" title="GTAmap on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
@@ -129,18 +147,18 @@
   <section class="section section-alt" id="scale" aria-labelledby="h-scale">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow" data-i18n="about.scale.eyebrow">Scale &amp; coverage</span>
+        <span class="eyebrow" data-i18n-html="about.scale.eyebrow">Scale &amp; coverage</span>
         <h2 id="h-scale" data-i18n="about.scale.title">Scale and coverage</h2>
-        <p data-i18n="about.scale.lead" data-i18n-auto="1">The data is “full coverage at graded precision”: all 243 entities are present, and precision is stated honestly entity by entity.</p>
+        <p data-i18n="about.scale.lead" data-i18n-auto="1">The data is “full coverage at graded precision”: all 243 country/territory entities plus 1 region package (China Taiwan region, TWN) — 244 packages in total — are present, and precision is stated honestly package by package.</p>
       </div>
 
       <div class="table-wrap" style="margin-bottom:2rem">
         <table class="data-table">
-          <caption data-i18n="about.scale.caption">Global unit counts and real-geometry coverage in the 2025 anchor year</caption>
+          <caption data-i18n="about.scale.caption">Global unit counts and real-geometry coverage in the 2025 anchor snapshot (v1.1 raw manifest rows)</caption>
           <thead>
             <tr>
               <th scope="col" data-i18n="about.scale.th.level">Level</th>
-              <th scope="col" class="num" data-i18n="about.scale.th.units">Units</th>
+              <th scope="col" class="num" data-i18n="about.scale.th.units">Units (raw manifest rows)</th>
               <th scope="col" class="num" data-i18n="about.scale.th.real">of which real geometry</th>
               <th scope="col" class="num" data-i18n="about.scale.th.rate">Coverage</th>
               <th scope="col" data-i18n="about.scale.th.nature">Nature of main sources</th>
@@ -166,11 +184,13 @@
         </table>
       </div>
 
+      <p class="small muted" style="margin-top:0.55rem" data-i18n-html="about.scale.coverageNote" data-i18n-auto="1">Global 2025 anchor snapshot, raw v1.1 manifest rows (243 / 3,492 / 55,075; 58,810 total; a release anchor, not a same-year measurement for every unit). Real-geometry counts are the published 2025 GeoParquet audit values: ADM0 232 / ADM1 3,420 / ADM2 54,151, giving 95.5% / 97.9% / 98.3% over those raw-row denominators (see <a href="catalog.json"><code>catalog.json</code></a> and <a href="docs.html?doc=methods">Methods</a>). <code>conf_grade</code> is a separate source-provenance score and does not replace this geometry count (see the next table). PRI ADM1: raw 2025 = 3,492; revised = 3,478 (index); default map display = 3,477; 97.9% uses raw 3,492. Source: 2025 global GeoParquet audit and raw v1.1 manifest rows.</p>
+
       <div class="grid grid-4" style="margin-bottom:2rem">
         <div class="stat-card">
           <div class="stat-value">244</div>
-          <div class="stat-label" data-i18n="about.scale.stat.packages" data-i18n-auto="1">Country/territory time-series packages</div>
-          <div class="stat-note" data-i18n="about.scale.stat.packagesNote" data-i18n-auto="1">244 country/region packages</div>
+          <div class="stat-label" data-i18n="about.scale.stat.packages" data-i18n-auto="1">Time-series packages</div>
+          <div class="stat-note" data-i18n="about.scale.stat.packagesNote" data-i18n-auto="1">244 packages: 243 country/territory entities + 1 region (China Taiwan region, TWN)</div>
         </div>
         <div class="stat-card">
           <div class="stat-value">511,244</div>
@@ -180,21 +200,21 @@
         <div class="stat-card">
           <div class="stat-value" data-i18n="about.scale.stat.eventsValue">20,006</div>
           <div class="stat-label" data-i18n="about.scale.stat.events">Change events</div>
-          <div class="stat-note" data-i18n="about.scale.stat.eventsNote">177 event datasets in v1.1</div>
+          <div class="stat-note" data-i18n="about.scale.stat.eventsNote">80 event datasets in v1.1</div>
         </div>
         <div class="stat-card">
           <div class="stat-value">43.01 GB</div>
-          <div class="stat-label" data-i18n="about.scale.stat.size" data-i18n-auto="1">Release package size</div>
-          <div class="stat-note" data-i18n="about.scale.stat.sizeNote" data-i18n-auto="1">Member sizes and SHA-256 checksums are listed in manifest.csv (701 of 712 entries carry a hash; non-Parquet entries do not).</div>
+          <div class="stat-label" data-i18n="about.scale.stat.size" data-i18n-auto="1">Site release resources (stats.json)</div>
+          <div class="stat-note" data-i18n-html="about.scale.stat.sizeNote" data-i18n-auto="1"><a href="data/stats.json"><code>data/stats.json</code></a> (generated 2026-09-30) reports <code>size_gb: 43.01</code> decimal GB (40.06 GiB) across 297 published site resources (file-level release union). Separately, the 712 release members total 42.54 GB decimal (39.62 GiB), and the 244 country ZIP containers total 27.88 GB. Legacy site manifest <a href="data/manifest.csv"><code>data/manifest.csv</code></a> (generated 2026-09-29) has 712 rows with 701 SHA-256 hashes (11 non-Parquet entries empty). Publication member table <a href="open-data/v1.1-release-members.csv"><code>open-data/v1.1-release-members.csv</code></a> (generated 2026-09-29; released 2026-09-29) has 712 rows with all 712 SHA-256 hashes.</div>
         </div>
       </div>
 
       <h3 data-i18n="about.scale.h3">Temporal coverage is very uneven — the most important known characteristic</h3>
-      <p class="lead" style="max-width:70ch" data-i18n-html="about.scale.lead2" data-i18n-auto="1">GTAmap covers “the globe”, but <strong>not “the globe year by year”</strong>. The number of years varies enormously: a few countries have 27–34 real annual snapshots, most have only 1–5. The table below groups entities by number of years — use it to judge whether a country supports year-by-year analysis.</p>
+      <p class="lead" style="max-width:70ch" data-i18n-html="about.scale.lead2" data-i18n-auto="1">GTAmap covers “the globe”, but <strong>not “the globe year by year”</strong>. The number of package snapshot years varies enormously: 5 packages have 27–34 snapshot years, while most have only 1–5. Counts are distinct package snapshot years across all levels; a snapshot label is not necessarily an actual annual observation (some are backfilled or GADM anchors), and gaps are left unfilled. The table below groups all 244 packages by number of snapshot years — use it to judge whether a package supports year-by-year analysis.</p>
 
       <div class="table-wrap">
         <table class="data-table">
-          <caption data-i18n="about.scale.caption2">These detailed counts describe the v1.0 baseline. Current v1.1 coverage is available in the download catalog.</caption>
+          <caption data-i18n="about.scale.caption2">Temporal coverage of the v1.1 release by package snapshot years (denominator: 244 packages)</caption>
           <thead>
             <tr>
               <th scope="col" data-i18n="about.scale.th.years">Years</th>
@@ -206,34 +226,34 @@
           <tbody>
             <tr>
               <th scope="row" class="row-title" data-i18n="about.scale.dist1">1 snapshot</th>
-              <td class="num">90</td><td class="num">38.6%</td>
+              <td class="num">89</td><td class="num">36.5%</td>
               <td class="small muted" data-i18n-html="about.scale.dist1.note" data-i18n-auto="1">Mostly small dependencies outside the GADM dual anchors; <strong>no time-series analysis possible</strong></td>
             </tr>
             <tr>
               <th scope="row" class="row-title" data-i18n="about.scale.dist2">2–5 snapshots</th>
-              <td class="num">116</td><td class="num">49.8%</td>
+              <td class="num">122</td><td class="num">50.0%</td>
               <td class="small muted" data-i18n="about.scale.dist2.note" data-i18n-auto="1">GADM dual anchors (≈2018 / ≈2022), census years, election cycles</td>
             </tr>
             <tr>
               <th scope="row" class="row-title" data-i18n="about.scale.dist3">6–15 snapshots</th>
-              <td class="num">15</td><td class="num">6.4%</td>
-              <td class="small muted" data-i18n="about.scale.dist3.note" data-i18n-auto="1">United States 16, France 10, EU NUTS 6 editions, etc.</td>
+              <td class="num">21</td><td class="num">8.6%</td>
+              <td class="small muted" data-i18n="about.scale.dist3.note" data-i18n-auto="1">France 10, Latvia 14, Finland 14, Portugal 13, Switzerland 11, etc.</td>
             </tr>
             <tr>
               <th scope="row" class="row-title" data-i18n="about.scale.dist4">16–25 snapshots</th>
-              <td class="num">7</td><td class="num">3.0%</td>
+              <td class="num">7</td><td class="num">2.9%</td>
               <td class="small muted" data-i18n="about.scale.dist4.note" data-i18n-auto="1">Brazil 18, Japan 22, Netherlands 23, Germany 19, etc.</td>
             </tr>
             <tr>
               <th scope="row" class="row-title" data-i18n="about.scale.dist5">26+ snapshots</th>
-              <td class="num">5</td><td class="num">2.1%</td>
+              <td class="num">5</td><td class="num">2.0%</td>
               <td class="small muted" data-i18n="about.scale.dist5.note" data-i18n-auto="1">China 27 (2000–2026), Italy 27, Iceland 27, Estonia 30, Norway 34</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <p class="small muted" style="margin-top:0.9rem" data-i18n-html="about.scale.foot" data-i18n-auto="1">These detailed counts describe the v1.0 baseline. Current v1.1 coverage is available in the download catalog.</p>
+      <p class="small muted" style="margin-top:0.9rem" data-i18n-html="about.scale.foot" data-i18n-auto="1">Source: <code>assets/country-coverage.json</code> (v1.1, 244 packages). Counts are distinct package snapshot years per package across ADM0–ADM3, not counts of actual annual observations; the separate 2025 global anchor layer is not included. The superseded v1.0 baseline (233 packages, 518,916 rows) is recorded in Version history.</p>
     </div>
   </section>
 
@@ -248,7 +268,7 @@
 
       <div class="table-wrap" style="margin-bottom:2rem">
         <table class="data-table">
-          <caption data-i18n="about.grades.caption">Number of countries per grade with typical institutions</caption>
+          <caption data-i18n="about.grades.caption">Number of country/territory entities per grade with typical sources (v1.1 2025 snapshot; 243 entities)</caption>
           <thead>
             <tr>
               <th scope="col" data-i18n="about.grades.th.grade">Grade</th>
@@ -262,49 +282,49 @@
               <th scope="row" class="row-title"><span class="badge badge-a">A</span> <span class="grade-label" data-i18n="grade.a.short" data-i18n-auto="1">Official, collected directly</span></th>
               <td data-i18n="about.grades.a.meaning" data-i18n-auto="1">Native boundaries from national statistical or mapping agencies</td>
               <td class="num">52</td>
-              <td class="small muted" data-i18n="index.geom.official_actual" data-i18n-auto="1">Real official geometry for that year</td>
+              <td class="small muted" data-i18n="about.grades.typ.a" data-i18n-auto="1">National statistical and mapping agencies (e.g., IBGE, US Census TIGER, MLIT, CTAmap, IGN, BKG)</td>
             </tr>
             <tr>
               <th scope="row" class="row-title"><span class="badge badge-b">B</span> <span class="grade-label" data-i18n="index.grade.b.title" data-i18n-auto="1">Official via aggregator / GADM fallback</span></th>
               <td data-i18n="about.grades.b.meaning" data-i18n-auto="1">Official data passed through an aggregator, or replaced by a GADM anchor</td>
               <td class="num">169</td>
-              <td class="small muted" data-i18n="index.geom.dissolved" data-i18n-auto="1">Derived from the union of official lower-level units</td>
+              <td class="small muted" data-i18n="about.grades.typ.b" data-i18n-auto="1">OCHA COD-AB, geoBoundaries and other aggregators; GADM version anchors</td>
             </tr>
             <tr>
               <th scope="row" class="row-title" data-i18n="grade.c.label" data-i18n-auto="1">C · OSM / third party</th>
               <td data-i18n="about.grades.c.meaning" data-i18n-auto="1">Community or third-party sources</td>
               <td class="num">20</td>
-              <td class="small muted" data-i18n="index.geom.gadmAnchor" data-i18n-auto="1">Replaced with a GADM anchor</td>
+              <td class="small muted" data-i18n="about.grades.typ.c" data-i18n-auto="1">OSM full-history pipeline or third-party digitisation</td>
             </tr>
             <tr>
               <th scope="row" class="row-title" data-i18n="grade.d.label" data-i18n-auto="1">D · Derived / inferred</th>
               <td data-i18n="about.grades.d.meaning" data-i18n-auto="1">Derived from the union of other levels or from research methods</td>
               <td class="num">2</td>
-              <td class="small muted" data-i18n="index.geom.carriedBack" data-i18n-auto="1">Back-filled with the 2026 baseline geometry</td>
+              <td class="small muted" data-i18n="about.grades.typ.d" data-i18n-auto="1">Derived, composite or research-inferred geometry</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <!-- 计数口径说明：按「国家」计（取该国各层级中的最低等级），与 data/stats.json 的 grade_dist_countries 一致 -->
-      <p class="small muted" data-i18n="about.grades.caliber">The table assigns each entity its most conservative grade across ADM0–ADM2 (243 total). The 2025 ADM2 feature counts are A 31,452 · B 20,183 · C 2,815 · D 625; use each feature’s conf_grade for analysis.</p>
+      <p class="small muted" data-i18n-html="about.grades.caliber">The table assigns each of the 243 country/territory entities (excluding the separate TWN region package) its most conservative grade across ADM0–ADM2 in the 2025 v1.1 snapshot. The 2025 ADM2 feature counts use the separate 55,075-feature denominator: A 31,452 · B 20,183 · C 2,815 · D 625; use each feature’s <code>conf_grade</code>. <code>conf_grade</code> records source provenance/confidence; real-geometry coverage is the separate published 2025 audit count in the scale table (grade A/B is not an official-geometry total).</p>
 
       <div class="split">
-        <div class="table-wrap">
+        <div class="table-wrap about-channel-wrap">
           <table class="data-table" style="min-width:0">
-            <caption data-i18n-html="about.grades.caption2">Source channel distribution (<code>src_type</code>; a country may have several)</caption>
+            <caption data-i18n-html="about.grades.caption2">Source channel distribution (<code>src_type</code>; v1.1 per-country provenance index; 244 packages; a package may use several channels)</caption>
             <thead>
               <tr><th scope="col" data-i18n="about.grades.th.channel">Source channel</th><th scope="col" class="num" data-i18n="about.grades.th.entities">Entities</th><th scope="col" data-i18n="about.grades.th.desc">Notes</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>official_via_un</code></td><td class="num" data-i18n="about.grades.a.meaning" data-i18n-auto="1">Native boundaries from national statistical or mapping agencies</td><td class="small muted" data-i18n="index.geom.official_actual" data-i18n-auto="1">Real official geometry for that year</td></tr>
-              <tr><td><code>official_via_gadm</code></td><td class="num" data-i18n="about.grades.b.meaning" data-i18n-auto="1">Official data passed through an aggregator, or replaced by a GADM anchor</td><td class="small muted" data-i18n="index.geom.dissolved" data-i18n-auto="1">Derived from the union of official lower-level units</td></tr>
-              <tr><td><code>official</code></td><td class="num" data-i18n="about.grades.c.meaning" data-i18n-auto="1">Community or third-party sources</td><td class="small muted" data-i18n="index.geom.gadmAnchor" data-i18n-auto="1">Replaced with a GADM anchor</td></tr>
-              <tr><td><code>research_derived</code></td><td class="num" data-i18n="about.grades.d.meaning" data-i18n-auto="1">Derived from the union of other levels or from research methods</td><td class="small muted" data-i18n="index.geom.carriedBack" data-i18n-auto="1">Back-filled with the 2026 baseline geometry</td></tr>
+              <tr><td><code>official_via_un</code></td><td class="num" data-i18n="about.grades.chan.count.un">90</td><td class="small muted" data-i18n="about.grades.chan.unNote" data-i18n-auto="1">Official data via UN / OCHA aggregator</td></tr>
+              <tr><td><code>official_via_gadm</code></td><td class="num" data-i18n="about.grades.chan.count.gadm">124</td><td class="small muted" data-i18n="about.grades.chan.gadmNote" data-i18n-auto="1">GADM fallback source records (channel count; see geometry provenance below)</td></tr>
+              <tr><td><code>official</code></td><td class="num" data-i18n="about.grades.chan.count.official">60</td><td class="small muted" data-i18n="about.grades.chan.officialNote" data-i18n-auto="1">Direct official national source</td></tr>
+              <tr><td><code>research_derived</code></td><td class="num" data-i18n="about.grades.chan.count.research">17</td><td class="small muted" data-i18n="about.grades.chan.researchNote" data-i18n-auto="1">Research-derived boundary geometry</td></tr>
               <tr><td><code>official_via_aggregator</code></td><td class="num">16</td><td class="small muted" data-i18n="about.grades.ch5" data-i18n-auto="1">Official data via a third-party aggregation platform</td></tr>
-              <tr><td><code>derived</code></td><td class="num">3</td><td class="small muted" data-i18n="about.grades.ch6" data-i18n-auto="1">Derived from the union of parent units</td></tr>
-              <tr><td><code>aggregator_osm</code></td><td class="num">2</td><td class="small muted" data-i18n="about.grades.ch7" data-i18n-auto="1">OSM history pipeline (confidence C)</td></tr>
-              <tr><td data-i18n="about.grades.chOther" data-i18n-auto="1">Other (mirrors / vendors / government partners / wikis)</td><td class="num">4</td><td class="small muted" data-i18n-html="about.grades.chOtherNote" data-i18n-auto="1">Occasional sources; per-feature <code>src_name</code> tells you which</td></tr>
+              <tr><td><code>derived</code></td><td class="num">2</td><td class="small muted" data-i18n="about.grades.ch6" data-i18n-auto="1">Derived from the union of parent units</td></tr>
+              <tr><td><code>aggregator_osm</code></td><td class="num">3</td><td class="small muted" data-i18n="about.grades.ch7" data-i18n-auto="1">OSM history pipeline (confidence C)</td></tr>
+              <tr><td data-i18n="about.grades.chOther" data-i18n-auto="1">Other (mirrors / wikis / vendors / government partners / GADM fallback / OSM / unknown)</td><td class="num">10</td><td class="small muted" data-i18n-html="about.grades.chOtherNote" data-i18n-auto="1">Occasional or exceptional sources; per-feature <code>src_name</code> identifies them.</td></tr>
             </tbody>
           </table>
         </div>
@@ -319,7 +339,7 @@
                   <tr><td><code>official_actual</code></td><td data-i18n="index.geom.official_actual" data-i18n-auto="1">Real official geometry for that year</td></tr>
                   <tr><td><code>dissolved_from_official</code></td><td data-i18n="index.geom.dissolved" data-i18n-auto="1">Derived from the union of official lower-level units</td></tr>
                   <tr><td><code>official_via_gadm_anchor</code></td><td data-i18n="index.geom.gadmAnchor" data-i18n-auto="1">Replaced with a GADM anchor</td></tr>
-                  <tr><td><code>current_carried_back</code></td><td data-i18n="index.geom.carriedBack" data-i18n-auto="1">Back-filled with the 2026 baseline geometry</td></tr>
+                  <tr><td><code>current_carried_back</code></td><td data-i18n="index.geom.carriedBack" data-i18n-auto="1">Carried back from one baseline geometry; per-entity src_vintage 2009–2022, not a historical observation</td></tr>
                 </tbody>
               </table>
             </div>
@@ -327,6 +347,7 @@
           <div class="notice" data-i18n-html="about.grades.geomNote" data-i18n-auto="1">Want reliable geometry only? Filter on <code>geom_origin == "official_actual"</code>; a code example is in the <a href="index.html#h-quickstart">home page quick start</a>.</div>
         </div>
       </div>
+      <p class="small muted" style="margin-top:0.75rem" data-i18n-html="about.grades.chanNote" data-i18n-auto="1">Source: <code>assets/data/feature-provenance/v1/*.json</code> (v1.1, 244 packages, 1,715 source records). Counts are packages with at least one source record of that <code>src_type</code>; a package may use several channels, so rows do not sum to 244. This is a source-channel count, not a <code>geom_origin</code> feature count.</p>
     </div>
   </section>
 
@@ -334,7 +355,7 @@
   <section class="section section-alt" id="limits" aria-labelledby="h-limits">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow" data-i18n="about.limits.eyebrow">Methods &amp; limitations</span>
+        <span class="eyebrow" data-i18n-html="about.limits.eyebrow">Methods &amp; limitations</span>
         <h2 id="h-limits" data-i18n="about.limits.title">Methods and limitations</h2>
         <p data-i18n="about.limits.lead" data-i18n-auto="1">Each of the following affects how the data should be used. We would rather spell everything out than have you hit these traps in a paper.</p>
       </div>
@@ -342,10 +363,10 @@
       <div class="grid grid-2">
         <div class="card">
           <h3 class="card-title" data-i18n="about.limits.c1.title" data-i18n-auto="1">Historical geometry coverage varies by entity</h3>
-          <p class="card-body" data-i18n-html="about.limits.c1.body">Some historical rows use geometry carried back from the 2026 baseline and are marked <code>geom_origin=current_carried_back</code>. Reusing one geometry across years does <strong>not</strong> show that a boundary remained unchanged.</p>
+          <p class="card-body" data-i18n-html="about.limits.c1.body">Some historical rows use geometry carried back from one baseline geometry (per-entity <code>src_vintage</code> 2009–2022, not independent historical observations) and are marked <code>geom_origin=current_carried_back</code>. Reusing one geometry across years does <strong>not</strong> show that a boundary remained unchanged.</p>
         </div>
 
-        <div class="card" data-i18n-html="about.limits.c2.body" data-i18n-auto="1">Where historical official sources are unavailable, some features use two version anchors rather than annual observations. They are marked <code>date_precision=version_year</code>; inspect the date and source fields before time-series analysis.</div>
+        <div class="card" data-i18n-html="about.limits.c2.body" data-i18n-auto="1">Where historical official sources are unavailable, some features use two version anchors rather than annual observations, marked <code>date_precision=version_year</code> (v1.1: <code>official_via_gadm_anchor</code> covers 126 entities / 16,846 features). Together with <code>current_carried_back</code>, they account for 20,694 of 511,244 rows (4.05%); inspect date and source fields before time-series analysis.</div>
 
         <div class="card" data-i18n-html="about.limits.c3.body" data-i18n-auto="1">For OSM sources (North Korea, Iran, Kazakhstan, Cuba and others, confidence C) the event date records <strong>when the change appeared in OSM data</strong>, not the legal effective date. Treat it as an upper bound rather than an exact value when counting the year a change happened.</div>
 
@@ -382,30 +403,26 @@
 
       <div class="grid grid-3" style="margin-bottom:1.75rem">
         <div class="card">
-          <h3 class="card-title" data-i18n="about.gaps.c1.title" data-i18n-auto="1">Back-fill to fix (17 entities)</h3>
-          <p class="card-body" data-i18n-html="about.gaps.c1.body" data-i18n-auto="1">Official sources are unreachable or were interrupted, so these currently use the 2026 baseline geometry flagged <code>current_carried_back</code>:</p>
+          <h3 class="card-title" data-i18n="about.gaps.c1.title" data-i18n-auto="1">Back-fill to fix (20 entities)</h3>
+          <p class="card-body" data-i18n-html="about.gaps.c1.body" data-i18n-auto="1">Official sources are unreachable or were interrupted, so these currently use carried-back baseline geometry (per-entity <code>src_vintage</code> 2009–2022, not independent historical observations) flagged <code>current_carried_back</code>:</p>
           <p class="mono small" style="margin:0">
-            ALB · ARM · AZE · BIH · COD · CYP · DZA · GEO · GHA · IDN · KHM · MKD · PSE · SRB · TUN · UKR · XKX
+            ARM · ATF · BVT · CYP · ESH · HMD · IOT · JEY · MAF · MCO · MKD · NIU · PLW · SGP · SGS · SJM · SPM · SXM · TUV · UMI
           </p>
         </div>
         <div class="card">
-          <h3 class="card-title" data-i18n="about.gaps.c2.title" data-i18n-auto="1">Restricted sources (7 countries)</h3>
-          <p class="card-body" data-i18n="about.gaps.c2.body" data-i18n-auto="1">The upstream source requires login, payment or is blocked, so only substitutes are available short term:</p>
-          <p class="mono small" style="margin:0">KOR · HUN · RUS · BLR · KAZ · UZB · CUB</p>
-          <p class="small muted" style="margin-top:0.6rem" data-i18n="about.gaps.c2.note" data-i18n-auto="1">Currently substituted with GADM dual anchors or the OSM history pipeline.</p>
+          <h3 class="card-title" data-i18n="about.gaps.c2.title" data-i18n-auto="1">GADM version-anchor fallback (126 entities)</h3>
+          <p class="card-body" data-i18n-html="about.gaps.c2.body" data-i18n-auto="1">Where official sources are unreachable or restricted, 126 entities / 16,846 features use two GADM version anchors (≈2018 / ≈2022) marked <code>date_precision=version_year</code>; this is not an annual series and the GADM licence is non-commercial.</p>
+          <p class="small muted" style="margin-top:0.6rem" data-i18n-html="about.gaps.c2.note" data-i18n-auto="1">Together with <code>current_carried_back</code> (20 entities / 3,848 features), these account for 20,694 of 511,244 rows (4.05%) in v1.1.</p>
         </div>
         <div class="card">
-          <h3 class="card-title" data-i18n="about.gaps.c3.title" data-i18n-auto="1">Geometry grade to replace (27 entities)</h3>
-          <p class="card-body" data-i18n="about.gaps.c3.body" data-i18n-auto="1">Geometry quality is grade D and needs replacing whether or not a historical series exists:</p>
-          <p class="mono small" style="margin:0">
-            AGO AZE BGR BIH BLZ BRN CMR CRI CYP CZE DNK DZA ETH GAB GEO ISR JOR KGZ LBN NPL PAK PRT SUR SWE UGA UKR URY
-          </p>
+          <h3 class="card-title" data-i18n="about.gaps.c3.title" data-i18n-auto="1">Grade D geometry to review (2 entities; 625 ADM2 features)</h3>
+          <p class="card-body" data-i18n-html="about.gaps.c3.body" data-i18n-auto="1">In the 2025 v1.1 snapshot, 2 of 243 country/territory entities have grade D as their most conservative grade across ADM0–ADM2, and 625 of 55,075 ADM2 features are grade D. Filter <code>conf_grade == "D"</code> to review them.</p>
         </div>
       </div>
 
       <div class="table-wrap">
         <table class="data-table">
-          <caption data-i18n="about.gaps.caption">Five substitute routes (verified working, for entities whose official source is unreachable)</caption>
+          <caption data-i18n="about.gaps.caption">Five substitute routes for entities whose official source is unreachable</caption>
           <thead>
             <tr>
               <th scope="col" data-i18n="about.gaps.th.route">Route</th>
@@ -435,13 +452,13 @@
             </tr>
             <tr>
               <th scope="row" class="row-title" data-i18n="about.gaps.r4.route">④ Parent-country sources for dependencies</th>
-              <td data-i18n="about.gaps.r4.applies" data-i18n-auto="1">52 dependencies / overseas territories</td>
+              <td data-i18n="about.gaps.r4.applies" data-i18n-auto="1">Small dependencies / overseas territories</td>
               <td><span class="badge badge-a">A</span>/<span class="badge badge-b">B</span></td>
               <td class="small muted" data-i18n="about.gaps.r4.limit" data-i18n-auto="1">Requires mapping the administrative hierarchy between dependency and parent country</td>
             </tr>
             <tr>
               <th scope="row" class="row-title" data-i18n="about.gaps.r5.route">⑤ User assistance</th>
-              <td data-i18n="about.gaps.r5.applies" data-i18n-auto="1">Sources needing an API key or login, such as Taiwan and South Korea</td>
+              <td data-i18n="about.gaps.r5.applies" data-i18n-auto="1">Sources needing an API key, login or official account</td>
               <td><span class="badge badge-a">A</span>/<span class="badge badge-b">B</span></td>
               <td class="small muted" data-i18n="about.gaps.r5.limit" data-i18n-auto="1">Depends on external cooperation and timing is uncertain; an official account would speed this up considerably</td>
             </tr>
@@ -459,46 +476,46 @@
       <div class="section-head">
         <span class="eyebrow" data-i18n="about.history.eyebrow">Changelog</span>
         <h2 id="h-history" data-i18n="about.history.title">Version history</h2>
-        <p data-i18n="about.history.lead" data-i18n-auto="1">Three stages from “one current boundary” to “global time series + event library”.</p>
+        <p data-i18n="about.history.lead" data-i18n-auto="1">Release history of GTAmap: current v1.1 (2026-09-29) first, then earlier milestones.</p>
       </div>
 
       <ol class="timeline">
         <li>
-          <h3><span data-i18n="about.history.v1.title">v1.0 — global time series released</span><span class="when">2026-09-26</span></h3>
+          <h3><span data-i18n="about.history.v11.title">v1.1 — data revision release</span> <span class="when">2026-09-29</span></h3>
           <ul>
-            <li data-i18n-html="about.history.v1.1" data-i18n-auto="1">244 country/region time-series packages, three levels, <strong>511,244 rows</strong> in total</li>
-            <li data-i18n-html="about.history.v1.event2">Event library expanded to <strong>20,006 events</strong> (177 datasets) with change type, effective date, legal basis and confidence</li>
-            <li data-i18n-html="about.history.v1.3" data-i18n-auto="1"><strong>4 global anchor years</strong> (2000 / 2010 / 2020 / 2025) × ADM0/1/2 as uniform snapshots</li>
-            <li data-i18n-html="about.history.v1.4" data-i18n-auto="1">GADM fallback pipeline completed: <strong>60 entities</strong> with dual anchors, zero failures (52 small dependencies + 12 restricted + 4 blocked countries)</li>
-            <li data-i18n-html="about.history.v1.5" data-i18n-auto="1">China integrated from CTAmap v2.1: <strong>27 years × three levels = 88,209 rows</strong> for 2000–2026, 408 events with Ministry of Civil Affairs approval numbers, plus a separate ten-dash-line layer</li>
-            <li data-i18n-html="about.history.v1.6" data-i18n-auto="1">Release package <strong>48.1 GB / 706 files</strong> with SHA-256 checksums in <code>manifest.csv</code> and two inventories (by country, by event)</li>
-            <li data-i18n-html="about.history.v1.7" data-i18n-auto="1">Per-feature provenance upgraded to 8 fields (<code>src_id / src_name / src_url / src_license / src_vintage / src_type / conf_grade / conf_note</code>)</li>
+            <li data-i18n-html="about.history.v11.b1" data-i18n-auto="1">244 time-series packages (243 country/territory entities + 1 region: China Taiwan region, TWN), 683 GeoParquet members and <strong>511,244 rows</strong>; 12 global anchor-year GeoParquet files (2000 / 2010 / 2020 / 2025 × ADM0/1/2).</li>
+            <li data-i18n-html="about.history.v11.b2" data-i18n-auto="1">2025 global snapshot: ADM0 243 · ADM1 3,492 raw manifest (3,478 after the PRI erratum) · ADM2 55,075; 2025 ADM2 feature grades A 31,452 · B 20,183 · C 2,815 · D 625.</li>
+            <li data-i18n-html="about.history.v11.b3" data-i18n-auto="1">Event library: <strong>20,006 events</strong> across 80 published non-empty event datasets (<code>data/events_summary.csv</code>). Release member manifest: 712 members (42.54 GB decimal / 39.62 GiB), all 712 SHA-256 hashes in <code>open-data/v1.1-release-members.csv</code>; site resources: 297 files, 43.01 GB decimal (40.06 GiB) per <code>data/stats.json</code>.</li>
+            <li data-i18n-html="about.history.v11.b4" data-i18n-auto="1">Rebuilt 411 structurally damaged packages, added 12 Brazil crosswalk files and China ADM3, and completed the v1.1 acceptance gate (GREEN).</li>
           </ul>
         </li>
         <li>
-          <h3><span data-i18n="about.history.v03.title">v0.3 — official replacement and historical series ingest</span><span class="when">2026-09</span></h3>
+          <h3><span data-i18n="about.history.v10.title">v1.0 — first global release</span> <span class="when">2026-09-26</span></h3>
           <ul>
-            <li data-i18n-html="about.history.v03.1" data-i18n-auto="1">Replaced simplified geometry with official sources for Tier-1 countries: US TIGER, IBGE, IGN, MLIT/GSI, BIG Indonesia and more</li>
-            <li data-i18n-html="about.history.v03.2" data-i18n-auto="1">First real historical series ingested: Brazil 18 years, six EU NUTS editions (37 countries), three US vintages, Italy 2 years</li>
-            <li data-i18n-html="about.history.v03.3" data-i18n-auto="1">Event library expanded from 5,336 events, adding three collection channels (legal references / official version diffing / OSM history)</li>
-            <li data-i18n-html="about.history.v03.4" data-i18n-auto="1">Established the <code>conf_grade</code> A–D criteria and the four-value <code>geom_origin</code> specification</li>
+            <li data-i18n-html="about.history.v10.b1" data-i18n-auto="1"><strong>233</strong> time-series packages (232 entities + EU NUTS) and <strong>518,916 rows</strong> across 658 GeoParquet files (historical v1.0 counts; superseded by v1.1).</li>
+            <li data-i18n-html="about.history.v10.b2" data-i18n-auto="1">Event library: 19,952 events; 4 global anchor years (2000 / 2010 / 2020 / 2025) × ADM0/1/2; 2025 snapshot ADM0 232 (100% real geometry), ADM1 3,440 (99.6%), ADM2 55,137 (98.3%).</li>
+            <li data-i18n-html="about.history.v10.b3" data-i18n-auto="1">Long sequences included China 27 years (2000–2026, CTAmap v2.1), Norway 34, Estonia 30, Brazil 18, Japan 22, Germany 19 and the United States 16; release package 48.1 GB / 706 files with SHA-256 checksums.</li>
           </ul>
         </li>
         <li>
-          <h3><span data-i18n="about.history.v02.title">v0.2 — precision from national official sources</span><span class="when">2026-09</span></h3>
+          <h3><span data-i18n="about.history.v03.title">v0.3 — global expansion and fallback system (internal)</span> <span class="when">2026-09</span></h3>
           <ul>
-            <li data-i18n-html="about.history.v02.1" data-i18n-auto="1">On top of the v0.1 global baseline, replaced geoBoundaries simplified versions for Tier-1 countries with official sources (better geometry precision)</li>
-            <li data-i18n-html="about.history.v02.2" data-i18n-auto="1">Back-filled lineage and stable shapeIDs so units correspond before and after replacement</li>
-            <li data-i18n-html="about.history.v02.3" data-i18n-auto="1">Built the official source register: 243 entities, 152 national agencies registered</li>
+            <li data-i18n-html="about.history.v03.b1" data-i18n-auto="1">Moved from national pilots to a global three-layer source structure: direct official → aggregators (OCHA COD-AB, geoBoundaries) → OSM/GADM fallback.</li>
+            <li data-i18n-html="about.history.v03.b2" data-i18n-auto="1">Established the 2026 baseline geometry, GADM dual anchors (≈2018 / ≈2022), <code>current_carried_back</code> backfill, the 8-field provenance schema and multi-channel event extraction (official diffs, legal registers, OSM history).</li>
           </ul>
         </li>
         <li>
-          <h3><span data-i18n="about.history.v01.title">v0.1 — global uniform baseline</span><span class="when">2026-09</span></h3>
+          <h3><span data-i18n="about.history.v02.title">v0.2 — multi-country expansion and provenance spec (internal)</span> <span class="when">2026-09</span></h3>
           <ul>
-            <li data-i18n-html="about.history.v01.1" data-i18n-auto="1">Built a 243-entity unified baseline on geoBoundaries: ADM0 243 / ADM1 3,235 / ADM2 49,305</li>
-            <li data-i18n-html="about.history.v01.2" data-i18n-auto="1">It was a “currently available” snapshot, <strong>with different vintage years per country (2017–2025)</strong>, not a uniform year-by-year baseline</li>
-            <li data-i18n-html="about.history.v01.3" data-i18n-auto="1">Geometry for 106 of those entities came straight from OpenStreetMap — exactly the countries where later official substitution paid off most</li>
-            <li data-i18n-html="about.history.v01.4" data-i18n-auto="1">First event library: 5,336 events + 2,040 lineage records</li>
+            <li data-i18n-html="about.history.v02.b1" data-i18n-auto="1">Expanded coverage from pilot countries to major countries; defined the event model with <code>from_snapshot</code> → <code>to_snapshot</code>, three confidence tiers and <code>legal_reference</code>.</li>
+            <li data-i18n-html="about.history.v02.b2" data-i18n-auto="1">Set the A–D provenance/confidence criteria, introduced <code>area_km2</code> in EPSG:6933, and added EU NUTS 1/2/3 six editions (2003–2021; 1,460 events).</li>
+          </ul>
+        </li>
+        <li>
+          <h3><span data-i18n="about.history.v01.title">v0.1 — Brazil pilot and event engine (internal)</span> <span class="when">2026-09</span></h3>
+          <ul>
+            <li data-i18n-html="about.history.v01.b1" data-i18n-auto="1">Built the Brazil IBGE annual malha pilot and extracted events by diffing adjacent official boundaries; first event library: 5,336 records.</li>
+            <li data-i18n-html="about.history.v01.b2" data-i18n-auto="1">Designed <code>unit_id</code> stable IDs, adopted GeoParquet as primary distribution, WGS 84 and SHA-256 manifests.</li>
           </ul>
         </li>
       </ol>
@@ -507,11 +524,54 @@
     </div>
   </section>
 
+  <section class="section" id="standard" aria-labelledby="h-standard">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Cartographic convention</span>
+        <h2 id="h-standard" data-i18n="about.standard.title">Cartographic convention fields and guidance</h2>
+        <p data-i18n-html="about.standard.intro">The boundary policy is stated in the “Map standard” section above. This section explains how to identify, filter and reproduce that convention in the data. See the <a href="docs.html?doc=cartographic-policy">full boundary policy</a> for the case-by-case treatment of Kashmir, Western Sahara, Crimea, Israel/Palestine and other areas.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card" data-i18n-html="about.standard.field1" data-i18n-auto="1">The cartographic convention used for this unit’s geometry: <code>CN_standard</code> follows China’s national cartographic standard (China, Taiwan, and Indian/Japanese units related to the disputed China–India/China–Japan areas); <code>international_default</code> uses the prevailing international convention for other units.</div>
+
+        <div class="card" data-i18n-html="about.standard.field2" data-i18n-auto="1">Boolean field indicating whether the unit’s geometry includes internationally disputed territory (including the China–India border areas, Diaoyu Islands, Taiwan and units related to the South China Sea). Filter <code>disputed = false</code> to obtain a non-disputed subset.</div>
+
+        <div class="card" data-i18n-html="about.standard.field3" data-i18n-auto="1">Text note describing the cartographic convention. Under the unified statement, disputed units describe the Chinese national cartographic standard; this field is empty when <code>disputed = false</code>.</div>
+      </div>
+
+      <div class="notice" id="disclaimer" style="margin-top:1.25rem">
+        <span class="notice-icon" aria-hidden="true">!</span>
+        <div>
+          <p data-i18n-html="about.standard.packages"><strong>Country packages and the global basemap use different conventions.</strong> <code>data/countries/*.zip</code> preserves each country’s official representation (for example, CTAmap for China, official Indian sources for India, and official Japanese sources for Japan). The global GeoJSON and PMTiles apply the convention described above. State clearly which representation you use.</p>
+          <p data-i18n-html="about.standard.disclaimer"><strong>Research use and disclaimer.</strong> Boundaries are cartographic representations, not determinations of sovereignty. This dataset is for research and education, implies no project position on disputes, and does not constitute legal recognition or denial of any boundary.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= 反馈数据隐私说明 / Privacy ========================= -->
+  <section class="section section-alt" id="privacy" aria-labelledby="h-privacy">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="about.privacy.eyebrow">Privacy policy</span>
+        <h2 id="h-privacy" data-i18n="about.privacy.title">Privacy and data</h2>
+        <p data-i18n="about.privacy.lead">GTAmap uses Cloudflare Pages Functions and D1 for community accounts, public revisions and feedback/leads. This notice summarises what is stored and what is public.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card" data-i18n-html="about.privacy.c1.body" data-i18n-auto="1">Community accounts use an email address for sign-in only; it is not shown in public revision history. Public revisions show the public username, comment, source URL, geometry and version history. Feedback/leads may be submitted anonymously; the optional contact email is visible only to maintainers. Private attachments and receipts are accessible only to the submitter (with the receipt credential) and maintainers; submitted leads are reviewed and not published automatically. Pending uploads expire after 24 hours. Login uses an HttpOnly session cookie.</div>
+
+        <div class="card" data-i18n-html="about.privacy.c2.body" data-i18n-auto="1">The feedback page may keep drafts, receipts and language preferences in your browser’s <code>localStorage</code>; you can clear them on the page. Clearing browser storage does not delete content already stored on the server. Do not submit national ID numbers, home addresses, phone numbers, trade secrets or other unnecessary personal data. Account email is used only for sign-in; the service does not currently send notification emails or offer email-based password recovery. To request correction or removal of stored content, contact the maintainers through the feedback page.</div>
+      </div>
+    </div>
+  </section>
+
   <!-- ========================= 致谢与联系 ========================= -->
   <section class="section" id="credits" aria-labelledby="h-credits">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow" data-i18n="about.credits.eyebrow">Credits &amp; contact</span>
+        <span class="eyebrow" data-i18n-html="about.credits.eyebrow">Credits &amp; contact</span>
         <h2 id="h-credits" data-i18n="about.credits.title">Credits and contact</h2>
       </div>
 
@@ -542,8 +602,7 @@
           <ul class="check-list">
             <li data-i18n-html="about.credits.contact1" data-i18n-auto="1">Technical issues / bugs: <a href="feedback.html">feedback page</a></li>
             <li data-i18n-html="about.credits.contact2" data-i18n-auto="1">Data corrections: <a href="feedback.html">feedback page</a> (please attach a source link)</li>
-            <li data-i18n-html="about.credits.contact3" data-i18n-auto="1">Questions and corrections: use the <a href="/feedback.html">feedback form</a></li>
-            <li data-i18n="about.credits.contact4" data-i18n-auto="1"></li>
+            <li data-i18n-html="about.credits.contact3" data-i18n-auto="1">Questions and corrections: use the <a href="feedback.html">feedback form</a></li>
           </ul>
         </div>
       </div>
@@ -551,53 +610,9 @@
       <div class="notice notice-info" style="margin-top:1.5rem">
         <span class="notice-icon" aria-hidden="true">i</span>
         <div>
-          <p data-i18n-html="about.credits.note" data-i18n-auto="1"><strong>Figures on this page</strong>: release version and file counts follow the GTAmap v1.1 manifest and final acceptance gate (2026-09-29). Coverage levels and source details are derived from country package manifests and GeoParquet metadata.</p>
+          <p data-i18n-html="about.credits.note" data-i18n-auto="1"><strong>Figures on this page</strong>: v1.1 release metadata (released 2026-09-29; statistics/catalog updated 2026-09-30) from <a href="data/manifest.csv"><code>data/manifest.csv</code></a> (generated 2026-09-29; legacy site manifest 701/712 hashes), <a href="open-data/v1.1-release-members.csv"><code>open-data/v1.1-release-members.csv</code></a> (generated 2026-09-29; 712/712 hashes), <a href="data/stats.json"><code>data/stats.json</code></a> (generated 2026-09-30), <a href="assets/country-coverage.json"><code>assets/country-coverage.json</code></a>, <a href="open-data/v1.1-country-year-provenance.csv"><code>open-data/v1.1-country-year-provenance.csv</code></a> and the per-country feature-provenance index. Denominators: 244 packages (243 country/territory entities + 1 region TWN) for package/time-coverage tables; 243 entities for the grade table; 55,075 ADM2 features for feature-grade counts; 511,244 rows for provenance shares. Historical nodes: v1.0 released 2026-09-26; internal v0.3–v0.1 dated 2026-09 (see Version history).</p>
           <p class="small muted" style="margin:0" data-i18n="about.credits.note2" data-i18n-auto="1">If a figure here disagrees with the release package, the package wins — please tell us via the feedback page.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="section section-alt" id="standard" aria-labelledby="h-standard">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Cartographic convention</span>
-        <h2 id="h-standard" data-i18n="about.standard.title">Cartographic convention fields and guidance</h2>
-        <p data-i18n-html="about.standard.intro">The boundary policy is stated in the “Map standard” section above. This section explains how to identify, filter and reproduce that convention in the data. See the <a href="docs.html?doc=cartographic-policy">full boundary policy</a> for the case-by-case treatment of Kashmir, Western Sahara, Crimea, Israel/Palestine and other areas.</p>
-      </div>
-
-      <div class="grid grid-3">
-        <div class="card" data-i18n-html="about.standard.field1" data-i18n-auto="1">The cartographic convention used for this unit’s geometry: <code>CN_standard</code> follows China’s national cartographic standard (China, Taiwan, and Indian/Japanese units related to the disputed China–India/China–Japan areas); <code>international_default</code> uses the prevailing international convention for other units.</div>
-
-        <div class="card" data-i18n-html="about.standard.field2" data-i18n-auto="1">Boolean field indicating whether the unit’s geometry includes internationally disputed territory (including the China–India border areas, Diaoyu Islands, Taiwan and units related to the South China Sea). Filter <code>disputed = false</code> to obtain a non-disputed subset.</div>
-
-        <div class="card" data-i18n-html="about.standard.field3" data-i18n-auto="1">Text note describing the cartographic convention. Under the unified statement, disputed units describe the Chinese national cartographic standard; this field is empty when <code>disputed = false</code>.</div>
-      </div>
-
-      <div class="notice" id="disclaimer" style="margin-top:1.25rem">
-        <span class="notice-icon" aria-hidden="true">!</span>
-        <div>
-          <p data-i18n-html="about.standard.packages"><strong>Country packages and the global basemap use different conventions.</strong> <code>data/countries/*.zip</code> preserves each country’s official representation (for example, CTAmap for China, official Indian sources for India, and official Japanese sources for Japan). The global GeoJSON and PMTiles apply the convention described above. State clearly which representation you use.</p>
-          <p data-i18n-html="about.standard.disclaimer"><strong>Research use and disclaimer.</strong> Boundaries are cartographic representations, not determinations of sovereignty. This dataset is for research and education, implies no project position on disputes, and does not constitute legal recognition or denial of any boundary.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================= 反馈数据隐私说明 / Privacy ========================= -->
-  <section class="section" id="privacy" aria-labelledby="h-privacy">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow" data-i18n="about.privacy.eyebrow">Privacy policy</span>
-        <h2 id="h-privacy" data-i18n="about.privacy.title">Privacy and data</h2>
-        <p data-i18n="about.privacy.lead">GTAmap uses Cloudflare Pages Functions and D1 for community accounts, public revisions and feedback/leads. This notice summarises what is stored and what is public.</p>
-      </div>
-
-      <div class="grid grid-2">
-        <div class="card" data-i18n-html="about.privacy.c1.body" data-i18n-auto="1">Community accounts use an email address for sign-in only; it is not shown in public revision history. Public revisions show the public username, comment, source URL, geometry and version history. Feedback/leads may be submitted anonymously; the optional contact email is visible only to maintainers. Private attachments and receipts are accessible only to the submitter (with the receipt credential) and maintainers; submitted leads are reviewed and not published automatically. Pending uploads expire after 24 hours. Login uses an HttpOnly session cookie.</div>
-
-        <div class="card" data-i18n-html="about.privacy.c2.body" data-i18n-auto="1">The feedback page may keep drafts, receipts and language preferences in your browser’s <code>localStorage</code>; you can clear them on the page. Clearing browser storage does not delete content already stored on the server. Do not submit national ID numbers, home addresses, phone numbers, trade secrets or other unnecessary personal data. Account email is used only for sign-in; the service does not currently send notification emails or offer email-based password recovery. To request correction or removal of stored content, contact the maintainers through the feedback page.</div>
       </div>
     </div>
   </section>
@@ -636,6 +651,10 @@
       <div class="footer-col">
         <h3 data-i18n="footer.docs" data-i18n-auto="1">Popular docs</h3>
         <ul>
+          <li><a href="download.html#wizard" data-i18n="download.wizard.title" data-i18n-auto="1">Which file should I get?</a></li>
+          <li><a href="docs.html?doc=getting-started" data-i18n="footer.l.gettingStarted" data-i18n-auto="1">5-minute quick start</a></li>
+          <li><a href="docs.html?doc=glossary" data-i18n="footer.l.glossary" data-i18n-auto="1">Glossary</a></li>
+          <li><a href="docs.html?doc=faq" data-i18n="footer.l.faq" data-i18n-auto="1">FAQ</a></li>
           <li><a href="feedback.html" data-i18n="footer.l.contact" data-i18n-auto="1">Report an issue / data correction</a></li>
         </ul>
       </div>
@@ -647,9 +666,10 @@
   </div>
 </footer>
 
-  <script src="assets/js/i18n.js?release=20261217-real1"></script>
-<script src="assets/js/i18n-extra.js?release=20261217-real1"></script>
-<script src="assets/js/main.js?release=20261217-real1"></script>
+  <script src="assets/js/i18n.js?release=20261217-real1&amp;v=20261218-site1"></script>
+<script src="assets/js/i18n-extra.js?v=20261218-site1"></script>
+<script src="assets/js/about.js?release=20261217-real1&amp;v=20261218-site1"></script>
+<script src="assets/js/main.js?v=20261218-site1"></script>
 
 
 </body></html>

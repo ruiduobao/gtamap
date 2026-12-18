@@ -30,11 +30,12 @@
 <meta name="description" data-i18n-attr="content:meta.map.desc" content="Browse GTAmap boundaries online for the four global anchor years (2000/2010/2020/2025): switch ADM0/ADM1/ADM2, colour by confidence grade, search and locate countries, and inspect unit attributes.">
 <meta name="keywords" content="行政区划地图,全球边界,ADM0,ADM1,ADM2,置信度,GTAmap,map explorer">
 <meta name="author" content="GTAmap Project">
-<link rel="stylesheet" href="assets/css/style.css?release=20261217-real1">
+<script>window.__GTAMAP_COUNTRY_NAMES_PROMISE__=window.__GTAMAP_COUNTRY_NAMES_PROMISE__||fetch('/assets/data/country-names-i18n.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).catch(function(){return null;});</script>
+<link rel="stylesheet" href="assets/css/style.css?release=20261217-real1&amp;v=20261218-site1">
 <link rel="stylesheet" href="assets/css/basemaps.css?release=20261217-real1">
-<link rel="stylesheet" href="assets/css/map.css?release=20261217-real1">
+<link rel="stylesheet" href="assets/css/map.css?release=20261218-map2">
 <link rel="stylesheet" href="assets/vendor/openlayers/ol.css?release=20261217-real1">
-<link rel="stylesheet" href="assets/css/polish.css?release=20261217-real1">
+<link rel="stylesheet" href="assets/css/polish.css?v=20261218-site1">
 <link rel="alternate" type="application/ld+json" href="dataset.json" data-discovery-meta=""><link rel="service-desc" type="application/json" href="openapi.json" data-discovery-meta=""><link rel="service-doc" type="text/markdown" href="api.md" data-discovery-meta=""><script type="application/ld+json" data-discovery-meta="">{"@context":"https://schema.org","@type":"WebPage","url":"https://gtamapdata.org/map","name":"Map explorer · GTAmap Global Administrative Divisions Dataset","isPartOf":{"@type":"WebSite","name":"GTAmap","url":"https://gtamapdata.org/"},"about":{"@id":"https://gtamapdata.org/#dataset"}}</script></head>
 <body>
 <a class="skip-link" href="#main" data-i18n="common.skip" data-i18n-auto="1">Skip to main content</a>
@@ -57,9 +58,9 @@
         <summary class="nav-link" data-i18n="simple.nav.more" data-i18n-en="More">More</summary>
         <div class="nav-more-menu">
           <a class="nav-link" href="docs.html" data-i18n="footer.l.docs">Documentation</a>
-          <a class="nav-link" href="about.html" data-i18n="footer.l.about">About</a>
+          <a class="nav-link" href="about.html" data-i18n="footer.l.about">About the project</a>
           <a class="nav-link" href="feedback.html" data-i18n="fb.nav.feedback">Feedback</a>
-          <a class="nav-link" href="api.md">API</a>
+          <a class="nav-link" href="/api" data-i18n="simple.nav.api" data-i18n-auto="1">API</a>
         </div>
       </details>
       <a class="nav-link github-link" href="https://github.com/ruiduobao/gtamap" target="_blank" rel="noopener noreferrer" aria-label="GTAmap on GitHub" title="GTAmap on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
@@ -87,9 +88,9 @@
           <div class="map-ctrl-group">
             <span class="map-ctrl-label" id="label-level" data-i18n="map.ctrl.level">Level</span>
             <div class="seg" role="group" aria-labelledby="label-level">
-              <button class="seg-btn" type="button" data-level="adm0" aria-pressed="true" data-i18n-attr="title:map.seg.adm0" title="Country"><span>ADM0</span><span class="seg-sub" data-i18n="map.seg.adm0">Country</span></button>
-              <button class="seg-btn" type="button" data-level="adm1" aria-pressed="false" data-i18n-attr="title:level.adm1.name" title="First-level" data-i18n="index.anchors.th.adm1" data-i18n-auto="1">ADM1 first-level</button>
-              <button class="seg-btn" type="button" data-level="adm2" aria-pressed="false" data-i18n-attr="title:map.seg.adm2.title" title="Second-level (2025 only)" data-i18n="index.anchors.th.adm2" data-i18n-auto="1">ADM2 second-level</button>
+              <button class="seg-btn" type="button" data-level="adm0" aria-pressed="true" data-i18n-attr="title:map.seg.adm0" title="Country"><span>ADM0</span> <span class="seg-sub" data-i18n="map.seg.adm0">Country</span></button>
+              <button class="seg-btn" type="button" data-level="adm1" aria-pressed="false" data-i18n-attr="title:level.adm1.name" title="First-level"><span>ADM1</span> <span class="seg-sub" data-i18n="map.seg.adm1">First-level</span></button>
+              <button class="seg-btn" type="button" data-level="adm2" aria-pressed="false" data-i18n-attr="title:map.seg.adm2.title" title="Second-level (2025 only)"><span>ADM2</span> <span class="seg-sub" data-i18n="map.seg.adm2">Second-level</span></button>
             </div>
           </div>
 
@@ -125,9 +126,30 @@
 
       <!-- 地图主体 -->
       <div class="map-shell" id="map-shell">
-        <div class="map-canvas" id="map" role="application" data-i18n-attr="aria-label:map.canvas.aria" aria-label="GTAmap global administrative divisions map"></div>
+        <!-- 画布与画布内叠加层（图例/轻提示）：桌面铺满 shell，窄屏固定 380px 高，
+             其后的属性面板在窄屏进入正常文档流，不覆盖画布控件。 -->
+        <div class="map-mapwrap" id="map-mapwrap">
+          <div class="map-canvas" id="map" role="application" data-i18n-attr="aria-label:map.canvas.aria" aria-label="GTAmap global administrative divisions map"></div>
 
-        <!-- 左上叠加：状态 + 六底图（按流排布，不依赖状态文字行数） -->
+          <!-- 左下仅保留图例；长署名移出地图，避免窄屏压住南极西侧 -->
+          <div class="map-legend" id="map-legend" hidden="">
+            <div class="map-legend-head">
+              <span data-i18n="map.legend.title">Confidence</span>
+              <button class="map-icon-btn" type="button" id="map-legend-close" data-i18n-attr="aria-label:map.legend.close" aria-label="Close legend">×</button>
+            </div>
+            <ul class="map-legend-list" id="map-legend-list"></ul>
+          </div>
+
+          <noscript>
+            <div class="map-toast is-static" data-i18n="map.noscript">This page needs JavaScript to load the map and data.</div>
+          </noscript>
+
+          <!-- 轻提示 -->
+          <div class="map-toast" id="map-toast" hidden="" role="alert"></div>
+        </div>
+
+        <!-- 左上叠加：状态 + 六底图（按流排布，不依赖状态文字行数）
+             桌面绝对定位在 shell 左上；窄屏以 order:-2 进入流排在画布上方。 -->
         <div class="map-overlay-top">
           <!-- 状态条 -->
           <div class="map-status" id="map-status" data-state="loading" role="status" aria-live="polite">
@@ -138,19 +160,6 @@
           <div class="map-basemap-ui" id="map-basemap-ui" role="group" data-i18n-attr="aria-label:map.basemap.aria" aria-label="Basemap"></div>
         </div>
 
-        <!-- 左下仅保留图例；长署名移出地图，避免窄屏压住南极西侧 -->
-        <div class="map-legend" id="map-legend" hidden="">
-          <div class="map-legend-head">
-            <span data-i18n="map.legend.title">Confidence</span>
-            <button class="map-icon-btn" type="button" id="map-legend-close" data-i18n-attr="aria-label:map.legend.close" aria-label="Close legend">×</button>
-          </div>
-          <ul class="map-legend-list" id="map-legend-list"></ul>
-        </div>
-
-        <noscript>
-          <div class="map-toast is-static" data-i18n="map.noscript">This page needs JavaScript to load the map and data.</div>
-        </noscript>
-
         <!-- 单元属性面板 -->
         <aside class="map-panel" id="map-panel" hidden="" data-i18n-attr="aria-label:map.panel.aria" aria-label="Unit properties">
           <div class="map-panel-head">
@@ -159,9 +168,6 @@
           </div>
           <div class="map-panel-body" id="map-panel-body"></div>
         </aside>
-
-        <!-- 轻提示 -->
-        <div class="map-toast" id="map-toast" hidden="" role="alert"></div>
       </div>
 
       <!-- 紧邻地图下边框的元数据行：底图署名 + EPSG 标识 -->
@@ -223,10 +229,10 @@
   </div>
 </footer>
 
-  <script src="assets/js/i18n.js?release=20261217-real1"></script>
-<script src="assets/js/i18n-extra.js?release=20261217-real1"></script>
-<script src="assets/js/community-i18n.js?release=20261217-real1"></script>
-<script src="assets/js/main.js?release=20261217-real1"></script>
+  <script src="assets/js/i18n.js?release=20261217-real1&amp;v=20261218-site1"></script>
+<script src="assets/js/i18n-extra.js?v=20261218-site1"></script>
+<script src="assets/js/community-i18n.js?release=20261217-real1&amp;v=20261218-site1"></script>
+<script src="assets/js/main.js?v=20261218-site1"></script>
 <!-- OpenLayers 10.6.1 与 polygon-clipping（同源 vendored）；共享投影/几何/瓦片/栅格/地图适配须先于 feature-export.js 与 map.js -->
 <script src="assets/vendor/openlayers/ol.js?release=20261217-real1"></script>
 <script src="assets/vendor/polygon-clipping/polygon-clipping.umd.min.js?release=20261217-real1"></script>
@@ -237,16 +243,16 @@
 <script src="assets/js/equal-earth-geometry.js?release=20261217-real1"></script>
 <script src="assets/js/equal-earth-tiles.js?release=20261217-real1"></script>
 <script src="assets/js/equal-earth-raster.js?release=20261217-real1"></script>
-<script src="assets/js/equal-earth-map.js?release=20261217-real1"></script>
-<script defer src="assets/js/source-terms-i18n.js?release=20261217-real1"></script>
-<script defer src="assets/js/source-name-en.js?release=20261217-real1"></script>
-<script defer src="assets/js/feature-export.js?release=20261217-real1"></script>
-<script defer src="assets/js/geo-parquet-reader.js?release=20261217-real1" onerror="window.__GTAMAP_PARQUET_READER_FAILED__=true"></script>
-<script defer src="assets/js/raw-geometry.js?release=20261217-real1" onerror="window.__GTAMAP_RAW_GEOMETRY_FAILED__=true"></script>
-<script defer src="assets/js/global-adm0-geometry.js?release=20261217-real1" onerror="window.__GTAMAP_GLOBAL_ADM0_FAILED__=true"></script>
-<script defer src="assets/js/basemaps.js?release=20261217-real1" onerror="window.__GTAMAP_BASEMAPS_FAILED__=true"></script>
-<script defer src="assets/js/map.js?release=20261217-real1"></script>
-<script defer src="assets/js/raw-svg-detail.js?release=20261217-real1" onerror="window.__GTAMAP_RAW_SVG_DETAIL_FAILED__=true"></script>
+<script src="assets/js/equal-earth-map.js?release=20261218-map2"></script>
+<script defer="" src="assets/js/source-terms-i18n.js?release=20261217-real1"></script>
+<script defer="" src="assets/js/source-name-en.js?release=20261217-real1"></script>
+<script defer="" src="assets/js/feature-export.js?release=20261218-map2"></script>
+<script defer="" src="assets/js/geo-parquet-reader.js?release=20261217-real1" onerror="window.__GTAMAP_PARQUET_READER_FAILED__=true"></script>
+<script defer="" src="assets/js/raw-geometry.js?release=20261217-real1" onerror="window.__GTAMAP_RAW_GEOMETRY_FAILED__=true"></script>
+<script defer="" src="assets/js/global-adm0-geometry.js?release=20261217-real1" onerror="window.__GTAMAP_GLOBAL_ADM0_FAILED__=true"></script>
+<script defer="" src="assets/js/basemaps.js?release=20261217-real1" onerror="window.__GTAMAP_BASEMAPS_FAILED__=true"></script>
+<script defer="" src="assets/js/map.js?release=20261218-map2"></script>
+<script defer="" src="assets/js/raw-svg-detail.js?release=20261217-real1" onerror="window.__GTAMAP_RAW_SVG_DETAIL_FAILED__=true"></script>
 <!-- The optional claim-line overlay is intentionally not loaded on the public global map. -->
 
 

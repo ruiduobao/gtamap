@@ -7,6 +7,7 @@ import unicodedata
 
 from country_i18n import (HTML_LANG, LANGS, LANG_NAMES, LICENSE_NAME, LICENSE_URL, SITE, UI,
                           attribution_url, directory_url, page_url)
+from country_directory_chrome import render_footer, render_header
 from country_names import display_lang, display_name
 
 try:
@@ -120,8 +121,17 @@ def render_directory(release_version: str, profiles: list[dict], locale: str = "
         for name, p in groups[key]:
             iso = str(p.get("iso3") or "")
             name_lang = display_lang(p, locale)
+            # English alias keeps cross-locale search working; the visible
+            # localized name and ISO3 are already present in the link itself.
+            search_names = display_name(p, "en")
+            entity_type = str(p.get("entity_type") or "country")
+            entity_attr = (' data-entity-type="{}"'.format(escape(entity_type, quote=True))
+                           if entity_type != "country" else "")
+            search_attr = (' data-search="{}"'.format(escape(search_names, quote=True))
+                           if locale != "en" and search_names else "")
             items.append(
-                '      <li><a href="{}"{}>{} <span class="country-code">{}</span></a></li>'.format(
+                '<li{}><a href="{}"{}><span class="country-name">{}</span> <span class="country-code">{}</span></a></li>'.format(
+                    entity_attr + search_attr,
                     escape(page_url(iso, locale), quote=True),
                     ' lang="{}"'.format(escape(name_lang, quote=True)) if name_lang else "",
                     escape(name), escape(iso)))
@@ -131,7 +141,7 @@ def render_directory(release_version: str, profiles: list[dict], locale: str = "
             '    <section class="country-group" id="letter-{}">\n'
             '      <h2{}>{}</h2>\n      <ul class="country-directory">\n{}\n      </ul>\n    </section>'.format(
                 escape(key.lower(), quote=True), aria, label, "\n".join(items)))
-    body = "\n".join(sections) if sections else "<p>{}</p>".format(escape(UI[locale]["no_sources"]))
+    body = "".join(sections) if sections else "<p>{}</p>".format(escape(UI[locale]["no_sources"]))
     version, count = escape(str(release_version)), len(entries)
     ui = UI[locale]
     canonical = SITE + directory_url(locale)
@@ -155,9 +165,12 @@ def render_directory(release_version: str, profiles: list[dict], locale: str = "
   <link rel="license" href="{license_url}">
   <link rel="stylesheet" href="/assets/css/style.css?v=20261217-r2">
   <link rel="stylesheet" href="/assets/css/country-pages.css?v=20261217-r2">
+  <link rel="stylesheet" href="/assets/css/country-directory.css?v=20261218-m3">
+  <script src="/assets/js/country-directory.js?v=20261218-m3" defer></script>
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
+{site_header}
   <main class="country-page container" id="main" lang="{html_lang}">
     <nav class="country-actions" aria-label="{breadcrumb}">
       <a href="/">{home}</a>
@@ -175,6 +188,7 @@ def render_directory(release_version: str, profiles: list[dict], locale: str = "
       <p><a href="{attribution_path}">{attribution}</a></p>
     </footer>
   </main>
+{site_footer}
 </body>
 </html>'''.format(
         html_lang=HTML_LANG[locale], title=escape(ui["dir_title"]), desc=escape(ui["dir_desc"].format(count=count)),
@@ -183,4 +197,5 @@ def render_directory(release_version: str, profiles: list[dict], locale: str = "
         heading=escape(ui["browse"]), intro=escape(ui["dir_intro"].format(count=count, version=version)),
         jump=escape(ui["dir_jump"]), nav=nav, body=body, license_url=escape(LICENSE_URL, quote=True),
         json_ld=json_ld_text, license_html=_license_html(locale),
-        attribution_path=escape(attribution_path, quote=True), attribution=escape(ui["attribution"]))
+        attribution_path=escape(attribution_path, quote=True), attribution=escape(ui["attribution"]),
+        site_header=render_header(locale), site_footer=render_footer(locale))

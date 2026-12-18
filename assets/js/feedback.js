@@ -65,7 +65,7 @@
     draftHint: "Drafts save only your description and selected options in this browser. Source URLs, contact details and files are not saved; re-enter them after reload.",
     draftRestored: "Draft restored: description and selected options only. Source URLs, contact details and files are not saved.",
     contextNote: "Loaded from the link: {summary}", resetConfirm: "Clear all fields and attached files?", retry: "Retry", signIn: "Sign in",
-    authChecking: "Checking sign-in status…", authSignedIn: "Signed in as {username}.", authGuestTitle: "Sign in is optional",
+    authChecking: "Checking sign-in status…", authSignedIn: "Signed in as {username}.", authSignedInUnknown: "Signed in to your account.", authGuestTitle: "Sign in is optional",
     authGuestDesc: "No account is needed. Sign in only if you want this lead linked to your username.",
     authUnavailableTitle: "Submissions are temporarily unavailable", authUnavailableDesc: "You can still write a draft. Please try again shortly.",
     authCheckErrorDesc: "Could not check sign-in status. You can still try to submit; sign in is optional.",
@@ -135,7 +135,7 @@
     draftHint: "草稿仅在本浏览器保存说明和所选项；网址、联系方式和文件不会保存，刷新后需重新填写。",
     draftRestored: "草稿仅恢复说明和所选项；网址、联系方式和文件不会保存。",
     contextNote: "已从链接带入：{summary}", resetConfirm: "清空所有字段和已选文件？", retry: "重试", signIn: "登录",
-    authChecking: "正在检查登录状态…", authSignedIn: "已登录为 {username}。", authGuestTitle: "登录为可选",
+    authChecking: "正在检查登录状态…", authSignedIn: "已登录为 {username}。", authSignedInUnknown: "已登录账号。", authGuestTitle: "登录为可选",
     authGuestDesc: "无需账号即可提交；登录后线索会关联到你的用户名。",
     authUnavailableTitle: "暂不可提交", authUnavailableDesc: "你仍可填写草稿，请稍后重试。",
     authCheckErrorDesc: "无法检查登录状态。你仍可尝试提交；登录为可选。",
@@ -206,7 +206,7 @@
     draftHint: "下書きはこのブラウザーに説明と選択項目のみを保存します。URL、連絡先、ファイルは保存されないため、再読み込み後に再入力してください。",
     draftRestored: "復元したのは説明と選択項目のみです。URL、連絡先、ファイルは保存されません。",
     contextNote: "リンクから読み込み：{summary}", resetConfirm: "すべての項目と添付ファイルをクリアしますか？", retry: "再試行", signIn: "ログイン",
-    authChecking: "ログイン状態を確認中…", authSignedIn: "{username} でログイン中。", authGuestTitle: "ログインは任意です",
+    authChecking: "ログイン状態を確認中…", authSignedIn: "{username} でログイン中。", authSignedInUnknown: "アカウントでログイン中。", authGuestTitle: "ログインは任意です",
     authGuestDesc: "アカウントなしでも送信できます。ログインするとユーザー名に紐付けられます。",
     authUnavailableTitle: "現在送信できません", authUnavailableDesc: "下書きは作成できます。しばらくしてから再試行してください。",
     authCheckErrorDesc: "ログイン状態を確認できませんでした。送信は試せます。ログインは任意です。",
@@ -281,7 +281,7 @@
     draftHint: "Le brouillon conserve uniquement votre description et vos options dans ce navigateur. Les URL, coordonnées et fichiers ne sont pas enregistrés ; saisissez-les à nouveau après rechargement.",
     draftRestored: "Brouillon restauré : description et options uniquement. Les URL, coordonnées et fichiers ne sont pas enregistrés.",
     contextNote: "Chargé depuis le lien : {summary}", resetConfirm: "Effacer tous les champs et les fichiers joints ?", retry: "Réessayer", signIn: "Se connecter",
-    authChecking: "Vérification de la connexion…", authSignedIn: "Connecté en tant que {username}.", authGuestTitle: "La connexion est facultative",
+    authChecking: "Vérification de la connexion…", authSignedIn: "Connecté en tant que {username}.", authSignedInUnknown: "Connecté à votre compte.", authGuestTitle: "La connexion est facultative",
     authGuestDesc: "Aucun compte n’est nécessaire. Connectez-vous seulement pour associer ce signalement à votre nom d’utilisateur.",
     authUnavailableTitle: "Envois temporairement indisponibles", authUnavailableDesc: "Vous pouvez encore rédiger un brouillon. Veuillez réessayer sous peu.",
     authCheckErrorDesc: "Impossible de vérifier la connexion. Vous pouvez quand même essayer d’envoyer ; la connexion est facultative.",
@@ -353,7 +353,7 @@
     draftHint: "임시 저장은 이 브라우저에 설명과 선택 항목만 저장합니다. URL, 연락처, 파일은 저장되지 않으므로 새로고침 후 다시 입력하세요.",
     draftRestored: "설명과 선택 항목만 복원되었습니다. URL, 연락처, 파일은 저장되지 않습니다.",
     contextNote: "링크에서 불러온 정보: {summary}", resetConfirm: "모든 항목과 첨부 파일을 지우시겠습니까?", retry: "다시 시도", signIn: "로그인",
-    authChecking: "로그인 상태 확인 중…", authSignedIn: "{username}(으)로 로그인됨.", authGuestTitle: "로그인은 선택 사항입니다",
+    authChecking: "로그인 상태 확인 중…", authSignedIn: "{username}(으)로 로그인됨.", authSignedInUnknown: "계정에 로그인되어 있습니다.", authGuestTitle: "로그인은 선택 사항입니다",
     authGuestDesc: "계정 없이도 제출할 수 있습니다. 로그인하면 제보가 사용자 이름에 연결됩니다.",
     authUnavailableTitle: "일시적으로 제출할 수 없습니다", authUnavailableDesc: "임시 저장은 계속 작성할 수 있습니다. 잠시 후 다시 시도해 주세요.",
     authCheckErrorDesc: "로그인 상태를 확인하지 못했습니다. 제출은 시도할 수 있으며 로그인은 선택 사항입니다.",
@@ -427,7 +427,7 @@
     draftHint: "O rascunho salva apenas a descrição e as opções selecionadas neste navegador. URLs, contatos e arquivos não são salvos; informe-os novamente após recarregar.",
     draftRestored: "Rascunho restaurado: apenas descrição e opções. URLs, contatos e arquivos não são salvos.",
     contextNote: "Carregado do link: {summary}", resetConfirm: "Limpar todos os campos e arquivos anexados?", retry: "Tentar novamente", signIn: "Entrar",
-    authChecking: "Verificando o login…", authSignedIn: "Conectado como {username}.", authGuestTitle: "Entrar é opcional",
+    authChecking: "Verificando o login…", authSignedIn: "Conectado como {username}.", authSignedInUnknown: "Conectado à sua conta.", authGuestTitle: "Entrar é opcional",
     authGuestDesc: "Não é necessário ter conta. Entre apenas se quiser vincular esta pista ao seu nome de usuário.",
     authUnavailableTitle: "Envios temporariamente indisponíveis", authUnavailableDesc: "Você ainda pode escrever um rascunho. Tente novamente em breve.",
     authCheckErrorDesc: "Não foi possível verificar o login. Você ainda pode tentar enviar; entrar é opcional.",
@@ -500,7 +500,7 @@
     draftHint: "Der Entwurf speichert in diesem Browser nur Beschreibung und ausgewählte Optionen. URLs, Kontaktdaten und Dateien werden nicht gespeichert; nach dem Neuladen erneut eingeben.",
     draftRestored: "Entwurf wiederhergestellt: nur Beschreibung und Optionen. URLs, Kontaktdaten und Dateien werden nicht gespeichert.",
     contextNote: "Aus dem Link übernommen: {summary}", resetConfirm: "Alle Felder und angehängten Dateien leeren?", retry: "Erneut versuchen", signIn: "Anmelden",
-    authChecking: "Anmeldestatus wird geprüft…", authSignedIn: "Angemeldet als {username}.", authGuestTitle: "Anmeldung ist optional",
+    authChecking: "Anmeldestatus wird geprüft…", authSignedIn: "Angemeldet als {username}.", authSignedInUnknown: "Bei Ihrem Konto angemeldet.", authGuestTitle: "Anmeldung ist optional",
     authGuestDesc: "Ein Konto ist nicht erforderlich. Melden Sie sich nur an, wenn der Hinweis Ihrem Benutzernamen zugeordnet werden soll.",
     authUnavailableTitle: "Einsendungen derzeit nicht möglich", authUnavailableDesc: "Sie können weiterhin einen Entwurf schreiben. Bitte versuchen Sie es bald erneut.",
     authCheckErrorDesc: "Anmeldestatus konnte nicht geprüft werden. Sie können trotzdem versuchen zu senden; die Anmeldung ist optional.",
@@ -572,7 +572,7 @@
     draftHint: "ड्राफ़्ट इस ब्राउज़र में केवल विवरण और चुने गए विकल्प सहेजता है। URL, संपर्क विवरण और फ़ाइलें नहीं सहेजी जातीं; पुनः लोड करने पर फिर से भरें।",
     draftRestored: "केवल विवरण और चुने गए विकल्प बहाल हुए। URL, संपर्क विवरण और फ़ाइलें नहीं सहेजी जातीं।",
     contextNote: "लिंक से लिया गया: {summary}", resetConfirm: "सभी फ़ील्ड और संलग्न फ़ाइलें साफ़ करें?", retry: "फिर कोशिश करें", signIn: "साइन इन",
-    authChecking: "साइन-इन स्थिति जाँची जा रही है…", authSignedIn: "{username} के रूप में साइन इन।", authGuestTitle: "साइन इन वैकल्पिक है",
+    authChecking: "साइन-इन स्थिति जाँची जा रही है…", authSignedIn: "{username} के रूप में साइन इन।", authSignedInUnknown: "आपके खाते में साइन इन है।", authGuestTitle: "साइन इन वैकल्पिक है",
     authGuestDesc: "बिना खाते के भी भेज सकते हैं। साइन इन करें ताकि सुराग आपके उपयोगकर्ता नाम से जुड़े।",
     authUnavailableTitle: "अभी सबमिशन उपलब्ध नहीं", authUnavailableDesc: "आप ड्राफ़्ट लिख सकते हैं। थोड़ी देर बाद फिर कोशिश करें।",
     authCheckErrorDesc: "साइन-इन स्थिति जाँची नहीं जा सकी। आप फिर भी भेजने का प्रयास कर सकते हैं; साइन इन वैकल्पिक है।",
@@ -645,7 +645,7 @@
     draftHint: "El borrador solo guarda en este navegador la descripción y las opciones seleccionadas. Las URL, los datos de contacto y los archivos no se guardan; vuelva a introducirlos al recargar.",
     draftRestored: "Borrador restaurado: solo descripción y opciones. Las URL, los datos de contacto y los archivos no se guardan.",
     contextNote: "Cargado desde el enlace: {summary}", resetConfirm: "¿Limpiar todos los campos y archivos adjuntos?", retry: "Reintentar", signIn: "Iniciar sesión",
-    authChecking: "Comprobando el inicio de sesión…", authSignedIn: "Sesión iniciada como {username}.", authGuestTitle: "Iniciar sesión es opcional",
+    authChecking: "Comprobando el inicio de sesión…", authSignedIn: "Sesión iniciada como {username}.", authSignedInUnknown: "Sesión iniciada en su cuenta.", authGuestTitle: "Iniciar sesión es opcional",
     authGuestDesc: "No se necesita cuenta. Inicie sesión solo si desea vincular esta pista a su nombre de usuario.",
     authUnavailableTitle: "Envíos temporalmente no disponibles", authUnavailableDesc: "Aún puede escribir un borrador. Vuelva a intentarlo en breve.",
     authCheckErrorDesc: "No se pudo comprobar el inicio de sesión. Puede intentar enviar igualmente; iniciar sesión es opcional.",
@@ -702,6 +702,7 @@
     auth: { checked: false, checking: false, signedIn: false, username: '', available: true, error: false },
     statusLoading: false,
     statusPromise: null,
+    statusSeq: 0,
     lastStatusAt: 0,
     urlContext: null,
     draftRestored: false,
@@ -1201,6 +1202,7 @@
           }
         }
         renderCountryMatch();
+        if (el.countryMenu && !el.countryMenu.hidden) renderCountryMenu();
         renderContextNote();
         renderHistory();
       }
@@ -1264,7 +1266,7 @@
       closeCountryMenu();
       return;
     }
-    if (state.activeCountryIndex >= list.length) state.activeCountryIndex = list.length - 1;
+    if (state.activeCountryIndex >= list.length || state.activeCountryIndex < 0) state.activeCountryIndex = -1;
     for (var i = 0; i < list.length; i++) {
       var item = list[i];
       var li = document.createElement('li');
@@ -1280,8 +1282,15 @@
     }
     el.countryMenu.hidden = false;
     el.country.setAttribute('aria-expanded', 'true');
-    if (state.activeCountryIndex >= 0) el.country.setAttribute('aria-activedescendant', 'fb-country-opt-' + state.activeCountryIndex);
-    else el.country.removeAttribute('aria-activedescendant');
+    if (state.activeCountryIndex >= 0) {
+      el.country.setAttribute('aria-activedescendant', 'fb-country-opt-' + state.activeCountryIndex);
+      var activeOpt = $('fb-country-opt-' + state.activeCountryIndex);
+      if (activeOpt && activeOpt.scrollIntoView) {
+        try { activeOpt.scrollIntoView({ block: 'nearest' }); } catch (e) { /* ignore */ }
+      }
+    } else {
+      el.country.removeAttribute('aria-activedescendant');
+    }
   }
 
   function selectCountry(iso) {
@@ -1343,28 +1352,64 @@
     }
   }
 
+  function signedInTitle() {
+    return state.auth.username
+      ? fbT('authSignedIn', { username: state.auth.username })
+      : fbT('authSignedInUnknown');
+  }
+
+  function authRequiredHint() {
+    return !!(state.resultMode === 'error' && state.resultErrorKind === 'auth' && !state.resultLoginReady);
+  }
+
   function renderAccess() {
     if (!el.access) return;
     el.access.classList.remove('is-ok', 'is-warn');
-    var showLogin = false, showRetry = false, titleKey = 'authGuestTitle', descKey = 'authGuestDesc', params = null;
-    if (state.auth.available === false) {
-      titleKey = 'authUnavailableTitle'; descKey = 'authUnavailableDesc'; showLogin = true; showRetry = true;
-      el.access.classList.add('is-warn');
-    } else if (state.auth.checking && !state.auth.checked) {
-      titleKey = 'authChecking'; descKey = ''; showLogin = false;
+    var showLogin = false, showRetry = false, title = '', desc = '', warn = false;
+    var checking = state.auth.checking && !state.auth.checked;
+    if (checking) {
+      title = fbT('authChecking');
+      /* Status check can be slow; keep sign-in available while it is pending. */
+      showLogin = true;
     } else if (state.auth.signedIn) {
-      titleKey = 'authSignedIn'; descKey = ''; params = { username: state.auth.username || '' };
-      el.access.classList.add('is-ok');
+      title = signedInTitle();
+      if (state.auth.available === false) {
+        desc = fbT('authUnavailableDesc');
+        showRetry = true;
+        warn = true;
+      }
+    } else if (authRequiredHint()) {
+      title = fbT('resLoginTitle');
+      desc = fbT('resLoginBody');
+      showLogin = true;
+      warn = true;
+    } else if (state.auth.available === false) {
+      title = fbT('authUnavailableTitle');
+      desc = fbT('authUnavailableDesc');
+      showLogin = true;
+      showRetry = true;
+      warn = true;
     } else if (state.auth.error) {
-      titleKey = 'authGuestTitle'; descKey = 'authCheckErrorDesc'; showLogin = true; showRetry = true;
-      el.access.classList.add('is-warn');
+      title = fbT('authGuestTitle');
+      desc = fbT('authCheckErrorDesc');
+      showLogin = true;
+      showRetry = true;
+      warn = true;
     } else {
+      title = fbT('authGuestTitle');
+      desc = fbT('authGuestDesc');
       showLogin = true;
     }
-    el.accessTitle.textContent = fbT(titleKey, params);
-    el.accessDesc.textContent = descKey ? fbT(descKey) : '';
+    el.accessTitle.textContent = title;
+    el.accessDesc.textContent = desc;
+    el.accessDesc.hidden = !desc;
+    if (warn) el.access.classList.add('is-warn');
+    else if (!checking && state.auth.signedIn) el.access.classList.add('is-ok');
     el.loginLink.hidden = !showLogin;
     el.authRetry.hidden = !showRetry;
+    var busy = state.auth.checking ? 'true' : 'false';
+    el.access.setAttribute('aria-busy', busy);
+    if (el.accessCopy) el.accessCopy.setAttribute('aria-busy', busy);
     updateLoginTargets();
   }
 
@@ -1409,16 +1454,22 @@
     renderResult();
     renderAccess();
     updateLoginTargets();
-    setLive(fbT('resReadyAfterLogin', { username: state.auth.username || '' }));
+    setLive(state.auth.username
+      ? fbT('resReadyAfterLogin', { username: state.auth.username })
+      : fbT('authSignedInUnknown'));
   }
 
   function loadStatus(force) {
     if (state.statusLoading && !force) return state.statusPromise;
+    /* Ignore stale responses when focus/visibility checks overlap. */
+    var seq = (state.statusSeq || 0) + 1;
+    state.statusSeq = seq;
     state.statusLoading = true;
     state.lastStatusAt = Date.now();
     state.auth.checking = true;
     renderAccess();
     var p = request(API.status, { method: 'GET', headers: { 'Accept': 'application/json' } }, 8000).then(function (res) {
+      if (seq !== state.statusSeq) return;
       if (res.json && typeof res.json === 'object' && (res.ok || res.status === 503)) {
         applyStatus(res.json);
         if (!res.ok) state.auth.available = false;
@@ -1432,9 +1483,11 @@
         state.auth.error = true;
       }
     }).catch(function () {
+      if (seq !== state.statusSeq) return;
       state.auth.checked = true;
       state.auth.error = true;
     }).then(function () {
+      if (seq !== state.statusSeq) return;
       state.statusLoading = false;
       state.auth.checking = false;
       renderAccess();
@@ -1635,8 +1688,15 @@
     } catch (e) { /* storage unavailable */ }
   }
 
+  function cancelDraftTimer() {
+    if (state.draftTimer) {
+      window.clearTimeout(state.draftTimer);
+      state.draftTimer = null;
+    }
+  }
+
   function saveDraftSoon() {
-    if (state.draftTimer) window.clearTimeout(state.draftTimer);
+    cancelDraftTimer();
     state.draftTimer = window.setTimeout(function () {
       state.draftTimer = null;
       saveDraftNow();
@@ -1645,6 +1705,18 @@
 
   function clearDraftStorage() {
     try { window.localStorage.removeItem(STORAGE_DRAFT); } catch (e) { /* ignore */ }
+  }
+
+  function clearUrlContextParams() {
+    try {
+      if (!window.history || typeof window.history.replaceState !== 'function') return;
+      var url = new URL(window.location.href);
+      ['iso3', 'country', 'year', 'level', 'type', 'source', 'source_url'].forEach(function (key) {
+        url.searchParams.delete(key);
+      });
+      var next = url.pathname + (url.search || '') + (url.hash || '');
+      window.history.replaceState(window.history.state, '', next);
+    } catch (e) { /* ignore */ }
   }
 
   function readUrlContext() {
@@ -2156,7 +2228,9 @@
     var title = fbT(state.resultTitleKey || 'resErrorTitle');
     var body = '';
     if (state.resultErrorKind === 'auth' && state.resultLoginReady) {
-      body = fbT('resReadyAfterLogin', { username: state.auth.username || '' });
+      body = state.auth.username
+        ? fbT('resReadyAfterLogin', { username: state.auth.username })
+        : fbT('authSignedInUnknown');
       el.resultLogin.hidden = true;
     } else {
       body = fbT(state.resultBodyKey || 'resGenericBody', state.resultBodyParams);
@@ -2178,7 +2252,6 @@
     if (kind === 'auth') {
       titleKey = 'resLoginTitle'; bodyKey = 'resLoginBody';
       state.auth.signedIn = false; state.auth.username = '';
-      renderAccess();
     } else if (kind === 'rate') {
       params = { seconds: Number(err.retryAfter) || 60 }; bodyKey = 'resRateBody';
     } else if (kind === 'too_large') {
@@ -2211,6 +2284,7 @@
     state.resultRetryable = !!err.retryable;
     state.resultLoginReady = false;
     renderResult();
+    renderAccess();
     updateLoginTargets();
     showResultFromState();
     setLive(fbT(titleKey) + '. ' + fbT(bodyKey, params));
@@ -2411,13 +2485,19 @@
 
   function handleReset() {
     if (state.submitting) return;
-    var hasContent = !!(val(el.desc) || state.files.length || val(el.country) || val(el.year) || val(el.source) || val(el.contact) || val(el.level) || val(el.type) !== 'data_error' || el.consent.checked);
+    var defaultType = state.types.indexOf('data_error') !== -1 ? 'data_error' : (state.types[0] || 'other');
+    var hasContent = !!(val(el.desc) || state.files.length || val(el.country) || val(el.year) || val(el.source) || val(el.contact) || val(el.level) || val(el.type) !== defaultType || el.consent.checked);
     if (hasContent && !window.confirm(fbT('resetConfirm'))) return;
+    cancelDraftTimer();
+    clearUrlContextParams();
     clearUploadCache();
     clearReceiptMemory();
     clearPendingAttempt();
     state.files = [];
+    state.uploadProgress = null;
     if (el.filesInput) el.filesInput.value = '';
+    if (el.drop) el.drop.classList.remove('is-dragover');
+    if (el.errorFiles) { el.errorFiles.hidden = true; el.errorFiles.textContent = ''; }
     el.desc.value = '';
     el.country.value = '';
     el.level.value = '';
@@ -2425,7 +2505,8 @@
     el.source.value = '';
     el.contact.value = '';
     el.consent.checked = false;
-    el.type.value = state.types.indexOf('data_error') !== -1 ? 'data_error' : (state.types[0] || 'other');
+    el.type.value = defaultType;
+    if (el.type.value !== defaultType && el.type.options.length) el.type.selectedIndex = 0;
     state.selectedIso3 = '';
     state.urlContext = null;
     state.draftRestored = false;
@@ -2443,6 +2524,7 @@
     updateTextMode();
     updateCounter();
     renderErrors();
+    renderProgress();
     renderAccess();
     updateLoginTargets();
     setLive(fbT('toastFormCleared'));
@@ -2545,6 +2627,7 @@
 
     el.form = $('feedback-form');
     el.access = $('fb-access');
+    el.accessCopy = $('fb-access-copy');
     el.accessTitle = $('fb-access-title');
     el.accessDesc = $('fb-access-desc');
     el.loginLink = $('fb-login-link');
@@ -2659,24 +2742,48 @@
       if (!isNaN(idx)) removeFile(idx);
     });
 
-    if (el.desc) el.desc.addEventListener('input', function () {
-      updateCounter();
-      clearFieldError('fb-desc');
-      onFormEdited();
-    });
+    if (el.desc) {
+      el.desc.addEventListener('input', function () {
+        updateCounter();
+        clearFieldError('fb-desc');
+        onFormEdited();
+      });
+      el.desc.addEventListener('change', function () {
+        updateCounter();
+        clearFieldError('fb-desc');
+        onFormEdited();
+      });
+    }
     if (el.type) el.type.addEventListener('change', onFormEdited);
     if (el.level) el.level.addEventListener('change', onFormEdited);
-    if (el.year) el.year.addEventListener('input', function () { clearFieldError('fb-year'); onFormEdited(); });
-    if (el.source) el.source.addEventListener('input', function () { clearFieldError('fb-source'); onFormEdited(); });
-    if (el.contact) el.contact.addEventListener('input', function () { clearFieldError('fb-contact'); onFormEdited(); });
-    if (el.consent) el.consent.addEventListener('change', function () { clearFieldError('fb-consent'); });
+    if (el.year) {
+      el.year.addEventListener('input', function () { clearFieldError('fb-year'); onFormEdited(); });
+      el.year.addEventListener('change', function () { clearFieldError('fb-year'); onFormEdited(); });
+    }
+    if (el.source) {
+      el.source.addEventListener('input', function () { clearFieldError('fb-source'); onFormEdited(); });
+      el.source.addEventListener('change', function () { clearFieldError('fb-source'); onFormEdited(); });
+    }
+    if (el.contact) {
+      el.contact.addEventListener('input', function () { clearFieldError('fb-contact'); onFormEdited(); });
+      el.contact.addEventListener('change', function () { clearFieldError('fb-contact'); onFormEdited(); });
+    }
+    if (el.consent) el.consent.addEventListener('change', function () { clearFieldError('fb-consent'); onFormEdited(); });
 
     if (el.country) {
       el.country.addEventListener('input', function () {
         state.selectedIso3 = resolveCountry(val(el.country)).iso3;
+        state.activeCountryIndex = 0;
         clearFieldError('fb-country');
         renderCountryMatch();
         renderCountryMenu();
+        onFormEdited();
+      });
+      el.country.addEventListener('change', function () {
+        state.selectedIso3 = resolveCountry(val(el.country)).iso3;
+        clearFieldError('fb-country');
+        renderCountryMatch();
+        closeCountryMenu();
         onFormEdited();
       });
       el.country.addEventListener('focus', function () {

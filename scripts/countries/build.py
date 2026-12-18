@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Build localized static country pages and the stable API from release metadata."""
 import argparse
+import csv
+import io
 import json
 import re
 from pathlib import Path
@@ -56,6 +58,41 @@ def main():
     def json_text(value):
         return json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
 
+    def prepare_country_csvs():
+        """Write country-scoped source/coverage/provenance CSVs and link maps."""
+        specs = (
+            ('open-data/v1.1-source-terms.csv', 'source', '-source-terms.csv'),
+            ('open-data/v1.1-country-year-coverage.csv', 'coverage', '-year-coverage.csv'),
+            ('open-data/v1.1-country-year-provenance.csv', 'provenance', '-year-provenance.csv'),
+        )
+        links = {profile['iso3'].upper(): {} for _, profile in entries}
+        for relative, key, suffix in specs:
+            path = source / relative
+            if not path.is_file():
+                continue
+            with path.open(encoding='utf-8-sig', newline='') as stream:
+                reader = csv.reader(stream)
+                header = next(reader, None)
+                if not header or 'iso3' not in header:
+                    continue
+                iso_index = header.index('iso3')
+                rows_by_iso = {iso: [] for iso in links}
+                for row in reader:
+                    if len(row) > iso_index and row[iso_index] in rows_by_iso:
+                        rows_by_iso[row[iso_index]].append(row)
+            for iso, rows in rows_by_iso.items():
+                buffer = io.StringIO()
+                writer = csv.writer(buffer, lineterminator='\n')
+                writer.writerow(header)
+                writer.writerows(rows)
+                relative_out = f'open-data/countries/{iso}{suffix}'
+                write(relative_out, buffer.getvalue())
+                links[iso][key] = '/' + relative_out
+        for _, profile in entries:
+            profile['_csv_links'] = links.get(profile['iso3'].upper(), {})
+
+    prepare_country_csvs()
+
     # The English URLs are the x-default compatibility routes; the other eight
     # locales have distinct, canonical country paths and reciprocal hreflang.
     for locale in LANGS:
@@ -82,8 +119,9 @@ def main():
             'name_zh': profile['name_zh'], 'entity_type': profile['entity_type'],
             'page_url': profile['page_url'], 'api_url': profile['api_url'],
         })
+        public_profile = {key: value for key, value in profile.items() if not str(key).startswith('_')}
         write(f'api/v1/countries/{slug}.json',
-              json_text({'schema_version': '1.0', **profile, **license_fields, **year_fields}))
+              json_text({'schema_version': '1.0', **public_profile, **license_fields, **year_fields}))
     write('api/v1/countries.json', json_text({
         'schema_version': '1.0', 'release_version': release_version,
         **license_fields, **year_fields,

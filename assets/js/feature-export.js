@@ -35,6 +35,79 @@
   function propertiesOf(feature) {
     return feature && feature.properties && typeof feature.properties === 'object' ? feature.properties : {};
   }
+  /* Export basenames keep identity (ISO3 + human-readable name + level + year +
+     unit UID) while staying safe on Windows/macOS/Linux and inside ZIP/GPKG.
+     Unicode letters/numbers/marks are preserved (e.g. Côte d’Ivoire, 中国); path
+     separators, control characters, reserved punctuation and whitespace collapse
+     to a single underscore. */
+  var UNSAFE_FILENAME_RE;
+  try { UNSAFE_FILENAME_RE = new RegExp('[^\\p{L}\\p{N}\\p{M}]+', 'gu'); }
+  catch (err) { UNSAFE_FILENAME_RE = /[^A-Za-z0-9]+/g; }
+  var RESERVED_WIN_NAME_RE = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
+  function safeFilenamePart(value, maxChars) {
+    var s = String(value === null || value === undefined ? '' : value);
+    try { if (typeof s.normalize === 'function') s = s.normalize('NFKC'); } catch (err) { /* keep original */ }
+    s = s.replace(UNSAFE_FILENAME_RE, '_');
+    s = s.replace(/_+/g, '_').replace(/^[_.-]+|[_.-]+$/g, '');
+    if (!s) return '';
+    var limit = maxChars || 64;
+    var chars = Array.from(s);
+    if (chars.length > limit) {
+      s = chars.slice(0, limit).join('').replace(/[_.-]+$/g, '');
+    }
+    if (RESERVED_WIN_NAME_RE.test(s)) s = '_' + s;
+    return s;
+  }
+  function filenameParts(feature, opts) {
+    opts = opts || {};
+    var p = (feature && feature.properties && typeof feature.properties === 'object')
+      ? feature.properties
+      : (feature && typeof feature === 'object' && !Array.isArray(feature) ? feature : {});
+    var iso3 = safeFilenamePart(String(p.iso3 || opts.iso3 || '').trim().toUpperCase(), 8).toUpperCase();
+    var rawName = p.name !== undefined && p.name !== null ? p.name : (opts.name !== undefined && opts.name !== null ? opts.name : '');
+    var name = safeFilenamePart(rawName, 64);
+    var levelRaw = String(opts.level || p.level || '').trim().toLowerCase();
+    if (/^[0-2]$/.test(levelRaw)) levelRaw = 'adm' + levelRaw;
+    var level = safeFilenamePart(levelRaw, 12).toLowerCase();
+    var yearRaw = opts.year !== undefined && opts.year !== null && opts.year !== ''
+      ? opts.year
+      : (p.requested_year !== undefined && p.requested_year !== null && p.requested_year !== ''
+        ? p.requested_year
+        : (p.snapshot_year !== undefined && p.snapshot_year !== null && p.snapshot_year !== ''
+          ? p.snapshot_year : p.source_year));
+    var year = String(yearRaw === null || yearRaw === undefined ? '' : yearRaw).replace(/[^0-9]/g, '').slice(0, 8);
+    var uidRaw = p.unit_id !== undefined && p.unit_id !== null && p.unit_id !== ''
+      ? p.unit_id
+      : (p.unitId !== undefined && p.unitId !== null && p.unitId !== ''
+        ? p.unitId
+        : (p.id !== undefined && p.id !== null && p.id !== '' ? p.id : (opts.unit_id || '')));
+    var uid = safeFilenamePart(uidRaw, 48);
+    return { iso3: iso3, name: name, level: level, year: year, uid: uid };
+  }
+  function buildBasename(feature, opts) {
+    opts = opts && typeof opts === 'object' ? opts : {};
+    var c = filenameParts(feature, opts);
+    var parts = ['gtamap'];
+    if (c.iso3) parts.push(c.iso3);
+    if (c.name && c.name.toUpperCase() !== c.iso3) parts.push(c.name);
+    if (c.level) parts.push(c.level);
+    if (c.year) parts.push(c.year);
+    if (c.uid) parts.push(c.uid);
+    if (parts.length === 1) parts.push('feature');
+    var out = parts.join('_');
+    var chars = Array.from(out);
+    if (chars.length > 180) out = chars.slice(0, 180).join('').replace(/[_.-]+$/g, '');
+    return out || 'gtamap_feature';
+  }
+  function buildFilename(feature, opts) {
+    if (typeof opts === 'string') opts = { format: opts };
+    opts = opts || {};
+    var format = String(opts.format || '').trim().toLowerCase();
+    var base = buildBasename(feature, opts);
+    if (!format) return base;
+    if (format === 'shp') return base + '_shp.zip';
+    return base + '.' + safeFilenamePart(format, 12).toLowerCase();
+  }
   function pickFirst(feature, keys) {
     var p = propertiesOf(feature);
     for (var i = 0; i < keys.length; i++) {
@@ -379,7 +452,7 @@
     parts.forEach(function (n, i) { sv.setInt32(152 + i * 4, n, true); });
     points.forEach(function (p, i) { var at = 152 + parts.length * 4 + i * 16; sv.setFloat64(at, p[0], true); sv.setFloat64(at + 8, p[1], true); });
     var index = header(108), iv = new DataView(index.buffer); iv.setInt32(100, 50); iv.setInt32(104, contentLength / 2);
-    var base = name || 'gtamap_feature', table = dbf(properties), files = {};
+    var base = safeFilenamePart(name, 140) || buildBasename(feature, {}) || 'gtamap_feature', table = dbf(properties), files = {};
     var meta = exportMetadata(feature);
     files[base + '.shp'] = shape; files[base + '.shx'] = index; files[base + '.dbf'] = table.bytes; files[base + '.prj'] = WKT; files[base + '.cpg'] = 'UTF-8';
     files['attributes.json'] = JSON.stringify({
@@ -452,7 +525,8 @@
         '; explicit_original=' + (prov.explicit_original === null ? 'unspecified' : String(prov.explicit_original)) +
         '; geometry stored verbatim as supplied by the caller; exporter adds no simplification, clipping or coordinate rounding.';
       meta.provenance = prov;
-      db.run('INSERT INTO gpkg_contents (table_name,data_type,identifier,description,last_change,min_x,min_y,max_x,max_y,srs_id) VALUES (?,?,?,?,?,?,?,?,?,?)', ['features','features',name || 'gtamap_feature',description,new Date().toISOString(),b[0],b[1],b[2],b[3],4326]);
+      var gpkgName = safeFilenamePart(name, 140) || buildBasename(feature, {}) || 'gtamap_feature';
+      db.run('INSERT INTO gpkg_contents (table_name,data_type,identifier,description,last_change,min_x,min_y,max_x,max_y,srs_id) VALUES (?,?,?,?,?,?,?,?,?,?)', ['features','features',gpkgName,description,new Date().toISOString(),b[0],b[1],b[2],b[3],4326]);
       db.run('INSERT INTO gpkg_geometry_columns VALUES (?,?,?,?,?,?)', ['features','geom',type,4326,0,0]);
       var metaRows = [
         ['project', meta.project],
@@ -482,13 +556,17 @@
   }
   root.GTAMAP_FEATURE_EXPORT = {
     warmup: function () { sqlite().catch(function () { /* A click retries initialization. */ }); },
+    safeFilenamePart: safeFilenamePart,
+    buildBasename: buildBasename,
+    buildFilename: buildFilename,
     create: async function (feature, format, name) {
       if (!feature || !feature.geometry || typeof feature.geometry.type !== 'string') throw new Error('Missing feature geometry');
       bounds(feature.geometry);
+      var exportName = name || buildBasename(feature, { level: feature.properties && feature.properties.level, year: feature.properties && (feature.properties.requested_year || feature.properties.snapshot_year) });
       if (format === 'geojson') return new Blob([JSON.stringify(collection(feature))], { type: 'application/geo+json;charset=utf-8' });
       if (format === 'svg') return svg(feature);
-      if (format === 'shp') return shp(feature, name);
-      if (format === 'gpkg') return gpkg(feature, name);
+      if (format === 'shp') return shp(feature, exportName);
+      if (format === 'gpkg') return gpkg(feature, exportName);
       throw new Error('Unknown export format');
     }
   };

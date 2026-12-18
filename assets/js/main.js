@@ -319,6 +319,239 @@
   }
 
   /* ----------------------------------------------------------------------
+     共享版式稳定 / Shared chrome stability
+     ----------------------------------------------------------------------
+     HTML 压缩或 i18n 替换边界可能吃掉相邻 inline 标签之间的空白；在共享
+     DOM 边界补真实空格文本节点。公共品牌统一 GTAMAP；锚点偏移按实际
+     sticky 页眉高度写入 CSS 变量，语言切换、换行和 resize 后保持稳定。 */
+  function normalizeInlineChildren(el) {
+    if (!el || !el.childNodes) return;
+    var nodes = Array.prototype.slice.call(el.childNodes);
+    var prev = null, gapSpace = true;
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (n.nodeType === 3) {
+        var v = n.nodeValue || '';
+        if (!v) continue;
+        if (/^\s+$/.test(v)) { gapSpace = true; continue; }
+        if (prev) {
+          var pTxt = prev.nodeType === 3 ? (prev.nodeValue || '') : (prev.textContent || '');
+          if (!gapSpace && /\S$/.test(pTxt) && /^\S/.test(v)) {
+            el.insertBefore(document.createTextNode(' '), n);
+          }
+        }
+        prev = n;
+        gapSpace = /\s$/.test(v);
+      } else if (n.nodeType === 1) {
+        /* Only explicit inline span boundaries are normalized; links, images,
+           controls and other elements keep their own text/names untouched. */
+        if (String(n.tagName || '').toUpperCase() !== 'SPAN') {
+          prev = null;
+          gapSpace = true;
+          continue;
+        }
+        var cTxt = n.textContent || '';
+        if (prev) {
+          var pTxt2 = prev.nodeType === 3 ? (prev.nodeValue || '') : (prev.textContent || '');
+          if (!gapSpace && /\S$/.test(pTxt2) && /^\S/.test(cTxt)) {
+            el.insertBefore(document.createTextNode(' '), n);
+          }
+        }
+        prev = n;
+        gapSpace = /\s$/.test(cTxt);
+      }
+    }
+  }
+
+  function ensureSpaceBefore(node) {
+    if (!node || !node.parentNode) return;
+    var prev = node.previousSibling;
+    if (!prev) return;
+    if (prev.nodeType === 3) {
+      if (/\S$/.test(prev.nodeValue || '')) prev.nodeValue += ' ';
+      return;
+    }
+    if (prev.nodeType === 1 && /\S$/.test(prev.textContent || '')) {
+      node.parentNode.insertBefore(document.createTextNode(' '), node);
+    }
+  }
+
+  function directChildByClass(parent, cls) {
+    var kids = parent && parent.children ? parent.children : [];
+    for (var i = 0; i < kids.length; i++) {
+      var k = kids[i];
+      if (k && k.classList && k.classList.contains(cls)) return k;
+    }
+    return null;
+  }
+
+  function directBrandWordmark(brand) {
+    var picked = directChildByClass(brand, 'cm-brand-text');
+    if (picked) return picked;
+    var kids = brand && brand.children ? brand.children : [];
+    for (var i = 0; i < kids.length; i++) {
+      var k = kids[i];
+      if (!k || !k.tagName || k.tagName.toLowerCase() !== 'span') continue;
+      if (k.classList && k.classList.contains('brand-mark')) continue;
+      return k;
+    }
+    return null;
+  }
+
+  function normalizeSharedChrome() {
+    if (typeof document === 'undefined') return;
+    var brands = document.querySelectorAll('.site-brand');
+    for (var i = 0; i < brands.length; i++) {
+      var brand = brands[i];
+      /* Only direct leaf wordmarks are normalized; nested template/source
+         elements keep their original markup and link names. */
+      var wordmark = directBrandWordmark(brand);
+      if (wordmark && wordmark.children && wordmark.children.length === 0 &&
+          /^gtamap$/i.test((wordmark.textContent || '').trim()) && wordmark.textContent !== 'GTAMAP') {
+        wordmark.textContent = 'GTAMAP';
+      }
+      var aria = brand.getAttribute('aria-label');
+      if (aria && /^gtamap$/i.test(aria.trim()) && aria.trim() !== 'GTAMAP') brand.setAttribute('aria-label', 'GTAMAP');
+      /* Locate the direct child mark; use mark.parentNode when inserting so a
+         nested mark (or generated template) can never raise NotFoundError. */
+      var mark = directChildByClass(brand, 'brand-mark');
+      if (mark && mark.parentNode) {
+        var next = mark.nextSibling;
+        while (next && next.nodeType === 8) next = next.nextSibling;
+        if (next && next.nodeType === 3) {
+          if (next.nodeValue && !/^\s/.test(next.nodeValue)) next.nodeValue = ' ' + next.nodeValue;
+        } else if (next && next.nodeType === 1) {
+          var hasWs = false;
+          for (var p = mark.nextSibling; p && p !== next; p = p.nextSibling) {
+            if (p.nodeType === 3 && /\s/.test(p.nodeValue || '')) { hasWs = true; break; }
+          }
+          if (!hasWs) mark.parentNode.insertBefore(document.createTextNode(' '), next);
+        }
+      }
+    }
+    var footerBrands = document.querySelectorAll('.site-footer .footer-col:first-child > h3:first-child');
+    for (var fb = 0; fb < footerBrands.length; fb++) {
+      var fh = footerBrands[fb];
+      if (fh && fh.children && fh.children.length === 0 &&
+          /^gtamap$/i.test((fh.textContent || '').trim()) && fh.textContent !== 'GTAMAP') {
+        fh.textContent = 'GTAMAP';
+      }
+    }
+    var footers = document.querySelectorAll('.footer-bottom');
+    for (var f = 0; f < footers.length; f++) {
+      normalizeInlineChildren(footers[f]);
+      var footSpans = footers[f].querySelectorAll(':scope > span');
+      for (var fs = 0; fs < footSpans.length; fs++) normalizeInlineChildren(footSpans[fs]);
+    }
+    var titles = document.querySelectorAll('.grade-title');
+    for (var g = 0; g < titles.length; g++) normalizeInlineChildren(titles[g]);
+    var whens = document.querySelectorAll('.timeline h3 .when, h3 .when');
+    for (var w = 0; w < whens.length; w++) ensureSpaceBefore(whens[w]);
+  }
+
+  function syncHeaderOffset() {
+    if (typeof document === 'undefined') return;
+    var root = document.documentElement;
+    if (!root) return;
+    var header = document.querySelector('.site-header');
+    if (!header) { root.style.removeProperty('--site-header-h'); return; }
+    var pos = '';
+    try { pos = window.getComputedStyle(header).position; } catch (e) { pos = ''; }
+    var h = 0;
+    if (pos === 'sticky' || pos === 'fixed') {
+      var rect = header.getBoundingClientRect();
+      h = Math.ceil(rect.height || header.offsetHeight || 0);
+    }
+    root.style.setProperty('--site-header-h', (h > 0 ? h : 0) + 'px');
+  }
+
+  function currentHashTarget() {
+    if (typeof document === 'undefined' || !location) return null;
+    var hash = String(location.hash || '').slice(1);
+    if (!hash) return null;
+    try { hash = decodeURIComponent(hash); } catch (e) { /* keep raw */ }
+    return document.getElementById(hash);
+  }
+
+  function scrollToHashTarget() {
+    var target = currentHashTarget();
+    if (!target) return null;
+    syncHeaderOffset();
+    try { target.scrollIntoView({ block: 'start', inline: 'nearest' }); }
+    catch (e) { try { target.scrollIntoView(); } catch (e2) { /* ignore */ } }
+    return target;
+  }
+
+  function initHeaderOffset() {
+    var scheduled = false;
+    var anchorAtTarget = false;
+    var raf = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); };
+    function schedule() {
+      if (scheduled) return;
+      scheduled = true;
+      raf(function () {
+        scheduled = false;
+        syncHeaderOffset();
+        updateAnchorState();
+      });
+    }
+    function updateAnchorState() {
+      var target = currentHashTarget();
+      if (!target) { anchorAtTarget = false; return; }
+      var rect = target.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+      anchorAtTarget = rect.top >= -Math.max(0, vh * 0.25) && rect.top <= Math.max(160, vh * 0.75);
+    }
+    function alignHashOnLoad() {
+      if (!location || !location.hash) return;
+      var target = currentHashTarget();
+      if (!target) return;
+      scrollToHashTarget();
+      updateAnchorState();
+    }
+    syncHeaderOffset();
+    alignHashOnLoad();
+    window.addEventListener('resize', schedule, { passive: true });
+    window.addEventListener('scroll', updateAnchorState, { passive: true });
+    window.addEventListener('load', function () { syncHeaderOffset(); alignHashOnLoad(); });
+    window.addEventListener('pageshow', function () { syncHeaderOffset(); alignHashOnLoad(); });
+    window.addEventListener('hashchange', function () {
+      raf(function () { syncHeaderOffset(); alignHashOnLoad(); });
+    });
+    document.addEventListener('gtamap:langchange', function () {
+      var keepAnchor = anchorAtTarget;
+      syncHeaderOffset();
+      schedule();
+      if (keepAnchor) {
+        /* Re-align the active hash target after copy/layout reflow so the
+           sticky header never covers it; use the updated CSS variable. */
+        scrollToHashTarget();
+        raf(function () { scrollToHashTarget(); updateAnchorState(); });
+      } else {
+        updateAnchorState();
+      }
+    });
+    if (window.ResizeObserver) {
+      var header = document.querySelector('.site-header');
+      if (header) {
+        try { new window.ResizeObserver(schedule).observe(header); } catch (e) { /* ignore */ }
+      }
+    }
+    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+      document.fonts.ready.then(function () {
+        syncHeaderOffset();
+        if (anchorAtTarget) scrollToHashTarget();
+      }).catch(function () {});
+    }
+  }
+
+  function initSharedChromeNormalization() {
+    normalizeSharedChrome();
+    document.addEventListener('gtamap:langchange', normalizeSharedChrome);
+    window.addEventListener('pageshow', normalizeSharedChrome);
+  }
+
+  /* ----------------------------------------------------------------------
      共享入口 / Shared entry: sign-in/account + mobile first-level feedback
      ----------------------------------------------------------------------
      登录入口指向 /login?next=<当前同源路径>；已登录用户在 /api/community/me
@@ -640,6 +873,8 @@
     initTheme();
     initNav();
     initSharedEntry();
+    initSharedChromeNormalization();
+    initHeaderOffset();
     initCopyButtons(document);
     initFooter();
     initStats();
@@ -674,6 +909,8 @@
     initCopyButtons: initCopyButtons,
     notice: notice,
     normalizeStats: normalizeStats,
+    normalizeSharedChrome: normalizeSharedChrome,
+    syncHeaderOffset: syncHeaderOffset,
     countryName: function (iso3, lang) {
       var arr = window.GTAMAP_COUNTRIES || [];
       for (var i = 0; i < arr.length; i++) {

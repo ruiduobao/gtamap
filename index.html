@@ -31,13 +31,13 @@
 <meta name="description" data-i18n-attr="content:home.metaDesc" content="GTAmap v1.1 provides global administrative-division time series: 244 country/region packages, primarily ADM0–ADM2 with actual coverage varying by country/region and year (China additionally has ADM3), and 20,006 documented change events. The project focuses on 2000 onward; observed snapshot years across all packages span 1986–2026, countries hold discrete years, and the four global anchor years are 2000, 2010, 2020 and 2025.">
 <meta name="keywords" content="行政区划,全球边界,时间序列,ADM0,ADM1,ADM2,变更事件,GIS,GTAmap">
 <meta name="author" content="GTAmap Project">
-<link rel="stylesheet" href="assets/css/style.css?release=20261217-real1">
+<link rel="stylesheet" href="assets/css/style.css?release=20261217-real1&amp;v=20261218-site1">
 <link rel="stylesheet" href="assets/css/guide.css?release=20261217-real1">
-<link rel="stylesheet" href="assets/css/polish.css?release=20261217-real1">
-<link rel="stylesheet" href="assets/css/home-atlas.css?release=20261217-real1">
+<link rel="stylesheet" href="assets/css/polish.css?v=20261218-site1">
+<link rel="stylesheet" href="assets/css/home-atlas.css?release=20261217-real1&amp;v=20261218-site1">
 <link rel="stylesheet" href="assets/css/home-coverage.css?release=20261217-real1">
-<link rel="alternate" type="application/ld+json" href="dataset.json" data-discovery-meta=""><link rel="service-desc" type="application/json" href="openapi.json" data-discovery-meta=""><link rel="service-doc" type="text/markdown" href="api.md" data-discovery-meta=""><script type="application/ld+json" data-discovery-meta="">{"@context":"https://schema.org","@type":"Dataset","@id":"https://gtamapdata.org/#dataset","name":"GTAmap v1.1: Global Multi-year Administrative Divisions Dataset","description":"Global administrative boundaries: 244 country/territory packages with source-specific time coverage. The project focuses on 2000 onward, but observed snapshot years across all packages range from 1986 (Norway) to 2026; individual packages hold discrete observed years with gaps left as-is, not a continuous annual series. Four global anchor years (2000, 2010, 2020, 2025) are worldwide snapshots. Feature-level provenance and confidence, and documented change-event tables. Web-map geometry is simplified; country GeoParquet packages provide research geometry.","url":"https://gtamapdata.org/","version":"1.1","datePublished":"2026-09-29","dateModified":"2026-09-30","temporalCoverage":"1986/2026","creator":{"@type":"Organization","name":"GTAmap Project","url":"https://gtamapdata.org/"},"keywords":["administrative boundaries","GeoParquet","historical GIS","boundary changes","ADM0","ADM1","ADM2"],"spatialCoverage":{"@type":"Place","name":"Global"},"inLanguage":["en","zh","ja","fr","ko","pt","de","hi","es"],"license":"https://creativecommons.org/licenses/by/4.0/","conditionsOfAccess":"GTAmap project-created content and software are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Public download does not grant third-party rights: third-party and upstream data/geometry retain their source-specific terms (e.g. GADM non-commercial/redistribution-restricted; OSM ODbL); no blanket CC BY applies to third-party data packages.","citation":"GTAmap Project. (2026). GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026) [Data set]. Version 1.1. https://gtamapdata.org/","distribution":[{"@type":"DataDownload","name":"countries/AFG.zip","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/countries/AFG.zip","encodingFormat":"application/zip","contentSize":"14896473 bytes"},{"@type":"DataDownload","name":"web/global_adm0_2025.geojson","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2025.geojson","encodingFormat":"application/geo+json","contentSize":"874563 bytes"},{"@type":"DataDownload","name":"web/global_adm1_2025.geojson","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2025.geojson","encodingFormat":"application/geo+json","contentSize":"162862622 bytes"}]}</script><meta name="citation_title" content="GTAmap v1.1: Global Multi-year Administrative Divisions Dataset"><meta name="citation_author" content="GTAmap Project"><meta name="citation_publication_date" content="2026/09/29"><meta name="citation_online_date" content="2026/09/29"><link rel="license" href="https://creativecommons.org/licenses/by/4.0/" title="Creative Commons Attribution 4.0 International">
-</head>
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/" title="Creative Commons Attribution 4.0 International">
+<link rel="alternate" type="application/ld+json" href="dataset.json" data-discovery-meta=""><link rel="service-desc" type="application/json" href="openapi.json" data-discovery-meta=""><link rel="service-doc" type="text/markdown" href="api.md" data-discovery-meta=""><script type="application/ld+json" data-discovery-meta="">{"@context":"https://schema.org","@type":"Dataset","@id":"https://gtamapdata.org/#dataset","name":"GTAmap v1.1: Global Multi-year Administrative Divisions Dataset","description":"Global administrative boundaries: 244 packages (243 country/territory entities + 1 region, China Taiwan region, TWN) with source-specific time coverage. Package snapshot years span the 1986–2026 union across all packages, with 89 entities having a single snapshot; these are package snapshot labels, not necessarily actual observations, and gaps are left unfilled. Four global anchor years (2000, 2010, 2020, 2025) are release anchor snapshots, not same-year measurements. Feature-level provenance and confidence, and documented change-event tables (20,006 events across 80 published non-empty datasets). Online map display tiles are derived from the generalized web overview (native EPSG:8857 Equal Earth tiles from /assets/data/equal-earth/v1/index.json); downloadable web GeoJSON and the 17 frozen v1.1 offline PMTiles remain simplified/generalized (the PMTiles are EPSG:3857). Map selection and export prefer verifiable WGS 84 (EPSG:4326) release-precision originals where available (ADM0 defaults to the global CN_standard scope, country_native original geometry on explicit request where applicable, ordinary ADM1/ADM2 follow the detail policy), falling back to the simplified preview when unavailable or policy-restricted; country GeoParquet packages provide research geometry.","url":"https://gtamapdata.org/","version":"1.1","datePublished":"2026-09-29","dateModified":"2026-09-30","temporalCoverage":"1986/2026","creator":{"@type":"Organization","name":"GTAmap Project","url":"https://gtamapdata.org/"},"keywords":["administrative boundaries","GeoParquet","historical GIS","boundary changes","ADM0","ADM1","ADM2"],"spatialCoverage":{"@type":"Place","name":"Global"},"inLanguage":["en","zh","ja","fr","ko","pt","de","hi","es"],"license":"https://creativecommons.org/licenses/by/4.0/","conditionsOfAccess":"GTAmap project-created content and software are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Public download does not grant third-party rights: third-party and upstream data/geometry retain their source-specific terms (e.g. GADM non-commercial/redistribution-restricted; OSM ODbL); no blanket CC BY applies to third-party data packages.","citation":"GTAmap Project. (2026). GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026) [Data set]. Version 1.1. https://gtamapdata.org/","distribution":[{"@type":"DataDownload","name":"countries/AFG.zip","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/countries/AFG.zip","encodingFormat":"application/zip","contentSize":"14896473 bytes"},{"@type":"DataDownload","name":"web/global_adm0_2025.geojson","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2025.geojson","encodingFormat":"application/geo+json","contentSize":"874563 bytes"},{"@type":"DataDownload","name":"web/global_adm1_2025.geojson","contentUrl":"https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2025.geojson","encodingFormat":"application/geo+json","contentSize":"162862622 bytes"}]}</script><meta name="citation_title" content="GTAmap v1.1: Global Multi-year Administrative Divisions Dataset"><meta name="citation_author" content="GTAmap Project"><meta name="citation_publication_date" content="2026/09/29"><meta name="citation_online_date" content="2026/09/29"></head>
 <body>
 <a class="skip-link" href="#main" data-i18n="common.skip" data-i18n-auto="1">Skip to main content</a>
 
@@ -59,9 +59,9 @@
         <summary class="nav-link" data-i18n="simple.nav.more" data-i18n-en="More">More</summary>
         <div class="nav-more-menu">
           <a class="nav-link" href="docs.html" data-i18n="footer.l.docs">Documentation</a>
-          <a class="nav-link" href="about.html" data-i18n="footer.l.about">About</a>
+          <a class="nav-link" href="about.html" data-i18n="footer.l.about">About the project</a>
           <a class="nav-link" href="feedback.html" data-i18n="fb.nav.feedback">Feedback</a>
-          <a class="nav-link" href="api.md">API</a>
+          <a class="nav-link" href="/api" data-i18n="simple.nav.api" data-i18n-auto="1">API</a>
         </div>
       </details>
       <a class="nav-link github-link" href="https://github.com/ruiduobao/gtamap" target="_blank" rel="noopener noreferrer" aria-label="GTAmap on GitHub" title="GTAmap on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
@@ -79,18 +79,18 @@
         <div class="hero-actions atlas-actions">
           <a class="btn btn-primary" href="download.html" data-i18n="simple.nav.download" data-i18n-en="Download">Download</a>
           <a class="btn" href="community.html?year=2025&amp;level=adm0" data-i18n="simple.nav.edit" data-i18n-en="Edit">Edit</a>
-          <a class="btn" href="community.html#changes" data-i18n="simple.nav.changes" data-i18n-en="View changes">View changes</a>
+          <a class="btn" href="community.html#changes" data-i18n="simple.nav.changes" data-i18n-en="View changes">Changes</a>
         </div>
       </div>
       <figure class="atlas-visual atlas-timeline">
         <!-- 正式全球 ADM0 快照，由 scripts/render_home_snapshots.py 渲染。 -->
         <ol class="atlas-snapshots" aria-label="Global map snapshots" data-i18n-attr="aria-label:simple.home.atlasSnapshotsAria">
-          <li class="atlas-snapshot"><img src="assets/img/history-world-2000.webp" width="768" height="360" alt="Global boundaries in 2000" data-i18n-attr="alt:simple.home.snapshotAlt2000" decoding="async"><span class="atlas-snapshot-year">2000</span></li>
-          <li class="atlas-snapshot"><img src="assets/img/history-world-2010.webp" width="768" height="360" alt="Global boundaries in 2010" data-i18n-attr="alt:simple.home.snapshotAlt2010" decoding="async"><span class="atlas-snapshot-year">2010</span></li>
-          <li class="atlas-snapshot"><img src="assets/img/history-world-2020.webp" width="768" height="360" alt="Global boundaries in 2020" data-i18n-attr="alt:simple.home.snapshotAlt2020" decoding="async"><span class="atlas-snapshot-year">2020</span></li>
-          <li class="atlas-snapshot"><img src="assets/img/history-world-2025.webp" width="768" height="360" alt="Global boundaries in 2025" data-i18n-attr="alt:simple.home.snapshotAlt2025" decoding="async"><span class="atlas-snapshot-year">2025</span></li>
+          <li class="atlas-snapshot"><img src="assets/img/history-world-2000.webp" width="768" height="360" alt="Global boundaries in 2000" data-i18n-attr="alt:simple.home.snapshotAlt2000" decoding="async"><span class="atlas-snapshot-year" aria-hidden="true">2000</span></li>
+          <li class="atlas-snapshot"><img src="assets/img/history-world-2010.webp" width="768" height="360" alt="Global boundaries in 2010" data-i18n-attr="alt:simple.home.snapshotAlt2010" decoding="async"><span class="atlas-snapshot-year" aria-hidden="true">2010</span></li>
+          <li class="atlas-snapshot"><img src="assets/img/history-world-2020.webp" width="768" height="360" alt="Global boundaries in 2020" data-i18n-attr="alt:simple.home.snapshotAlt2020" decoding="async"><span class="atlas-snapshot-year" aria-hidden="true">2020</span></li>
+          <li class="atlas-snapshot"><img src="assets/img/history-world-2025.webp" width="768" height="360" alt="Global boundaries in 2025" data-i18n-attr="alt:simple.home.snapshotAlt2025" decoding="async"><span class="atlas-snapshot-year" aria-hidden="true">2025</span></li>
         </ol>
-        <figcaption data-i18n="simple.home.atlasCaption" data-i18n-en="Global boundary snapshots · GTAmap v1.1">Global boundary snapshots · GTAmap v1.1</figcaption>
+        <figcaption data-i18n="simple.home.atlasCaption" data-i18n-en="Four-period overview (static, not selectable): global boundaries for 2000, 2010, 2020 and 2025 · GTAmap v1.1">Global boundary snapshots · GTAmap v1.1</figcaption>
       </figure>
     </div>
   </section>
@@ -114,8 +114,8 @@
       </details>
     </div>
   </section>
-  <details class="home-details" id="home-details">
-    <summary class="container" data-i18n="simple.home.details" data-i18n-en="Dataset details and technical guidance">Dataset details and technical guidance</summary>
+  <details class="home-details" id="home-details" open="">
+    <summary class="container" data-i18n="simple.home.details" data-i18n-en="Dataset details and technical guidance">Learn more</summary>
   <!-- ============================ 关键数字 ============================ -->
   <section class="section section-tight" aria-labelledby="h-stats">
     <div class="container">
@@ -137,7 +137,7 @@
           <div class="stat-note" data-i18n="index.stat.events.note">With change type / effective date / evidence / confidence</div>
         </div>
       </div>
-      <p id="stats-status" class="small muted" style="margin-top:0.9rem"></p>
+      <p id="stats-status" class="small muted" style="margin-top:0.9rem" hidden=""></p>
       <p class="small faint" style="margin-top:0.4rem" data-i18n="home.scaleNote" data-i18n-en="Scale: 297 published resources totalling about 43.0 GB (244 country/region packages, 12 global GeoParquet files, 15 GeoJSON previews, 17 PMTiles and 9 other release files: event tables, indexes and manifests). Country packages range from 12.9 KB to 7.35 GB; each item shows its actual size and estimated download time.">Scale: 297 published resources totalling about 43.0 GB (244 country/region packages, 12 global GeoParquet files, 15 GeoJSON previews, 17 PMTiles and 9 other release files: event tables, indexes and manifests). Country packages range from 12.9 KB to 7.35 GB; each item shows its actual size and estimated download time.</p>
       <p class="small faint" style="margin-top:0.3rem" data-i18n="home.coverageNote" data-i18n-en="Coverage is uneven: 1986–2026 is the union of observed snapshot years across all packages (Norway starts in 1986), while the project focuses on 2000 onward. By package union, 89 of 244 packages have a single snapshot year and 173 have only 1–2; only five exceed 26 years. Years are discrete and gaps are not filled; check the download guide before cross-country annual analysis.">Coverage is uneven: 1986–2026 is the union of observed snapshot years across all packages (Norway starts in 1986), while the project focuses on 2000 onward. By package union, 89 of 244 packages have a single snapshot year and 173 have only 1–2; only five exceed 26 years. Years are discrete and gaps are not filled; check the download guide before cross-country annual analysis.</p>
 
@@ -160,7 +160,7 @@
           <div class="scenario-head" data-i18n="index.sc1.title" data-i18n-auto="1">Align statistics from different years to a single year’s boundaries</div>
           <p class="scenario-ask" data-i18n="index.sc1.ask">“I want to compare Chinese county-level population from 2000 to 2020, but the number of county units differs between years — counting by today’s county boundaries would be misaligned.”</p>
           <ol>
-            <li data-i18n-html="home.chnStep1" data-i18n-html-en="Download the <a href=&quot;download.html&quot;>China package</a> (<code>data/countries/CHN.zip</code>, 2,472,040,215 bytes ≈ 2.30 GiB); the ZIP holds 7 flat files: <code>CHN_adm0_timeseries.parquet</code>–<code>CHN_adm3_timeseries.parquet</code>, <code>CHN_timeline_events.csv</code>, <code>CHN_south_china_sea_claim_line.gpkg</code> and <code>README.txt</code> — the README lists row counts and fields.">Download the <a href="download.html">China package</a> (<code>data/countries/CHN.zip</code>, 2,472,040,215 bytes ≈ 2.30 GiB); the ZIP holds 7 flat files: <code>CHN_adm0_timeseries.parquet</code>–<code>CHN_adm3_timeseries.parquet</code>, <code>CHN_timeline_events.csv</code>, <code>CHN_south_china_sea_claim_line.gpkg</code> and <code>README.txt</code> — the README lists row counts and fields.</li>
+            <li data-i18n-html="home.chnStep1" data-i18n-html-en="Download the &lt;a href=&quot;download.html&quot;&gt;China package&lt;/a&gt; (&lt;code&gt;data/countries/CHN.zip&lt;/code&gt;, 2,472,040,215 bytes ≈ 2.30 GiB); the ZIP holds 7 flat files: &lt;code&gt;CHN_adm0_timeseries.parquet&lt;/code&gt;–&lt;code&gt;CHN_adm3_timeseries.parquet&lt;/code&gt;, &lt;code&gt;CHN_timeline_events.csv&lt;/code&gt;, &lt;code&gt;CHN_south_china_sea_claim_line.gpkg&lt;/code&gt; and &lt;code&gt;README.txt&lt;/code&gt; — the README lists row counts and fields.">Download the <a href="download.html">China package</a> (<code>data/countries/CHN.zip</code>, 2,472,040,215 bytes ≈ 2.30 GiB); the ZIP holds 7 flat files: <code>CHN_adm0_timeseries.parquet</code>–<code>CHN_adm3_timeseries.parquet</code>, <code>CHN_timeline_events.csv</code>, <code>CHN_south_china_sea_claim_line.gpkg</code> and <code>README.txt</code> — the README lists row counts and fields.</li>
             <li data-i18n-html="index.sc1.step2">Select the year you need via <code>snapshot_year</code>, then join your statistical table by <code>unit_id</code>.</li>
             <li data-i18n="index.sc1.step3">Export a GPKG (opens directly in QGIS/ArcGIS) or keep working in Python.</li>
           </ol>
@@ -180,7 +180,7 @@ gdf.to_file("chn_2020_with_pop.gpkg", driver="GPKG")</code></pre>
           </div>
         </div>
         <aside class="scenario-aside">
-          <h4 data-i18n="index.sc1.asideTitle">What to download &amp; what to watch out for</h4>
+          <h4 data-i18n-html="index.sc1.asideTitle">What to download &amp; what to watch out for</h4>
           <ul>
             <li data-i18n-html="home.chnTip1" data-i18n-html-en="CHN.zip (2.30 GiB; 2,472,040,215 bytes): ADM0–ADM3, 27 years (2000–2026), 408 events with approval references, plus one South China Sea claim-line GPKG.">CHN.zip (2.30 GiB; 2,472,040,215 bytes): ADM0–ADM3, 27 years (2000–2026), 408 events with approval references, plus one South China Sea claim-line GPKG.</li>
             <li data-i18n-html="index.sc1.tip2">For year-to-year comparisons, use <code>unit_id</code>—not names, which may be duplicated or changed.</li>
@@ -215,7 +215,7 @@ print(recent[["effective_date", "event_type", "detail", "legal_reference"]])</co
           </div>
         </div>
         <aside class="scenario-aside">
-          <h4 data-i18n="index.sc2.asideTitle">What to download &amp; what to watch out for</h4>
+          <h4 data-i18n-html="index.sc2.asideTitle">What to download &amp; what to watch out for</h4>
           <ul>
             <li data-i18n-html="index.sc2.tip1"><code>all_events.csv</code> (5.7 MB): 20,006 events across 80 datasets.</li>
             <li data-i18n-html="index.sc2.tip2">You can also use <code>&lt;ISO3&gt;_timeline_events.csv</code> from a country package, when available.</li>
@@ -254,7 +254,7 @@ plt.tight_layout(); plt.savefig("chn_adm2_4panel.png", dpi=150)</code></pre>
           </div>
         </div>
         <aside class="scenario-aside">
-          <h4 data-i18n="index.sc3.asideTitle">What to download &amp; what to watch out for</h4>
+          <h4 data-i18n-html="index.sc3.asideTitle">What to download &amp; what to watch out for</h4>
           <ul>
             <li data-i18n-html="index.sc3.tip1">Use <code>CHN.zip</code> or another country package; for a global view, download an anchor-year GeoJSON.</li>
             <li data-i18n-html="index.sc3.tip2">Year coverage varies by country: Brazil 18 years, the US 16, France 10 (since 2017); most small countries have only 1–2 snapshots.</li>
@@ -440,7 +440,7 @@ release/
               <th scope="col" class="num" data-i18n="index.anchors.th.adm1" data-i18n-auto="1">ADM1 first-level</th>
               <th scope="col" class="num" data-i18n="index.anchors.th.adm2" data-i18n-auto="1">ADM2 second-level</th>
               <th scope="col" data-i18n="index.anchors.th.size" data-i18n-auto="1">Web GeoJSON size</th>
-              <th scope="col" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</th>
+              <th scope="col" data-i18n="index.anchors.th.dlPage" data-i18n-auto="1">Direct downloads</th>
             </tr>
           </thead>
           <tbody>
@@ -448,31 +448,33 @@ release/
               <th scope="row" class="row-title">2000</th>
               <td class="num">243</td><td class="num">3,486</td><td class="num">57,085</td>
               <td class="num small muted" data-i18n="index.anchors.size.2000" data-i18n-auto="1">ADM0 0.98 MB · ADM1 8.99 MB</td>
-              <td><a href="download.html#global" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a></td>
+              <td><a href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2000.geojson" download="" data-i18n="index.anchors.dlAdm0" data-i18n-auto="1">ADM0</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2000.geojson" download="" data-i18n="index.anchors.dlAdm1" data-i18n-auto="1">ADM1</a></td>
             </tr>
             <tr>
               <th scope="row" class="row-title">2010</th>
               <td class="num">243</td><td class="num">3,486</td><td class="num">55,511</td>
               <td class="num small muted" data-i18n="index.anchors.size.2010" data-i18n-auto="1">ADM0 0.98 MB · ADM1 13.09 MB</td>
-              <td><a href="download.html#global" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a></td>
+              <td><a href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2010.geojson" download="" data-i18n="index.anchors.dlAdm0" data-i18n-auto="1">ADM0</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2010.geojson" download="" data-i18n="index.anchors.dlAdm1" data-i18n-auto="1">ADM1</a></td>
             </tr>
             <tr>
               <th scope="row" class="row-title">2020</th>
               <td class="num">243</td><td class="num">3,476</td><td class="num">54,942</td>
               <td class="num small muted" data-i18n="index.anchors.size.2020" data-i18n-auto="1">ADM0 0.97 MB · ADM1 6.83 MB</td>
-              <td><a href="download.html#global" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a></td>
+              <td><a href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2020.geojson" download="" data-i18n="index.anchors.dlAdm0" data-i18n-auto="1">ADM0</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2020.geojson" download="" data-i18n="index.anchors.dlAdm1" data-i18n-auto="1">ADM1</a></td>
             </tr>
             <tr>
               <th scope="row" class="row-title">2025</th>
-              <td class="num">243</td><td class="num">3,478</td><td class="num">55,075</td>
+              <td class="num">243</td><td class="num">3,492</td><td class="num">55,075</td>
               <td class="num small muted" data-i18n="index.anchors.size.2025" data-i18n-auto="1">ADM0 0.87 MB · ADM1 162.86 MB · ADM2 (7 groups) 3.4 KB–11.90 MB</td>
-              <td><a href="download.html#global" data-i18n="index.anchors.th.dl" data-i18n-auto="1">Download</a></td>
+              <td><a href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm0_2025.geojson" download="" data-i18n="index.anchors.dlAdm0" data-i18n-auto="1">ADM0</a> · <a href="/open-data/v1.1-global-adm1-2025-overview.geojson" download="" data-i18n="index.anchors.dlAdm1Overview" data-i18n-auto="1">ADM1 overview (16.98 MB)</a> · <a href="https://data.gtamapdata.org/data/packages/v1.1/web/global_adm1_2025.geojson" download="" data-i18n="index.anchors.dlAdm1Original" data-i18n-auto="1">ADM1 original (162.86 MB)</a> · <a href="download.html#global" data-i18n="index.anchors.dlAdm2" data-i18n-auto="1">ADM2 (7 groups)</a></td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="small faint" style="margin-top:0.7rem" data-i18n="index.anchors.correctionNote" data-i18n-auto="1">2025 ADM1: 3,492 raw rows; corrected unit count is 3,478. Other anchor years show raw row counts.</p>
+      <p class="small faint" style="margin-top:0.7rem" data-i18n="index.anchors.correctionNote" data-i18n-auto="1">Table values are original v1.1 download-object raw rows (2000 / 2010 / 2020 / 2025): ADM1 3,486 / 3,486 / 3,476 / 3,492. 2025 ADM1 revised count: 3,478. Map display ADM1 counts: 3,471 / 3,471 / 3,461 / 3,477.</p>
       <p class="small faint" style="margin-top:0.7rem" data-i18n="index.anchors.note" data-i18n-auto="1">The sizes shown are for the simplified GeoJSON files served here. Larger, unsimplified GeoParquet files are in the research release; see the global downloads (no global GPKG is published).</p>
+      <p class="small faint" style="margin-top:0.7rem" data-i18n="index.anchors.dlNote" data-i18n-auto="1">Direct links open the actual files; the sizes shown match those files. The 2025 ADM1 overview (16.98 MB, 3,477 units) is the simplified cartographic preview; the 2025 ADM1 original 162.86 MB link is the original v1.1 cartographic web overview (3,492 rows); the ADM2 (7 groups) link opens the global download list.</p>
+      <p class="small faint" style="margin-top:0.7rem" data-i18n-html="index.anchors.erratumNote" data-i18n-auto="1">Four-period research erratum (global ADM1): original v1.1 downloads are unchanged; corrected research GeoParquet files for 2000 / 2010 / 2020 / 2025 are on the <a href="https://github.com/ruiduobao/gtamap/releases/tag/v1.1-adm1-erratum">v1.1-adm1-erratum GitHub release</a>, with the comparison table on the <a href="download.html#global-adm1-errata">download page</a> and the <a href="/open-data/v1.1-adm1-erratum-release-manifest.json">release manifest</a>.</p>
 
       <div class="grid grid-3" style="margin-top:1.5rem">
         <div class="card">
@@ -495,7 +497,7 @@ release/
   <section class="section section-alt" aria-labelledby="h-grades">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow" data-i18n="index.grades.eyebrow" data-i18n-auto="1">Provenance &amp; confidence</span>
+        <span class="eyebrow" data-i18n-html="index.grades.eyebrow" data-i18n-auto="1">Provenance &amp; confidence</span>
         <h2 id="h-grades" data-i18n="index.grades.title" data-i18n-auto="1">A / B / C / D, graded feature by feature</h2>
         <p data-i18n="index.grades.lead" data-i18n-auto="1">Each letter describes source provenance, not an overall quality score. One country may have different grades at different administrative levels. Use the feature-level conf_grade and geom_origin fields when filtering or citing.</p>
       </div>
@@ -538,7 +540,7 @@ release/
           <div class="card" style="margin-bottom:1.25rem">
             <h3 class="card-title"><span class="icon" aria-hidden="true">🧭</span><span data-i18n-html="index.geom.title">Geometry provenance field <code>geom_origin</code></span></h3>
             <div class="table-wrap" style="border:0">
-              <table class="data-table" style="min-width:0">
+              <table class="data-table geom-table" style="min-width:0">
                 <thead>
                   <tr><th scope="col" data-i18n="index.geom.th.value" data-i18n-auto="1">Value</th><th scope="col" data-i18n="index.geom.th.meaning" data-i18n-auto="1">Meaning</th></tr>
                 </thead>
@@ -546,13 +548,20 @@ release/
                   <tr><td><code>official_actual</code></td><td data-i18n="index.geom.official_actual" data-i18n-auto="1">Real official geometry for that year</td></tr>
                   <tr><td><code>dissolved_from_official</code></td><td data-i18n="index.geom.dissolved" data-i18n-auto="1">Derived from the union of official lower-level units</td></tr>
                   <tr><td><code>official_via_gadm_anchor</code></td><td data-i18n="index.geom.gadmAnchor" data-i18n-auto="1">Replaced with a GADM anchor</td></tr>
-                  <tr><td><code>current_carried_back</code></td><td data-i18n="index.geom.carriedBack" data-i18n-auto="1">Back-filled with the 2026 baseline geometry</td></tr>
+                  <tr><td><code>current_carried_back</code></td><td data-i18n="index.geom.carriedBack" data-i18n-auto="1">Carried back from one baseline geometry; per-entity src_vintage 2009–2022, not a historical observation</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
 
-          <div class="notice notice-warn" data-i18n-html="index.notice.honesty" data-i18n-auto="1"><strong>Honesty statement</strong>: <code>current_carried_back</code> covers 20 entities (3,848 features) using 2026 baseline geometry; <code>official_via_gadm_anchor</code> covers 126 entities (16,846 features). Together 4.05% of features. See the <a href="/open-data/v1.1-country-year-provenance.csv">provenance table</a>.</div>
+        </div>
+      </div>
+
+      <div class="notice notice-warn honesty-notice">
+        <span class="notice-icon" aria-hidden="true">!</span>
+        <div>
+          <p data-i18n-html="index.notice.honesty" data-i18n-auto="1"><strong>Honesty statement</strong>: <code>current_carried_back</code> covers 20 entities (3,848 features) that reuse one baseline geometry across years (per-entity <code>src_vintage</code> 2009–2022, not independent historical observations); <code>official_via_gadm_anchor</code> covers 126 entities (16,846 features). Together these two categories account for 20,694 of 511,244 country time-series features (4.05%). See the <a href="/open-data/v1.1-country-year-provenance.csv">provenance table</a>.</p>
+          <p class="small" style="margin:0.35rem 0 0"><a href="about.html#limits" data-i18n="index.notice.link">See the full methods and limitations →</a></p>
         </div>
       </div>
     </div>
@@ -635,10 +644,10 @@ release/
   </div>
 </footer>
 
-  <script src="assets/js/i18n.js?release=20261217-real1"></script>
-<script src="assets/js/home-atlas.js?release=20261217-real1"></script>
-<script src="assets/js/i18n-extra.js?release=20261217-real1"></script>
-<script src="assets/js/main.js?release=20261217-real1"></script>
+  <script src="assets/js/i18n.js?release=20261217-real1&amp;v=20261218-site1"></script>
+<script src="assets/js/home-atlas.js?release=20261217-real1&amp;v=20261218-site1"></script>
+<script src="assets/js/i18n-extra.js?v=20261218-site1"></script>
+<script src="assets/js/main.js?v=20261218-site1"></script>
 <script src="assets/js/home-coverage.js?release=20261217-real1"></script>
 
 

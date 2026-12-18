@@ -1,0 +1,465 @@
+@charset "UTF-8";
+/* ==========================================================================
+   GTAmap — /api 人用 API 文档页专用样式
+   Dedicated styles for the human-readable API page (api.html, served at /api).
+   Additive only: uses the design tokens defined in style.css and does not
+   modify shared rules. No external dependencies; light/dark/print friendly.
+   ========================================================================== */
+
+.api-hero {
+  padding: 2.4rem 0 1.85rem;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, var(--bg-alt), var(--surface));
+}
+.api-hero h1 {
+  margin: 0 0 0.75rem;
+  max-width: 21ch;
+  font-size: clamp(1.85rem, 1.35rem + 2.1vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.api-hero .lead { max-width: 78ch; margin-bottom: 0; }
+.api-hero .lead code,
+.api-hero .lead a { overflow-wrap: anywhere; }
+
+/* 机器可读伴生文件入口 / Machine-readable companion links */
+.api-companions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  gap: 0.7rem;
+  margin: 1.35rem 0 0;
+}
+.api-companion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  min-width: 0;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.api-companion:hover {
+  border-color: var(--brand);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  color: var(--text);
+}
+.api-companion-name { font-size: 0.86rem; font-weight: 700; line-height: 1.35; }
+.api-companion code {
+  font-size: 0.76rem;
+  color: var(--brand);
+  background: none;
+  border: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.api-jump { margin-top: 1.15rem; }
+
+/* 主布局 / Layout */
+.api-main { overflow-wrap: anywhere; }
+.api-layout {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+  padding: 2rem 0 3rem;
+}
+.api-sidebar { position: sticky; top: 82px; min-width: 0; }
+.api-sidebar h2 {
+  margin: 0 0 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.api-toc { list-style: none; margin: 0; padding: 0; }
+.api-toc li { margin-bottom: 0.18rem; }
+.api-toc a {
+  display: block;
+  padding: 0.42rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 0.89rem;
+  line-height: 1.45;
+  text-decoration: none;
+}
+.api-toc a:hover { background: var(--bg-alt); color: var(--text); }
+.api-toc a.is-active {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-color: var(--brand);
+  font-weight: 700;
+}
+.api-article {
+  min-width: 0;
+  padding: 2rem 2.25rem 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.96rem;
+  line-height: 1.72;
+}
+.api-article p { margin: 0 0 0.95em; }
+.api-article ul, .api-article ol { padding-left: 1.4rem; margin: 0 0 1.1em; }
+.api-article li { margin-bottom: 0.38rem; }
+.api-article li > ul, .api-article li > ol { margin-top: 0.35rem; }
+.api-article a { text-underline-offset: 2px; }
+.api-article h2 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.35rem, 1.16rem + 0.8vw, 1.72rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.api-article h3 {
+  margin: 1.55rem 0 0.6rem;
+  font-size: 1.04rem;
+  line-height: 1.35;
+}
+.api-article h3 code { font-size: 0.92em; }
+.api-article h2:first-child { margin-top: 0; }
+
+.api-section { scroll-margin-top: 86px; }
+.api-section + .api-section {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+/* 行内代码：覆盖非 p/li 容器中的 code / Inline code inside cards */
+.api-article .api-companion code,
+.api-article .api-endpoint code,
+.api-article .api-file code,
+.api-article .api-rule code,
+.api-article .api-callout code,
+.api-article .api-check code,
+.api-article .api-error code,
+.api-article .api-companion code {
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-alt);
+  color: var(--text);
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.api-article .api-companion code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand);
+  font-size: 0.76rem;
+}
+.api-article .api-path code,
+.api-article .api-path-static {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+.api-article .code-block code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.api-article .code-block { margin: 1rem 0 1.15rem; }
+.api-article .code-block pre {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 规则卡片 / Rule cards */
+.api-rule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 0.9rem;
+  margin: 1.15rem 0 1.35rem;
+}
+.api-rule {
+  min-width: 0;
+  padding: 0.95rem 1.05rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.api-rule h3 { margin: 0 0 0.4rem; font-size: 0.97rem; line-height: 1.4; }
+.api-rule p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.89rem;
+  line-height: 1.66;
+}
+
+/* 静态文件卡片 / Static file cards */
+.api-file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.8rem;
+  margin: 0.75rem 0 1.5rem;
+}
+.api-file {
+  min-width: 0;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.api-file > a {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--brand);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.api-file > a code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+.api-file p {
+  margin: 0.4rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.87rem;
+  line-height: 1.62;
+}
+
+/* 端点卡片 / Endpoint cards */
+.api-endpoint-list {
+  display: grid;
+  gap: 0.72rem;
+  margin: 1rem 0 1.45rem;
+}
+.api-endpoint {
+  min-width: 0;
+  padding: 0.88rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.api-endpoint-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+  margin-bottom: 0.42rem;
+}
+.api-method {
+  flex: none;
+  display: inline-block;
+  padding: 0.12rem 0.42rem;
+  border: 1px solid;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+}
+.api-method-get {
+  color: var(--grade-a);
+  background: var(--grade-a-bg);
+  border-color: var(--grade-a);
+}
+.api-method-post {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.api-path,
+.api-path-static {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--brand);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.api-path:hover { text-decoration: underline; }
+.api-path-static { color: var(--text); }
+.api-endpoint-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.4;
+}
+.api-endpoint p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.67;
+}
+
+/* 提示框 / Callout */
+.api-callout {
+  margin: 1.25rem 0 0;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--radius-sm);
+  background: var(--brand-soft);
+  color: var(--text);
+  font-size: 0.89rem;
+  line-height: 1.65;
+}
+
+/* 小字说明 / Small notes */
+.api-article .api-small {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.62;
+}
+.api-article .api-small { margin: 0.35rem 0 0.9rem; }
+
+/* 实时状态检查 / Live status check */
+.api-check {
+  margin: 1.15rem 0 1.35rem;
+  padding: 1.05rem 1.1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.api-check-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+.api-check-head > div { flex: 1 1 300px; min-width: 0; }
+.api-check-head h3 { margin: 0 0 0.25rem; font-size: 1rem; }
+.api-check-head p { margin: 0; }
+.api-check-head .btn { flex: none; }
+.api-check-head .btn:disabled { opacity: 0.65; cursor: progress; }
+.api-check-output {
+  margin: 0.75rem 0 0.55rem;
+  padding: 0.8rem 0.9rem;
+  max-height: 290px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #101a24;
+  color: #dbe7f1;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.api-check-output:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* 步骤列表 / Numbered steps */
+.api-steps { margin: 0.6rem 0 1.25rem; }
+.api-steps li { line-height: 1.7; }
+.api-steps strong { color: var(--text); }
+
+/* 错误码网格 / Error grid */
+.api-error-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 0.7rem;
+  margin: 1rem 0 1.35rem;
+}
+.api-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.68rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.api-status {
+  flex: none;
+  display: inline-block;
+  padding: 0.1rem 0.38rem;
+  border: 1px solid;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.api-status-4xx { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
+.api-status-5xx { color: var(--grade-d); background: var(--grade-d-bg); border-color: var(--grade-d); }
+.api-error p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* 焦点可见性 / Focus visibility */
+.api-main :is(a, button, select, summary):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* 移动端适配 / Mobile layout */
+@media (max-width: 900px) {
+  .api-hero { padding: 1.7rem 0 1.35rem; }
+  .api-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.25rem 0 2rem;
+  }
+  .api-sidebar { display: none; }
+  .api-article { padding: 1.35rem 1.1rem 1.75rem; }
+  .api-section { scroll-margin-top: 78px; }
+  .api-section + .api-section { margin-top: 1.9rem; padding-top: 1.5rem; }
+}
+
+@media (max-width: 560px) {
+  .api-hero h1 { max-width: none; }
+  .api-companions { grid-template-columns: 1fr; }
+  .api-rule-grid,
+  .api-file-grid,
+  .api-error-grid { grid-template-columns: 1fr; }
+  .api-endpoint { padding: 0.78rem 0.82rem; }
+  .api-endpoint-head { gap: 0.38rem 0.48rem; }
+  .api-path, .api-path-static { font-size: 0.82rem; }
+  .api-check { padding: 0.85rem 0.82rem; }
+  .api-check-head { flex-direction: column; }
+  .api-check-head .btn { width: 100%; }
+  .api-check-output { max-height: 220px; font-size: 0.76rem; }
+  .api-jump { gap: 0.35rem; }
+  .api-jump .pill { font-size: 0.78rem; padding: 0.27rem 0.6rem; }
+  .api-article .code-block .code-head { flex-wrap: wrap; gap: 0.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .api-companion { transition: none; }
+}
+
+@media print {
+  .site-header, .site-footer, .api-sidebar, .api-jump, .api-check-head .btn { display: none !important; }
+  .api-hero { background: none; border-bottom: 1px solid #999; }
+  .api-layout { display: block; padding: 0; }
+  .api-article { border: 1px solid #999; box-shadow: none; padding: 0; }
+  .api-companion, .api-endpoint, .api-rule, .api-file, .api-error, .api-callout, .api-check {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+  .api-check-output { max-height: none; white-space: pre-wrap; background: #fff; color: #000; border: 1px solid #999; }
+}

@@ -164,6 +164,58 @@ def check_directory_entries(page, locale, base_url, expected_names, path_label):
         require(actual_text == expected_text, f"{path_label}: localized directory name for {iso} is {actual_text!r}, expected {expected_text!r}")
 
 
+_SOURCE_YEAR_RE = re.compile(r"(?<!\d)((?:19|20)\d{2})(?!\d)")
+
+
+def _source_year_ranges(years):
+    values = sorted(set(int(y) for y in years))
+    if not values:
+        return ""
+    parts = []
+    start = prev = values[0]
+    for year in values[1:]:
+        if year == prev + 1:
+            prev = year
+            continue
+        parts.append(str(start) if start == prev else "{}\u2013{}".format(start, prev))
+        start = prev = year
+    parts.append(str(start) if start == prev else "{}\u2013{}".format(start, prev))
+    return ", ".join(parts)
+
+
+def expected_source_groups(profile, loc, source_name_i18n, source_license_i18n):
+    """Mirror render.py's annual-source aggregation for verification."""
+    index = LANGS.index(loc)
+    grouped = {}
+    order = []
+    for source in profile.get("sources", []):
+        if not isinstance(source, dict):
+            continue
+        raw_name = str(source.get("name") or "").strip()
+        raw_license = str(source.get("license") or "").strip()
+        url = source.get("url")
+        found = sorted({int(m.group(1)) for m in _SOURCE_YEAR_RE.finditer(raw_name)})
+        key = (_SOURCE_YEAR_RE.sub("{Y}", raw_name), raw_license, url) if len(found) == 1 else (raw_name, raw_license, url)
+        if key not in grouped:
+            grouped[key] = {"raw_name": raw_name, "license": raw_license, "years": set(), "count": 0}
+            order.append(key)
+        grouped[key]["count"] += 1
+        if len(found) == 1:
+            grouped[key]["years"].add(found[0])
+    result = []
+    for key in order:
+        item = grouped[key]
+        years = sorted(item["years"])
+        localized = source_name_i18n[item["raw_name"]][index]
+        if item["count"] > 1 and years:
+            label = _source_year_ranges(years)
+            first = str(years[0])
+            localized = localized.replace(first, label, 1) if first in localized else f"{localized} ({label})"
+        license_text = source_license_i18n[item["license"]][index] if item["license"] else ""
+        result.append((localized, license_text))
+    return result
+
+
 def validate_i18n(i18n, path_label="source-terms-i18n.json"):
     require(isinstance(i18n, dict), f"{path_label}: expected an object")
     require(i18n.get("languages") == list(LANGS), f"{path_label}: language order mismatch")
@@ -586,11 +638,11 @@ def verify(source, root, allow_source_fallback=False):
                 f"{file_path}: JSON-LD usageInfo does not match {attribution_url}")
         require(attribution_url in {urljoin(expected_url, link) for link in page.links},
                 f"{file_path}: localized attribution link missing: {attribution_url}")
-        for source in profile.get("sources", []):
-            expected_name = norm_text(source_name_i18n[source["name"]][LANGS.index(loc)])
+        for expected_name, expected_license in expected_source_groups(profile, loc, source_name_i18n, source_license_i18n):
+            expected_name = norm_text(expected_name)
             require(expected_name in visible, f"{file_path}: localized source name missing: {expected_name[:80]}")
-            if source.get("license"):
-                expected_license = norm_text(source_license_i18n[source["license"]][LANGS.index(loc)])
+            if expected_license:
+                expected_license = norm_text(expected_license)
                 require(expected_license in visible, f"{file_path}: localized license missing: {expected_license[:80]}")
         return page
 

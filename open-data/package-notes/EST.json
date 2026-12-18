@@ -1,0 +1,427 @@
+{
+  "schema": "gtamap.package_note/1",
+  "iso3": "EST",
+  "label_cn": "爱沙尼亚",
+  "label_en": "Estonia",
+  "package": {
+    "version": "v1.1",
+    "release_date": "2026-09-29",
+    "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/EST.zip",
+    "bytes": 166429437,
+    "sha256": "38e95af978b51b59405bffc8ee5f900719892cf6efc2abf957480e9a35ed016b",
+    "manifest_files_count": 4,
+    "levels_present": [
+      "ADM0",
+      "ADM1",
+      "ADM2"
+    ],
+    "levels_absent": [
+      "ADM3"
+    ]
+  },
+  "members": [
+    {
+      "name": "EST_adm0_timeseries.parquet",
+      "role": "data_geoparquet",
+      "bytes": 44620315,
+      "sha256": "fdfef373baa57e2e672180796bbae58e2dd4de473cb12024a392ff24ad546788",
+      "rows": 30,
+      "levels": [
+        "ADM0"
+      ],
+      "snapshot_years": [
+        1994,
+        1997,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "unique_unit_ids": 1
+    },
+    {
+      "name": "EST_adm1_timeseries.parquet",
+      "role": "data_geoparquet",
+      "bytes": 45941792,
+      "sha256": "615744744d1bf334560a64791c8de0322eb9dcb81a6258b9fb6afd6c71837960",
+      "rows": 450,
+      "levels": [
+        "ADM1"
+      ],
+      "snapshot_years": [
+        1994,
+        1997,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "unique_unit_ids": 15
+    },
+    {
+      "name": "EST_adm2_timeseries.parquet",
+      "role": "data_geoparquet",
+      "bytes": 75856058,
+      "sha256": "74104c68baeb738b480a51e5fa4149714709791bcf524eb8d55662be4eead32a",
+      "rows": 5561,
+      "levels": [
+        "ADM2"
+      ],
+      "snapshot_years": [
+        1994,
+        1997,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "unique_unit_ids": 338
+    },
+    {
+      "name": "EST_timeline_events.csv",
+      "role": "events_csv",
+      "bytes": 137847,
+      "sha256": "e55266a1ea3542ae9b7457a33652634bcbbfaeae19c31cf478dae678bbfea188",
+      "rows": 458
+    },
+    {
+      "name": "README.txt",
+      "role": "bundled_readme",
+      "bytes": 875,
+      "sha256": "745b2f35b10081dc3056b7d30c6de93420559f6f26c72bdf50f9aadca56b4eca"
+    }
+  ],
+  "reading_example": {
+    "members": [
+      "EST_adm2_timeseries.parquet",
+      "EST_timeline_events.csv"
+    ],
+    "code": "import geopandas as gpd\nimport pandas as pd\n\ndf = gpd.read_parquet('EST_adm2_timeseries.parquet')\ndf_2010 = df[df.snapshot_year == 2010]\n\nevents = pd.read_csv('EST_timeline_events.csv', encoding='utf-8-sig')"
+  },
+  "events_csv": {
+    "member": "EST_timeline_events.csv",
+    "bytes": 137847,
+    "sha256": "e55266a1ea3542ae9b7457a33652634bcbbfaeae19c31cf478dae678bbfea188",
+    "rows": 458,
+    "encoding": "utf-8-sig",
+    "has_utf8_bom": true,
+    "line_endings": "CRLF",
+    "header": [
+      "event_id",
+      "event_type",
+      "effective_date",
+      "date_precision",
+      "date_basis",
+      "detail",
+      "source",
+      "legal_reference",
+      "confidence",
+      "from_snapshot",
+      "to_snapshot"
+    ],
+    "effective_date_range": [
+      "1997-01-01",
+      "2026-01-01"
+    ],
+    "date_precision_counts": {
+      "year": 458
+    },
+    "date_basis_counts": {
+      "source_date": 458
+    },
+    "confidence_counts": {
+      "high": 25,
+      "medium": 433
+    },
+    "event_type_counts": {
+      "abolish": 15,
+      "boundary_adjustment": 318,
+      "create": 1,
+      "merge": 69,
+      "recode": 21,
+      "rename": 25,
+      "split": 9
+    }
+  },
+  "citation": {
+    "dataset": "GTAmap Project. (2026). GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026) [Data set]. Version 1.1. https://gtamapdata.org/",
+    "version": "v1.1",
+    "release_date": "2026-09-29",
+    "url": "https://gtamapdata.org/",
+    "doi": null,
+    "doi_status": "not_assigned",
+    "note": "Record release version, administrative level, snapshot year and access date. No GTAmap DOI has been assigned; cite the project URL and release version v1.1. Do not invent or substitute another project's DOI."
+  },
+  "source_terms": [
+    {
+      "src_id_pattern": "SRC-EST-MAAAMET-<src_vintage>",
+      "src_name": "Maa- ja Ruumiamet（爱沙尼亚土地与空间局）Geoportaal 历史行政区划",
+      "src_url": "https://geoportaal.maaamet.ee/est/ruumiandmed/haldus-ja-asustusjaotus/ajalooline-haldusjaotus-p827.html",
+      "src_license": "Maa-amet avaandmed（开放数据）",
+      "src_type": "official",
+      "date_precision": "year",
+      "conf_grade": "A",
+      "geom_origin": {
+        "ADM0/ADM1": "dissolved_from_official_simplified_1e-4deg",
+        "ADM2": "official_actual_simplified_1e-4deg"
+      },
+      "src_vintage": "equals snapshot year"
+    }
+  ],
+  "rights_note": "Geometry and event source content retain the original Maa-amet terms recorded in src_license and the event source/legal_reference columns. Only GTAmap project-created documentation, arrangement and metadata are offered under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); the per-feature src_license is authoritative.",
+  "bundled_readme_note": "The frozen README.txt is retained unchanged. It still presents earlier Zenodo-not-published wording; use the source terms, no-DOI status and citation above. The frozen v1.1 archive and member hashes above remain unchanged; the separate published geometry erratum is described in revision.",
+  "content_notes": [
+    "Snapshot years (30): 1994, 1997 and 1999–2026; 1995, 1996 and 1998 are absent and gaps are not filled. Snapshot years are package labels, not necessarily same-year observations or legal effective dates.",
+    "ADM0 code is blank in all 30 rows; ADM0 parent_unit_id and parent_name are blank by design (ADM0 has no parent).",
+    "In ADM2, parent_name is blank in 4,436 of 5,561 rows although parent_unit_id is populated; use parent_unit_id for joins.",
+    "Observed geom_origin strings include the simplification suffix: dissolved_from_official_simplified_1e-4deg (ADM0/ADM1) and official_actual_simplified_1e-4deg (ADM2).",
+    "EST_timeline_events.csv is UTF-8 with BOM and CRLF line endings; read it with encoding='utf-8-sig'."
+  ],
+  "links": {
+    "note_markdown": "/open-data/package-notes/EST.md",
+    "index": "/open-data/package-notes/index.json",
+    "country_labels": "/open-data/country-name-labels-244.csv",
+    "country_packages": "/open-data/v1.1-country-packages.csv",
+    "source_terms": "/open-data/v1.1-source-terms.csv",
+    "geometry_quality": "/open-data/v1.1-geometry-quality.csv",
+    "revision_manifest": "/open-data/v1.1-est-geometry-erratum-release-manifest.json",
+    "revision_package_zip": "https://github.com/ruiduobao/gtamap/releases/download/v1.1-est-geometry-erratum/EST.zip",
+    "revision_adm1_layer": "https://github.com/ruiduobao/gtamap/releases/download/v1.1-est-geometry-erratum/EST_adm1_timeseries.parquet",
+    "data_rights": "/DATA_RIGHTS.md"
+  },
+  "revision": {
+    "release_id": "v1.1-est-geometry-erratum",
+    "status": "published_verified",
+    "parent_release_id": "v1.1",
+    "published_at": "2026-12-18T11:40:03Z",
+    "github_release_url": "https://github.com/ruiduobao/gtamap/releases/tag/v1.1-est-geometry-erratum",
+    "release_manifest": {
+      "path": "/open-data/v1.1-est-geometry-erratum-release-manifest.json",
+      "canonical_path": "https://gtamapdata.org/open-data/v1.1-est-geometry-erratum-release-manifest.json",
+      "bytes": 12313,
+      "sha256": "815296ba01dd6fdec598f370d1bd8bbde07b30cf6ff81088204c4208897dce05"
+    },
+    "scopes": [
+      "est_country_package_geometry_corrected",
+      "est_adm1_layer_geometry_corrected"
+    ],
+    "assets": {
+      "revised_est_country_package": {
+        "role": "revised_est_country_package",
+        "scope": "est_country_package_geometry_corrected",
+        "url": "https://github.com/ruiduobao/gtamap/releases/download/v1.1-est-geometry-erratum/EST.zip",
+        "bytes": 161374523,
+        "sha256": "21237a1262215314e76afbed3e44723491c1d50a620e3847d51f3ad80d1a0a4d",
+        "state": "uploaded"
+      },
+      "standalone_revised_adm1_layer": {
+        "role": "standalone_revised_adm1_layer",
+        "scope": "est_adm1_layer_geometry_corrected",
+        "url": "https://github.com/ruiduobao/gtamap/releases/download/v1.1-est-geometry-erratum/EST_adm1_timeseries.parquet",
+        "bytes": 40885750,
+        "sha256": "5bd6f232602a0856337188c5484ee33e4e0e4b306cb2ebeda1e45d83e8466c96",
+        "state": "uploaded"
+      }
+    },
+    "frozen_original": {
+      "scope": "est_country_package_frozen_v1.1",
+      "url": "https://data.gtamapdata.org/data/packages/v1.1/countries/EST.zip",
+      "bytes": 166429437,
+      "sha256": "38e95af978b51b59405bffc8ee5f900719892cf6efc2abf957480e9a35ed016b",
+      "modified_by_this_revision": false
+    },
+    "change_summary": "90 ADM1 rows previously stored as mixed GeometryCollection are now MultiPolygon preserving original Polygon parts; non-polygon LineString/Point components removed. Row count, identities, attributes, CRS and source fields unchanged; 360 pure-polygon ADM1 rows byte-identical; ADM0, ADM2, events CSV and README.txt unchanged.",
+    "old_raw_offsets_and_links": {
+      "apply_to": "original frozen v1.1 EST.zip only",
+      "do_not_apply_to": [
+        "revised EST.zip",
+        "EST_adm1_timeseries.parquet"
+      ],
+      "note": "The revised ADM1 member size changed from 45,941,792 to 40,885,750 bytes; old v1.1 parquet/raw-detail offsets must not be applied to the revised ZIP or standalone layer. Existing original raw-detail links and offsets remain valid for the frozen v1.1 package."
+    }
+  },
+  "geoparquet_schema": {
+    "columns": [
+      {
+        "name": "snapshot_year",
+        "dtype": "int64",
+        "nullable": true
+      },
+      {
+        "name": "iso3",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "level",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "unit_id",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "name",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "code",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "parent_unit_id",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "parent_name",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "area_km2",
+        "dtype": "double",
+        "nullable": true
+      },
+      {
+        "name": "geom_origin",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "date_precision",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "src_id",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "src_name",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "src_url",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "src_license",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "src_vintage",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "src_type",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "conf_grade",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "conf_note",
+        "dtype": "string",
+        "nullable": true
+      },
+      {
+        "name": "geometry",
+        "dtype": "binary",
+        "nullable": true
+      }
+    ],
+    "crs": "EPSG:4326",
+    "crs_name": "WGS 84",
+    "geometry_encoding": "WKB",
+    "geometry_extension": "geoarrow.wkb",
+    "geometry_types_metadata": [
+      "MultiPolygon",
+      "Polygon"
+    ]
+  }
+}

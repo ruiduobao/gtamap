@@ -141,6 +141,55 @@
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
 
+/open-data/country-name-labels-244.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/countries/*.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/package-notes/*.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/package-notes/*.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/package-notes/*.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/v1.1-geometry-quality-budget-scope-erratum.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/v1.1-geometry-quality-budget-scope-erratum.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/v1.1-geometry-quality-budget-scope-erratum.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/v1.1-adm1-erratum-release-manifest.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/v1.1-est-geometry-erratum-release-manifest.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/open-data/v1.1-global-adm1-2025-overview.geojson
+  Content-Type: application/geo+json; charset=utf-8
+  Content-Disposition: attachment; filename="v1.1-global-adm1-2025-overview.geojson"
+  Access-Control-Allow-Origin: *
+
+/open-data/v1.1-global-adm1-2025-overview.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
 /data/stats.json
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
