@@ -1,6 +1,7 @@
 // Dedicated regression test for assets/js/feature-export.js
 // Run from the repository root with: node scripts/feature_export_test.mjs
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -11,13 +12,24 @@ import { createRequire } from 'node:module';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const site = path.resolve(here, '..');
 const exportPath = path.join(site, 'assets/js/feature-export.js');
+const equalEarthPath = path.join(site, 'assets/js/equal-earth.js');
+const geometryPath = path.join(site, 'assets/js/equal-earth-geometry.js');
+const polygonClippingPath = path.join(site, 'assets/vendor/polygon-clipping/polygon-clipping.umd.min.js');
 const sqlJsPath = path.join(site, 'assets/vendor/sqljs/sql-wasm.js');
 const sqlWasmPath = path.join(site, 'assets/vendor/sqljs/sql-wasm.wasm');
 const require = createRequire(import.meta.url);
 const initSqlJs = require(sqlJsPath);
 const wasmBinary = fs.readFileSync(sqlWasmPath);
 
-function makeSandbox() {
+/* Explicit external fixture parameters (no absolute-path default): e.g.
+   --fixture-root=<dir> / GTAMAP_EQE_FIXTURE_ROOT and --ata-wkb=<file> / GTAMAP_EQE_ATA_WKB. */
+function argValue(name) {
+  const prefix = '--' + name + '=';
+  const hit = process.argv.find(a => a.startsWith(prefix));
+  return hit ? hit.slice(prefix.length) : '';
+}
+
+function makeSandbox(options = {}) {
   let appended = null;
   const document = {
     currentScript: { src: pathToFileURL(exportPath).href },
@@ -46,8 +58,33 @@ function makeSandbox() {
   sandbox.globalThis = sandbox;
   sandbox.initSqlJs = function () { return initSqlJs({ wasmBinary }); };
   vm.createContext(sandbox);
+  /* Normal browser entry (map.html) loads the shared projection + geometry helper
+     before feature-export.js. This integration test requires the real shared
+     helper: when it is missing or broken the test fails instead of silently
+     verifying against a local substitute. options.equalEarth === false exercises
+     the explicitly labelled legacy fallback; options.throwHelper exercises
+     helper-failure handling. */
+  let helperMode = 'none';
+  if (options.equalEarth !== false) {
+    const missing = [equalEarthPath, geometryPath, polygonClippingPath].filter(p => !fs.existsSync(p));
+    assert.deepEqual(missing, [], 'shared Equal Earth entry files missing: ' + missing.join(', '));
+    vm.runInContext(fs.readFileSync(equalEarthPath, 'utf8'), sandbox, { filename: equalEarthPath });
+    vm.runInContext(fs.readFileSync(polygonClippingPath, 'utf8'), sandbox, { filename: polygonClippingPath });
+    vm.runInContext(fs.readFileSync(geometryPath, 'utf8'), sandbox, { filename: geometryPath });
+    const helper = sandbox.GTAMAP_EQUAL_EARTH_GEOMETRY;
+    assert.ok(helper && typeof helper.projectGeometry === 'function', 'GTAMAP_EQUAL_EARTH_GEOMETRY.projectGeometry unavailable');
+    const probe = helper.projectGeometry({ type: 'Polygon', coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] });
+    assert.ok(probe && (probe.type === 'Polygon' || probe.type === 'MultiPolygon') && Array.isArray(probe.coordinates) && probe.coordinates.length,
+      'GTAMAP_EQUAL_EARTH_GEOMETRY probe failed (broken geometry helper must fail the test)');
+    helperMode = 'p02';
+  }
+  if (options.throwHelper) {
+    sandbox.GTAMAP_EQUAL_EARTH_GEOMETRY = { projectGeometry() { throw new Error('boom-helper'); } };
+    helperMode = 'throwing';
+  }
   vm.runInContext(fs.readFileSync(exportPath, 'utf8'), sandbox, { filename: exportPath });
   assert.equal(typeof sandbox.GTAMAP_FEATURE_EXPORT.create, 'function');
+  sandbox.__helperMode = helperMode;
   return sandbox;
 }
 
@@ -175,6 +212,129 @@ function parseWkb(bytes, offset = 0) {
   return { geom, consumed: p };
 }
 
+function sha256(text) { return crypto.createHash('sha256').update(text).digest('hex'); }
+
+function polygonsOf(geometry) {
+  if (geometry.type === 'Polygon') return [geometry.coordinates];
+  if (geometry.type === 'MultiPolygon') return geometry.coordinates;
+  throw new Error('not a polygon geometry: ' + geometry.type);
+}
+
+function polygonsCounts(polygons) {
+  return {
+    parts: polygons.length,
+    rings: polygons.reduce((n, p) => n + p.length, 0),
+    points: polygons.reduce((n, p) => n + p.reduce((m, r) => m + r.length, 0), 0)
+  };
+}
+
+function boundsOfPolygonsForTest(polygons) {
+  const b = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const poly of polygons) for (const ring of poly) for (const p of ring) {
+    b[0] = Math.min(b[0], p[0]); b[1] = Math.min(b[1], p[1]);
+    b[2] = Math.max(b[2], p[0]); b[3] = Math.max(b[3], p[1]);
+  }
+  return b;
+}
+
+/* Parse the M/L/Z SVG path produced by feature-export.js into screen rings. */
+function parseSvgPath(d) {
+  const rings = [];
+  const ringRe = /M(-?[0-9.]+),(-?[0-9.]+)((?:L-?[0-9.]+,-?[0-9.]+)*)Z/g;
+  let m;
+  while ((m = ringRe.exec(d))) {
+    const pts = [[Number(m[1]), Number(m[2])]];
+    const lre = /L(-?[0-9.]+),(-?[0-9.]+)/g;
+    let lm;
+    while ((lm = lre.exec(m[3]))) pts.push([Number(lm[1]), Number(lm[2])]);
+    rings.push(pts);
+  }
+  return rings;
+}
+
+function svgMetadata(svg) {
+  const metaMatch = /<metadata>([\s\S]*?)<\/metadata>/.exec(svg);
+  assert.ok(metaMatch, 'metadata present');
+  return JSON.parse(metaMatch[1].replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'));
+}
+
+/* Recompute the expected SVG path from a projected EPSG:8857 geometry using the
+   same uniform (equal-scale) fit and 4-decimal rounding as feature-export.js. */
+function expectedSvgPath(projectedGeometry, w = 1200, h = 900, pad = 24) {
+  const polygons = polygonsOf(projectedGeometry);
+  const [minX, minY, maxX, maxY] = boundsOfPolygonsForTest(polygons);
+  const scale = Math.min((w - 2 * pad) / Math.max(maxX - minX, 1e-9), (h - 2 * pad) / Math.max(maxY - minY, 1e-9));
+  const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+  const point = p => [(w / 2 + (p[0] - cx) * scale).toFixed(4), (h / 2 - (p[1] - cy) * scale).toFixed(4)].join(',');
+  const ring = r => r.map((p, i) => (i ? 'L' : 'M') + point(p)).join('') + 'Z';
+  return {
+    d: polygons.map(p => p.map(ring).join('')).join(''),
+    scale, bounds: [minX, minY, maxX, maxY], counts: polygonsCounts(polygons)
+  };
+}
+
+/* Canonical SHA-256 of polygon coordinates, normalising ring orientation so SHP's
+   required outer-CW / hole-CCW winding does not count as a coordinate change.
+   Rings are compared in order across all parts (SHP stores a flat part list). */
+function canonicalPolygonHash(polygons) {
+  const norm = polygons.flat().map(ring => {
+    const a = ring.map(p => [p[0], p[1]]);
+    const b = a.slice().reverse();
+    return JSON.stringify(a) <= JSON.stringify(b) ? a : b;
+  });
+  return sha256(JSON.stringify(norm));
+}
+
+/* Minimal Node WKB decoder for the real ATA fixture (standard WKB Polygon /
+   MultiPolygon, little/big endian, optional EWKB SRID). Returns a GeoJSON geometry. */
+function decodeWkbGeometry(buf) {
+  let p = 0;
+  function u8() { return buf.readUInt8(p++); }
+  function u32(le) { const v = le ? buf.readUInt32LE(p) : buf.readUInt32BE(p); p += 4; return v; }
+  function f64(le) { const v = le ? buf.readDoubleLE(p) : buf.readDoubleBE(p); p += 8; return v; }
+  function readGeom() {
+    const order = u8();
+    assert.ok(order === 0 || order === 1, 'WKB byte order');
+    const le = order === 1;
+    let type = u32(le);
+    if (type & 0x20000000) { type &= 0x1fffffff; p += 4; }
+    if (type === 3) {
+      const nr = u32(le), rings = new Array(nr);
+      for (let r = 0; r < nr; r++) {
+        const n = u32(le), ring = new Array(n);
+        for (let i = 0; i < n; i++) ring[i] = [f64(le), f64(le)];
+        rings[r] = ring;
+      }
+      return { type: 'Polygon', coordinates: rings };
+    }
+    if (type === 6) {
+      const np = u32(le), polys = new Array(np);
+      for (let k = 0; k < np; k++) polys[k] = readGeom().coordinates;
+      return { type: 'MultiPolygon', coordinates: polys };
+    }
+    throw new Error('unsupported WKB geometry type ' + type);
+  }
+  const geometry = readGeom();
+  assert.equal(p, buf.length, 'WKB consumed all bytes');
+  return geometry;
+}
+
+/* Resource guard for huge fixtures: keep the real original when it fits the measured
+   budget; otherwise stride-sample each ring and report it explicitly in the log. */
+function downsamplePolygons(polygons, maxPoints) {
+  const counts = polygonsCounts(polygons);
+  if (counts.points <= maxPoints) return { polygons, downsampled: false, originalPoints: counts.points, stride: 1 };
+  const stride = Math.ceil(counts.points / maxPoints);
+  const out = polygons.map(poly => poly.map(ring => {
+    if (ring.length <= 3) return ring.slice();
+    const kept = [];
+    for (let i = 0; i < ring.length - 1; i += stride) kept.push(ring[i]);
+    kept.push(ring[ring.length - 1]);
+    return kept.length >= 3 ? kept : ring.slice();
+  }));
+  return { polygons: out, downsampled: true, originalPoints: counts.points, stride };
+}
+
 const feature = {
   type: 'Feature',
   properties: {
@@ -239,6 +399,8 @@ function assertYearMeta(meta, label, expectedSnapshot, expectedRequested, expect
   assert.equal(meta.metadata.snapshot_year, expectedSnapshot, label + ': metadata snapshot_year');
 }
 const sandbox = makeSandbox();
+console.log('equal-earth helper mode:', sandbox.__helperMode);
+assert.equal(sandbox.__helperMode, 'p02', 'real shared Equal Earth geometry helper required (no reference substitute)');
 const API = sandbox.GTAMAP_FEATURE_EXPORT;
 
 async function main() {
@@ -464,6 +626,58 @@ async function main() {
   assert.match(pathMatch[1], /^M[0-9.]+,[0-9.]+L/);
   assert.doesNotMatch(pathMatch[1], /100\.12345678901234|20\.98765432109876/, 'SVG path is screen units, not raw lon/lat');
 
+  // 6a. Equal Earth screen path: real shared EPSG:8857 helper + uniform fit + honest visual metadata.
+  assert.equal(sandbox.__helperMode, 'p02', 'real shared Equal Earth geometry helper required');
+  const helper = sandbox.GTAMAP_EQUAL_EARTH_GEOMETRY;
+  const projectedFeature = helper.projectGeometry(feature.geometry);
+  const expectedPath = expectedSvgPath(projectedFeature);
+  assert.equal(pathMatch[1], expectedPath.d, 'SVG path equals uniform fit of EPSG:8857 projected geometry');
+  assert.match(meta.projection, /Equal Earth/i);
+  assert.match(meta.projection, /EPSG:8857/);
+  assert.equal(meta.projection_crs, 'EPSG:8857');
+  assert.equal(meta.visual_path.projection.crs, 'EPSG:8857');
+  assert.equal(meta.visual_path.projection.method, 'EPSG:1078 Equal Earth');
+  assert.equal(meta.visual_path.fit.uniform_scale, true);
+  assert.equal(meta.visual_path.part_count, expectedPath.counts.parts);
+  assert.equal(meta.visual_path.ring_count, expectedPath.counts.rings);
+  assert.equal(meta.visual_path.point_count, expectedPath.counts.points);
+  assert.ok(Math.abs(meta.visual_path.projection.scale_px_per_metre - expectedPath.scale) < 1e-9, 'reported uniform scale matches fit');
+  assert.equal(meta.visual_path.source_crs, 'EPSG:4326');
+  assert.match(meta.visual_path.source_geometry, /Float64/);
+  assert.equal(sha256(JSON.stringify(meta.feature.geometry)), sha256(JSON.stringify(feature.geometry)), 'original Float64 geometry hash preserved');
+  const svgRings = parseSvgPath(pathMatch[1]);
+  assert.equal(svgRings.length, 2, 'outer ring + inner hole subpaths preserved');
+  const pb = expectedPath.bounds;
+  const pathBox = boundsOfPolygonsForTest([svgRings]);
+  const projAspect = (pb[2] - pb[0]) / (pb[3] - pb[1]);
+  const pathAspect = (pathBox[2] - pathBox[0]) / (pathBox[3] - pathBox[1]);
+  assert.ok(Math.abs(projAspect - pathAspect) < 1e-3, 'uniform (equal-scale) fit keeps aspect ratio');
+  assert.ok(pathBox[0] >= 23.9 && pathBox[1] >= 23.9 && pathBox[2] <= 1176.1 && pathBox[3] <= 876.1, 'path inside 1200x900 viewBox padding');
+
+  // 6a2. Legacy fallback (no shared helper): explicitly labelled, still usable, original coords untouched.
+  const legacySandbox = makeSandbox({ equalEarth: false });
+  assert.equal(legacySandbox.__helperMode, 'none');
+  const legacySvg = await blobText(await legacySandbox.GTAMAP_FEATURE_EXPORT.create(feature, 'svg', 'legacy'));
+  const legacyMeta = svgMetadata(legacySvg);
+  assert.equal(legacyMeta.projection_crs, null);
+  assert.equal(legacyMeta.visual_path.projection.fallback, true);
+  assert.match(legacyMeta.projection, /legacy fallback/i);
+  assert.equal(legacyMeta.source_crs, 'EPSG:4326');
+  assert.deepEqual(legacyMeta.feature.geometry, feature.geometry);
+  const legacyPath = /<path d="([^"]*)"/.exec(legacySvg)[1];
+  assert.equal(parseSvgPath(legacyPath).length, 2, 'legacy fallback still draws outer + hole');
+
+  // 6a3. A throwing shared helper also degrades honestly to the labelled legacy fallback.
+  const throwingSandbox = makeSandbox({ throwHelper: true });
+  assert.equal(throwingSandbox.__helperMode, 'throwing');
+  const throwingSvg = await blobText(await throwingSandbox.GTAMAP_FEATURE_EXPORT.create(feature, 'svg', 'throw'));
+  const throwingMeta = svgMetadata(throwingSvg);
+  assert.equal(throwingMeta.projection_crs, null);
+  assert.equal(throwingMeta.visual_path.projection.fallback, true);
+  assert.match(throwingMeta.visual_path.projection.fallback_reason, /boom-helper/);
+  assert.match(throwingMeta.projection, /legacy fallback/i);
+  assert.deepEqual(throwingMeta.feature.geometry, feature.geometry);
+
   // 6b. Polygon / MultiPolygon / GeometryCollection GeoJSON preserve every part; unsupported formats fail explicitly.
   const multiPolygon = {
     type: 'Feature',
@@ -493,6 +707,16 @@ async function main() {
   assert.equal(mpShpAttrs.provenance.geometry_quality, 'preview');
   assert.equal(mpShpAttrs.source_license, 'ODbL');
   assert.equal(mpShpAttrs.properties.license, 'ODbL');
+
+  // MultiPolygon SVG keeps both parts under Equal Earth.
+  const mpSvg = await blobText(await API.create(multiPolygon, 'svg', 'multi'));
+  const mpSvgMeta = svgMetadata(mpSvg);
+  const mpSvgPath = /<path d="([^"]*)"/.exec(mpSvg)[1];
+  const mpSvgRings = parseSvgPath(mpSvgPath);
+  assert.equal(mpSvgRings.length, 2, 'MultiPolygon SVG keeps two parts');
+  assert.equal(mpSvgMeta.visual_path.part_count, 2);
+  assert.equal(mpSvgMeta.projection_crs, 'EPSG:8857');
+  assert.deepEqual(mpSvgMeta.feature.geometry, multiPolygon.geometry);
 
   const geometryCollection = {
     type: 'Feature',
@@ -620,6 +844,306 @@ async function main() {
   assert.equal(reqOnlyGeo.metadata.provenance.src_vintage, '2018');
   assert.equal(reqOnlyGeo.features[0].properties.snapshot_year, undefined);
   assert.equal(reqOnlyGeo.features[0].properties.requestedYear, 2025);
+
+  // 6c2. geometry_scope / boundary_view / explicit_original provenance (portable small samples).
+  // Existing true/false booleans must survive unchanged; unknown must stay null (never invented).
+  const scopeVariants = [
+    { label: 'scope_false', props: { geometry_scope: 'global_adm0', boundary_view: 'CN_standard', explicit_original: false }, geo: 'global_adm0', view: 'CN_standard', explicit: false },
+    { label: 'scope_true', props: { geometry_scope: 'country_package', boundary_view: 'country_native', explicit_original: true }, geo: 'country_package', view: 'country_native', explicit: true },
+    { label: 'scope_unknown', props: {}, geo: null, view: null, explicit: null }
+  ];
+  for (const v of scopeVariants) {
+    const tag = v.label;
+    const props = Object.assign({
+      name: 'scope ' + tag, unit_id: 'u_' + tag, iso3: 'TST', level: 'adm0',
+      geometry_quality: 'full', geometry_source: 'scope-test', snapshot_year: 2025
+    }, v.props);
+    const sf = { type: 'Feature', properties: props, geometry: feature.geometry };
+    const expectText = val => val === null ? '' : String(val);
+
+    // GeoJSON: top-level, metadata, provenance and original feature properties.
+    const g = JSON.parse(await blobText(await API.create(sf, 'geojson', tag)));
+    assert.deepEqual(g.features[0].geometry, feature.geometry, tag + ' GeoJSON geometry unchanged');
+    assert.deepEqual(g.features[0].properties, props, tag + ' GeoJSON properties exact');
+    for (const [k, exp] of [['geometry_scope', v.geo], ['boundary_view', v.view], ['explicit_original', v.explicit]]) {
+      assert.equal(g[k], exp, tag + ' GeoJSON top ' + k);
+      assert.equal(g.metadata[k], exp, tag + ' GeoJSON metadata ' + k);
+      assert.equal(g.provenance[k], exp, tag + ' GeoJSON provenance ' + k);
+      if (exp === null) assert.equal(Object.prototype.hasOwnProperty.call(g.features[0].properties, k), false, tag + ' GeoJSON no invented property ' + k);
+    }
+
+    // GPKG: structured metadata rows + provenance/metadata JSON + description + feature columns.
+    const gdb = new SQL.Database(new Uint8Array(await (await API.create(sf, 'gpkg', tag)).arrayBuffer()));
+    try {
+      const rows = Object.fromEntries(gdb.exec('SELECT key, value FROM gtamap_export_metadata')[0].values.map(r => [r[0], r[1]]));
+      assert.equal(rows.geometry_scope, expectText(v.geo), tag + ' GPKG geometry_scope row');
+      assert.equal(rows.boundary_view, expectText(v.view), tag + ' GPKG boundary_view row');
+      assert.equal(rows.explicit_original, expectText(v.explicit), tag + ' GPKG explicit_original row');
+      const prov = JSON.parse(rows.provenance), meta = JSON.parse(rows.metadata);
+      assert.equal(prov.geometry_scope, v.geo, tag + ' GPKG provenance geometry_scope');
+      assert.equal(prov.boundary_view, v.view, tag + ' GPKG provenance boundary_view');
+      assert.equal(prov.explicit_original, v.explicit, tag + ' GPKG provenance explicit_original');
+      assert.equal(meta.geometry_scope, v.geo, tag + ' GPKG metadata geometry_scope');
+      assert.equal(meta.boundary_view, v.view, tag + ' GPKG metadata boundary_view');
+      assert.equal(meta.explicit_original, v.explicit, tag + ' GPKG metadata explicit_original');
+      const desc = gdb.exec('SELECT description FROM gpkg_contents')[0].values[0][0];
+      assert.match(desc, new RegExp('geometry_scope=' + (v.geo === null ? 'unspecified' : v.geo)), tag + ' GPKG description geometry_scope');
+      assert.match(desc, new RegExp('boundary_view=' + (v.view === null ? 'unspecified' : v.view)), tag + ' GPKG description boundary_view');
+      assert.match(desc, new RegExp('explicit_original=' + (v.explicit === null ? 'unspecified' : String(v.explicit))), tag + ' GPKG description explicit_original');
+      const cols = gdb.exec('PRAGMA table_info(features)')[0].values.map(r => r[1]);
+      if (v.geo === null) {
+        for (const k of ['geometry_scope', 'boundary_view', 'explicit_original']) {
+          assert.equal(cols.includes(k), false, tag + ' GPKG no invented column ' + k);
+        }
+      } else {
+        const row = gdb.exec('SELECT geometry_scope, boundary_view, explicit_original FROM features')[0].values[0];
+        assert.equal(row[0], v.geo, tag + ' GPKG column geometry_scope');
+        assert.equal(row[1], v.view, tag + ' GPKG column boundary_view');
+        assert.equal(Number(row[2]), v.explicit ? 1 : 0, tag + ' GPKG column explicit_original');
+      }
+      const gc = gdb.exec('SELECT srs_id FROM gpkg_geometry_columns')[0].values[0];
+      assert.equal(Number(gc[0]), 4326, tag + ' GPKG srs_id unchanged');
+    } finally { gdb.close(); }
+
+    // SHP: attributes.json structured fields + provenance/metadata + DBF values; geometry unchanged.
+    const sz = parseStoredZip(Buffer.from(await (await API.create(sf, 'shp', tag)).arrayBuffer()));
+    const attrs = JSON.parse(sz.get('attributes.json').toString('utf8'));
+    const dbf = readDbf(sz.get(tag + '.dbf'));
+    const dbfByKey = {};
+    for (const [dbfName, origKey] of Object.entries(attrs.fields)) dbfByKey[origKey] = dbf.values[dbfName];
+    assert.deepEqual(attrs.properties, props, tag + ' SHP properties exact');
+    for (const [k, exp] of [['geometry_scope', v.geo], ['boundary_view', v.view], ['explicit_original', v.explicit]]) {
+      assert.equal(attrs[k], exp, tag + ' SHP attributes ' + k);
+      assert.equal(attrs.metadata[k], exp, tag + ' SHP metadata ' + k);
+      assert.equal(attrs.provenance[k], exp, tag + ' SHP provenance ' + k);
+      if (exp === null) assert.equal(Object.values(attrs.fields).includes(k), false, tag + ' SHP no invented field ' + k);
+      else assert.equal(dbfByKey[k], String(exp), tag + ' SHP DBF ' + k);
+    }
+    assert.equal(attrs.crs, 'EPSG:4326', tag + ' SHP CRS unchanged');
+    assert.equal(readShpPolygon(sz.get(tag + '.shp')).parts.length, 2, tag + ' SHP rings unchanged');
+
+    // SVG: top-level metadata + nested metadata/provenance + original feature.
+    const svgText = await blobText(await API.create(sf, 'svg', tag));
+    const sm = svgMetadata(svgText);
+    assert.equal(sm.source_crs, 'EPSG:4326', tag + ' SVG source CRS unchanged');
+    assert.equal(sm.projection_crs, 'EPSG:8857', tag + ' SVG Equal Earth CRS unchanged');
+    assert.deepEqual(sm.feature.properties, props, tag + ' SVG feature properties exact');
+    assert.deepEqual(sm.feature.geometry, feature.geometry, tag + ' SVG geometry unchanged');
+    for (const [k, exp] of [['geometry_scope', v.geo], ['boundary_view', v.view], ['explicit_original', v.explicit]]) {
+      assert.equal(sm[k], exp, tag + ' SVG metadata ' + k);
+      assert.equal(sm.metadata[k], exp, tag + ' SVG nested metadata ' + k);
+      assert.equal(sm.provenance[k], exp, tag + ' SVG provenance ' + k);
+    }
+  }
+
+  // 6d. Optional overview-sample regression: LUX/KAZ/Bergstraße/Weimarer Land (hole/multipart).
+  // External fixtures are explicit only: set GTAMAP_EQE_FIXTURE_ROOT to a directory
+  // containing global_adm0_2025.geojson and the adm2 overview file; skipped otherwise.
+  const fixtureRoot = argValue('fixture-root') || process.env.GTAMAP_EQE_FIXTURE_ROOT || '';
+  const adm0Fixture = fixtureRoot ? path.join(fixtureRoot, 'global_adm0_2025.geojson') : '';
+  if (fixtureRoot && fs.existsSync(adm0Fixture)) {
+    const adm0 = JSON.parse(fs.readFileSync(adm0Fixture, 'utf8'));
+    const byIso = {};
+    for (const f of adm0.features) byIso[String(f.properties.iso3).toUpperCase()] = f;
+    let berg = null, weimar = null;
+    for (const name of fs.readdirSync(fixtureRoot)) {
+      if (!/^global_.*\.geojson$/.test(name)) continue;
+      const p = path.join(fixtureRoot, name);
+      if (fs.statSync(p).size > 15 * 1024 * 1024) continue;
+      const text = fs.readFileSync(p, 'utf8');
+      if (text.includes('Bergstraße')) {
+        const parsed = JSON.parse(text);
+        berg = parsed.features.find(f => String(f.properties.name).includes('Bergstraße'));
+        weimar = parsed.features.find(f => String(f.properties.name) === 'Weimarer Land');
+        break;
+      }
+    }
+    assert.ok(berg, 'Bergstraße sample present in local adm2 overview');
+    assert.ok(weimar, 'Weimarer Land real-hole sample present in local adm2 overview');
+    const helper = sandbox.GTAMAP_EQUAL_EARTH_GEOMETRY;
+    assert.ok(helper && typeof helper.projectGeometry === 'function', 'shared Equal Earth helper available for real samples');
+    const samples = [
+      { label: 'LUX', feature: byIso.LUX, expectParts: 1, expectHoles: 1 },
+      { label: 'KAZ', feature: byIso.KAZ, expectParts: 1, expectHoles: 0 },
+      { label: 'Bergstrasse', feature: berg, expectParts: 2, expectHoles: 0 },
+      { label: 'WeimarerLand', feature: weimar, expectParts: 1, expectHoles: 1 }
+    ];
+    for (const { label, feature: sample, expectParts, expectHoles } of samples) {
+      assert.ok(sample && sample.geometry, label + ' sample missing');
+      const src = { type: 'Feature', properties: Object.assign({}, sample.properties, { geometry_quality: 'full', snapshot_year: 2025 }), geometry: sample.geometry };
+      const inputPolys = polygonsOf(sample.geometry);
+      const inputCounts = polygonsCounts(inputPolys);
+      assert.equal(inputCounts.parts, expectParts, label + ' input parts');
+      assert.equal(inputCounts.rings - inputCounts.parts, expectHoles, label + ' input holes');
+      const inputHash = canonicalPolygonHash(inputPolys);
+      const inputRawHash = sha256(JSON.stringify(sample.geometry));
+      const inputBounds = boundsOfPolygonsForTest(inputPolys);
+
+      // GeoJSON: exact original coordinates (Float64) and hash.
+      const geo = JSON.parse(await blobText(await API.create(src, 'geojson', label)));
+      assert.deepEqual(geo.features[0].geometry, sample.geometry, label + ' GeoJSON geometry exact');
+      assert.equal(canonicalPolygonHash(polygonsOf(geo.features[0].geometry)), inputHash, label + ' GeoJSON hash');
+      assert.deepEqual(geo.features[0].properties, src.properties, label + ' GeoJSON properties exact');
+
+      // GPKG: WKB double precision exact geometry and hash.
+      const gpkgBlob = await API.create(src, 'gpkg', label);
+      const db = new SQL.Database(new Uint8Array(await gpkgBlob.arrayBuffer()));
+      try {
+        const gc = db.exec('SELECT geometry_type_name, srs_id FROM gpkg_geometry_columns')[0].values[0];
+        assert.equal(Number(gc[1]), 4326, label + ' GPKG srs_id');
+        const wkbRow = db.exec('SELECT geom FROM features')[0].values[0][0];
+        const parsed = parseWkb(wkbRow, 8);
+        assert.deepEqual(parsed.geom, sample.geometry, label + ' GPKG geometry exact');
+        assert.equal(canonicalPolygonHash(polygonsOf(parsed.geom)), inputHash, label + ' GPKG hash');
+      } finally { db.close(); }
+
+      // SHP: all rings/multiparts, exact Float64 coordinates (orientation-normalised hash).
+      const shpZip = parseStoredZip(Buffer.from(await (await API.create(src, 'shp', label)).arrayBuffer()));
+      const shp = readShpPolygon(shpZip.get(label + '.shp'));
+      assert.equal(shp.parts.length, inputCounts.rings, label + ' SHP ring count');
+      assert.equal(shp.pts.length, inputCounts.points, label + ' SHP point count');
+      const shpRings = shp.parts.map((start, i) => shp.pts.slice(start, i + 1 < shp.parts.length ? shp.parts[i + 1] : shp.pts.length));
+      assert.equal(canonicalPolygonHash([shpRings]), inputHash, label + ' SHP hash');
+      assert.deepEqual(shp.bbox, inputBounds, label + ' SHP bbox');
+
+      // SVG: Equal Earth EPSG:8857, uniform fit, original Float64 feature retained, parts/rings preserved.
+      const svgText = await blobText(await API.create(src, 'svg', label));
+      const sm = svgMetadata(svgText);
+      assert.equal(sm.source_crs, 'EPSG:4326');
+      assert.equal(sm.projection_crs, 'EPSG:8857');
+      assert.match(sm.projection, /Equal Earth/);
+      assert.deepEqual(sm.feature.geometry, sample.geometry, label + ' SVG metadata original geometry Float64');
+      assert.equal(sha256(JSON.stringify(sm.feature.geometry)), inputRawHash, label + ' SVG metadata geometry hash');
+      const projected = helper.projectGeometry(sample.geometry);
+      const expected = expectedSvgPath(projected);
+      const svgPath = /<path d="([^"]*)"/.exec(svgText)[1];
+      assert.equal(svgPath, expected.d, label + ' SVG path equals uniform EPSG:8857 fit');
+      assert.equal(parseSvgPath(svgPath).length, expected.counts.rings, label + ' SVG subpath count');
+      assert.equal(sm.visual_path.part_count, expected.counts.parts, label + ' SVG part_count');
+      assert.equal(sm.visual_path.ring_count, expected.counts.rings, label + ' SVG ring_count');
+      assert.equal(sm.visual_path.point_count, expected.counts.points, label + ' SVG point_count');
+      const ext = sandbox.GTAMAP_EQUAL_EARTH.EXTENT;
+      for (const poly of polygonsOf(projected)) for (const ring of poly) for (const p of ring) {
+        assert.ok(p[0] >= ext[0] - 1e-3 && p[0] <= ext[2] + 1e-3 && p[1] >= ext[1] - 1e-3 && p[1] <= ext[3] + 1e-3,
+          label + ' projected point inside EPSG:8857 extent');
+      }
+      if (label === 'WeimarerLand') {
+        assert.equal(expected.counts.rings, 2, 'real inner hole ring preserved by Equal Earth helper');
+        assert.equal(parseSvgPath(svgPath).length, 2, 'real inner hole ring rendered as second SVG subpath');
+      }
+      if (label === 'LUX') {
+        // The overview LUX "hole" is a zero-area repeated-point ring; GIS formats keep it
+        // verbatim (asserted above) while the visual projection may drop the degenerate ring.
+        assert.ok(expected.counts.rings === 1 || expected.counts.rings === 2, 'LUX hole ring handled without silent area loss');
+      }
+      console.log(`real sample ${label}: input=${JSON.stringify(inputCounts)} projected=${JSON.stringify(expected.counts)} sha256=${inputHash}`);
+    }
+  } else {
+    console.log('overview fixtures not provided via GTAMAP_EQE_FIXTURE_ROOT; skipped');
+  }
+
+  // 6e. Real original ATA fixture (>1M points): one four-format regression pass.
+  // External fixture is explicit only (--ata-wkb=<path> or GTAMAP_EQE_ATA_WKB); skipped otherwise.
+  // Avoids rescanning local ZIP packages and reads the supplied WKB once.
+  const ataWkbPath = argValue('ata-wkb') || process.env.GTAMAP_EQE_ATA_WKB || '';
+  if (ataWkbPath && fs.existsSync(ataWkbPath)) {
+    const wkbBuf = fs.readFileSync(ataWkbPath);
+    const wkbSha = crypto.createHash('sha256').update(wkbBuf).digest('hex');
+    const manifestPath = path.join(path.dirname(ataWkbPath), 'manifest.json');
+    if (fs.existsSync(manifestPath)) {
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      const entry = (manifest.files || []).find(f => path.basename(f.path || '') === path.basename(ataWkbPath));
+      if (entry && entry.sha256) assert.equal(wkbSha, entry.sha256, 'ATA WKB matches fixture manifest sha256');
+    }
+    const decoded = decodeWkbGeometry(wkbBuf);
+    assert.ok(decoded.type === 'MultiPolygon' || decoded.type === 'Polygon', 'ATA WKB polygon geometry');
+    let ataPolys = polygonsOf(decoded);
+    const decodedCounts = polygonsCounts(ataPolys);
+    assert.ok(decodedCounts.points > 1000000, 'real ATA fixture has >1M points: ' + decodedCounts.points);
+    // Measured full pass peaks ~1.2 GB RSS; keep the original unless far above budget.
+    const MAX_FULL_POINTS = 1500000;
+    const sampled = downsamplePolygons(ataPolys, MAX_FULL_POINTS);
+    ataPolys = sampled.polygons;
+    const ataGeometry = { type: decoded.type, coordinates: decoded.type === 'Polygon' ? ataPolys[0] : ataPolys };
+    const ataCounts = polygonsCounts(ataPolys);
+    const ataRawHash = sha256(JSON.stringify(ataGeometry));
+    const ataBounds = boundsOfPolygonsForTest(ataPolys);
+    const src = {
+      type: 'Feature',
+      properties: {
+        name: 'Antarctica', iso3: 'ATA', unit_id: 'u_6e421cb214e1',
+        geometry_quality: 'full', geometry_source: 'real-original', snapshot_year: 2025,
+        src_license: 'GADM academic/non-commercial'
+      },
+      geometry: ataGeometry
+    };
+    console.log(`ATA real fixture: bytes=${wkbBuf.length} sha256=${wkbSha} points=${decodedCounts.points} used=${ataCounts.points} downsampled=${sampled.downsampled}${sampled.downsampled ? ' stride=' + sampled.stride : ''}`);
+
+    // 1) GeoJSON: exact original geometry (raw SHA-256) and properties.
+    let geoBlob = await API.create(src, 'geojson', 'ata_global_2025');
+    let geo = JSON.parse(await blobText(geoBlob));
+    let geoGeom = geo.features[0].geometry;
+    assert.equal(geoGeom.type, ataGeometry.type, 'ATA GeoJSON type');
+    assert.equal(geoGeom.coordinates.length, ataPolys.length, 'ATA GeoJSON part count');
+    assert.equal(sha256(JSON.stringify(geoGeom)), ataRawHash, 'ATA GeoJSON geometry raw SHA-256');
+    assert.deepEqual(geo.features[0].properties, src.properties, 'ATA GeoJSON properties');
+    console.log(`ATA geojson: bytes=${geoBlob.size} rssMB=${(process.memoryUsage().rss / 1048576).toFixed(0)}`);
+    geoBlob = null; geo = null; geoGeom = null;
+
+    // 2) GPKG: WKB double precision, srs_id 4326, exact original geometry hash.
+    let gpkgBlob = await API.create(src, 'gpkg', 'ata_global_2025');
+    let db = new SQL.Database(new Uint8Array(await gpkgBlob.arrayBuffer()));
+    try {
+      const gc = db.exec('SELECT geometry_type_name, srs_id FROM gpkg_geometry_columns')[0].values[0];
+      assert.equal(Number(gc[1]), 4326, 'ATA GPKG srs_id');
+      const wkbRow = db.exec('SELECT geom FROM features')[0].values[0][0];
+      const parsed = parseWkb(wkbRow, 8);
+      assert.equal(parsed.geom.type, ataGeometry.type, 'ATA GPKG type');
+      assert.equal(sha256(JSON.stringify(parsed.geom)), ataRawHash, 'ATA GPKG geometry raw SHA-256');
+      assert.equal(polygonsCounts(polygonsOf(parsed.geom)).points, ataCounts.points, 'ATA GPKG point count');
+    } finally { db.close(); }
+    console.log(`ATA gpkg: bytes=${gpkgBlob.size} rssMB=${(process.memoryUsage().rss / 1048576).toFixed(0)}`);
+    gpkgBlob = null; db = null;
+
+    // 3) SHP: all parts/points, Float64 coordinates (orientation-normalised hash), bbox.
+    let shpBlob = await API.create(src, 'shp', 'ata_global_2025');
+    let shpZip = parseStoredZip(Buffer.from(await shpBlob.arrayBuffer()));
+    let shp = readShpPolygon(shpZip.get('ata_global_2025.shp'));
+    assert.equal(shp.parts.length, ataCounts.rings, 'ATA SHP ring/part count');
+    assert.equal(shp.pts.length, ataCounts.points, 'ATA SHP point count');
+    let shpRings = shp.parts.map((start, i) => shp.pts.slice(start, i + 1 < shp.parts.length ? shp.parts[i + 1] : shp.pts.length));
+    assert.equal(canonicalPolygonHash([shpRings]), canonicalPolygonHash(ataPolys), 'ATA SHP geometry canonical SHA-256');
+    assert.deepEqual(shp.bbox, ataBounds, 'ATA SHP bbox');
+    console.log(`ATA shp: bytes=${shpBlob.size} rssMB=${(process.memoryUsage().rss / 1048576).toFixed(0)}`);
+    shpBlob = null; shpZip = null; shp = null; shpRings = null;
+
+    // 4) SVG: metadata keeps complete original Float64 geometry; EPSG:8857 visual path.
+    let svgBlob = await API.create(src, 'svg', 'ata_global_2025');
+    let svgText = await blobText(svgBlob);
+    let sm = svgMetadata(svgText);
+    assert.equal(sm.source_crs, 'EPSG:4326', 'ATA SVG source CRS');
+    assert.equal(sm.projection_crs, 'EPSG:8857', 'ATA SVG projection CRS');
+    assert.match(sm.projection, /Equal Earth/, 'ATA SVG Equal Earth');
+    assert.equal(sm.feature.geometry.type, ataGeometry.type, 'ATA SVG metadata type');
+    assert.equal(sm.feature.geometry.coordinates.length, ataPolys.length, 'ATA SVG metadata part count');
+    assert.equal(sha256(JSON.stringify(sm.feature.geometry)), ataRawHash, 'ATA SVG metadata original geometry raw SHA-256');
+    assert.equal(sm.visual_path.projection.crs, 'EPSG:8857', 'ATA SVG visual projection');
+    assert.equal(sm.visual_path.part_count, ataPolys.length, 'ATA SVG projected part_count');
+    const ext = sandbox.GTAMAP_EQUAL_EARTH.EXTENT;
+    const pb = sm.visual_path.projection.projected_bounds_metres;
+    const spanFracX = (pb[2] - pb[0]) / (ext[2] - ext[0]);
+    assert.ok(spanFracX > 0.55, 'ATA cross-seam/pole keeps full world-spanning extent: ' + spanFracX.toFixed(4));
+    const pathD = /<path d="([^"]*)"/.exec(svgText)[1];
+    const subpaths = (pathD.match(/M/g) || []).length;
+    assert.equal(subpaths, sm.visual_path.ring_count, 'ATA SVG subpath count matches projected rings');
+    assert.ok(Number.isFinite(sm.visual_path.projection.scale_px_per_metre) && sm.visual_path.projection.scale_px_per_metre > 0, 'ATA SVG finite fit scale');
+    console.log(`ATA svg: bytes=${svgBlob.size} pathSubpaths=${subpaths} projectedPoints=${sm.visual_path.point_count} spanFracX=${spanFracX.toFixed(4)} rssMB=${(process.memoryUsage().rss / 1048576).toFixed(0)}`);
+    svgBlob = null; svgText = null; sm = null;
+
+    console.log(`ATA real fixture pass: sha256=${wkbSha} geometrySha256=${ataRawHash} parts=${ataCounts.parts} rings=${ataCounts.rings} points=${ataCounts.points} downsampled=${sampled.downsampled}`);
+  } else {
+    console.log('real ATA WKB fixture not provided (--ata-wkb=<path> or GTAMAP_EQE_ATA_WKB); skipped');
+  }
 
   // 7. Large multi-part feature: no recursion/spread stack overflow or SQLite page limitation.
   const largePolygons = [];

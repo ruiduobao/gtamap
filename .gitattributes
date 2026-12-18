@@ -31,6 +31,7 @@ data/country_manifest.csv -text
 data/country_zip_contents.json -text
 data/events_summary.csv -text
 assets/country-coverage.json -text
+assets/data/equal-earth/v1/index.json -text
 open-data/** -text
 
 # Binary and geometry containers.
@@ -60,5 +61,7 @@ open-data/** -text
 # Vendored upstream browser assets: keep exact upstream bytes (no line-ending conversion).
 assets/vendor/maplibre-gl/** -text
 assets/vendor/pmtiles/** -text
+assets/vendor/openlayers/** -text
+assets/vendor/polygon-clipping/** -text
 
 /cloudflare/community/migrations/*.sql text eol=lf

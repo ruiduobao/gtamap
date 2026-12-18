@@ -30,6 +30,7 @@
     "global_adm1_corrections": "open-data/v1.1-global-adm1-corrections.csv",
     "global_adm0_index": "/assets/data/global-adm0/v1/index.json",
     "global_detail_policy": "/assets/data/global-detail-policy.json",
+    "equal_earth_manifest": "/assets/data/equal-earth/v1/index.json",
     "release_contract_date": "2026-09-29"
   },
   "stats": {
@@ -88,6 +89,7 @@
     "geometry_count_note": "adm2_not_current_carried_back_units_2025 includes all 2025 ADM2 geometries whose geom_origin is not current_carried_back; it is broader than official_actual. adm2_official_actual_units_2025 counts only geom_origin=official_actual."
   },
   "geometry_crs": "EPSG:4326",
+  "geometry_crs_scope": "Research GIS release members only (country packages, global GeoParquet and simplified web GeoJSON); online Equal Earth display tiles use EPSG:8857, and the 17 frozen v1.1 offline PMTiles use EPSG:3857.",
   "doi": null,
   "citation": "GTAmap Project. (2026). GTAmap v1.1: Global Multi-year Administrative Divisions Dataset (2000–2026) [Data set]. Version 1.1. https://gtamapdata.org/",
   "source_terms": "https://gtamapdata.org/docs/en/attribution",
@@ -1959,119 +1961,136 @@
       "bytes": 22466207,
       "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm0_2000.pmtiles",
       "media_type": "application/vnd.pmtiles",
-      "geometry": "generalized vector tiles"
+      "geometry": "generalized vector tiles",
+      "crs": "EPSG:3857"
     },
     {
       "path": "pmtiles/map/adm0_2010.pmtiles",
       "bytes": 22510063,
       "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm0_2010.pmtiles",
       "media_type": "application/vnd.pmtiles",
-      "geometry": "generalized vector tiles"
+      "geometry": "generalized vector tiles",
+      "crs": "EPSG:3857"
     },
     {
       "path": "pmtiles/map/adm0_2020.pmtiles",
       "bytes": 22400287,
       "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm0_2020.pmtiles",
       "media_type": "application/vnd.pmtiles",
-      "geometry": "generalized vector tiles"
+      "geometry": "generalized vector tiles",
+      "crs": "EPSG:3857"
     },
     {
       "path": "pmtiles/map/adm0_2025.pmtiles",
       "bytes": 4178565,
       "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm0_2025.pmtiles",
       "media_type": "application/vnd.pmtiles",
-      "geometry": "generalized vector tiles"
+      "geometry": "generalized vector tiles",
+      "crs": "EPSG:3857"
     },
     {
       "path": "pmtiles/map/adm0_world.pmtiles",
       "bytes": 4178565,
       "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm0_world.pmtiles",
       "media_type": "application/vnd.pmtiles",
-      "geometry": "generalized vector tiles"
+      "geometry": "generalized vector tiles",
+      "crs": "EPSG:3857"
     },
     {
       "path": "pmtiles/map/adm1_2000.pmtiles",
       "bytes": 8842752,
       "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm1_2000.pmtiles",
       "media_type": "application/vnd.pmtiles",
-      "geometry": "generalized vector tiles"
+      "geometry": "generalized vector tiles",
+      "crs": "EPSG:3857"
     },
     {
       "path": "pmtiles/map/adm1_2010.pmtiles",
       "bytes": 8939635,
       "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm1_2010.pmtiles",
       "media_type": "application/vnd.pmtiles",
-      "geometry": "generalized vector tiles"
+      "geometry": "generalized vector tiles",
+      "crs": "EPSG:3857"
     },
     {
       "path": "pmtiles/map/adm1_2020.pmtiles",
       "bytes": 8767703,
       "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm1_2020.pmtiles",
       "media_type": "application/vnd.pmtiles",
-      "geometry": "generalized vector tiles"
+      "geometry": "generalized vector tiles",
+      "crs": "EPSG:3857"
     },
     {
       "path": "pmtiles/map/adm1_2025.pmtiles",
       "bytes": 13258759,
       "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm1_2025.pmtiles",
       "media_type": "application/vnd.pmtiles",
-      "geometry": "generalized vector tiles"
+      "geometry": "generalized vector tiles",
+      "crs": "EPSG:3857"
     },
     {
       "path": "pmtiles/map/adm1_world.pmtiles",
       "bytes": 13258759,
       "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm1_world.pmtiles",
       "media_type": "application/vnd.pmtiles",
-      "geometry": "generalized vector tiles"
+      "geometry": "generalized vector tiles",
+      "crs": "EPSG:3857"
     },
     {
       "path": "pmtiles/map/adm2_2025_africa.pmtiles",
       "bytes": 13997359,
       "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_africa.pmtiles",
       "media_type": "application/vnd.pmtiles",
-      "geometry": "generalized vector tiles"
+      "geometry": "generalized vector tiles",
+      "crs": "EPSG:3857"
     },
     {
       "path": "pmtiles/map/adm2_2025_asia.pmtiles",
       "bytes": 27170422,
       "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_asia.pmtiles",
       "media_type": "application/vnd.pmtiles",
-      "geometry": "generalized vector tiles"
+      "geometry": "generalized vector tiles",
+      "crs": "EPSG:3857"
     },
     {
       "path": "pmtiles/map/adm2_2025_europe.pmtiles",
       "bytes": 24646206,
       "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_europe.pmtiles",
       "media_type": "application/vnd.pmtiles",
-      "geometry": "generalized vector tiles"
+      "geometry": "generalized vector tiles",
+      "crs": "EPSG:3857"
     },
     {
       "path": "pmtiles/map/adm2_2025_north_america.pmtiles",
       "bytes": 20429080,
       "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_north_america.pmtiles",
       "media_type": "application/vnd.pmtiles",
-      "geometry": "generalized vector tiles"
+      "geometry": "generalized vector tiles",
+      "crs": "EPSG:3857"
     },
     {
       "path": "pmtiles/map/adm2_2025_oceania.pmtiles",
       "bytes": 4190277,
       "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_oceania.pmtiles",
       "media_type": "application/vnd.pmtiles",
-      "geometry": "generalized vector tiles"
+      "geometry": "generalized vector tiles",
+      "crs": "EPSG:3857"
     },
     {
       "path": "pmtiles/map/adm2_2025_other.pmtiles",
       "bytes": 37396,
       "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_other.pmtiles",
       "media_type": "application/vnd.pmtiles",
-      "geometry": "generalized vector tiles"
+      "geometry": "generalized vector tiles",
+      "crs": "EPSG:3857"
     },
     {
       "path": "pmtiles/map/adm2_2025_south_america.pmtiles",
       "bytes": 21291204,
       "url": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_south_america.pmtiles",
       "media_type": "application/vnd.pmtiles",
-      "geometry": "generalized vector tiles"
+      "geometry": "generalized vector tiles",
+      "crs": "EPSG:3857"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Third-Party Notices / 第三方组件声明
 
-更新日期：2026-12-17（Updated: 2026-12-17）
+更新日期：2026-12-18（Updated: 2026-12-18）
 
 本文件汇总 GTAmap 网站源码中使用的第三方软件、在线服务与生成资源。本站原创代码、原创文档、目录编排与覆盖统计采用 **CC BY 4.0**（见根目录 [LICENSE](LICENSE)）；第三方组件保留各自许可（MIT、BSD-3-Clause、公有领域等），**不因本仓的 CC BY 4.0 而改变许可**。数据来源与权利分层见 [DATA_RIGHTS.md](DATA_RIGHTS.md)，不因本文件改变。
 
@@ -22,7 +22,7 @@ This file lists third-party software, online services and generated assets used 
 - 许可 / Licence: BSD-3-Clause，全文见随附 [assets/vendor/maplibre-gl/LICENSE.txt](assets/vendor/maplibre-gl/LICENSE.txt)
 - 版权 / Copyright: MapLibre contributors
 - 上游 / Upstream: <https://github.com/maplibre/maplibre-gl-js>（固定版本 4.7.1 / pinned 4.7.1）
-- 加载方式 / Loading: `map.html` 从同源 `assets/vendor/maplibre-gl/` 加载；不再从 unpkg 运行时加载
+- 加载方式 / Loading: 旧 MapLibre 资产保留在同源 `assets/vendor/maplibre-gl/`，但当前 `map.html` 已不再引用或加载它；MapLibre 初始化与历史回退已移除，`assets/js/map.js` 现仅走 `GTAMAP_EQUAL_EARTH_MAP.create()`（OpenLayers 原生适配器，暴露 MapLibre 形状 API；`basemaps.js` 的 `maplibre` 模式即指该适配面，而非 MapLibre 库）。不再从 unpkg 运行时加载
 
 ### PMTiles JS 3.2.0
 
@@ -49,9 +49,32 @@ This file lists third-party software, online services and generated assets used 
 - 上游 / Upstream: <https://github.com/101arrowz/fzstd>（固定版本 0.1.1 / pinned 0.1.1）
 - 加载方式 / Loading: 由 `assets/vendor/geo-parquet/entry-1.0.0.js` 从同源 ESM 导入；不经第三方 CDN
 
+### OpenLayers 10.6.1
+
+- 位置 / Location: `assets/vendor/openlayers/ol.js`, `assets/vendor/openlayers/ol.css`, `assets/vendor/openlayers/LICENSE`
+- 许可 / Licence: BSD-2-Clause，全文见随附 [assets/vendor/openlayers/LICENSE](assets/vendor/openlayers/LICENSE)
+- 版权 / Copyright: Copyright 2005-present, OpenLayers Contributors
+- 上游 / Upstream: <https://github.com/openlayers/openlayers>（固定版本 10.6.1 / pinned 10.6.1）
+- 获取来源 / Source: npm 官方包 `ol@10.6.1` 的 `dist/ol.js` 与 `ol.css`（jsDelivr 固定版本 CDN 构建：<https://cdn.jsdelivr.net/npm/ol@10.6.1/dist/ol.js>、<https://cdn.jsdelivr.net/npm/ol@10.6.1/ol.css>）；浏览器全量构建，全局 `ol`
+- SHA-256: `ol.js` `eb5ceb37f7f15f210e9a9db54e471b994ed1f3b205af73c98a7156c95a911b77`；`ol.css` `abc8afd72cc10bd29cc143f443bae4a6804bd3cb3fb262e6b6a6bc6c924ea34f`
+- 说明 / Note: 不引入 proj4 或其他 npm 运行时依赖；等积投影变换由本仓自研公式实现
+- 加载方式 / Loading: 当前 `map.html` 从同源加载 `assets/vendor/openlayers/ol.js` 与 `ol.css`（实测引用）；新默认 Equal Earth 地图由 `assets/js/equal-earth-raster.js` 使用全局 `ol`（`ol.source.XYZ` / `ol.layer.Tile`，把 Esri Web Mercator 瓦片重投影到 EPSG:8857）渲染；`ol.js` 与 `ol.css` 从同源 `assets/vendor/openlayers/` 加载，不经第三方 CDN。超过底图 `maxzoom` 的缩放由 OpenLayers 栅格 overzoom 在客户端拉伸最高可用级别，不再请求空白瓦片
+- 随包捆绑依赖 / Bundled dependencies: `dist/ol.js` 是全量打包，实际捆绑 earcut 3.0.1（ISC）、rbush 4.0.1（MIT）、quickselect 3.0.0（ISC）、pbf 4.0.1（BSD-3-Clause）、geotiff 2.1.3（MIT）及 geotiff/pbf 的传递依赖（共 15 个包，含 lerc、pako、xml-utils、zstddec 等）；版本由上游 `openlayers/openlayers` 标签 `v10.6.1` 的 `package-lock.json` 锁定。完整版权与许可文本见随附 [assets/vendor/openlayers/THIRD_PARTY_LICENSES.txt](assets/vendor/openlayers/THIRD_PARTY_LICENSES.txt)；压缩 dist 未内嵌这些声明，官方随包 `LICENSE.md`（BSD-2-Clause）保留于 `assets/vendor/openlayers/LICENSE`
+
+### polygon-clipping 0.15.7
+
+- 位置 / Location: `assets/vendor/polygon-clipping/polygon-clipping.umd.min.js`, `assets/vendor/polygon-clipping/LICENSE`
+- 许可 / Licence: MIT，全文见随附 [assets/vendor/polygon-clipping/LICENSE](assets/vendor/polygon-clipping/LICENSE)
+- 版权 / Copyright: Copyright (c) 2018 Mike Fogel；Copyright (c) 2016 Alexander Milevski（包内含 splaytree 等 MIT 声明）
+- 上游 / Upstream: <https://github.com/mfogel/polygon-clipping>（固定版本 0.15.7 / pinned 0.15.7）
+- 获取来源 / Source: npm 官方包 `polygon-clipping@0.15.7` 的 `dist/polygon-clipping.umd.min.js`（jsDelivr 固定版本 CDN 构建：<https://cdn.jsdelivr.net/npm/polygon-clipping@0.15.7/dist/polygon-clipping.umd.min.js>）；UMD 全局 `polygonClipping`
+- SHA-256: `polygon-clipping.umd.min.js` `7f8619e84a86ce8dd400c9b50430e9c8cf8f26027b19eeb479f109f5c1a9d688`
+- 加载方式 / Loading: 当前 `map.html` 从同源加载 `assets/vendor/polygon-clipping/polygon-clipping.umd.min.js`（实测引用），全局 `polygonClipping`；不经第三方 CDN
+- 捆绑依赖 / Bundled dependencies: 另有 robust-predicates 3.0.2（Unlicense）与 splaytree 3.1.2（MIT）；splaytree 的 MIT 文本与 Alexander Milevski 版权已包含在随附 `LICENSE` 中，robust-predicates 的 Unlicense 全文与 TypeScript helper（Microsoft，Apache-2.0）文本见 [assets/vendor/polygon-clipping/THIRD_PARTY_LICENSES.txt](assets/vendor/polygon-clipping/THIRD_PARTY_LICENSES.txt)
+
 ## 运行时从 CDN 加载的库 / Runtime CDN libraries
 
-当前地图页的 MapLibre GL JS 与 PMTiles JS 已随仓库分发（见上节「随库软件 / Vendored software」）；`assets/js/geo-parquet-reader.js` 使用的 hyparquet 1.35.2 与 fzstd 0.1.1 也已固化在 `assets/vendor/geo-parquet/` 同源加载。目前没有从 unpkg/jsDelivr 等第三方 CDN 运行时加载的库。No runtime library is loaded from a third-party CDN: MapLibre GL JS and PMTiles JS are vendored, and the GeoParquet reader's hyparquet 1.35.2 / fzstd 0.1.1 dependencies are pinned under `assets/vendor/geo-parquet/`.
+当前地图页与 Equal Earth 地图使用的 OpenLayers 10.6.1（`assets/vendor/openlayers/ol.js`、`ol.css`）、polygon-clipping 0.15.7、PMTiles JS 3.2.0 已随仓库分发、从同源加载（见上节「随库软件 / Vendored software」）；MapLibre GL JS 4.7.1 资产仍保留在同源 `assets/vendor/maplibre-gl/`，但当前 `map.html` 已不再加载它（新默认 Equal Earth 地图使用 OpenLayers）；`assets/js/geo-parquet-reader.js` 使用的 hyparquet 1.35.2 与 fzstd 0.1.1 也固化在 `assets/vendor/geo-parquet/` 同源加载。目前没有从 unpkg/jsDelivr 等第三方 CDN 运行时加载的库。No runtime library is loaded from a third-party CDN: OpenLayers 10.6.1, polygon-clipping 0.15.7 and PMTiles JS are vendored and loaded same-origin; MapLibre GL JS assets remain vendored under `assets/vendor/maplibre-gl/` but are no longer loaded by the current `map.html`, and the GeoParquet reader's hyparquet 1.35.2 / fzstd 0.1.1 dependencies are pinned under `assets/vendor/geo-parquet/`.
 
 ## 地图底图服务 / Basemap services
 
@@ -67,7 +90,7 @@ The map and community editor can optionally overlay these Esri ArcGIS Online cac
 - **Terrain**（`terrain`）: World_Topo_Map — `Sources: Esri, HERE, Garmin, Intermap, increment P Corp., GEBCO, USGS, FAO, NPS, NRCAN, GeoBase, IGN, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), © OpenStreetMap contributors, and the GIS User Community`
 - **Satellite imagery**（`imagery`）: World_Imagery — `Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community`
 
-2026-12-17 实测当前主机 `https://server.arcgisonline.com` 上上述 Light/Dark 的 Base、Reference 及 Streets、Terrain、Imagery 共 7 个瓦片 URL（z4 样点）均返回 HTTP 200，内容类型为 `image/jpeg` 或 `image/png`。同一日期实测可用缩放范围（同一伦敦样点，HTTP 200）：Light/Dark Gray 在 z0–z16 有内容，z17–z19 返回空白瓦片，因此 `maxzoom: 16`（更高缩放由 MapLibre overzoom 拉伸，不再请求空白瓦片）；World Street Map / World Topo Map / World Imagery 在 z0–z19 有内容，z20+ 为空白，`maxzoom: 19`。Verified zoom support: Light/Dark Gray content at z0–z16 (blank at z17+ → maxzoom 16, overzoomed client-side); Streets/Terrain/Imagery content at z0–z19 (blank at z20+ → maxzoom 19).
+2026-12-17 实测当前主机 `https://server.arcgisonline.com` 上上述 Light/Dark 的 Base、Reference 及 Streets、Terrain、Imagery 共 7 个瓦片 URL（z4 样点）均返回 HTTP 200，内容类型为 `image/jpeg` 或 `image/png`。同一日期实测可用缩放范围（同一伦敦样点，HTTP 200）：Light/Dark Gray 在 z0–z16 有内容，z17–z19 返回空白瓦片，因此 `maxzoom: 16`；World Street Map / World Topo Map / World Imagery 在 z0–z19 有内容，z20+ 为空白，`maxzoom: 19`。超过 `maxzoom` 的更高缩放由客户端 overzoom 拉伸最高可用级别，不再请求空白瓦片：新默认 Equal Earth 地图的 OpenLayers 栅格路径由 OpenLayers overzoom 处理（库与样式同源 `assets/vendor/openlayers/`）；旧 MapLibre 兼容路径已由当前 `map.html` 移除，不再加载。Verified zoom support: Light/Dark Gray content at z0–z16 (blank at z17+ → maxzoom 16, overzoomed client-side); Streets/Terrain/Imagery content at z0–z19 (blank at z20+ → maxzoom 19); overzoom is client-side in the OpenLayers Equal Earth raster path (the legacy MapLibre path is no longer loaded by the current map page).
 
 服务元数据链接 / Service metadata:
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GTAmap — no-WebGL full-resolution selection preview / 无 WebGL 原始精度细节预览
+   GTAmap — full-resolution selection preview / 原始精度细节预览
 
    Integration contract (owned by map.js):
      document event: gtamap:selectionchange
@@ -8,11 +8,20 @@
      document event: gtamap:selectionclear
 
    This module only runs when #map-shell is in the static/degraded state
-   (data-map-state="degraded" or no usable MapLibre/WebGL map). It renders the
-   selected full-resolution Polygon/MultiPolygon in its own inline, closable
-   card inserted after #map-shell, so it never overlays the current basemap or
-   another projection. It does not edit geometry and does not present itself
-   as a scale map or measurement tool.
+   (data-map-state="degraded" or no usable map engine at all, i.e. the final
+   SVG fallback). When the Canvas / equal-area engine is normal
+   (data-map-state="normal", or a usable equal-area map engine), the selected
+   feature is already drawn on the map and this card stays hidden, so the
+   detail card never duplicates the map.
+
+   The display copy is projected with the shared real EPSG:8857 Equal Earth
+   implementation: GTAMAP_EQUAL_EARTH_GEOMETRY.projectGeometry (which calls
+   the GTAMAP_EQUAL_EARTH WGS 84 formula) returns the metre-space display
+   copy with the antimeridian seam, poles/ATA, holes and multipart preserved.
+   Both axes use one proportional scale (equal fit). The original source
+   geometry, coordinates, point count, metadata and quality are never edited;
+   render point counts are reported separately from source point counts; this
+   card does not present itself as a scale map or a measurement/editing tool.
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -20,8 +29,9 @@
   if (global.GTAMAP_RAW_SVG_DETAIL && global.GTAMAP_RAW_SVG_DETAIL.__rawSvgDetail) return;
 
   var DOC = global.document || null;
-  var VERSION = '20261217-raw-svg-1';
+  var VERSION = '20261218-equal-earth-1';
   var SVG_NS = 'http://www.w3.org/2000/svg';
+  var PROJECTION = 'EPSG:8857';
   var VIEW_W = 640;
   var VIEW_H = 360;
   var PAD = 22;
@@ -31,90 +41,90 @@
       title: 'Full-resolution detail',
       full: 'Full resolution',
       source: 'Source',
-      note: 'Shape preview only — not to scale, not for measurement or editing.',
+      note: 'Equal Earth equal-area preview (EPSG:8857) — distances and angles are not preserved; not for measurement or editing.',
       close: 'Close full-resolution detail',
       region: 'Full-resolution geometry preview',
-      svgLabel: 'Full-resolution outline of {name}',
+      svgLabel: 'Full-resolution Equal Earth outline of {name}',
       unnamed: 'Unnamed unit'
     },
     zh: {
       title: '原始精度细节',
       full: '原始精度',
       source: '来源',
-      note: '仅作形状预览，不按比例、不用于量测或编辑。',
+      note: 'Equal Earth 等面积投影预览（EPSG:8857）——不保持距离与角度，不用于量测或编辑。',
       close: '关闭原始精度细节',
       region: '原始精度几何预览',
-      svgLabel: '{name} 的原始精度轮廓',
+      svgLabel: '{name} 的原始精度 Equal Earth 轮廓',
       unnamed: '未命名单元'
     },
     ja: {
       title: '元の解像度の詳細',
       full: '元の解像度',
       source: 'ソース',
-      note: '形状プレビューのみ。縮尺どおりではなく、計測・編集には使えません。',
+      note: 'Equal Earth 等積投影のプレビュー（EPSG:8857）— 距離と角度は保持されず、計測・編集には使えません。',
       close: '元の解像度の詳細を閉じる',
       region: '元の解像度のジオメトリプレビュー',
-      svgLabel: '{name} の元の解像度の輪郭',
+      svgLabel: '{name} の元の解像度の Equal Earth 輪郭',
       unnamed: '名称未設定の単位'
     },
     fr: {
       title: 'Détail en résolution d’origine',
       full: 'Résolution d’origine',
       source: 'Source',
-      note: 'Aperçu de forme uniquement — pas à l’échelle, ni pour mesurer ni pour modifier.',
+      note: 'Aperçu équivalent en aire Equal Earth (EPSG:8857) — les distances et les angles ne sont pas conservés ; ni pour mesurer ni pour modifier.',
       close: 'Fermer le détail en résolution d’origine',
       region: 'Aperçu géométrique en résolution d’origine',
-      svgLabel: 'Contour en résolution d’origine de {name}',
+      svgLabel: 'Contour Equal Earth en résolution d’origine de {name}',
       unnamed: 'Unité sans nom'
     },
     ko: {
       title: '원본 해상도 상세',
       full: '원본 해상도',
       source: '출처',
-      note: '형태 미리보기 전용 — 축척이 아니며 측정·편집용이 아닙니다.',
+      note: 'Equal Earth 등적 면적 투영 미리보기(EPSG:8857) — 거리와 각도는 유지되지 않으며 측정·편집용이 아닙니다.',
       close: '원본 해상도 상세 닫기',
       region: '원본 해상도 지오메트리 미리보기',
-      svgLabel: '{name}의 원본 해상도 윤곽',
+      svgLabel: '{name}의 원본 해상도 Equal Earth 윤곽',
       unnamed: '이름 없는 단위'
     },
     pt: {
       title: 'Detalhe em resolução original',
       full: 'Resolução original',
       source: 'Fonte',
-      note: 'Apenas prévia de forma — sem escala, não para medição ou edição.',
+      note: 'Prévia de área equivalente Equal Earth (EPSG:8857) — distâncias e ângulos não são preservados; não para medição ou edição.',
       close: 'Fechar detalhe em resolução original',
       region: 'Prévia geométrica em resolução original',
-      svgLabel: 'Contorno em resolução original de {name}',
+      svgLabel: 'Contorno Equal Earth em resolução original de {name}',
       unnamed: 'Unidade sem nome'
     },
     de: {
       title: 'Detail in Originalauflösung',
       full: 'Originalauflösung',
       source: 'Quelle',
-      note: 'Nur Formvorschau — nicht maßstabsgetreu, nicht zum Messen oder Bearbeiten.',
+      note: 'Equal-Earth-Flächentreue-Vorschau (EPSG:8857) — Abstände und Winkel bleiben nicht erhalten; nicht zum Messen oder Bearbeiten.',
       close: 'Detail in Originalauflösung schließen',
       region: 'Geometrievorschau in Originalauflösung',
-      svgLabel: 'Umriss in Originalauflösung von {name}',
+      svgLabel: 'Equal-Earth-Umriss in Originalauflösung von {name}',
       unnamed: 'Unbenannte Einheit'
     },
     hi: {
       title: 'मूल-रिज़ॉल्यूशन विवरण',
       full: 'मूल-रिज़ॉल्यूशन',
       source: 'स्रोत',
-      note: 'केवल आकृति पूर्वावलोकन — पैमाने पर नहीं, माप या संपादन के लिए नहीं।',
+      note: 'Equal Earth समान-क्षेत्रफल प्रक्षेपण पूर्वावलोकन (EPSG:8857) — दूरियाँ और कोण संरक्षित नहीं रहते; माप या संपादन के लिए नहीं।',
       close: 'मूल-रिज़ॉल्यूशन विवरण बंद करें',
       region: 'मूल-रिज़ॉल्यूशन ज्यामिति पूर्वावलोकन',
-      svgLabel: '{name} की मूल-रिज़ॉल्यूशन रूपरेखा',
+      svgLabel: '{name} की मूल-रिज़ॉल्यूशन Equal Earth रूपरेखा',
       unnamed: 'अनाम इकाई'
     },
     es: {
       title: 'Detalle en resolución original',
       full: 'Resolución original',
       source: 'Fuente',
-      note: 'Solo vista previa de forma; sin escala, no para medición ni edición.',
+      note: 'Vista previa de área equivalente Equal Earth (EPSG:8857): no se conservan distancias ni ángulos; no para medición ni edición.',
       close: 'Cerrar detalle en resolución original',
       region: 'Vista previa geométrica en resolución original',
-      svgLabel: 'Contorno en resolución original de {name}',
+      svgLabel: 'Contorno Equal Earth en resolución original de {name}',
       unnamed: 'Unidad sin nombre'
     }
   };
@@ -185,37 +195,9 @@
     return [lon, lat];
   }
 
-  /** Unwrap one ring so consecutive vertices never jump across the antimeridian. */
-  function unwrapRing(ring) {
-    if (!ring || typeof ring.length !== 'number') return [];
-    var out = [];
-    var prevLon = null;
-    for (var i = 0; i < ring.length; i++) {
-      var p = toLonLat(ring[i]);
-      if (!p) continue;
-      var lon = p[0];
-      if (prevLon !== null) {
-        var delta = lon - prevLon;
-        while (delta > 180) { lon -= 360; delta -= 360; }
-        while (delta < -180) { lon += 360; delta += 360; }
-      }
-      out.push([lon, p[1]]);
-      prevLon = lon;
-    }
-    if (out.length > 3) {
-      var first = out[0];
-      var last = out[out.length - 1];
-      if (Math.abs(first[0] - last[0]) < 1e-9 && Math.abs(first[1] - last[1]) < 1e-9) out.pop();
-    }
-    return out;
-  }
-
-  function meanLon(points) {
-    if (!points || !points.length) return 0;
-    var sum = 0;
-    for (var i = 0; i < points.length; i++) sum += points[i][0];
-    return sum / points.length;
-  }
+  /* ======================================================================
+     Geometry: real EPSG:8857 Equal Earth display copy
+     ====================================================================== */
 
   function collectRawPolygons(geom) {
     var out = [];
@@ -235,22 +217,62 @@
     return out;
   }
 
-  function normalizePolygons(geom) {
+  /** Count original WGS84 source vertices/rings/parts (distinct from densified render points). */
+  function sourceGeometryCounts(geom) {
     var raw = collectRawPolygons(geom);
-    var polys = [];
+    var polygonCount = 0, ringCount = 0, pointCount = 0;
     for (var i = 0; i < raw.length; i++) {
       var poly = raw[i];
       if (!Array.isArray(poly) || !poly.length) continue;
-      var outer = unwrapRing(poly[0]);
-      if (outer.length < 3) continue;
-      var rings = [outer];
-      for (var r = 1; r < poly.length; r++) {
-        var hole = unwrapRing(poly[r]);
-        if (hole.length >= 3) rings.push(hole);
+      polygonCount++;
+      for (var r = 0; r < poly.length; r++) {
+        var ring = poly[r];
+        if (!Array.isArray(ring)) continue;
+        ringCount++;
+        for (var j = 0; j < ring.length; j++) {
+          if (toLonLat(ring[j])) pointCount++;
+        }
       }
-      polys.push(rings);
     }
-    return polys;
+    return { polygonCount: polygonCount, ringCount: ringCount, pointCount: pointCount };
+  }
+
+  /**
+   * Display copy: GTAMAP_EQUAL_EARTH_GEOMETRY.projectGeometry(geom) (which
+   * calls the WGS 84 Equal Earth formula) returns a metric EPSG:8857
+   * Polygon / MultiPolygon / GeometryCollection GeoJSON. Rings stay grouped per
+   * polygon (outer + holes); the source object is never modified.
+   */
+  function projectMetricDisplayCopy(geom) {
+    var helper = global.GTAMAP_EQUAL_EARTH_GEOMETRY;
+    if (!helper || typeof helper.projectGeometry !== 'function') return null;
+    var projected;
+    try { projected = helper.projectGeometry(geom); } catch (e) { return null; }
+    if (!projected) return null;
+
+    var raw = collectRawPolygons(projected);
+    var polygons = [];
+    for (var i = 0; i < raw.length; i++) {
+      var poly = raw[i];
+      if (!Array.isArray(poly) || !poly.length) continue;
+      var rings = [];
+      for (var r = 0; r < poly.length; r++) {
+        var ring = poly[r];
+        if (!Array.isArray(ring) || ring.length < 3) continue;
+        var pts = [];
+        for (var j = 0; j < ring.length; j++) {
+          var p = ring[j];
+          if (!Array.isArray(p) || p.length < 2) continue;
+          var x = Number(p[0]);
+          var y = Number(p[1]);
+          if (!isFinite(x) || !isFinite(y)) continue;
+          pts.push([x, y]);
+        }
+        if (pts.length >= 3) rings.push(pts);
+      }
+      if (rings.length) polygons.push(rings);
+    }
+    return polygons.length ? { polygons: polygons, source: 'equal-earth-geometry' } : null;
   }
 
   function round2(v) {
@@ -258,104 +280,79 @@
   }
 
   /**
-   * Project Polygon/MultiPolygon into a local, aspect-preserving viewBox.
-   * Longitudes are unwrapped per ring and shifted around the largest part so
-   * dateline-crossing units stay contiguous. Holes are kept as separate rings
-   * inside the same path and rendered with fill-rule="evenodd".
+   * Project Polygon/MultiPolygon to a locally fitted SVG viewBox.
+   * Display coordinates come from the real EPSG:8857 Equal Earth metre copy;
+   * one scale is used for both axes (proportional fit). Rings stay grouped per
+   * polygon and are rendered with fill-rule="evenodd" so holes stay holes.
    */
   function projectGeometry(geom) {
-    var polys = normalizePolygons(geom);
-    if (!polys.length) return { ok: false, paths: [], polygonCount: 0, ringCount: 0, pointCount: 0 };
+    var sourceCounts = sourceGeometryCounts(geom);
+    var empty = {
+      ok: false, paths: [], polygonCount: 0, ringCount: 0, pointCount: 0,
+      sourcePolygonCount: sourceCounts.polygonCount,
+      sourceRingCount: sourceCounts.ringCount,
+      sourcePointCount: sourceCounts.pointCount,
+      renderPointCount: 0,
+      projection: PROJECTION, units: 'metre', source: null
+    };
+    var display = projectMetricDisplayCopy(geom);
+    if (!display || !display.polygons || !display.polygons.length) return empty;
 
-    // Use the largest outer ring as the longitude reference; this avoids
-    // dragging a mainland around the globe because of a tiny outlier island.
-    var refLon = meanLon(polys[0][0]);
-    var maxPts = polys[0][0].length;
-    for (var pi = 0; pi < polys.length; pi++) {
-      if (polys[pi][0].length > maxPts) {
-        maxPts = polys[pi][0].length;
-        refLon = meanLon(polys[pi][0]);
-      }
-    }
-
-    var shifted = [];
-    var minLat = Infinity, maxLat = -Infinity;
-    var ringCount = 0;
-    var pointCount = 0;
-    for (var a = 0; a < polys.length; a++) {
-      var shiftedRings = [];
-      for (var b = 0; b < polys[a].length; b++) {
-        var ring = polys[a][b];
-        var shift = Math.round((refLon - meanLon(ring)) / 360) * 360;
-        var outRing = [];
-        for (var c = 0; c < ring.length; c++) {
-          var lon = ring[c][0] + shift;
-          var lat = ring[c][1];
-          outRing.push([lon, lat]);
-          if (lat < minLat) minLat = lat;
-          if (lat > maxLat) maxLat = lat;
-          pointCount++;
-        }
-        shiftedRings.push(outRing);
-        ringCount++;
-      }
-      shifted.push(shiftedRings);
-    }
-    if (!shifted.length || !isFinite(minLat) || !isFinite(maxLat)) {
-      return { ok: false, paths: [], polygonCount: 0, ringCount: 0, pointCount: 0 };
-    }
-
-    var midLat = (minLat + maxLat) / 2;
-    var lonScale = Math.cos(midLat * Math.PI / 180);
-    if (!(lonScale > 0.15)) lonScale = 0.15; // keep polar shapes horizontal rather than collapsing
-    if (lonScale > 1) lonScale = 1;
-
+    var polys = display.polygons;
     var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    for (var i = 0; i < shifted.length; i++) {
-      for (var j = 0; j < shifted[i].length; j++) {
-        var pts = shifted[i][j];
+    var ringCount = 0;
+    var pointCount = 0; // render (densified/clipped) points actually drawn
+    for (var i = 0; i < polys.length; i++) {
+      for (var j = 0; j < polys[i].length; j++) {
+        var pts = polys[i][j];
+        if (!pts || pts.length < 3) continue;
+        ringCount++;
         for (var k = 0; k < pts.length; k++) {
-          var x = pts[k][0] * lonScale;
-          var y = -pts[k][1];
+          var x = pts[k][0];
+          var y = pts[k][1];
+          if (!isFiniteNumber(x) || !isFiniteNumber(y)) continue;
           if (x < minX) minX = x;
           if (x > maxX) maxX = x;
           if (y < minY) minY = y;
           if (y > maxY) maxY = y;
+          pointCount++;
         }
       }
     }
-    if (!isFinite(minX) || !isFinite(maxX) || !isFinite(minY) || !isFinite(maxY)) {
-      return { ok: false, paths: [], polygonCount: 0, ringCount: 0, pointCount: 0 };
+    if (!isFinite(minX) || !isFinite(maxX) || !isFinite(minY) || !isFinite(maxY) || !pointCount) {
+      return empty;
     }
 
     var spanX = maxX - minX;
     var spanY = maxY - minY;
     var availW = VIEW_W - PAD * 2;
     var availH = VIEW_H - PAD * 2;
-    var scale = Math.min(
-      spanX > 0 ? availW / spanX : Infinity,
-      spanY > 0 ? availH / spanY : Infinity
-    );
+    var scaleX = spanX > 0 ? availW / spanX : Infinity;
+    var scaleY = spanY > 0 ? availH / spanY : Infinity;
+    var scale = Math.min(scaleX, scaleY);
     if (!isFinite(scale) || scale <= 0) scale = 1;
+
+    // Equal fit: same scale on X and Y, centred in the viewBox.
     var left = (VIEW_W - spanX * scale) / 2;
     var top = (VIEW_H - spanY * scale) / 2;
 
-    function projectPoint(pt) {
+    function fitPoint(pt) {
       return [
-        round2(left + (pt[0] * lonScale - minX) * scale),
-        round2(top + (-pt[1] - minY) * scale)
+        round2(left + (pt[0] - minX) * scale),
+        round2(top + (maxY - pt[1]) * scale)
       ];
     }
 
     var paths = [];
-    for (var p = 0; p < shifted.length; p++) {
+    for (var p = 0; p < polys.length; p++) {
       var segments = [];
-      for (var r = 0; r < shifted[p].length; r++) {
-        var rg = shifted[p][r];
+      for (var r = 0; r < polys[p].length; r++) {
+        var rg = polys[p][r];
+        if (!rg || rg.length < 3) continue;
         var cmds = [];
         var lastX = null, lastY = null;
         for (var q = 0; q < rg.length; q++) {
-          var xy = projectPoint(rg[q]);
+          var xy = fitPoint(rg[q]);
           if (lastX !== null && Math.abs(xy[0] - lastX) < 0.005 && Math.abs(xy[1] - lastY) < 0.005) continue;
           cmds.push((cmds.length === 0 ? 'M' : 'L') + xy[0] + ' ' + xy[1]);
           lastX = xy[0];
@@ -365,16 +362,26 @@
       }
       if (segments.length) paths.push(segments.join(' '));
     }
-    if (!paths.length) return { ok: false, paths: [], polygonCount: 0, ringCount: 0, pointCount: 0 };
+    if (!paths.length) return empty;
     return {
       ok: true,
+      projection: PROJECTION,
+      crs: PROJECTION,
+      units: 'metre',
       viewBox: '0 0 ' + VIEW_W + ' ' + VIEW_H,
       width: VIEW_W,
       height: VIEW_H,
       paths: paths,
-      polygonCount: shifted.length,
+      bounds: [minX, minY, maxX, maxY],
+      polygonCount: polys.length,
       ringCount: ringCount,
-      pointCount: pointCount
+      /* pointCount/renderPointCount: densified display vertices; sourcePointCount: untouched WGS84 input vertices. */
+      pointCount: pointCount,
+      renderPointCount: pointCount,
+      sourcePolygonCount: sourceCounts.polygonCount,
+      sourceRingCount: sourceCounts.ringCount,
+      sourcePointCount: sourceCounts.pointCount,
+      source: display.source
     };
   }
 
@@ -418,14 +425,50 @@
     return short;
   }
 
+  /** A real equal-area Canvas map engine (OpenLayers EPSG:8857, etc.) is usable. */
+  function hasUsableEqualAreaEngine() {
+    var candidates = [
+      global.GTAMAP_EQUAL_EARTH_ENGINE,
+      global.GTAMAP_MAP_ENGINE,
+      global.GTAMAP_MAP
+    ];
+    for (var i = 0; i < candidates.length; i++) {
+      var engine = candidates[i];
+      if (!engine || (typeof engine !== 'object' && typeof engine !== 'function')) continue;
+      /* GTAMAP_EQUAL_EARTH_MAP is the adapter factory module, not a map instance. */
+      if (typeof engine.create === 'function' && typeof engine.getView !== 'function' &&
+          typeof engine.getLayers !== 'function' && engine.ready !== true && engine.kind !== 'equal-earth') {
+        continue;
+      }
+      if (engine.ready === false) continue;
+      if (typeof engine.isReady === 'function') {
+        try { if (!engine.isReady()) continue; } catch (e) { /* ignore */ }
+      }
+      if (typeof engine.getView === 'function' && typeof engine.getLayers === 'function') return true; // OpenLayers Map
+      if (engine.projection === PROJECTION || engine.crs === PROJECTION ||
+          engine.kind === 'equal-earth' || engine.engine === 'equal-earth') return true;
+    }
+    return false;
+  }
+
+  /**
+   * Only the genuine final SVG fallback shows the detail card:
+   *  - data-map-state="degraded"    -> yes
+   *  - data-map-state="normal"      -> no (Canvas / equal-area map already draws it)
+   *  - usable equal-area engine     -> no (do not double-pop the card)
+   *  - initializing                 -> no (wait for map.js; observer re-syncs)
+   *  - legacy no-map state          -> old no-WebGL/MapLibre fallback preserved
+   */
   function isDegraded() {
     if (!DOC) return false;
     var shell = DOC.getElementById('map-shell');
     if (!shell) return false;
-    var mapState = shell.getAttribute('data-map-state');
+    var mapState = String(shell.getAttribute('data-map-state') || '').toLowerCase();
     if (mapState === 'degraded') return true;
-    if (shell.classList && shell.classList.contains('has-map')) return false;
     if (mapState === 'normal') return false;
+    if (shell.classList && shell.classList.contains('has-map')) return false;
+    if (hasUsableEqualAreaEngine()) return false;
+    if (mapState === 'initializing') return false;
     return !!(global.__MAPLIBRE_LOAD_FAILED__ || typeof global.maplibregl === 'undefined');
   }
 
@@ -449,6 +492,7 @@
     section.className = 'gtamap-raw-detail';
     section.hidden = true;
     section.setAttribute('role', 'region');
+    section.setAttribute('data-projection', PROJECTION);
 
     var head = DOC.createElement('div');
     head.className = 'gtamap-raw-detail__head';
@@ -486,6 +530,7 @@
     svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     svg.setAttribute('role', 'img');
     svg.setAttribute('focusable', 'false');
+    svg.setAttribute('data-projection', PROJECTION);
     mapWrap.appendChild(svg);
 
     var side = DOC.createElement('div');
@@ -570,6 +615,8 @@
   function renderSvg(projected, label) {
     var svg = state.els.svg;
     clearSvg();
+    svg.setAttribute('data-projection', (projected && projected.projection) || PROJECTION);
+    svg.setAttribute('data-projection-source', (projected && projected.source) || '');
     var bg = DOC.createElementNS(SVG_NS, 'rect');
     bg.setAttribute('class', 'gtamap-raw-detail__bg');
     bg.setAttribute('x', '0');
@@ -617,7 +664,10 @@
       state.els.sourceCode.textContent = source;
       state.els.sourceCode.title = String((detail && detail.geometry_source) || props.geometry_source || source);
     }
-    if (state.root) state.root.setAttribute('aria-label', t('region'));
+    if (state.root) {
+      state.root.setAttribute('aria-label', t('region'));
+      state.root.setAttribute('data-projection', PROJECTION);
+    }
     renderSvg(projected, t('svgLabel').replace('{name}', name));
     state.root.hidden = false;
   }
@@ -729,11 +779,13 @@
   var api = {
     version: VERSION,
     __rawSvgDetail: true,
+    projection: PROJECTION,
     projectGeometry: projectGeometry,
     selectionQuality: selectionQuality,
     selectionFeature: selectionFeature,
     selectionKey: selectionKey,
     isDegraded: isDegraded,
+    hasUsableEqualAreaEngine: hasUsableEqualAreaEngine,
     init: init,
     clear: function () { state.closedKey = null; dropPending(); }
   };

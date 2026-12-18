@@ -15,6 +15,7 @@ import json
 import math
 import os
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -180,6 +181,25 @@ GLOBAL_ADM0_INDEX = "assets/data/global-adm0/v1/index.json"
 REQUIRED_RAW_GEOMETRY_INDEX = "assets/data/raw-geometry/v1/index.json"
 REQUIRED_RAW_GEOMETRY_PREFIX = "assets/data/raw-geometry/v1/"
 ALLOWED_ASSET_MJS = {"assets/vendor/geo-parquet/fzstd-0.1.1/esm/index.mjs"}
+# Equal Earth runtime, vendored engine and license files that must be published
+# whenever the projection manifest is released. The existing static asset
+# whitelist admits all of them once Git-tracked; this only requires their
+# presence in dist.
+EQUAL_EARTH_REQUIRED_FILES = (
+    "assets/js/equal-earth.js",
+    "assets/js/equal-earth-geometry.js",
+    "assets/js/equal-earth-tiles.js",
+    "assets/js/equal-earth-raster.js",
+    "assets/js/equal-earth-map.js",
+    "assets/vendor/openlayers/ol.js",
+    "assets/vendor/openlayers/ol.css",
+    "assets/vendor/openlayers/LICENSE",
+    "assets/vendor/openlayers/THIRD_PARTY_LICENSES.txt",
+    "assets/vendor/polygon-clipping/polygon-clipping.umd.min.js",
+    "assets/vendor/polygon-clipping/LICENSE",
+    "assets/vendor/polygon-clipping/THIRD_PARTY_LICENSES.txt",
+    "assets/css/map.css",
+)
 # Reviewed-feature contract shared with the staging script. A feature is
 # mandatory only when the staging build recorded it in release-info; legacy
 # rollback rebuilds without these markers keep the previous release contract.
@@ -258,6 +278,7 @@ FEATURE_REQUIRED_FILES = {
         "open-data/v1.1-country-year-coverage.csv",
         "open-data/v1.1-country-year-provenance.csv",
     ),
+    "equal_earth": EQUAL_EARTH_REQUIRED_FILES,
 }
 FEATURE_RAW_MARKERS = (
     "assets/js/geo-parquet-reader.js",
@@ -272,6 +293,46 @@ REQUIRED_PREVIEW_WEB = [
     "data/web/global_adm0_2020.geojson",
     "data/web/global_adm0_2025.geojson",
 ]
+
+# Equal Earth projection map (EPSG:8857) derived tile artifacts.
+# The projection manifest is Git-tracked at assets/data/equal-earth/v1/index.json
+# and published through the static asset whitelist. Fixed-size chunks are staged
+# from an explicit -EqualEarthRoot into data/equal-earth/v1.1/chunks/<key>/<idx>.bin.
+EQUAL_EARTH_PROJECTION = "EPSG:8857"
+EQUAL_EARTH_TILE_FORMAT = "MVT"
+EQUAL_EARTH_DATA_VERSION = "v1.1"
+EQUAL_EARTH_EXTENT = 20037508.342789244
+EQUAL_EARTH_TILE_SIZE = 256
+EQUAL_EARTH_MINZOOM = 0
+EQUAL_EARTH_MAXZOOM = 8
+EQUAL_EARTH_CHUNK_SIZE = 1048576
+EQUAL_EARTH_MAX_SAFE_INT = 9007199254740991
+EQUAL_EARTH_SEQ_MAX_DIGITS = 16
+# Manifest bbox is real EPSG:4326 degrees; only tiny float rounding is tolerated.
+EQUAL_EARTH_BBOX_FLOAT_TOL = 1e-6
+EQUAL_EARTH_MANIFEST_REL = "assets/data/equal-earth/v1/index.json"
+EQUAL_EARTH_DATA_ROOT = "data/equal-earth/"
+# Versioned cache path: chunks live under data/equal-earth/<data_version>/ so a
+# future data_version never collides with cached same-name chunks.
+EQUAL_EARTH_DATA_PREFIX = EQUAL_EARTH_DATA_ROOT + EQUAL_EARTH_DATA_VERSION + "/"
+EQUAL_EARTH_CHUNK_HEADER_RULE = "/data/equal-earth/*"
+EQUAL_EARTH_LEVELS = ("adm0", "adm1", "adm2")
+EQUAL_EARTH_ANCHOR_YEARS = (2000, 2010, 2020, 2025)
+EQUAL_EARTH_CONTINENTS = (
+    "africa",
+    "asia",
+    "europe",
+    "north_america",
+    "south_america",
+    "oceania",
+    "other",
+)
+PMTILES_MAGIC = b"PMTiles"
+PMTILES_V3_HEADER_BYTES = 127
+EQUAL_EARTH_KEY_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+EQUAL_EARTH_CHUNK_PATH_RE = re.compile(
+    r"^chunks/([A-Za-z0-9][A-Za-z0-9._-]{0,127})/([0-9]+)\.bin$"
+)
 
 
 def fail(message: str) -> "NoReturn":
@@ -314,10 +375,16 @@ def check_forbidden(rel: str) -> None:
 def inventory(root: Path) -> dict[str, Path]:
     files: dict[str, Path] = {}
     for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
-        dirnames[:] = sorted(d for d in dirnames if d not in (".git", ".wrangler"))
-        for name in filenames:
-            path = Path(dirpath) / name
-            if path.is_symlink():
+        current = Path(dirpath)
+        for name in sorted(dirnames):
+            candidate = current / name
+            rel = norm_rel(candidate, root)
+            if _is_link_like(candidate):
+                fail(f"symlink in release dist: {rel}")
+            check_forbidden(rel)
+        for name in sorted(filenames):
+            path = current / name
+            if _is_link_like(path):
                 fail(f"symlink in release dist: {norm_rel(path, root)}")
             rel = norm_rel(path, root)
             check_forbidden(rel)
@@ -1297,16 +1364,518 @@ def validate_optional_public_assets(files: dict[str, Path], raw_geometry_require
             fail("_headers global-adm0 JSON route missing exact Access-Control-Allow-Origin: *")
 
 
+def _equal_earth_hex64(value, label: str) -> str:
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value):
+        fail(f"{label} must be a lowercase hex SHA-256")
+    return value
+
+
+def _is_safe_int(value) -> bool:
+    return (
+        isinstance(value, int)
+        and not isinstance(value, bool)
+        and abs(value) <= EQUAL_EARTH_MAX_SAFE_INT
+    )
+
+
+def _equal_earth_nonneg_int(value, label: str) -> int:
+    if not _is_safe_int(value) or value < 0:
+        fail(f"{label} must be a safe integer >= 0: {value!r}")
+    return value
+
+
+def _equal_earth_safe_int(value, label: str) -> int:
+    if not _is_safe_int(value):
+        fail(f"{label} must be a safe integer: {value!r}")
+    return value
+
+
+def _is_link_like(path: Path) -> bool:
+    """True for symlinks and (on Windows) junctions/reparse points."""
+    if path.is_symlink():
+        return True
+    try:
+        st = path.lstat()
+    except OSError:
+        return False
+    attrs = getattr(st, "st_file_attributes", 0)
+    return bool(attrs & 0x400)  # FILE_ATTRIBUTE_REPARSE_POINT
+
+
+def _ee_identity(level: str, year: int, continent) -> str:
+    return f"{level}/{year}/{continent or ''}"
+
+
+def validate_equal_earth_completeness(entries: list[dict], label: str) -> None:
+    """Require the full reviewed projection set: 4 ADM0 + 4 ADM1 anchors + 7-continent ADM2."""
+    required: set[str] = set()
+    for year in EQUAL_EARTH_ANCHOR_YEARS:
+        required.add(_ee_identity("adm0", year, None))
+        required.add(_ee_identity("adm1", year, None))
+    for continent in EQUAL_EARTH_CONTINENTS:
+        required.add(_ee_identity("adm2", 2025, continent))
+    actual: set[str] = set()
+    for entry in entries:
+        identity = _ee_identity(entry["level"], entry["year"], entry.get("continent"))
+        if identity in actual:
+            fail(f"{label} duplicates equal-earth identity {identity}")
+        actual.add(identity)
+    missing = sorted(required - actual)
+    unexpected = sorted(actual - required)
+    if missing or unexpected:
+        fail(
+            f"{label} is not the complete full equal-earth manifest: "
+            f"missing={missing}, unexpected={unexpected}"
+        )
+
+
+def validate_equal_earth_manifest(manifest: dict, label: str) -> list[dict]:
+    """Validate the projection manifest's exact top-level and file identities."""
+    schema = manifest.get("schema")
+    if isinstance(schema, bool) or not isinstance(schema, int) or schema != 1:
+        fail(f"{label} schema must be the integer number 1")
+    if manifest.get("tile_format") != EQUAL_EARTH_TILE_FORMAT:
+        fail(f"{label} tile_format must be {EQUAL_EARTH_TILE_FORMAT}")
+    if manifest.get("projection") != EQUAL_EARTH_PROJECTION:
+        fail(f"{label} projection must be {EQUAL_EARTH_PROJECTION}")
+    if manifest.get("data_version") != EQUAL_EARTH_DATA_VERSION:
+        fail(f"{label} data_version must be {EQUAL_EARTH_DATA_VERSION}")
+    grid = manifest.get("tile_grid")
+    if not isinstance(grid, dict):
+        fail(f"{label} tile_grid must be an object")
+    extent = grid.get("extent")
+    if not isinstance(extent, list) or len(extent) != 4 or not all(_is_number(v) for v in extent):
+        fail(f"{label} tile_grid.extent must be a four-number square")
+    expected_extent = (
+        -EQUAL_EARTH_EXTENT,
+        -EQUAL_EARTH_EXTENT,
+        EQUAL_EARTH_EXTENT,
+        EQUAL_EARTH_EXTENT,
+    )
+    for got, want in zip(extent, expected_extent):
+        if abs(float(got) - want) > 1e-3:
+            fail(f"{label} tile_grid.extent must be the +/-{EQUAL_EARTH_EXTENT} square")
+    if not _is_safe_int(grid.get("tile_size")) or grid.get("tile_size") != EQUAL_EARTH_TILE_SIZE:
+        fail(f"{label} tile_grid.tile_size must be {EQUAL_EARTH_TILE_SIZE}")
+    if not _is_safe_int(grid.get("minzoom")) or grid.get("minzoom") != EQUAL_EARTH_MINZOOM:
+        fail(f"{label} tile_grid.minzoom must be {EQUAL_EARTH_MINZOOM}")
+    if not _is_safe_int(grid.get("maxzoom")) or grid.get("maxzoom") != EQUAL_EARTH_MAXZOOM:
+        fail(f"{label} tile_grid.maxzoom must be {EQUAL_EARTH_MAXZOOM}")
+    files = manifest.get("files")
+    if not isinstance(files, list) or not files:
+        fail(f"{label} files[] must be a non-empty array")
+
+    empty_sha = hashlib.sha256(b"").hexdigest()
+    seen_keys: set[str] = set()
+    seen_paths: set[str] = set()
+    entries: list[dict] = []
+    for index, entry in enumerate(files):
+        elabel = f"{label} files[{index}]"
+        if not isinstance(entry, dict):
+            fail(f"{elabel} is not an object")
+        key = entry.get("key")
+        if not isinstance(key, str) or not EQUAL_EARTH_KEY_RE.match(key) or key in (".", ".."):
+            fail(f"{elabel} has invalid key: {key!r}")
+        if key in seen_keys:
+            fail(f"{elabel} duplicates key: {key}")
+        seen_keys.add(key)
+        level = entry.get("level")
+        if level not in EQUAL_EARTH_LEVELS:
+            fail(f"{elabel} level must be one of {EQUAL_EARTH_LEVELS}: {level!r}")
+        year = _equal_earth_nonneg_int(entry.get("year"), f"{elabel} year")
+        if not (1800 <= year <= 2200):
+            fail(f"{elabel} year out of range: {year}")
+        continent = entry.get("continent")
+        if continent is not None and (
+            not isinstance(continent, str)
+            or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_ -]{0,63}", continent)
+        ):
+            fail(f"{elabel} has invalid continent: {continent!r}")
+        _equal_earth_nonneg_int(entry.get("unit_count"), f"{elabel} unit_count")
+        empty_placeholder = entry.get("empty_placeholder")
+        if not isinstance(empty_placeholder, bool):
+            fail(f"{elabel} empty_placeholder must be a boolean")
+        bbox = entry.get("bbox")
+        if empty_placeholder:
+            # Equal Earth contract: empty placeholder entries carry bbox=null.
+            if bbox is not None:
+                fail(f"{elabel} empty_placeholder bbox must be null")
+        else:
+            if not isinstance(bbox, list) or len(bbox) != 4 or not all(_is_number(v) for v in bbox):
+                fail(f"{elabel} bbox must be four numbers")
+            minx, miny, maxx, maxy = (float(v) for v in bbox)
+            tol = EQUAL_EARTH_BBOX_FLOAT_TOL
+            if minx - tol > maxx or miny - tol > maxy:
+                fail(f"{elabel} bbox is reversed (must be west<=east and south<=north)")
+            if not (
+                -180.0 - tol <= minx <= 180.0 + tol
+                and -180.0 - tol <= maxx <= 180.0 + tol
+                and -90.0 - tol <= miny <= 90.0 + tol
+                and -90.0 - tol <= maxy <= 90.0 + tol
+            ):
+                fail(f"{elabel} bbox must be EPSG:4326 degrees in [-180,180,-90,90]")
+        _equal_earth_hex64(entry.get("source_sha256"), f"{elabel} source_sha256")
+        file_size = _equal_earth_nonneg_int(entry.get("file_size"), f"{elabel} file_size")
+        archive_sha = _equal_earth_hex64(entry.get("sha256"), f"{elabel} sha256")
+        chunk_size = entry.get("chunk_size")
+        if not _is_safe_int(chunk_size) or chunk_size != EQUAL_EARTH_CHUNK_SIZE:
+            fail(f"{elabel} chunk_size must be {EQUAL_EARTH_CHUNK_SIZE}")
+        chunks = entry.get("chunks")
+        if not isinstance(chunks, list):
+            fail(f"{elabel} chunks must be an array")
+        if empty_placeholder:
+            if chunks or file_size != 0 or archive_sha != empty_sha:
+                fail(
+                    f"{elabel} empty_placeholder must have no chunks, "
+                    "file_size 0 and the empty SHA-256"
+                )
+        elif not chunks:
+            fail(f"{elabel} must reference at least one chunk")
+        running = 0
+        normalized_chunks: list[dict] = []
+        for cindex, chunk in enumerate(chunks):
+            clabel = f"{elabel} chunks[{cindex}]"
+            if not isinstance(chunk, dict):
+                fail(f"{clabel} is not an object")
+            path = chunk.get("path")
+            if not isinstance(path, str):
+                fail(f"{clabel} path must be a string")
+            match = EQUAL_EARTH_CHUNK_PATH_RE.match(path)
+            if not match:
+                fail(f"{clabel} path must be chunks/<key>/<idx>.bin: {path!r}")
+            if match.group(1) != key:
+                fail(f"{clabel} path key {match.group(1)!r} disagrees with file key {key!r}")
+            seq_text = match.group(2)
+            if len(seq_text) > EQUAL_EARTH_SEQ_MAX_DIGITS:
+                fail(f"{clabel} chunk seq is too long: {seq_text!r}")
+            seq_value = int(seq_text)
+            if not _is_safe_int(seq_value) or seq_value != cindex:
+                fail(f"{clabel} chunk seq {seq_text!r} must equal its array index {cindex}")
+            if path in seen_paths:
+                fail(f"{clabel} duplicates chunk path: {path}")
+            seen_paths.add(path)
+            size = _equal_earth_nonneg_int(chunk.get("size"), f"{clabel} size")
+            if size == 0:
+                fail(f"{clabel} size must be positive")
+            if size > chunk_size:
+                fail(f"{clabel} size {size} exceeds chunk_size {chunk_size}")
+            if cindex < len(chunks) - 1 and size != chunk_size:
+                fail(f"{clabel} non-final chunk must be exactly {chunk_size} bytes")
+            _equal_earth_hex64(chunk.get("sha256"), f"{clabel} sha256")
+            running += size
+            normalized_chunks.append(
+                {"path": path, "size": size, "sha256": chunk["sha256"]}
+            )
+        if running != file_size:
+            fail(f"{elabel} file_size {file_size} != sum of chunk sizes {running}")
+        entries.append(
+            {
+                "key": key,
+                "level": level,
+                "year": year,
+                "continent": continent,
+                "chunks": normalized_chunks,
+                "file_size": file_size,
+                "sha256": archive_sha,
+                "empty_placeholder": empty_placeholder,
+            }
+        )
+    validate_equal_earth_completeness(entries, label)
+    return entries
+
+
+def _validate_pmtiles_v3_header(head: bytes, archive_size: int, label: str) -> None:
+    """Require a real PMTiles v3 header and magic for non-empty archives."""
+    if archive_size < PMTILES_V3_HEADER_BYTES:
+        fail(
+            f"{label} PMTiles archive is smaller than the 127-byte v3 header: "
+            f"{archive_size} bytes"
+        )
+    if len(head) < PMTILES_V3_HEADER_BYTES:
+        fail(f"{label} PMTiles v3 header could not be read")
+    if head[0:7] != PMTILES_MAGIC:
+        fail(f"{label} PMTiles magic is missing")
+    if head[7] != 3:
+        fail(f"{label} PMTiles spec version must be 3, got {head[7]}")
+    (
+        root_off,
+        root_len,
+        meta_off,
+        meta_len,
+        leaf_off,
+        leaf_len,
+        data_off,
+        data_len,
+    ) = struct.unpack_from("<8Q", head, 8)
+    addressed, tile_entries, tile_contents = struct.unpack_from("<3Q", head, 72)
+    clustered = head[96]
+    internal_comp = head[97]
+    tile_comp = head[98]
+    tile_type = head[99]
+    min_zoom = head[100]
+    max_zoom = head[101]
+    min_lon, min_lat, max_lon, max_lat = struct.unpack_from("<4i", head, 102)
+    center_zoom = head[118]
+    center_lon, center_lat = struct.unpack_from("<2i", head, 119)
+    for name, value in (
+        ("root_offset", root_off),
+        ("root_length", root_len),
+        ("metadata_offset", meta_off),
+        ("metadata_length", meta_len),
+        ("leaf_offset", leaf_off),
+        ("leaf_length", leaf_len),
+        ("tile_data_offset", data_off),
+        ("tile_data_length", data_len),
+        ("addressed_tiles", addressed),
+        ("tile_entries", tile_entries),
+        ("tile_contents", tile_contents),
+    ):
+        if value > EQUAL_EARTH_MAX_SAFE_INT:
+            fail(f"{label} PMTiles header {name} is not a safe integer")
+    for name, offset, length in (
+        ("root", root_off, root_len),
+        ("metadata", meta_off, meta_len),
+        ("leaf", leaf_off, leaf_len),
+        ("tile_data", data_off, data_len),
+    ):
+        if offset > archive_size or offset + length > archive_size:
+            fail(f"{label} PMTiles {name} region is outside the archive")
+    if root_len == 0:
+        fail(f"{label} PMTiles root directory is empty")
+    if data_len == 0:
+        fail(f"{label} PMTiles tile data region is empty")
+    if clustered not in (0, 1):
+        fail(f"{label} PMTiles clustered flag is invalid: {clustered}")
+    if internal_comp not in (0, 1, 2, 3, 4):
+        fail(f"{label} PMTiles internal compression is invalid: {internal_comp}")
+    if tile_comp not in (0, 1, 2, 3, 4):
+        fail(f"{label} PMTiles tile compression is invalid: {tile_comp}")
+    if tile_type != 1:
+        fail(f"{label} PMTiles tile type must be 1 (MVT), got {tile_type}")
+    if min_zoom > max_zoom or max_zoom > 30:
+        fail(f"{label} PMTiles zoom range is invalid: {min_zoom}..{max_zoom}")
+    if center_zoom > 30:
+        fail(f"{label} PMTiles center zoom is invalid: {center_zoom}")
+    if not (-1800000000 <= min_lon <= 1800000000 and -1800000000 <= max_lon <= 1800000000):
+        fail(f"{label} PMTiles longitude range is invalid")
+    if not (-900000000 <= min_lat <= 900000000 and -900000000 <= max_lat <= 900000000):
+        fail(f"{label} PMTiles latitude range is invalid")
+
+
+def validate_equal_earth_chunks(chunk_root: Path, entries: list[dict], label: str) -> dict:
+    """Validate a chunk tree under chunk_root (which contains chunks/).
+
+    Rejects symlinks anywhere under the root, missing/extra/duplicate chunks,
+    chunk size or SHA tampering, and archive concatenation SHA mismatches.
+    Only files referenced by the manifest are accepted; extras under chunks/
+    fail.
+    """
+    if not chunk_root.is_dir():
+        fail(f"{label} chunk root not found: {chunk_root}")
+    for dirpath, dirnames, filenames in os.walk(chunk_root, followlinks=False):
+        for name in list(dirnames) + list(filenames):
+            candidate = Path(dirpath) / name
+            if _is_link_like(candidate):
+                fail(f"{label} contains a symlink: {candidate}")
+    referenced: set[str] = set()
+    total_bytes = 0
+    chunk_count = 0
+    for entry in entries:
+        archive = hashlib.sha256()
+        head = b""
+        running = 0
+        for chunk in entry["chunks"]:
+            rel = chunk["path"]
+            if rel in referenced:
+                fail(f"{label} duplicates referenced chunk: {rel}")
+            referenced.add(rel)
+            path = chunk_root / rel
+            if _is_link_like(path):
+                fail(f"{label} chunk is a symlink: {rel}")
+            if not path.is_file():
+                fail(f"{label} missing chunk: {rel}")
+            size = path.stat().st_size
+            if size != chunk["size"]:
+                fail(f"{label} chunk size mismatch: {rel} ({size} != {chunk['size']})")
+            if sha256_file(path) != chunk["sha256"]:
+                fail(f"{label} chunk SHA256 mismatch: {rel}")
+            with path.open("rb") as fh:
+                while data := fh.read(HASH_CHUNK):
+                    if len(head) < PMTILES_V3_HEADER_BYTES:
+                        head += data[: PMTILES_V3_HEADER_BYTES - len(head)]
+                    archive.update(data)
+            running += size
+            chunk_count += 1
+        if running != entry["file_size"]:
+            fail(f"{label} archive byte total mismatch for key {entry['key']}")
+        if archive.hexdigest() != entry["sha256"]:
+            fail(f"{label} archive concatenation SHA256 mismatch for key {entry['key']}")
+        if not entry.get("empty_placeholder"):
+            _validate_pmtiles_v3_header(head, running, f"{label} key {entry['key']}")
+        total_bytes += running
+
+    on_disk: set[str] = set()
+    chunks_dir = chunk_root / "chunks"
+    if chunks_dir.is_dir():
+        for dirpath, dirnames, filenames in os.walk(chunks_dir, followlinks=False):
+            for name in filenames:
+                candidate = Path(dirpath) / name
+                on_disk.add(candidate.relative_to(chunk_root).as_posix())
+    missing = sorted(referenced - on_disk)
+    unexpected = sorted(on_disk - referenced)
+    if missing:
+        fail(f"{label} missing chunk files: {missing[:8]}")
+    if unexpected:
+        fail(f"{label} unexpected extra chunk files: {unexpected[:8]}")
+    return {"files": len(entries), "chunks": chunk_count, "bytes": total_bytes}
+
+
+def _validate_equal_earth_root_top_level(root: Path, manifest_path: Path) -> None:
+    """The explicit chunk root may contain only the manifest and chunks/."""
+    allowed = {"chunks", "index.json"}
+    for entry in sorted(root.iterdir(), key=lambda p: p.name):
+        if entry.name not in allowed:
+            fail(f"equal-earth root contains unexpected entry: {entry.name}")
+        if _is_link_like(entry):
+            fail(f"equal-earth root contains a symlink: {entry}")
+    chunks_entry = root / "chunks"
+    if chunks_entry.exists() and not chunks_entry.is_dir():
+        fail(f"equal-earth root chunks entry must be a directory: {chunks_entry}")
+    root_manifest = root / "index.json"
+    if root_manifest.exists():
+        if not root_manifest.is_file():
+            fail(f"equal-earth root index.json must be a file: {root_manifest}")
+        if sha256_file(root_manifest) != sha256_file(manifest_path):
+            fail("equal-earth root index.json does not match the tracked manifest")
+
+
+def validate_equal_earth_dist(dist: Path, files: dict[str, Path], info: dict) -> dict | None:
+    """Validate published equal-earth projection assets and release-info identity.
+
+    Legacy release-info without equal_earth_included keeps the previous contract:
+    the tree must then contain no equal-earth projection assets at all.
+    """
+    manifest_present = EQUAL_EARTH_MANIFEST_REL in files
+    included = bool(info.get("equal_earth_included"))
+    if included != manifest_present:
+        fail(
+            "release-info equal_earth_included disagrees with dist equal-earth manifest: "
+            f"included={included}, manifest_present={manifest_present}"
+        )
+    data_files = sorted(rel for rel in files if rel.startswith(EQUAL_EARTH_DATA_PREFIX))
+    stray_data = sorted(
+        rel
+        for rel in files
+        if rel.startswith(EQUAL_EARTH_DATA_ROOT) and not rel.startswith(EQUAL_EARTH_DATA_PREFIX)
+    )
+    runtime_files = sorted(rel for rel in files if rel.startswith("assets/js/equal-earth"))
+    if not included:
+        if runtime_files:
+            fail(
+                "Equal Earth runtime present but the projection manifest is missing "
+                f"(map.html would publish an empty Equal Earth map): {runtime_files[:8]}"
+            )
+        if data_files or stray_data:
+            fail(
+                "equal-earth chunk files present without equal_earth_included: "
+                f"{(data_files + stray_data)[:8]}"
+            )
+        return None
+    missing_required = sorted(rel for rel in EQUAL_EARTH_REQUIRED_FILES if rel not in files)
+    if missing_required:
+        fail(
+            "Equal Earth required runtime/vendor/license files missing from dist: "
+            f"{missing_required}"
+        )
+    if stray_data:
+        fail(f"equal-earth contains files outside the versioned chunk path: {stray_data[:8]}")
+    manifest = parse_json(files[EQUAL_EARTH_MANIFEST_REL], EQUAL_EARTH_MANIFEST_REL)
+    entries = validate_equal_earth_manifest(manifest, EQUAL_EARTH_MANIFEST_REL)
+    chunk_root = dist / EQUAL_EARTH_DATA_PREFIX
+    summary = validate_equal_earth_chunks(chunk_root, entries, EQUAL_EARTH_MANIFEST_REL)
+    expected = {
+        f"{EQUAL_EARTH_DATA_PREFIX}{chunk['path']}"
+        for entry in entries
+        for chunk in entry["chunks"]
+    }
+    actual = set(data_files)
+    if actual != expected:
+        fail(
+            "equal-earth data closure mismatch: "
+            f"missing={sorted(expected - actual)[:8]}, unexpected={sorted(actual - expected)[:8]}"
+        )
+    if info.get("equal_earth_manifest") and info["equal_earth_manifest"] != EQUAL_EARTH_MANIFEST_REL:
+        fail("release-info equal_earth_manifest must be the reviewed manifest path")
+    if info.get("equal_earth_projection") and info["equal_earth_projection"] != EQUAL_EARTH_PROJECTION:
+        fail("release-info equal_earth_projection mismatch")
+    if info.get("equal_earth_file_count") is not None and int(info["equal_earth_file_count"]) != len(entries):
+        fail("release-info equal_earth_file_count mismatch")
+    if info.get("equal_earth_chunk_count") is not None and int(info["equal_earth_chunk_count"]) != summary["chunks"]:
+        fail("release-info equal_earth_chunk_count mismatch")
+    if info.get("equal_earth_bytes") is not None and int(info["equal_earth_bytes"]) != summary["bytes"]:
+        fail("release-info equal_earth_bytes mismatch")
+    return summary
+
+
+def validate_equal_earth_headers(files: dict[str, Path], included: bool) -> None:
+    if not included:
+        return
+    headers_text = files["_headers"].read_text(encoding="utf-8")
+    manifest_block = _header_rule_block(headers_text, f"/{EQUAL_EARTH_MANIFEST_REL}")
+    if not _block_has_header(manifest_block, "Content-Type: application/json; charset=utf-8"):
+        fail("_headers equal-earth manifest route missing exact application/json")
+    if not _block_has_header(manifest_block, "Access-Control-Allow-Origin: *"):
+        fail("_headers equal-earth manifest route missing exact Access-Control-Allow-Origin: *")
+    chunk_block = _header_rule_block(headers_text, EQUAL_EARTH_CHUNK_HEADER_RULE)
+    if not _block_has_header(chunk_block, "Content-Type: application/octet-stream"):
+        fail("_headers equal-earth chunk route missing exact application/octet-stream")
+    if not _block_has_header(chunk_block, "Access-Control-Allow-Origin: *"):
+        fail("_headers equal-earth chunk route missing exact Access-Control-Allow-Origin: *")
+    if not any(line.lower().startswith("cache-control:") for line in chunk_block.splitlines()):
+        fail("_headers equal-earth chunk route missing Cache-Control")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--release-root", type=Path, required=True)
+    parser.add_argument("--release-root", type=Path)
     parser.add_argument("--write-sha256", type=Path)
     parser.add_argument("--verify-sha256", action="store_true")
     parser.add_argument("--require-functions", action="store_true")
     parser.add_argument("--require-baseline", action="store_true")
     parser.add_argument("--require-baseline-full", action="store_true")
+    parser.add_argument(
+        "--equal-earth-root",
+        type=Path,
+        help="Validate an explicit equal-earth chunk root + manifest without a release tree.",
+    )
+    parser.add_argument(
+        "--equal-earth-manifest",
+        type=Path,
+        help="Projection manifest to validate against --equal-earth-root.",
+    )
     args = parser.parse_args(argv)
 
+    if args.equal_earth_root is not None:
+        if args.equal_earth_manifest is None:
+            fail("--equal-earth-root requires --equal-earth-manifest")
+        ee_root = args.equal_earth_root.expanduser().resolve()
+        ee_manifest_path = args.equal_earth_manifest.expanduser().resolve()
+        if not ee_manifest_path.is_file():
+            fail(f"equal-earth manifest not found: {ee_manifest_path}")
+        ee_manifest = parse_json(ee_manifest_path, "equal-earth manifest")
+        ee_entries = validate_equal_earth_manifest(ee_manifest, "equal-earth manifest")
+        _validate_equal_earth_root_top_level(ee_root, ee_manifest_path)
+        ee_summary = validate_equal_earth_chunks(ee_root, ee_entries, "equal-earth root")
+        print(
+            "EQUAL EARTH ROOT VERIFY PASS: "
+            f"files={ee_summary['files']} chunks={ee_summary['chunks']} "
+            f"bytes={ee_summary['bytes']} projection={EQUAL_EARTH_PROJECTION} "
+            f"data_version={EQUAL_EARTH_DATA_VERSION}"
+        )
+        return 0
+
+    if args.release_root is None:
+        parser.error("--release-root is required (or pass --equal-earth-root with --equal-earth-manifest)")
     root = args.release_root.expanduser().resolve()
     dist = root / "dist"
     if not dist.is_dir():
@@ -1405,6 +1974,8 @@ def main(argv: list[str] | None = None) -> int:
         validate_feature_headers(files)
     validate_optional_public_assets(files, raw_geometry_required)
     validate_optional_open_data_json(files)
+    equal_earth_summary = validate_equal_earth_dist(dist, files, info)
+    validate_equal_earth_headers(files, equal_earth_summary is not None)
 
     if baseline_included:
         baseline_summary = verify_baseline_tree(dist, info, bool(args.require_baseline_full))
@@ -1451,6 +2022,13 @@ def main(argv: list[str] | None = None) -> int:
         + (
             f" baseline_files={baseline_summary['files']} baseline_bytes={baseline_summary['bytes']}"
             if baseline_summary
+            else ""
+        )
+        + (
+            f" equal_earth_files={equal_earth_summary['files']}"
+            f" equal_earth_chunks={equal_earth_summary['chunks']}"
+            f" equal_earth_bytes={equal_earth_summary['bytes']}"
+            if equal_earth_summary
             else ""
         )
     )

@@ -3,7 +3,7 @@
   "@type": "Dataset",
   "@id": "https://gtamapdata.org/#dataset",
   "name": "GTAmap v1.1: Global Multi-year Administrative Divisions Dataset",
-  "description": "Global administrative boundaries: 244 country/territory packages with source-specific time coverage. Package snapshot years span the 1986–2026 union across all packages, with 89 entities having a single snapshot; these are package snapshot labels, not necessarily actual observations, and gaps are left unfilled. Four global anchor years (2000, 2010, 2020, 2025) are release anchor snapshots, not same-year measurements. Feature-level provenance and confidence, and documented change-event tables. Web-map geometry is simplified; country GeoParquet packages provide research geometry.",
+  "description": "Global administrative boundaries: 244 country/territory packages with source-specific time coverage. Package snapshot years span the 1986–2026 union across all packages, with 89 entities having a single snapshot; these are package snapshot labels, not necessarily actual observations, and gaps are left unfilled. Four global anchor years (2000, 2010, 2020, 2025) are release anchor snapshots, not same-year measurements. Feature-level provenance and confidence, and documented change-event tables. Online map display tiles are derived from the generalized web overview (native EPSG:8857 Equal Earth tiles from /assets/data/equal-earth/v1/index.json); downloadable web GeoJSON and the 17 frozen v1.1 offline PMTiles remain simplified/generalized (the PMTiles are EPSG:3857). Map selection and export prefer verifiable WGS 84 (EPSG:4326) release-precision originals where available (ADM0 defaults to the global CN_standard scope, country_native original geometry on explicit request where applicable, ordinary ADM1/ADM2 follow the detail policy), falling back to the simplified preview when unavailable or policy-restricted; country GeoParquet packages provide research geometry.",
   "url": "https://gtamapdata.org/",
   "version": "1.1",
   "datePublished": "2026-09-29",
@@ -2001,6 +2001,13 @@
       "contentUrl": "https://data.gtamapdata.org/data/packages/v1.1/pmtiles/map/adm2_2025_south_america.pmtiles",
       "encodingFormat": "application/vnd.pmtiles",
       "contentSize": "21291204 bytes"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "assets/data/equal-earth/v1/index.json",
+      "contentUrl": "https://gtamapdata.org/assets/data/equal-earth/v1/index.json",
+      "encodingFormat": "application/json",
+      "description": "Static Equal Earth (EPSG:8857) map-display tile manifest. Display tiles are derived from the frozen web overview; GIS release packages and /map selection/export originals remain WGS 84 (EPSG:4326). The 17 frozen v1.1 offline PMTiles are EPSG:3857."
     }
   ]
 }

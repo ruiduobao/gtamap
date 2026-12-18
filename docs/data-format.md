@@ -17,7 +17,7 @@
 | `catalog.json`、`dataset.json` | JSON | — | 网站公开下载目录与机器可读数据集元数据 |
 | `data/web/*.geojson`、`data/pmtiles/map/*.pmtiles` | GeoJSON / PMTiles | 简化或概化几何 | 在线地图展示数据；所选要素可另存为 SHP、GPKG、SVG 或 GeoJSON |
 
-- 全部矢量数据的坐标系为 **WGS84（EPSG:4326）**；`area_km2` 字段按 **EPSG:6933 等积投影**计算。
+- 研究发布包与 GIS 矢量原件（含所选要素导出的 GeoJSON/GPKG/SHP）的坐标系为 **WGS84（EPSG:4326）**；`area_km2` 字段按 **EPSG:6933 等积投影**计算。在线地图展示瓦片使用 **EPSG:8857（Equal Earth）**，冻结 v1.1 离线 PMTiles 仍为 **EPSG:3857（Web Mercator）**。
 - v1.1 发布清单记录 **712 个文件 / 42,540,806,182 字节（约 42.54 GB）**；下载后请用 `manifest.csv` 核对 SHA-256。网站目录列出实际公开的下载文件。
 
 ## 2. 标准 20 列字段字典（逐国时间序列）

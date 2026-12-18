@@ -316,7 +316,7 @@
 
 
         <h3 style="margin-top:2rem" data-i18n="download.global.pmtilesTitle" data-i18n-auto="1">Offline vector tiles (PMTiles) · for your own web map</h3>
-        <p class="small muted" style="margin-top:0.35rem" data-i18n-html="download.global.pmtilesLeadHtml" data-i18n-auto="1">The 17 <code>.pmtiles</code> files total about <strong>240.6 MB</strong> and contain the same tiles as the <a href="map.html">map explorer</a>. <strong>They are not regular GIS layers</strong>: use MapLibre GL JS with PMTiles or a compatible client. For viewing only, use GeoJSON.</p>
+        <p class="small muted" style="margin-top:0.35rem" data-i18n-html="download.global.pmtilesLeadHtml" data-i18n-auto="1">The 17 <code>.pmtiles</code> files total about <strong>240.6 MB</strong>. These frozen v1.1 offline tiles are Web Mercator (<strong>EPSG:3857</strong>) and work with MapLibre GL JS + PMTiles or a compatible client; the <a href="map.html">map explorer</a> renders its own native Equal Earth (<strong>EPSG:8857</strong>) tiles. <strong>They are not regular GIS layers</strong>; the GIS originals remain EPSG:4326. For viewing only, use GeoJSON.</p>
         <div class="table-wrap">
           <table class="data-table open-table">
             <caption data-i18n-html="download.pmtiles.caption" data-i18n-auto="1">PMTiles vector tiles (MVT · zoom 0–8 · all attributes: unit_id / iso3 / name / conf_grade)</caption>
@@ -843,9 +843,15 @@ print(bad[["iso3", "zip_bytes", "local"]])</code></pre>
             </tr>
             <tr>
               <th scope="row" class="row-title mono">data/pmtiles/index.json</th>
-              <td data-i18n="download.api.pmtiles.purpose" data-i18n-auto="1">Offline map tile package index</td>
+              <td data-i18n="download.api.pmtiles.purpose" data-i18n-auto="1">Offline tile package index (offline packages only; not used by the online map)</td>
               <td><code>files[].path</code> <code>files[].unit_count</code></td>
-              <td data-i18n="download.api.pmtiles.missing" data-i18n-auto="1">The map page falls back to GeoJSON</td>
+              <td data-i18n="download.api.pmtiles.missing" data-i18n-auto="1">Offline packages are unaffected; the online map uses its own EPSG:8857 manifest</td>
+            </tr>
+            <tr>
+              <th scope="row" class="row-title mono">assets/data/equal-earth/v1/index.json</th>
+              <td data-i18n="download.api.ee.purpose" data-i18n-auto="1">Online map tile manifest (native EPSG:8857)</td>
+              <td><code>projection</code> <code>tile_grid</code> <code>files[].key</code></td>
+              <td data-i18n="download.api.ee.missing" data-i18n-auto="1">Falls back to a bounded ADM0 preview (no bulk ADM1/ADM2 download); SVG only if native initialization fails</td>
             </tr>
           </tbody>
         </table>

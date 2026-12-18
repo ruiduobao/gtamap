@@ -1,33 +1,23 @@
 /* ==========================================================================
    GTAmap — 地图浏览页脚本 / Map explorer script
-   依赖：MapLibre GL JS 4.7.1、pmtiles 3.2.0（同源 assets/vendor/，见 map.html；不可用时降级 SVG）
-   数据（首选）：data/pmtiles/map/*.pmtiles —— 矢量瓦片（PMTiles v3，z0–z8，HTTP Range 按需读取）
-   数据（回退）：data/web/global_adm0_<year>.geojson
-                data/web/global_adm1_<year>.geojson
-                data/web/global_adm2_2025_<continent>.geojson
-   设计要点：
-   - PMTiles 优先：pmtiles 库缺失 / index.json 不可用 / 分片 404 / 矢量源加载超时
-     → 自动回退到 GeoJSON（原逻辑完整保留，可独立工作）；
-   - 所有 fetch 均带「探测 → 失败延时重试一次 → 优雅降级」策略，无未捕获异常；
-   - ADM2 仅 2025：选择其他年份时提示并自动回退 ADM1；PMTiles 下按大洲分 source 懒加载（空占位分片自动跳过）；
-   - PMTiles 层级/年份切换用 source.setUrl()（原地换 URL，层与 paint 不动）；
-     GeoJSON 模式沿用 source.setData()。
+   默认（唯一）渲染路径：EPSG:8857「WGS 84 / Equal Earth Greenwich」原生 Canvas 地图。
+     window.GTAMAP_EQUAL_EARTH / GTAMAP_EQUAL_EARTH_GEOMETRY（共享公式与几何）
+     window.GTAMAP_EQUAL_EARTH_TILES.configure(index, 'data/equal-earth/v1.1/') + open(urlOrKey)
+     window.GTAMAP_EQUAL_EARTH_MAP.create(opts)（无需 WebGL；真实 MapLibre 形状表面）
+     索引：assets/data/equal-earth/v1/index.json；合成 URL：
+       pmtiles://data/equal-earth/v1.1/<key>.pmtiles
+   降级：只用小体积 ADM0 地理预览或 Equal Earth SVG，严禁整拉 ADM1/ADM2 GeoJSON。
+   选中/原件用投影副本显示，原始 feature 保持 EPSG:4326（query/导出不变）。
    ========================================================================== */
 (function () {
   'use strict';
 
   /* ======================================================================
-     〇、运行模式与 PMTiles 常量
+     〇、运行模式与常量
      ====================================================================== */
   var PROD_HOSTS = ['gtamapdata.org', 'www.gtamapdata.org'];
   var ON_PRODUCTION = PROD_HOSTS.indexOf(String(window.location.hostname || '').toLowerCase()) !== -1;
   var R2_DATA_BASE = 'https://data.gtamapdata.org/data/packages/v1.1/';
-  var PMTILES_BASE = ON_PRODUCTION
-    ? R2_DATA_BASE + 'pmtiles/map/'
-    : 'data/pmtiles/map/';                        // 生产走 R2；本地/预览仍读站内
-  var PMTILES_INDEX_URL = ON_PRODUCTION
-    ? R2_DATA_BASE + 'pmtiles/index.json'
-    : 'data/pmtiles/index.json';                  // 清单与生产瓦片来自同一版
   var LOCAL_GEOJSON_BASE = 'data/web/';
   var R2_GEOJSON_BASE = R2_DATA_BASE + 'web/';
   var GEOJSON_BASE = ON_PRODUCTION
@@ -51,6 +41,14 @@
   var DETAIL_SOURCE_MAXZOOM = 18;                // 细节层 source maxzoom（避免 z8 overzoom 上限）
   var MAP_MAX_ZOOM = 18;                         // 地图最大缩放（原为 12）
   var DETAIL_DEBOUNCE_MS = 180;
+
+  /* --------------------------------------------------------------------
+     Equal Earth（EPSG:8857）主路径常量
+     -------------------------------------------------------------------- */
+  var EE_PROJECTION = 'EPSG:8857';
+  var EE_CHUNK_BASE = 'data/equal-earth/v1.1/'; // 分块根路径（chunks/<key>/<n>.bin）
+  var EE_INDEX_URL = 'assets/data/equal-earth/v1/index.json'; // tracked manifest
+  var EE_SCHEME = 'pmtiles://';                  // 合成 native URL 方案（适配器→tiles reader）
 
   /* --------------------------------------------------------------------
      DOM
@@ -219,7 +217,67 @@
     'map.row.policy': { en: "Boundary view", zh: "边界口径", ja: "境界基準", fr: "Référentiel de limites", ko: "경계 기준", pt: "Referência de limites", de: "Grenzreferenz", hi: "सीमा संदर्भ", es: "Referencia de límites" },
     'map.policy.globalOverview': { en: "Global overview policy (CN_standard); country package originals are not auto-substituted", zh: "全球总览口径（CN_standard）；不会自动替换为国家包原件", ja: "世界概略の基準（CN_standard）。国別パッケージ原件へ自動置換しません", fr: "Référentiel de la vue mondiale (CN_standard) ; les originaux des paquets pays ne sont pas remplacés automatiquement", ko: "세계 개요 기준(CN_standard); 국가 패키지 원본으로 자동 대체하지 않음", pt: "Referência da visão global (CN_standard); originais de pacotes de países não são substituídos automaticamente", de: "Referenz der globalen Übersicht (CN_standard); Originale aus Länderpaketen werden nicht automatisch ersetzt", hi: "वैश्विक अवलोकन मानक (CN_standard); देश पैकेज मूल स्वतः प्रतिस्थापित नहीं होते", es: "Referencia de la vista global (CN_standard); los originales de paquetes país no se sustituyen automáticamente" },
     'map.policy.countryNative': { en: "Country package original (country_native) — may differ from global overview policy", zh: "国家包原件（country_native）— 可能与全球总览制图口径不同", ja: "国別パッケージ原件（country_native）— 世界概略の基準と異なる場合があります", fr: "Original du paquet pays (country_native) — peut différer du référentiel mondial", ko: "국가 패키지 원본(country_native) — 세계 개요 기준과 다를 수 있음", pt: "Original do pacote do país (country_native) — pode diferir da referência global", de: "Original aus dem Länderpaket (country_native) — kann von der globalen Übersichtsreferenz abweichen", hi: "मूल देश पैकेज (country_native) — वैश्विक अवलोकन मानक से भिन्न हो सकता है", es: "Original del paquete país (country_native) — puede diferir de la referencia global" },
-    'map.toast.policyPreview': { en: "Policy-sensitive feature: showing/exporting the global overview preview. Use “View original country package geometry” to load the original explicitly.", zh: "政策敏感要素：当前显示/导出为全球总览概化预览。如需原件，请点击“查看国家包原始几何”显式加载。", ja: "政策的に敏感な要素：世界概略のプレビューを表示・書き出しします。原件は「国別パッケージの元ジオメトリを表示」で明示的に読み込んでください。", fr: "Entité sensible : affichage/export de l’aperçu mondial. Utilisez « Voir la géométrie originale du paquet pays » pour charger l’original explicitement.", ko: "정책 민감 요소: 세계 개요 미리보기를 표시/내보냅니다. 원본은 “국가 패키지 원본 지오메트리 보기”로 명시적으로 불러오세요.", pt: "Feição sensível: exibindo/exportando a prévia da visão global. Use “Ver geometria original do pacote do país” para carregar o original explicitamente.", de: "Politisch sensibles Objekt: globale Übersichtsvorschau wird angezeigt/exportiert. Original über „Originalgeometrie aus dem Länderpaket anzeigen“ explizit laden.", hi: "नीति-संवेदनशील फ़ीचर: वैश्विक अवलोकन पूर्वावलोकन दिखाया/निर्यात किया जा रहा है। मूल स्पष्ट रूप से लोड करने के लिए “मूल देश पैकेज ज्यामिति देखें” चुनें।", es: "Entidad sensible: se muestra/exporta la vista previa global. Use “Ver geometría original del paquete del país” para cargar el original explícitamente." }
+    'map.toast.policyPreview': { en: "Policy-sensitive feature: showing/exporting the global overview preview. Use “View original country package geometry” to load the original explicitly.", zh: "政策敏感要素：当前显示/导出为全球总览概化预览。如需原件，请点击“查看国家包原始几何”显式加载。", ja: "政策的に敏感な要素：世界概略のプレビューを表示・書き出しします。原件は「国別パッケージの元ジオメトリを表示」で明示的に読み込んでください。", fr: "Entité sensible : affichage/export de l’aperçu mondial. Utilisez « Voir la géométrie originale du paquet pays » pour charger l’original explicitement.", ko: "정책 민감 요소: 세계 개요 미리보기를 표시/내보냅니다. 원본은 “국가 패키지 원본 지오메트리 보기”로 명시적으로 불러오세요.", pt: "Feição sensível: exibindo/exportando a prévia da visão global. Use “Ver geometria original do pacote do país” para carregar o original explicitamente.", de: "Politisch sensibles Objekt: globale Übersichtsvorschau wird angezeigt/exportiert. Original über „Originalgeometrie aus dem Länderpaket anzeigen“ explizit laden.", hi: "नीति-संवेदनशील फ़ीचर: वैश्विक अवलोकन पूर्वावलोकन दिखाया/निर्यात किया जा रहा है। मूल स्पष्ट रूप से लोड करने के लिए “मूल देश पैकेज ज्यामिति देखें” चुनें।", es: "Entidad sensible: se muestra/exporta la vista previa global. Use “Ver geometría original del paquete del país” para cargar el original explícitamente." },
+    'map.projection.equalEarth': {
+      en: 'Equal Earth (EPSG:8857)', zh: '等面积投影（EPSG:8857）', ja: '等積投影（EPSG:8857）',
+      fr: 'Projection équivalente (EPSG:8857)', ko: '등면적 투영(EPSG:8857)', pt: 'Projeção equivalente (EPSG:8857)',
+      de: 'Flächentreue Projektion (EPSG:8857)', hi: 'समान क्षेत्र प्रक्षेपण (EPSG:8857)', es: 'Proyección equivalente (EPSG:8857)'
+    },
+    'map.msg.eeBounded': {
+      en: '{tag} unavailable — showing {year} ADM0 overview (full ADM1/ADM2 files are never downloaded).',
+      zh: '{tag} 不可用 — 显示 {year} 年 ADM0 总览（绝不整包下载 ADM1/ADM2）。',
+      ja: '{tag} を利用できません — {year} 年の ADM0 概覧を表示中（ADM1/ADM2 の全量ファイルはダウンロードしません）。',
+      fr: '{tag} indisponible — affichage de la vue ADM0 {year} (les fichiers ADM1/ADM2 complets ne sont jamais téléchargés).',
+      ko: '{tag}을(를) 사용할 수 없습니다 — {year} ADM0 개요 표시 중(ADM1/ADM2 전체 파일은 다운로드하지 않음).',
+      pt: '{tag} indisponível — exibindo visão ADM0 de {year} (arquivos ADM1/ADM2 completos nunca são baixados).',
+      de: '{tag} nicht verfügbar — ADM0-Übersicht {year} wird angezeigt (vollständige ADM1/ADM2-Dateien werden nie geladen).',
+      hi: '{tag} उपलब्ध नहीं — {year} ADM0 अवलोकन दिखाया जा रहा है (पूर्ण ADM1/ADM2 फ़ाइलें कभी डाउनलोड नहीं होतीं)।',
+      es: '{tag} no disponible — se muestra la vista ADM0 de {year} (los archivos completos ADM1/ADM2 nunca se descargan).'
+    },
+    'map.msg.eeBoundedAdm0': {
+      en: 'Vector tiles unavailable — showing {year} ADM0 overview. Use Retry to reload native vector tiles.',
+      zh: '矢量瓦片不可用 — 当前显示 {year} 年 ADM0 概览。点击“重试”可重新加载原生矢量瓦片。',
+      ja: 'ベクタータイルを利用できません — {year} 年の ADM0 概覧を表示中です。「再試行」でネイティブベクタータイルを再読み込みできます。',
+      fr: 'Tuiles vectorielles indisponibles — affichage de la vue ADM0 {year}. Utilisez « Réessayer » pour recharger les tuiles vectorielles natives.',
+      ko: '벡터 타일을 사용할 수 없습니다 — {year} ADM0 개요 표시 중. ‘다시 시도’로 네이티브 벡터 타일을 다시 불러오세요.',
+      pt: 'Camadas vetoriais indisponíveis — exibindo visão ADM0 de {year}. Use “Tentar novamente” para recarregar as camadas vetoriais nativas.',
+      de: 'Vektorkacheln nicht verfügbar — ADM0-Übersicht {year} wird angezeigt. Über „Erneut versuchen“ native Vektorkacheln neu laden.',
+      hi: 'वेक्टर टाइल उपलब्ध नहीं — {year} ADM0 अवलोकन दिखाया जा रहा है। मूल वेक्टर टाइल पुनः लोड करने के लिए “पुनः प्रयास” चुनें।',
+      es: 'Teselas vectoriales no disponibles — se muestra la vista ADM0 de {year}. Use «Reintentar» para recargar las teselas vectoriales nativas.'
+    },
+    'map.msg.eeBoundedAdm0Failed': {
+      en: 'Vector tiles unavailable and {year} ADM0 overview could not be loaded. Use Retry to try again.',
+      zh: '矢量瓦片不可用，且 {year} 年 ADM0 概览加载失败。点击“重试”重试。',
+      ja: 'ベクタータイルを利用できず、{year} 年の ADM0 概覧も読み込めませんでした。「再試行」で再試行してください。',
+      fr: 'Tuiles vectorielles indisponibles et la vue ADM0 {year} n’a pas pu être chargée. Utilisez « Réessayer ».',
+      ko: '벡터 타일을 사용할 수 없고 {year} ADM0 개요도 불러오지 못했습니다. ‘다시 시도’를 눌러 재시도하세요.',
+      pt: 'Camadas vetoriais indisponíveis e a visão ADM0 de {year} não pôde ser carregada. Use “Tentar novamente”.',
+      de: 'Vektorkacheln nicht verfügbar und ADM0-Übersicht {year} konnte nicht geladen werden. Über „Erneut versuchen“ erneut probieren.',
+      hi: 'वेक्टर टाइल उपलब्ध नहीं और {year} ADM0 अवलोकन भी लोड नहीं हो सका। पुनः प्रयास के लिए “पुनः प्रयास” चुनें।',
+      es: 'Teselas vectoriales no disponibles y no se pudo cargar la vista ADM0 de {year}. Use «Reintentar» para volver a intentarlo.'
+    },
+    'map.msg.eeLevelMissing': {
+      en: '{tag} unavailable in this manifest — showing {year} ADM0 overview (other levels are unaffected).',
+      zh: '{tag} 在当前清单中不可用 — 显示 {year} 年 ADM0 总览（其余层级不受影响）。',
+      ja: '{tag} はこのマニフェストにありません — {year} 年の ADM0 概覧を表示中（他の階層には影響しません）。',
+      fr: '{tag} indisponible dans ce manifeste — affichage de la vue ADM0 {year} (les autres niveaux ne sont pas affectés).',
+      ko: '{tag}이(가) 이 매니페스트에 없습니다 — {year} ADM0 개요 표시 중(다른 레벨은 영향 없음).',
+      pt: '{tag} indisponível neste manifesto — exibindo visão ADM0 de {year} (os outros níveis não são afetados).',
+      de: '{tag} in diesem Manifest nicht verfügbar — ADM0-Übersicht {year} wird angezeigt (andere Ebenen bleiben unberührt).',
+      hi: '{tag} इस मैनिफ़ेस्ट में उपलब्ध नहीं है — {year} ADM0 अवलोकन दिखाया जा रहा है (अन्य स्तर प्रभावित नहीं हैं)।',
+      es: '{tag} no disponible en este manifiesto — se muestra la vista ADM0 de {year} (los otros niveles no se ven afectados).'
+    },
+    'map.msg.eeSvgUnavailable': {
+      en: 'Projection dependencies are unavailable — the map cannot be drawn.',
+      zh: '投影依赖不可用 — 无法绘制地图。',
+      ja: '投影依存関係が利用できないため、地図を描画できません。',
+      fr: 'Les dépendances de projection sont indisponibles — la carte ne peut pas être dessinée.',
+      ko: '투영 종속성을 사용할 수 없어 지도를 그릴 수 없습니다.',
+      pt: 'As dependências de projeção estão indisponíveis — o mapa não pode ser desenhado.',
+      de: 'Projektionsabhängigkeiten sind nicht verfügbar — die Karte kann nicht gezeichnet werden.',
+      hi: 'प्रक्षेपण निर्भरताएँ उपलब्ध नहीं हैं — मानचित्र नहीं बनाया जा सकता।',
+      es: 'Las dependencias de proyección no están disponibles — no se puede dibujar el mapa.'
+    }
   };
 
   function tr(key, fallback, params) {
@@ -282,10 +340,7 @@
       }
       if (currentPanel && normalizeRawLevel(currentPanel.level) === 'adm0') {
         var panel = currentPanel;
-        showFeaturePanel(panel.props, panel.level, panel.year, panel.feature, {
-          quality: panel.quality, source: panel.source, sourceYear: panel.sourceYear,
-          token: panel.token, policySensitive: panel.policySensitive, explicitOriginal: panel.explicitOriginal
-        });
+        showFeaturePanel(panel.props, panel.level, panel.year, panel.feature, panelMetaFrom(panel));
       }
       if (state.degraded && !state.mapReady) {
         svgView.year = null; // 强制用九语规范名重绘 SVG 标题
@@ -406,8 +461,13 @@
   }
 
   function updateCommunityEntry() {
-    if (!el.communityEntry) return;
-    el.communityEntry.href = buildCommunityUrl(state.level, state.year, null, 'map');
+    var entry = el.communityEntry;
+    if (!entry) {
+      // 顶栏 Edit 链接（community.html?...）未带专用 id 时也同步当前 level/year
+      try { entry = document.querySelector('.site-nav a.nav-link[href^="community.html?"]'); } catch (e) { entry = null; }
+    }
+    if (!entry) return;
+    entry.href = buildCommunityUrl(state.level, state.year, null, 'map');
   }
 
   var RETRY_DELAY_MS = 8000; // 数据生成中的场景：失败后等待一次再重试（GeoJSON 回退路径）
@@ -432,10 +492,17 @@
     reqId: 0,            // 请求令牌：防止慢请求覆盖新选择（GeoJSON 路径）
     map: null,
     mapReady: false,
+    ee: false,           // 是否走 Equal Earth 原生适配器（Canvas，无需 WebGL）
+    projection: null,    // 当前投影 EPSG code（EPSG:8857 / EPSG:3857）
+    eeIndex: null,       // Equal Earth manifest（已验证 projection）
+    eeChunks: null,      // chunk reader 实例
+    eeBounded: false,    // 索引/瓦片失败后的有界 ADM0 预览态
+    eeBootSeq: 0,        // 原生 bootstrap 代次（取消过期回调/防重入）
+    eeBooting: false,    // 原生 manifest configure 进行中
     degraded: false,     // 底图/WebGL 不可用时的本地搜索降级态
-    mode: 'geojson',     // 'pmtiles' | 'geojson'
-    fallbackDone: false, // 已回退过，避免循环
-    missingContinents: {}, // PMTiles 下未就绪（缺失）的大洲
+    mode: 'geojson',     // 'pmtiles'（原生矢量）| 'geojson'（有界 ADM0 预览）
+    missingContinents: {}, // 原生矢量下未就绪（缺失）的大洲
+    missingLevels: {},   // manifest 中缺失的层级（不请求、不阻塞当前可用层）
     basemapAdded: false,
     adm0Fallback: false, // GeoJSON 回退中高一级不可用，正显示同年 ADM0（保留原层级选择）
     vectorUrls: {},      // PMTiles sourceId → 当前 URL（自行记账，判断是否需要 setUrl）
@@ -457,9 +524,7 @@
   var fatalKey = '';
   var currentPanel = null;
 
-  var pmtilesLibOk = false;   // pmtiles 库可用且协议注册成功
-  var pmtilesIndex = null;    // data/pmtiles/index.json 内容
-  var pmtilesIndexPromise = null;
+  var pmtilesIndex = null;    // Equal Earth manifest（configure 后的校验来源）
   var vectorWatchdog = null;  // 矢量源加载看门狗 timer
   var basemapWatchdog = null; // 底图/MapLibre load 看门狗（超时进入本地搜索降级）
   var adm2Skip = {};          // 空占位分片（index.json empty_placeholder，无内容，不建 source）
@@ -819,10 +884,15 @@
       return Promise.resolve(loader.getFeature(req)).then(function (res) {
         var out = normalizeFeatureResult(res, yr);
         if (!out) return null;
-        // 严格身份校验：返回要素必须匹配请求的 unit_id / iso3
+        // 严格身份校验：请求了 unit_id / iso3 时，返回要素必须实际携带并严格一致
+        // （正常 loader 会补齐这两个字段；缺字段不再视为通过，避免未识别几何被套上请求身份）
         var op = out.feature.properties || {};
-        if (props && props.unit_id && op.unit_id && String(op.unit_id) !== String(props.unit_id)) return null;
-        if (props && props.iso3 && op.iso3 && String(op.iso3).toUpperCase() !== String(props.iso3).toUpperCase()) return null;
+        var reqUid = (props && props.unit_id !== undefined && props.unit_id !== null) ? String(props.unit_id).trim() : '';
+        var reqIso = (props && props.iso3 !== undefined && props.iso3 !== null) ? String(props.iso3).trim().toUpperCase() : '';
+        var gotUid = (op.unit_id !== undefined && op.unit_id !== null) ? String(op.unit_id).trim() : '';
+        var gotIso = (op.iso3 !== undefined && op.iso3 !== null) ? String(op.iso3).trim().toUpperCase() : '';
+        if (reqUid && gotUid !== reqUid) return null;
+        if (reqIso && gotIso !== reqIso) return null;
         out.scope = 'country_native';
         out.globalFile = false;
         cacheRawFeatures(lv, yr, [out.feature], { scope: 'selection', source: out.source, sourceYear: out.sourceYear });
@@ -836,32 +906,10 @@
 
   function currentRawBBox(map) {
     try {
-      var b = map.getBounds();
-      var west = Number(b.getWest()), south = Number(b.getSouth());
-      var east = Number(b.getEast()), north = Number(b.getNorth());
-      if (![west, south, east, north].every(isFinite)) return null;
-      var span = east - west;
-      if (span >= 360 - 1e-6) {
-        // 真正跨全球（或等于/超过一圈）才返回全世界
-        return [-180, Math.max(-90, Math.min(90, south)), 180, Math.max(-90, Math.min(90, north))];
-      }
-      if (span < 0) span = ((span % 360) + 360) % 360;
-      if (span >= 360 - 1e-6) {
-        return [-180, Math.max(-90, Math.min(90, south)), 180, Math.max(-90, Math.min(90, north))];
-      }
-      // 归一化越界经度（如 170…190、-190…-170），保留跨日界线 west > east
-      var wNorm = ((west + 180) % 360 + 360) % 360 - 180;
-      var eNorm = wNorm + span;
-      if (eNorm > 180) eNorm -= 360;
-      if (eNorm < -180) eNorm += 360;
-      if (wNorm <= -180 + 1e-9) wNorm = -180;
-      if (eNorm >= 180 - 1e-9) eNorm = 180;
-      return [
-        wNorm,
-        Math.max(-90, Math.min(90, south)),
-        eNorm,
-        Math.max(-90, Math.min(90, north))
-      ];
+      // 适配器 getBounds() 已由投影视窗做保守经纬度反解（曲线边界/日界线安全）
+      var arr = lngLatBoundsToArray(map.getBounds());
+      if (!arr) return null;
+      return normalizeGeographicBBox(arr[0], arr[1], arr[2], arr[3]);
     } catch (e) {
       return null;
     }
@@ -879,7 +927,14 @@
     if (!state.map || !state.mapReady) return;
     try {
       var src = state.map.getSource(DETAIL_SRC);
-      if (src && typeof src.setData === 'function') src.setData(fc || EMPTY_FC);
+      if (src && typeof src.setData === 'function') {
+        var data = fc || EMPTY_FC;
+        if (state.ee && data && data.features) {
+          // 投影显示副本独立于原始 feature；大几何不复制，由适配器只投影一次
+          data = { type: 'FeatureCollection', features: data.features.map(displayFeatureCopy).filter(Boolean) };
+        }
+        src.setData(data);
+      }
     } catch (e) { /* ignore */ }
   }
 
@@ -937,7 +992,11 @@
       return;
     }
     var bbox = currentRawBBox(map);
-    if (!bbox) return;
+    if (!bbox) {
+      // 无法保守反解视窗（如超世界域）→ 取消在途请求并清掉旧 detail，避免残留错位
+      if (d.active || d.pending || d.error || d.policyBlocked || d.tooDense || d.controller) resetDetail();
+      return;
+    }
     var key = rawCacheKey(level, year);
     if ((d.active || d.policyBlocked || d.tooDense) && !d.error && d.key === key && d.bbox && sameRawBBox(d.bbox, bbox)) return;
     cancelDetailTimer();
@@ -1090,58 +1149,16 @@
   }
 
   /* ======================================================================
-     一、PMTiles 能力检测 / 协议注册 / 路径规约
+     一、合成 native URL 规约
      ====================================================================== */
-  function pmtilesSupported() {
-    if (window.__PMTILES_LOAD_FAILED__) return false;                 // map.html 中的脚本失败标记
-    if (typeof window.pmtiles === 'undefined' || !window.pmtiles ||
-        typeof window.pmtiles.Protocol !== 'function') return false;
-    return typeof window.maplibregl !== 'undefined' && typeof maplibregl.addProtocol === 'function';
-  }
-
-  /** 注册 pmtiles:// 协议（仅一次，需在 addSource 之前） */
-  function registerPmtilesProtocol() {
-    try {
-      var protocol = new pmtiles.Protocol();            // v3.x API
-      maplibregl.addProtocol('pmtiles', protocol.tile);
-      return true;
-    } catch (err) {
-      console.warn('[GTAmap map] pmtiles 协议注册失败 / protocol registration failed:', err);
-      return false;
-    }
-  }
-
-  /** 单文件层（ADM0/ADM1）URL：data/pmtiles/map/adm<level>_<year>.pmtiles */
+  /** 单文件层（ADM0/ADM1）合成 native URL：pmtiles://data/equal-earth/v1.1/<key>.pmtiles */
   function pmtilesUrlFor(level, year) {
-    return 'pmtiles://' + PMTILES_BASE + 'adm' + String(level).slice(3) + '_' + year + '.pmtiles';
+    return eeNativeUrl('adm' + String(level).slice(3) + '_' + year);
   }
 
-  /** ADM2 分洲 URL：data/pmtiles/map/adm2_2025_<continent>.pmtiles */
+  /** ADM2 分洲合成 native URL：pmtiles://data/equal-earth/v1.1/adm2_2025_<continent>.pmtiles */
   function pmtilesAdm2Url(continent) {
-    return 'pmtiles://' + PMTILES_BASE + 'adm2_2025_' + continent + '.pmtiles';
-  }
-
-  /** 读取 index.json（清单：unit_count / zoom / bbox），失败 → 上层回退 GeoJSON */
-  function loadPmtilesIndex() {
-    if (pmtilesIndexPromise) return pmtilesIndexPromise;
-    pmtilesIndexPromise = fetch(PMTILES_INDEX_URL, { cache: 'no-cache' })
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status + ' · ' + PMTILES_INDEX_URL);
-        return res.json();
-      })
-      .then(function (json) {
-        if (!json || !Array.isArray(json.files)) throw new Error('invalid pmtiles index · ' + PMTILES_INDEX_URL);
-        pmtilesIndex = json;
-        // 空占位分片（如 adm2_2025_other：placeholder 文件不含任何瓦片）不建 source，
-        // 否则会被误判为「缺失大洲」，且 pmtiles 库无法解析该占位文件头。
-        (json.files || []).forEach(function (f) {
-          if (f.level === 'adm2' && (f.empty_placeholder === true || Number(f.unit_count) === 0)) {
-            adm2Skip[f.continent] = true;
-          }
-        });
-        return json;
-      });
-    return pmtilesIndexPromise;
+    return eeNativeUrl('adm2_2025_' + continent);
   }
 
   /** 从 index.json 汇总某层某年的单元数（排除 *_world 副本，剔除缺失大洲） */
@@ -1164,6 +1181,256 @@
       }
     }
     return total;
+  }
+
+  /* ======================================================================
+     一·B、Equal Earth 主路径：公式 / 几何 / 分块 / 适配器
+     ----------------------------------------------------------------------
+     实际模块（map.html 已按顺序加载，缺失时只做有界降级）：
+       GTAMAP_EQUAL_EARTH            共享公式（forward/inverse/projectBounds/…）
+       GTAMAP_EQUAL_EARTH_GEOMETRY   共享几何（projectGeometry 显示副本）
+       GTAMAP_EQUAL_EARTH_TILES      分块读取器 configure(index, base) + open(urlOrKey)
+       GTAMAP_EQUAL_EARTH_MAP        原生 OL 适配器 create(opts) -> MapLibre 形状表面
+     ====================================================================== */
+  function equalEarthCore() {
+    var ee = window.GTAMAP_EQUAL_EARTH;
+    if (!ee || typeof ee.forward !== 'function' || typeof ee.inverse !== 'function') return null;
+    return ee;
+  }
+
+  function equalEarthGeometry() {
+    var g = window.GTAMAP_EQUAL_EARTH_GEOMETRY;
+    if (!g || typeof g.projectGeometry !== 'function') return null;
+    return g;
+  }
+
+  function equalEarthTiles() {
+    var t = window.GTAMAP_EQUAL_EARTH_TILES;
+    if (!t || typeof t.configure !== 'function' || typeof t.open !== 'function') return null;
+    return t;
+  }
+
+  function equalEarthAdapter() {
+    var m = window.GTAMAP_EQUAL_EARTH_MAP;
+    return (m && typeof m.create === 'function') ? m : null;
+  }
+
+  /** 合成 native URL：pmtiles://data/equal-earth/v1.1/<key>.pmtiles（tiles open 按 basename 解析） */
+  function eeNativeUrl(key) {
+    return EE_SCHEME + EE_CHUNK_BASE + key + '.pmtiles';
+  }
+
+  /**
+   * manifest 真实验证入口：tiles configure(index, base) 强校验 projection=EPSG:8857、
+   * schema、tile_grid、分块与 sha256；失败即拒绝（绝不信任文件名）。
+   */
+  var eeIndexPromise = null;
+  function loadEqualEarthIndex() {
+    if (eeIndexPromise) return eeIndexPromise;
+    var tiles = equalEarthTiles();
+    if (!tiles) return Promise.reject(new Error('GTAMAP_EQUAL_EARTH_TILES unavailable'));
+    var p = fetch(EE_INDEX_URL, { cache: 'no-cache' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status + ' · ' + EE_INDEX_URL);
+      return res.json();
+    }).then(function (json) {
+      if (!json || typeof json !== 'object' || !Array.isArray(json.files)) {
+        throw new Error('invalid equal-earth index');
+      }
+      var status = tiles.configure(json, EE_CHUNK_BASE);
+      if (!status || status.projection !== EE_PROJECTION) {
+        throw new Error('equal-earth projection mismatch: ' +
+          (status && status.projection ? status.projection : 'missing'));
+      }
+      pmtilesIndex = json;              // 复用 vectorUnitCount / adm2Skip 语义
+      state.eeIndex = json;
+      adm2Skip = {};
+      (json.files || []).forEach(function (f) {
+        if (f && f.level === 'adm2' && (f.empty_placeholder === true || Number(f.unit_count) === 0)) {
+          adm2Skip[f.continent] = true;
+        }
+      });
+      return json;
+    });
+    eeIndexPromise = p;
+    // 只清理仍是当前 promise 的缓存，避免旧请求失败时清掉新请求
+    p.catch(function () { if (eeIndexPromise === p) eeIndexPromise = null; });
+    return p;
+  }
+
+  /** 由适配器真实 create(opts)；不做同义 API 猜测/wrapper。 */
+  function createEqualEarthMap() {
+    var mod = equalEarthAdapter();
+    if (!equalEarthCore() || !mod) return null;
+    var map = mod.create({
+      container: 'map',
+      minZoom: 0,                    // OL 按 extent 计算最大分辨率；0 保证窄屏 fitWorld 完整含两侧世界
+      maxZoom: MAP_MAX_ZOOM,
+      attributionControl: { compact: true },
+      hash: false
+    });
+    return map || null;
+  }
+
+  /* --------------------------------------------------------------------
+     投影感知工具
+     -------------------------------------------------------------------- */
+  function normalizeGeographicBBox(w, s, e, n) {
+    if (![w, s, e, n].every(isFinite)) return null;
+    var span = e - w;
+    if (span >= 360 - 1e-6) {
+      return [-180, Math.max(-90, Math.min(90, s)), 180, Math.max(-90, Math.min(90, n))];
+    }
+    if (span < 0) span = ((span % 360) + 360) % 360;
+    if (span >= 360 - 1e-6) {
+      return [-180, Math.max(-90, Math.min(90, s)), 180, Math.max(-90, Math.min(90, n))];
+    }
+    var wNorm = ((w + 180) % 360 + 360) % 360 - 180;
+    var eNorm = wNorm + span;
+    if (eNorm > 180) eNorm -= 360;
+    if (eNorm < -180) eNorm += 360;
+    if (wNorm <= -180 + 1e-9) wNorm = -180;
+    if (eNorm >= 180 - 1e-9) eNorm = 180;
+    return [wNorm, Math.max(-90, Math.min(90, s)), eNorm, Math.max(-90, Math.min(90, n))];
+  }
+
+  function lngLatBoundsToArray(b) {
+    if (!b) return null;
+    if (Array.isArray(b)) return b.length === 4 ? b : null;
+    if (typeof b.getWest === 'function') {
+      return [Number(b.getWest()), Number(b.getSouth()), Number(b.getEast()), Number(b.getNorth())];
+    }
+    return null;
+  }
+
+  /** 大号几何判定：部件数或顶点数任一超阈值即视为大几何（避免单超大环被反复投影）。
+   *  计数到阈值即早退，不会遍历百万点全文。 */
+  function geometryIsLargeForDisplay(g) {
+    if (!g) return false;
+    var polys;
+    if (g.type === 'Polygon') polys = [g.coordinates];
+    else if (g.type === 'MultiPolygon') polys = g.coordinates || [];
+    else return false;
+    if (polys.length > 64) return true;
+    var count = 0;
+    for (var i = 0; i < polys.length; i++) {
+      var poly = polys[i];
+      if (!poly) continue;
+      for (var r = 0; r < poly.length; r++) {
+        var ring = poly[r];
+        if (!ring) continue;
+        count += ring.length;
+        if (count > 20000) return true;
+      }
+    }
+    return false;
+  }
+
+  /** 显示副本：projectGeometry 已证明 pure（不改源对象），这里只需浅拷贝属性并共享
+   *  原 geometry 引用，避免百万点 clone；适配器负责只构建一次投影副本。 */
+  function displayFeatureCopy(feature) {
+    var f = cleanFeature(feature);
+    if (!f) return null;
+    return {
+      type: 'Feature',
+      properties: Object.assign({}, f.properties || {}),
+      geometry: f.geometry,
+      id: f.id
+    };
+  }
+
+  /**
+   * ADM0 选中预览优先完整地理 feature（gazetteer / 已核地理概览，799 点），
+   * 避免把瓦片碎片 merge 成带内部竖线/半岛尖刺的多边形。
+   */
+  function completeAdm0Feature(props, year) {
+    if (!props) return null;
+    var reqRaw = Number(year === undefined ? state.year : year);
+    var reqYear = rawYearFor('adm0', reqRaw);
+    var lists = [];
+    if (gazetteer[reqYear]) lists.push(gazetteer[reqYear]);
+    if (gazetteer[reqRaw] && reqRaw !== reqYear) lists.push(gazetteer[reqRaw]);
+    var uid = props.unit_id ? String(props.unit_id).trim() : '';
+    var iso = props.iso3 ? String(props.iso3).trim().toUpperCase() : '';
+    var name = props.name ? String(props.name).trim() : '';
+    for (var li = 0; li < lists.length; li++) {
+      var list = lists[li];
+      for (var i = 0; i < list.length; i++) {
+        var it = list[i];
+        if (!it || !it.feature || !it.feature.geometry) continue;
+        var p = it.props || it.feature.properties || {};
+        if (uid) {
+          // unit_id 有值时严格按 uid 匹配，绝不用不匹配的 iso/name 覆盖
+          if (String(p.unit_id || '').trim() === uid) return cleanFeature(it.feature);
+          continue;
+        }
+        if (iso && String(p.iso3 || '').trim().toUpperCase() === iso &&
+            (!name || String(p.name || '').trim() === name)) {
+          return cleanFeature(it.feature);
+        }
+      }
+    }
+    return null;
+  }
+
+  function geometryExtent(geom) {
+    var ext = [Infinity, Infinity, -Infinity, -Infinity];
+    function walk(c) {
+      if (!c) return;
+      if (typeof c[0] === 'number') {
+        var x = Number(c[0]), y = Number(c[1]);
+        if (!isFinite(x) || !isFinite(y)) return;
+        if (x < ext[0]) ext[0] = x;
+        if (y < ext[1]) ext[1] = y;
+        if (x > ext[2]) ext[2] = x;
+        if (y > ext[3]) ext[3] = y;
+        return;
+      }
+      for (var i = 0; i < c.length; i++) walk(c[i]);
+    }
+    try {
+      if (geom && geom.type === 'Feature') walk(geom.geometry && geom.geometry.coordinates);
+      else if (geom) walk(geom.coordinates);
+    } catch (e) { return null; }
+    return isFinite(ext[0]) ? ext : null;
+  }
+
+  /** 优先真实 projected geom extent：小几何由投影后取包络；
+   *  大几何（ATA 原件）用保守 projectBounds，避免百万点同步投影。 */
+  function projectedFeatureExtent(feature) {
+    if (!feature || !feature.geometry) return null;
+    var geom = feature.geometry;
+    var p02 = equalEarthGeometry();
+    if (p02 && !geometryIsLargeForDisplay(geom)) {
+      try {
+        var pg = p02.projectGeometry(geom, { densify: false });
+        var ext = geometryExtent(pg);
+        if (ext) return ext;
+      } catch (e) { /* fall through */ }
+    }
+    var bbox = bboxOfFeature(feature);
+    var ee = equalEarthCore();
+    if (bbox && ee && typeof ee.projectBounds === 'function') return ee.projectBounds(bbox);
+    return null;
+  }
+
+  /* ======================================================================
+     一·C、EPSG:8857 SVG 降级：统一 world viewBox + 完整多部件几何
+     ====================================================================== */
+  function eeSvgViewBox() {
+    var ee = equalEarthCore();
+    if (!ee) return '0 0 ' + SVG_VIEW + ' ' + SVG_VIEW;
+    var e = ee.EXTENT;
+    return e[0] + ' ' + e[1] + ' ' + (e[2] - e[0]) + ' ' + (e[3] - e[1]);
+  }
+
+  function eeSvgOrigin() {
+    var ee = equalEarthCore();
+    return ee ? [ee.EXTENT[0], ee.EXTENT[1]] : [0, 0];
+  }
+
+  function eeSvgSize() {
+    var ee = equalEarthCore();
+    return ee ? [ee.EXTENT[2] - ee.EXTENT[0], ee.EXTENT[3] - ee.EXTENT[1]] : [SVG_VIEW, SVG_VIEW];
   }
 
   /* ======================================================================
@@ -1192,6 +1459,9 @@
     else if (state.detail.tooDense) suffix = tr('map.quality.tooDense', 'Zoom in to load full-resolution geometry for this area (overview shown)');
     else if (state.detail.error) suffix = tr('map.quality.unavailable', 'Full-resolution geometry unavailable — overview shown');
     else suffix = tr('map.quality.overview', 'Generalized overview');
+    if (state.ee && state.projection === EE_PROJECTION) {
+      suffix += ' · ' + tr('map.projection.equalEarth', 'Equal Earth (EPSG:8857)');
+    }
     setStatus(ov.kind, ov.text + ' · ' + suffix, ov.retry);
   }
 
@@ -1218,6 +1488,8 @@
     var g = gazetteer[state.year];
     if (g && g.length) {
       renderDegradedSvg(g, state.year);
+      // 缺共享公式/几何时 renderDegradedSvg 已清除并写明依赖不可用，绝不再覆盖为“已显示边界”
+      if (!equalEarthCore() || !equalEarthGeometry()) return;
       if (state.level === 'adm0') {
         setStatus('error', tr('map.msg.svgReady',
           'Map rendering unavailable — showing {year} ADM0 boundaries ({count} countries/regions). Search by name or ISO3 and pick a result for details.',
@@ -1285,41 +1557,13 @@
     if (state.degraded) syncBasemapUiAvailability();
   }
 
-  /** Web Mercator (EPSG:3857) projection into 1000×1000 viewBox; lat clamped ±85.05112878。 */
-  function svgProject(lon, lat) {
-    var x0 = Number(lon);
-    var y0 = Number(lat);
-    if (!isFinite(x0) || !isFinite(y0)) return [0, 0];
-    var lonN = Math.max(-180, Math.min(180, x0));
-    var latN = Math.max(-SVG_LAT_MAX, Math.min(SVG_LAT_MAX, y0));
-    var x = (lonN + 180) / 360 * SVG_VIEW;
-    var sin = Math.sin(latN * Math.PI / 180);
-    var y = (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * SVG_VIEW;
-    return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
-  }
+  /**
+   * EPSG:8857 SVG 路径：使用共享几何（跨缝裁剪、极盖、多部件、洞一次处理），
+   * 再直接输出投影后的米制坐标。缺共享几何时返回空串，绝不静默画 Mercator。
+   */
+  function round2(n) { return Math.round(n * 100) / 100; }
 
-  function ringToSvgPath(ring, out) {
-    if (!ring || ring.length < 2) return;
-    var prevLon = null, prevLat = null;
-    for (var i = 0; i < ring.length; i++) {
-      var pt = ring[i];
-      if (!pt || pt.length < 2) continue;
-      var lon = Number(pt[0]), lat = Number(pt[1]);
-      if (!isFinite(lon) || !isFinite(lat)) continue;
-      var xy = svgProject(lon, lat);
-      // 跨 180° 的极点段（如 ATA 环在 (180,-90)↔(-180,-90) 是同一地理点）不应断开重闭，
-      // 否则极区会被斜线切出缺口；沿线框底/顶边相连可保留完整极区与来源样式。
-      var wrapsDateline = prevLon !== null && Math.abs(lon - prevLon) > 180;
-      var atPole = prevLat !== null && Math.abs(prevLat) >= 89.999 && Math.abs(lat) >= 89.999;
-      var cmd = (prevLon === null || (wrapsDateline && !atPole)) ? 'M' : 'L';
-      out.push(cmd + xy[0] + ' ' + xy[1]);
-      prevLon = lon;
-      prevLat = lat;
-    }
-    out.push('Z');
-  }
-
-  function geometryToSvgPath(geom) {
+  function projectedGeometryToPath(geom) {
     if (!geom) return '';
     var polys = [];
     if (geom.type === 'Polygon') polys = [geom.coordinates];
@@ -1329,15 +1573,45 @@
     for (var i = 0; i < polys.length; i++) {
       var poly = polys[i];
       if (!poly) continue;
-      for (var r = 0; r < poly.length; r++) ringToSvgPath(poly[r], out);
+      for (var r = 0; r < poly.length; r++) {
+        var ring = poly[r];
+        if (!ring || ring.length < 2) continue;
+        var started = false;
+        for (var k = 0; k < ring.length; k++) {
+          var pt = ring[k];
+          if (!pt || pt.length < 2) continue;
+          var x = Number(pt[0]), y = Number(pt[1]);
+          if (!isFinite(x) || !isFinite(y)) continue;
+          out.push((started ? 'L' : 'M') + round2(x) + ' ' + round2(y));
+          started = true;
+        }
+        if (started) out.push('Z');
+      }
     }
     return out.join(' ');
+  }
+
+  function geometryToSvgPath(geom) {
+    var p02 = equalEarthGeometry();
+    if (!p02) return '';
+    try {
+      var pg = p02.projectGeometry(geom, { densify: true });
+      return projectedGeometryToPath(pg);
+    } catch (e) {
+      return '';
+    }
   }
 
   function mountSvgBasemap(host, svgEl) {
     destroySvgBasemap();
     var mod = window.GTAMAP_SVG_BASEMAP;
     if (!mod || typeof mod.mount !== 'function' || !host || !svgEl) {
+      if (state.degraded) syncBasemapUiAvailability();
+      return;
+    }
+    // Equal Earth 下降级绝不挂 Web Mercator SVG 底图（XYZ 瓦片会与 8857 边界错位）；
+    // 仅保留等面积行政边界与背景色，六底图由 Canvas 主路径的栅格重投影提供。
+    if (equalEarthCore()) {
       if (state.degraded) syncBasemapUiAvailability();
       return;
     }
@@ -1365,6 +1639,13 @@
   function renderDegradedSvg(items, year) {
     var host = svgHost();
     if (!host || !items || !items.length) return;
+    // 最终 SVG 仍必须是 EPSG:8857；缺共享核心/几何时明确失败，绝不静默画 Mercator 并标 8857
+    if (!equalEarthCore() || !equalEarthGeometry()) {
+      clearDegradedSvg();
+      setStatus('error', tr('map.msg.eeSvgUnavailable',
+        'Projection dependencies are unavailable — the map cannot be drawn.'), false);
+      return;
+    }
     var uiLang = currentUiLang();
     var namesReady = !!countryNameState.names;
     if (svgView.year === year && svgView.items === items &&
@@ -1372,10 +1653,14 @@
     destroySvgBasemap();
     var parts = [];
     var label = 'ADM0 · ' + year + ' — GTAmap administrative boundaries';
+    var vb = eeSvgViewBox();
+    var org = eeSvgOrigin();
+    var sz = eeSvgSize();
     parts.push('<svg class="map-svg' + (state.colorMode === 'grade' ? ' is-grade' : '') +
-      '" viewBox="0 0 ' + SVG_VIEW + ' ' + SVG_VIEW + '" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' +
+      '" viewBox="' + vb + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' +
       escapeHtml(label) + '">');
-    parts.push('<rect class="map-svg-bg" x="0" y="0" width="' + SVG_VIEW + '" height="' + SVG_VIEW + '"></rect>');
+    parts.push('<rect class="map-svg-bg" x="' + org[0] + '" y="' + org[1] +
+      '" width="' + sz[0] + '" height="' + sz[1] + '"></rect>');
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       var f = it && it.feature;
@@ -1532,6 +1817,8 @@
 
   function urlsFor(level, year) {
     if (level === 'adm0') return adm0UrlsFor(year);
+    // Equal Earth 主路径严禁整包下载 ADM1/ADM2 GeoJSON（只允许小体积 ADM0 预览）
+    if (state.ee) throw new Error('equal-earth: ADM1/ADM2 GeoJSON download disabled');
     if (level === 'adm1') return [GEOJSON_BASE + 'global_adm1_' + year + '.geojson'];
     return CONTINENTS.map(function (c) {
       return { url: GEOJSON_BASE + 'global_adm2_2025_' + c + '.geojson', continent: c };
@@ -1715,80 +2002,127 @@
   }
 
   function initMap() {
-    if (window.__MAPLIBRE_LOAD_FAILED__ || typeof window.maplibregl === 'undefined') {
-      showFatal('map.msg.libFail');
-      enterDegradedMode('lib');
-      return;
-    }
-    try {
-      var map = new maplibregl.Map({
-        container: 'map',
-        style: {
-          version: 8,
-          sources: {},
-          layers: [
-            { id: 'bg', type: 'background', paint: { 'background-color': '#dfe6ec' } }
-          ]
-        },
-        center: [30, 28],
-        zoom: 1.4,
-        minZoom: 0.8,
-        maxZoom: MAP_MAX_ZOOM,
-        attributionControl: { compact: true },
-        hash: false
-      });
-      state.map = map;
-      window.GTAMAP_MAP = map; // 调试/自动化测试句柄
+    // 唯一主路径：EPSG:8857 原生 Canvas 适配器（无需 WebGL）
+    if (equalEarthAdapter() && equalEarthCore()) {
       try {
-        map.getMapSelection = function () { return selectionPayload(); };
-        map.resolveSelectedFeature = function (ctx) {
-          if (ctx && ctx.unit_id) return resolveRawFeature(ctx.level || state.level, ctx.year || state.year, ctx, {});
-          if (!currentPanel) return Promise.resolve(null);
-          return resolveRawFeature(currentPanel.level, currentPanel.year, currentPanel.props || {}, {});
-        };
-      } catch (e) { /* ignore */ }
-      if (basemapWatchdog) clearTimeout(basemapWatchdog);
-      basemapWatchdog = setTimeout(function () {
-        basemapWatchdog = null;
-        if (!state.mapReady) enterDegradedMode('map load timeout');
-      }, 4000);
-
-      map.on('error', function (e) {
-        // 底图瓦片等运行时错误只记录，不冒泡为未捕获异常
-        var msg = e && e.error && e.error.message ? e.error.message : String(e && e.error || e || '');
-        if (msg) console.warn('[GTAmap map] runtime:', msg);
-        // 矢量瓦片出错（404 / 服务端不支持 Range 等）→ 加速看门狗判定，尽早回退
-        if (state.mode === 'pmtiles' && vectorWatchdog && looksLikePmtilesError(msg)) {
-          armVectorWatchdog(VECTOR_ERROR_GRACE_MS, state.epoch);
-        }
-      });
-
-      map.on('idle', function () {
-        // 按置信度着色时，图例计数为「当前视口估算」，随视图变化刷新
-        if (state.mode !== 'pmtiles' || state.colorMode !== 'grade') return;
-        if (legendTimer) clearTimeout(legendTimer);
-        legendTimer = setTimeout(refreshLegend, 220);
-      });
-
-      map.on('load', function () {
-        if (basemapWatchdog) { clearTimeout(basemapWatchdog); basemapWatchdog = null; }
-        state.mapReady = true;
-        state.degraded = false;
-        fatalKey = '';
-        clearDegradedSvg();
-        if (el.shell) {
-          el.shell.classList.add('has-map');
-          el.shell.setAttribute('data-map-state', 'normal');
-        }
-        ensureBasemap(map);
-        bindMapEvents(map);
-        bootstrapData();
-      });
-    } catch (err) {
-      showFatal('map.msg.initFail');
-      enterDegradedMode('map init exception');
-      console.warn('[GTAmap map] init failed:', err);
+        var eeMap = createEqualEarthMap();
+        if (eeMap) { activateEqualEarthMap(eeMap); return; }
+        console.warn('[GTAmap map] Equal Earth 适配器未返回实例');
+      } catch (err) {
+        console.warn('[GTAmap map] Equal Earth 初始化失败:', err);
+      }
     }
+    // 适配器/共享核心不可用：进入 EPSG:8857 SVG 降级（绝不回退 Mercator 主图）
+    showFatal('map.msg.initFail');
+    enterDegradedMode('equal-earth adapter unavailable');
+  }
+
+  /** map / global API 共用的已选要素解析：保留 ctx.countryPackage/signal 与当前 selection scope。
+   *  当前面板是显式国家包原件时，未显式指定且同一选中/层级年份不改路由到全球 CN_standard。 */
+  function resolveSelectedFeatureApi(ctx) {
+    ctx = ctx || {};
+    var panel = currentPanel;
+    var hasCtxIdentity = !!(ctx.unit_id || ctx.iso3 || ctx.name);
+    if (!hasCtxIdentity && !panel) return Promise.resolve(null);
+    var level = hasCtxIdentity ? (ctx.level || state.level) : panel.level;
+    var year = hasCtxIdentity ? (ctx.year || state.year) : panel.year;
+    var props = hasCtxIdentity ? ctx : (panel.props || {});
+    var countryPackage = false;
+    if (ctx.countryPackage !== undefined) {
+      countryPackage = ctx.countryPackage === true;
+    } else if (panel && (panel.explicitOriginal || panel.scope === 'country_native')) {
+      var sameLevel = normalizeRawLevel(level) === normalizeRawLevel(panel.level);
+      var sameYear = Number(year) === Number(panel.year);
+      var pUid = String((panel.props && panel.props.unit_id) || '').trim();
+      var pIso = String((panel.props && panel.props.iso3) || '').trim().toUpperCase();
+      var cUid = String(ctx.unit_id || '').trim();
+      var cIso = String(ctx.iso3 || '').trim().toUpperCase();
+      var sameIdentity = !hasCtxIdentity || (!!cUid && cUid === pUid) || (!cUid && !!cIso && cIso === pIso);
+      countryPackage = sameLevel && sameYear && sameIdentity;
+    }
+    var opts = { countryPackage: countryPackage };
+    if (ctx.signal) opts.signal = ctx.signal;
+    var guardSeq = state.selectionSeq;
+    var guardToken = panel ? panel.token : null;
+    var p = resolveRawFeature(level, year, props, opts);
+    if (hasCtxIdentity) return p;   // 显式身份 ctx：返回该身份快照，不受当前面板切换影响
+    // 无身份 ctx 是对当前面板的动态查询：迟到结果若已不是当前选择，返回 null
+    return p.then(function (res) {
+      if (!res) return res;
+      if (!currentPanel || currentPanel.token !== guardToken || state.selectionSeq !== guardSeq) return null;
+      return res;
+    });
+  }
+
+  function attachSelectionApiToMap(map) {
+    try {
+      map.getMapSelection = function () { return selectionPayload(); };
+      map.resolveSelectedFeature = function (ctx) { return resolveSelectedFeatureApi(ctx); };
+    } catch (e) { /* ignore */ }
+  }
+
+  function armMapWatchdog(ms) {
+    if (basemapWatchdog) clearTimeout(basemapWatchdog);
+    basemapWatchdog = setTimeout(function () {
+      basemapWatchdog = null;
+      if (!state.mapReady) enterDegradedMode('map load timeout');
+    }, ms);
+  }
+
+  function onMapRuntimeError(e) {
+    // 底图瓦片等运行时错误只记录，不冒泡为未捕获异常
+    var msg = e && e.error && e.error.message ? e.error.message : String(e && e.error || e || '');
+    if (msg) console.warn('[GTAmap map] runtime:', msg);
+    // 矢量瓦片出错（404 / 服务端不支持 Range 等）→ 加速看门狗判定，尽早回退
+    if (state.mode === 'pmtiles' && vectorWatchdog && looksLikePmtilesError(msg)) {
+      armVectorWatchdog(VECTOR_ERROR_GRACE_MS, state.epoch);
+    }
+  }
+
+  function onMapIdle() {
+    // 按置信度着色时，图例计数为「当前视口估算」，随视图变化刷新
+    if (state.mode !== 'pmtiles' || state.colorMode !== 'grade') return;
+    if (legendTimer) clearTimeout(legendTimer);
+    legendTimer = setTimeout(refreshLegend, 220);
+  }
+
+  function handleMapReady() {
+    if (state.mapReady) return;
+    if (basemapWatchdog) { clearTimeout(basemapWatchdog); basemapWatchdog = null; }
+    state.mapReady = true;
+    state.degraded = false;
+    fatalKey = '';
+    clearDegradedSvg();
+    if (el.shell) {
+      el.shell.classList.add('has-map');
+      el.shell.setAttribute('data-map-state', 'normal');
+    }
+    ensureBasemap(state.map);
+    bindMapEvents(state.map);
+    bootstrapData();
+  }
+
+  function activateEqualEarthMap(map) {
+    state.map = map;
+    state.ee = true;
+    state.projection = EE_PROJECTION;
+    state.eeBounded = false;
+    try {
+      // raw-svg-detail 识别真实等面积引擎的标记（不新增调用面）
+      if (map.projection === undefined) map.projection = EE_PROJECTION;
+      if (map.crs === undefined) map.crs = EE_PROJECTION;
+      if (map.kind === undefined) map.kind = 'equal-earth';
+    } catch (e) { /* ignore */ }
+    window.GTAMAP_MAP = map; // 调试/自动化测试句柄
+    attachSelectionApiToMap(map);
+    armMapWatchdog(6000);
+    map.on('error', onMapRuntimeError);
+    map.on('idle', onMapIdle);
+    var ready = function () { handleMapReady(); };
+    map.on('load', ready);
+    map.on('ready', ready);
+    if (map.isReady && map.isReady()) ready();
+    else if (map.whenReady) map.whenReady(ready);
   }
 
   function looksLikePmtilesError(msg) {
@@ -1801,65 +2135,141 @@
      ====================================================================== */
   var layersBuilt = { data: false, highlight: false, labels: false, detail: false };
 
+  /** 拆除所有数据层/source（不含高亮/细节），用于有界回退重建 */
+  function removeDataLayersSafe(map) {
+    var layerIdsToRemove = [];
+    var sourceIdsToRemove = [];
+    LEVELS.forEach(function (lvl) {
+      layerIdsToRemove.push('gta-' + lvl + '-fill', 'gta-' + lvl + '-line');
+      sourceIdsToRemove.push('gta-' + lvl);
+      CONTINENTS.forEach(function (c) {
+        layerIdsToRemove.push(ADM2_SRC + c + '-fill', ADM2_SRC + c + '-line');
+        sourceIdsToRemove.push(ADM2_SRC + c);
+      });
+    });
+    layerIdsToRemove.forEach(function (id) { removeLayerSafe(map, id); });
+    sourceIdsToRemove.forEach(function (id) { removeSourceSafe(map, id); delete state.vectorUrls[id]; });
+  }
+
   function bootstrapData() {
-    if (pmtilesLibOk && !state.fallbackDone) {
+    if (state.ee) { bootEqualEarthNative(false); return; }
+    boundedEqualEarthFallback('equal-earth adapter unavailable');
+  }
+
+  /**
+   * 原生 bootstrap / 恢复入口：重新 loadEqualEarthIndex（tiles configure）→ 重建层 → selectVector。
+   * refreshIndex=true 时强制重取/重配 manifest（Retry/切层恢复）；seq 防重入并取消旧回调。
+   */
+  function bootEqualEarthNative(refreshIndex) {
+    if (!state.ee || !state.mapReady) return;
+    var seq = ++state.eeBootSeq;
+    state.epoch++;                       // 让旧 selectVector/watchdog/detail 回调过期
+    disarmVectorWatchdog();
+    state.eeBooting = true;
+    state.eeBounded = false;
+    state.overviewStatus = null;
+    if (refreshIndex) eeIndexPromise = null;
+    setStatus('loading', tr('map.msg.tileIndex', 'Loading the vector tile index…'), false);
+    loadEqualEarthIndex().then(function () {
+      if (seq !== state.eeBootSeq || !state.mapReady || !state.ee) return;
+      state.eeBooting = false;
+      state.eeBounded = false;
       state.mode = 'pmtiles';
-      setStatus('loading', tr('map.msg.tileIndex', 'Loading the vector tile index…'), false);
-      loadPmtilesIndex().then(function () {
+      state.missingContinents = {};
+      state.missingLevels = {};
+      state.adm0Fallback = false;
+      try {
+        if (layersBuilt.data) { removeDataLayersSafe(state.map); layersBuilt.data = false; }
         buildDataLayers(state.map);
         ensureHighlightLayers(state.map);
         ensureDetailLayers(state.map);
         ensureLabelOverlay(state.map);
-        selectVector(state.level, state.year);
-      }).catch(function (err) {
-        console.warn('[GTAmap map] PMTiles 清单不可用，回退 GeoJSON:', err);
-        enableGeojsonMode('矢量瓦片清单 index.json 不可用');
-      });
-      return;
-    }
-    // 无 pmtiles 库（或已回退过）：走原有 GeoJSON 路径
-    enableGeojsonMode(null);
+      } catch (err) {
+        console.warn('[GTAmap map] Equal Earth 原生建层失败:', err);
+      }
+      selectVector(state.level, state.year);
+    }).catch(function (err) {
+      if (seq !== state.eeBootSeq || !state.mapReady || !state.ee) return;
+      state.eeBooting = false;
+      console.warn('[GTAmap map] Equal Earth 清单不可用，使用有界 ADM0 预览:', err);
+      boundedEqualEarthFallback('矢量瓦片清单不可用 / equal-earth index unavailable');
+    });
   }
 
-  /** 切到 GeoJSON 模式并建层加载（首次启动与运行期回退共用） */
-  function enableGeojsonMode(reason) {
+  /**
+   * 有界回退：只使用小体积 ADM0 地理预览（gazetteer / data/web），
+   * 绝不整包下载 ADM1/ADM2 GeoJSON；状态条明确标注。
+   */
+  function boundedEqualEarthFallback(reason) {
+    if (!state.ee || !state.mapReady) return;
+    state.eeBootSeq++;                   // 取消尚未落地的 boot 回调
+    state.eeBooting = false;
     state.mode = 'geojson';
+    state.eeBounded = true;
     state.missingContinents = {};
     disarmVectorWatchdog();
     try {
+      removeDataLayersSafe(state.map);
+      layersBuilt.data = false;
       buildDataLayers(state.map);
       ensureHighlightLayers(state.map);
       ensureDetailLayers(state.map);
       ensureLabelOverlay(state.map);
     } catch (err) {
-      console.warn('[GTAmap map] GeoJSON 建层失败:', err);
+      console.warn('[GTAmap map] Equal Earth 有界回退建层失败:', err);
     }
-    if (reason) console.warn('[GTAmap map] 使用 GeoJSON 回退 / fallback:', reason);
-    loadData();
+    if (reason) console.warn('[GTAmap map] Equal Earth 有界回退:', reason);
+    loadBoundedAdm0Preview();
   }
 
-  /** 运行期回退：拆除 PMTiles 层与 source，改用 GeoJSON（原逻辑） */
-  function fallbackToGeojson(reason) {
-    if (state.mode !== 'pmtiles' || state.fallbackDone) return;
-    state.fallbackDone = true;
-    disarmVectorWatchdog();
-    console.warn('[GTAmap map] PMTiles 不可用，回退 GeoJSON / falling back:', reason);
-
-    var map = state.map;
-    // 此刻 state.mode 仍为 'pmtiles'，id 工具函数返回的正是 PMTiles 层/源名
-    var layerIdsToRemove = [];
-    var sourceIdsToRemove = [];
-    LEVELS.forEach(function (lvl) {
-      layerIdsToRemove = layerIdsToRemove.concat(fillIds(lvl), lineIds(lvl));
-      sourceIdsToRemove = sourceIdsToRemove.concat(sourceIds(lvl));
+  /** 有界 ADM0 预览加载（仅 gazetteer；ADM1/ADM2 永不在此路径下载）。
+   *  异步回调按 epoch/year/mode 守卫，切年或原生恢复后丢弃过期结果。 */
+  function loadBoundedAdm0Preview() {
+    var year = rawYearFor('adm0', state.year);
+    var epoch = state.epoch;
+    var reqLevel = state.level;
+    ensureGazetteer(year).then(function (idx) {
+      if (!state.mapReady) return;
+      if (epoch !== state.epoch || year !== rawYearFor('adm0', state.year)) return;
+      if (state.mode !== 'geojson' || !state.eeBounded) return;
+      var feats = [];
+      (idx || []).forEach(function (it) { if (it && it.feature) feats.push(it.feature); });
+      if (!feats.length) {
+        // gazetteer 失败会 resolve []：不把 0 国当成功概览，明确失败并露出 Retry
+        state.overviewStatus = null;
+        state.adm0Fallback = false;
+        try {
+          var srcEmpty = state.map.getSource('gta-adm0');
+          if (srcEmpty && typeof srcEmpty.setData === 'function') srcEmpty.setData(EMPTY_FC);
+        } catch (e) { /* ignore */ }
+        setStatus('error', tr('map.msg.eeBoundedAdm0Failed',
+          'Vector tiles unavailable and {year} ADM0 overview could not be loaded. Use Retry to try again.',
+          { year: year }), true);
+        return;
+      }
+      var fc = { type: 'FeatureCollection', features: feats };
+      var entry = { fc: fc, count: feats.length, missing: [], grades: countGrades(fc), index: null };
+      state.adm0Fallback = reqLevel !== 'adm0';
+      applyDataset('adm0', year, entry);
+      if (reqLevel !== 'adm0') {
+        setOverviewStatus('error', tr('map.msg.eeBounded',
+          '{tag} unavailable — showing {year} ADM0 overview (full ADM1/ADM2 files are never downloaded).',
+          { tag: LEVEL_NAMES[reqLevel].tag, year: year }), true);
+      } else {
+        // 请求就是 ADM0 但原生矢量仍不可用：明确失败阶段与 Retry（重取 manifest/blocks 恢复 native）
+        setOverviewStatus('error', tr('map.msg.eeBoundedAdm0',
+          'Vector tiles unavailable — showing {year} ADM0 overview. Use Retry to reload native vector tiles.',
+          { year: year }), true);
+      }
+    }).catch(function (err) {
+      if (!state.mapReady) return;
+      if (epoch !== state.epoch || year !== rawYearFor('adm0', state.year)) return;
+      if (state.mode !== 'geojson' || !state.eeBounded) return;
+      state.overviewStatus = null;
+      state.adm0Fallback = false;
+      setStatus('error', tr('map.msg.dataUnavailable', 'Data not available ({msg}). Please try again later.',
+        { msg: (err && err.message) || String(err) }), true);
     });
-    layerIdsToRemove.forEach(function (id) { removeLayerSafe(map, id); });
-    sourceIdsToRemove.forEach(function (id) { removeSourceSafe(map, id); });
-
-    state.vectorUrls = {};
-    delete cache[cacheKey(state.level, state.year)]; // 保证回退后重新拉取 GeoJSON
-    showToast(tr('map.toast.fallback', 'Vector tiles are unavailable — falling back to GeoJSON.'));
-    enableGeojsonMode(reason);
   }
 
   /* ======================================================================
@@ -1873,12 +2283,106 @@
     return CONTINENTS.filter(function (c) { return !adm2Skip[c]; });
   }
 
-  /** 某层级对应的 source id 列表：PMTiles 下 ADM2 为大洲分片（每洲一个） */
+  function sourceBuilt(sid) {
+    try { return !!(state.map && state.map.getSource(sid)); } catch (e) { return false; }
+  }
+
+  /** 某层级当前已建 source id 列表（懒建：未建/缺失不请求；ADM2 按大洲分片）。
+   *  非 ADM2 还要求已记账的 URL 对应当前年份，旧年 source 绝不计入可用。 */
   function sourceIds(level) {
     if (state.mode === 'pmtiles' && level === 'adm2') {
-      return adm2Continents().map(function (c) { return ADM2_SRC + c; });
+      return adm2Continents().map(function (c) { return ADM2_SRC + c; }).filter(sourceBuilt);
     }
-    return ['gta-' + level];
+    var sid = 'gta-' + level;
+    if (!sourceBuilt(sid)) return [];
+    var expected = pmtilesUrlFor(level, state.year);
+    var active = state.vectorUrls[sid];
+    if (active && active !== expected) return [];
+    return [sid];
+  }
+
+  /** manifest 中是否存在可用的某层/某年/某洲分片 */
+  function manifestHasFile(level, year, continent) {
+    if (!pmtilesIndex || !Array.isArray(pmtilesIndex.files)) return false;
+    for (var i = 0; i < pmtilesIndex.files.length; i++) {
+      var f = pmtilesIndex.files[i];
+      if (!f || f.level !== level) continue;
+      if (level === 'adm2') {
+        if (continent && f.continent !== continent) continue;
+      } else if (Number(f.year) !== Number(year)) continue;
+      if (f.empty_placeholder === true || Number(f.unit_count) === 0) continue;
+      return true;
+    }
+    return false;
+  }
+
+  /** 移除某 source 的填充/线图层与 source，并清掉 URL 记账 */
+  function removeLevelSource(map, sid) {
+    removeLayerSafe(map, sid + '-fill');
+    removeLayerSafe(map, sid + '-line');
+    removeSourceSafe(map, sid);
+    delete state.vectorUrls[sid];
+  }
+
+  /** 对已建 source 换 URL：成功（不抛错）才记账；失败则移除旧 source，避免旧年数据残留 */
+  function applySourceUrl(map, sid, url) {
+    var src = map.getSource(sid);
+    if (!src || typeof src.setUrl !== 'function') return false;
+    if (state.vectorUrls[sid] === url) return true;
+    try {
+      src.setUrl(url);
+      state.vectorUrls[sid] = url;
+      return true;
+    } catch (e) {
+      console.warn('[GTAmap map] source.setUrl 失败，移除旧年 source:', sid, e);
+      removeLevelSource(map, sid);
+      return false;
+    }
+  }
+
+  /** 懒建当前 level 所需的原生 source/图层；缺失/旧年不显示、不抛错、不阻挡当前可用层 */
+  function ensureLevelLayers(map, level, year) {
+    if (state.mode !== 'pmtiles' || !map) return;
+    var proj = state.ee ? (state.projection || EE_PROJECTION) : null;
+    if (level === 'adm0' || level === 'adm1') {
+      var has = manifestHasFile(level, year);
+      state.missingLevels[level] = !has;
+      var sid = 'gta-' + level;
+      var url = pmtilesUrlFor(level, year);
+      if (!has) {
+        // 新年份 manifest 无该层分片：移除已建旧年 source，绝不让旧年数据冒充新年
+        if (map.getSource(sid)) removeLevelSource(map, sid);
+        return;
+      }
+      if (map.getSource(sid)) {
+        if (state.vectorUrls[sid] === url) return;
+        if (applySourceUrl(map, sid, url)) return;
+        // setUrl 失败：旧 source 已被移除，继续重建
+      }
+      var def = { type: 'vector', url: url, maxzoom: PMTILES_MAXZOOM };
+      if (proj) def.projection = proj;
+      addDataLayerPair(map, sid, def, level);
+      state.vectorUrls[sid] = url;
+      return;
+    }
+    var any = false;
+    adm2Continents().forEach(function (c) {
+      var sid = ADM2_SRC + c;
+      if (!manifestHasFile('adm2', ADM2_ONLY_YEAR, c)) {
+        state.missingContinents[c] = true;
+        if (map.getSource(sid)) removeLevelSource(map, sid);
+        return;
+      }
+      any = true;
+      delete state.missingContinents[c];
+      if (map.getSource(sid)) return;
+      var url = pmtilesAdm2Url(c);
+      var def = { type: 'vector', url: url, maxzoom: PMTILES_MAXZOOM };
+      if (proj) def.projection = proj;
+      addDataLayerPair(map, sid, def, 'adm2');
+      state.vectorUrls[sid] = url;
+    });
+    state.missingLevels.adm2 = !any;
   }
 
   function fillIds(level) { return sourceIds(level).map(function (s) { return s + '-fill'; }); }
@@ -1993,25 +2497,25 @@
     layersBuilt.detail = true;
   }
 
-  /** 按当前模式建数据层 */
+  /** 按当前模式建数据层（原生矢量只懒建当前层级所需 source） */
   function buildDataLayers(map) {
+    if (layersBuilt.data) {                           // 有界回退/重建前先拆除旧数据层
+      removeDataLayersSafe(map);
+      layersBuilt.data = false;
+    }
+    var proj = state.ee ? (state.projection || EE_PROJECTION) : null;
     if (state.mode === 'pmtiles') {
-      ['adm0', 'adm1'].forEach(function (lvl) {
-        var sid = 'gta-' + lvl;
-        var url = pmtilesUrlFor(lvl, state.year);
-        addDataLayerPair(map, sid, { type: 'vector', url: url, maxzoom: PMTILES_MAXZOOM }, lvl);
-        state.vectorUrls[sid] = url;
-      });
-      CONTINENTS.forEach(function (c) {
-        if (adm2Skip[c]) return;                      // 空占位分片：无内容，跳过
-        var sid = ADM2_SRC + c;
-        var url = pmtilesAdm2Url(c);
-        addDataLayerPair(map, sid, { type: 'vector', url: url, maxzoom: PMTILES_MAXZOOM }, 'adm2');
-        state.vectorUrls[sid] = url;
-      });
+      ensureLevelLayers(map, state.level, state.year); // 仅当前层级，缺失不抛错
+    } else if (state.ee) {
+      // 有界模式只显示 ADM0 预览（不建 ADM1/ADM2 空源）
+      var def = { type: 'geojson', data: EMPTY_FC };
+      if (proj) def.projection = proj;
+      addDataLayerPair(map, 'gta-adm0', def, null);
     } else {
       LEVELS.forEach(function (lvl) {
-        addDataLayerPair(map, 'gta-' + lvl, { type: 'geojson', data: EMPTY_FC }, null);
+        var d = { type: 'geojson', data: EMPTY_FC };
+        if (proj) d.projection = proj;
+        addDataLayerPair(map, 'gta-' + lvl, d, null);
       });
     }
     layersBuilt.data = true;
@@ -2057,15 +2561,43 @@
   }
 
   /** 层级可见性（PMTiles 下 ADM2 需同时切换 7 组层；细节层就绪时隐藏总览轮廓） */
+  /** 枚举当前实际已建的数据 fill/line 图层（不含高亮/细节），供 applyVisibility 强制隐藏 */
+  function builtDataLayerIds(map) {
+    var out = [];
+    try {
+      var style = typeof map.getStyle === 'function' ? map.getStyle() : null;
+      var layers = (style && style.layers) || [];
+      for (var i = 0; i < layers.length; i++) {
+        var id = layers[i] && layers[i].id ? String(layers[i].id) : '';
+        if (!id) continue;
+        if (id.indexOf('gta-adm0-') !== 0 && id.indexOf('gta-adm1-') !== 0 && id.indexOf('gta-adm2-') !== 0) continue;
+        if (!/-fill$/.test(id) && !/-line$/.test(id)) continue;
+        out.push(id);
+      }
+    } catch (e) { /* ignore */ }
+    return out;
+  }
+
+  /** 层级可见性：对所有已建数据图层按当前 shown 与有效 active source 强制 visible/none。
+   *  旧年/非当前 source 即使仍建着也必须隐藏（实测旧 ADM0 2025 残留缺陷）。 */
   function applyVisibility() {
     if (!state.map || !state.mapReady) return;
     var shown = displayedLevel();
     var detailOn = detailMatches(shown);
+    var activeByLevel = {};
     LEVELS.forEach(function (lvl) {
-      var v = (lvl === shown && !detailOn) ? 'visible' : 'none';
-      layerIds(lvl).forEach(function (id) {
-        try { state.map.setLayoutProperty(id, 'visibility', v); } catch (e) { /* 层未就绪时忽略 */ }
-      });
+      var map = {};
+      sourceIds(lvl).forEach(function (sid) { map[sid] = true; });
+      activeByLevel[lvl] = map;
+    });
+    builtDataLayerIds(state.map).forEach(function (id) {
+      var lvl = id.indexOf('gta-adm0-') === 0 ? 'adm0'
+        : id.indexOf('gta-adm1-') === 0 ? 'adm1'
+        : id.indexOf('gta-adm2-') === 0 ? 'adm2' : null;
+      if (!lvl) return;
+      var srcId = id.slice(0, id.lastIndexOf('-'));
+      var v = (lvl === shown && !detailOn && activeByLevel[lvl][srcId]) ? 'visible' : 'none';
+      try { state.map.setLayoutProperty(id, 'visibility', v); } catch (e) { /* 层未就绪时忽略 */ }
     });
     [DETAIL_SRC + '-fill', DETAIL_SRC + '-line'].forEach(function (id) {
       try { state.map.setLayoutProperty(id, 'visibility', detailOn ? 'visible' : 'none'); } catch (e) { /* ignore */ }
@@ -2109,7 +2641,7 @@
   function armVectorWatchdog(ms, epoch) {
     disarmVectorWatchdog();
     var guardEpoch = (epoch === undefined) ? state.epoch : epoch;
-    var level = state.level;
+    var level = displayedLevel();                    // 缺失层级回退到 ADM0 时按实际显示层判定
     var year = state.year;
     vectorWatchdog = setTimeout(function () {
       vectorWatchdog = null;
@@ -2125,8 +2657,8 @@
         onVectorReady(level, year, guardEpoch);
         return;
       }
-      // ADM0/ADM1 不可用，或 ADM2 全部分片失败 → 回退 GeoJSON
-      fallbackToGeojson('矢量瓦片加载失败或超时 / vector tiles failed to load: ' + notReady.join(', '));
+      // ADM0/ADM1 不可用，或 ADM2 全部分片失败 → 有界回退（仅 ADM0 预览，不整拉 GeoJSON）
+      boundedEqualEarthFallback('矢量瓦片加载失败或超时 / vector tiles failed to load: ' + notReady.join(', '));
     }, ms);
   }
 
@@ -2151,71 +2683,74 @@
     check();
   }
 
-  /** 等待当前视口的瓦片真正画出来（状态条「加载中」只到此刻为止；超时也放行） */
+  /** 等待当前视口的瓦片真正画出来；超时返回 false（交由 watchdog 真实判定，不再无条件 ready） */
   function whenTilesReady(ids, timeoutMs, cb) {
     var done = false;
-    var timer = setTimeout(finish, timeoutMs);
+    var timer = setTimeout(function () { finish(false); }, timeoutMs);
     var poll = setInterval(function () {
       if (done) return;
-      var ok = true;
+      var ok = ids.length > 0;
       for (var i = 0; i < ids.length; i++) {
         try { if (!state.map.isSourceLoaded(ids[i])) { ok = false; break; } }
         catch (e) { ok = false; break; }
       }
-      if (ok) finish();
+      if (ok) finish(true);
     }, 200);
-    function finish() {
+    function finish(ok) {
       if (done) return;
       done = true;
       clearTimeout(timer);
       clearInterval(poll);
-      cb();
+      cb(!!ok);
     }
   }
 
-  /** 年份切换：vector source 原地换 URL（setUrl 内部会重载 TileJSON 并清空瓦片） */
-  function updateVectorUrl(level, year) {
-    if (state.mode !== 'pmtiles' || level === 'adm2') return;  // ADM2 无年份维度
-    var sid = 'gta-' + level;
-    var url = pmtilesUrlFor(level, year);
-    if (state.vectorUrls[sid] === url) return;                 // 已指向正确文件（重试走 forceReloadVector）
-    var src = state.map && state.map.getSource(sid);
-    if (!src || typeof src.setUrl !== 'function') return;
-    state.vectorUrls[sid] = url;
-    src.setUrl(url);
-  }
-
-  /** 重试：强制重新加载当前层级的矢量源 */
+  /** 重试：强制重新加载当前层级的矢量源。缺层不写账、不抛错（applySourceUrl 失败移除旧源），
+   *  一律交由 selectVector 按 active manifest 重建/回退。 */
   function forceReloadVector() {
     var level = state.level;
     state.epoch++;
     state.overviewStatus = null;
     resetDetail();
     state.missingContinents = {};
+    state.missingLevels = {};
     if (level !== 'adm2') {
       var sid = 'gta-' + level;
-      var src = state.map && state.map.getSource(sid);
-      var url = pmtilesUrlFor(level, state.year);
-      state.vectorUrls[sid] = url;   // 先记账，避免 selectVector 里再 setUrl 一次
-      if (src && typeof src.setUrl === 'function') src.setUrl(url);
+      if (state.map.getSource(sid)) applySourceUrl(state.map, sid, pmtilesUrlFor(level, state.year));
     } else {
       adm2Continents().forEach(function (c) {
-        var s = state.map && state.map.getSource(ADM2_SRC + c);
-        if (s && typeof s.setUrl === 'function') s.setUrl(pmtilesAdm2Url(c));
+        var sid = ADM2_SRC + c;
+        if (state.map.getSource(sid)) applySourceUrl(state.map, sid, pmtilesAdm2Url(c));
       });
     }
     selectVector(level, state.year);
   }
 
-  /** 切换/加载矢量数据集（PMTiles 路径） */
+  /** 切换/加载矢量数据集（PMTiles 路径；懒建当前层 source，缺失不阻塞） */
   function selectVector(level, year) {
     if (state.mode !== 'pmtiles' || !state.map || !state.mapReady) return;
     var epoch = state.epoch;
     state.overviewStatus = null;
     resetDetail();
-    updateVectorUrl(level, year);
+    state.adm0Fallback = false;
+    state.missingLevels = state.missingLevels || {};
+
+    ensureLevelLayers(state.map, level, year);
+
+    // 当前层在 manifest 中缺失：不请求；若 ADM0 可用则原生回退并明确标注
+    if (!sourceIds(level).length && level !== 'adm0') {
+      ensureLevelLayers(state.map, 'adm0', year);
+      if (sourceIds('adm0').length) state.adm0Fallback = true;
+    }
+    var shown = displayedLevel();
     applyVisibility();
     clearHighlight();
+    var avail = sourceIds(shown);
+    if (!avail.length) {
+      // 当前层与 ADM0 都无原生源 → 有界 ADM0 GeoJSON 预览
+      boundedEqualEarthFallback('manifest 无可用原生源 / no native source for ' + level);
+      return;
+    }
 
     var name = LEVEL_NAMES[level];
     setStatus('loading', tr('map.msg.loadingTiles', 'Loading vector tiles · {tag} · {year}…',
@@ -2223,12 +2758,13 @@
     armVectorWatchdog(VECTOR_LOAD_TIMEOUT_MS, epoch);
     refreshLegend();
 
-    whenSourcesReady(sourceIds(level), 8000, function (ok) {
+    whenSourcesReady(avail, 8000, function (ok) {
       if (!ok || state.mode !== 'pmtiles' || epoch !== state.epoch) return;   // 超时交由看门狗统一处理（含部分缺失）
-      // 元数据就绪后再等瓦片画出来，状态条才从「加载中」转为「就绪」
-      whenTilesReady(sourceIds(level), 6000, function () {
+      // 元数据就绪后再等瓦片画出来；超时不再伪装 ready，交由 watchdog 判定/回退
+      whenTilesReady(sourceIds(displayedLevel()), 6000, function (ok) {
         if (state.mode !== 'pmtiles' || epoch !== state.epoch) return;
-        onVectorReady(level, year, epoch);
+        if (!ok) return;
+        onVectorReady(displayedLevel(), year, epoch);
       });
     });
   }
@@ -2249,7 +2785,12 @@
       tag: name.tag, year: year, count: count === null ? '—' : fmtInt(count)
     });
     var miss = Object.keys(state.missingContinents);
-    if (level === 'adm2' && miss.length) {
+    if (state.adm0Fallback && state.level !== 'adm0') {
+      var reqName = LEVEL_NAMES[state.level] || name;
+      setOverviewStatus('error', tr('map.msg.eeLevelMissing',
+        '{tag} unavailable in this manifest — showing {year} ADM0 overview (other levels are unaffected).',
+        { tag: reqName.tag, year: year }), true);
+    } else if (level === 'adm2' && miss.length) {
       setOverviewStatus('error', msg + ' · ' + tr('map.msg.missing', 'missing: {list}', {
         list: miss.map(localizeContinent).join(', ')
       }) + ' ' + tr('map.msg.partial', '(Some files are unavailable; remaining areas are shown.)'), true);
@@ -2324,6 +2865,15 @@
     state.overviewStatus = null;
     resetDetail();
     if (state.mode === 'pmtiles') { selectVector(state.level, state.year); return; }
+    // Equal Earth 有界模式：切层时尝试恢复原生；只有确实不可用才走小体积 ADM0 预览
+    if (state.ee) {
+      if (state.eeBounded && !state.eeBooting) {
+        bootEqualEarthNative(false);
+        return;
+      }
+      loadBoundedAdm0Preview();
+      return;
+    }
 
     var level = state.level, year = state.year;
     var id = ++state.reqId;
@@ -2385,7 +2935,7 @@
     if (!el.legend || !el.legendList) return;
     if (state.colorMode !== 'grade') { updateLegend(null); return; }   // 单色模式：隐藏图例
     if (state.mode === 'pmtiles') {
-      updateLegend({ grades: countGradesOfFeatures(renderedFeatures(state.level)), approx: true });
+      updateLegend({ grades: countGradesOfFeatures(renderedFeatures(displayedLevel())), approx: true });
       return;
     }
     updateLegend(cache[cacheKey(displayedLevel(), state.year)]);
@@ -2489,7 +3039,7 @@
     return out;
   }
 
-  function queryVisible(point) {
+  function queryVisible(point, propertiesOnly) {
     if (!state.map || !state.mapReady) return [];
     var shown = displayedLevel();
     var layers;
@@ -2500,7 +3050,9 @@
     }
     if (!layers.length) return [];
     try {
-      return state.map.queryRenderedFeatures(point, { layers: layers });
+      var opts = { layers: layers };
+      if (propertiesOnly) opts.propertiesOnly = true;   // mousemove 只需命中属性，避免高 zoom 反投影百万点
+      return state.map.queryRenderedFeatures(point, opts);
     } catch (e) {
       return [];
     }
@@ -2518,7 +3070,7 @@
       var point = e.point;
       rafId = requestAnimationFrame(function () {
         rafId = null;
-        map.getCanvas().style.cursor = queryVisible(point).length ? 'pointer' : '';
+        map.getCanvas().style.cursor = queryVisible(point, true).length ? 'pointer' : '';
       });
     });
   }
@@ -2581,6 +3133,18 @@
     }
     var exact = findFeatureByUnitId(currentEntry(), props && props.unit_id);
     if (exact) return cleanFeature(exact);
+    // ADM0：优先完整 gazetteer / 已核地理预览，绝不 merge 瓦片碎片（内部竖线/半岛尖刺）
+    if (normalizeRawLevel(level) === 'adm0') {
+      var complete = completeAdm0Feature(props, year);
+      if (complete) return complete;
+      if (state.mode === 'pmtiles' && props) {
+        var one = renderedFeatures(level).filter(function (f) {
+          return sameFeatureProperties(f && f.properties, props);
+        })[0];
+        if (one) return cleanFeature(one);
+      }
+      return cleanFeature(fallback);
+    }
     if (state.mode === 'pmtiles' && props) {
       var fragments = renderedFeatures(level).filter(function (f) {
         return sameFeatureProperties(f && f.properties, props);
@@ -2684,6 +3248,8 @@
       } else {
         feature.properties.boundary_view = 'CN_standard';
       }
+      // 真实反映本次导出是否由用户显式请求的原件；自动原件/实际回退均为 false
+      feature.properties.explicit_original = !!(quality === 'full' && explicitOriginal);
       var idPart = safeFilenamePart(panel.props && (panel.props.unit_id || panel.props.iso3 || panel.props.name)) || 'feature';
       var basename = 'gtamap_' + idPart + '_' + panel.level + '_' + panel.year;
       var filename = basename + (format === 'shp' ? '_shp.zip' : '.' + format);
@@ -2706,7 +3272,12 @@
     }
   }
 
+  var lastHighlightGeom = null;
+  var lastHighlightSig = '';
+
   function clearHighlight() {
+    lastHighlightGeom = null;
+    lastHighlightSig = '';
     clearSvgSelection();
     if (!state.map || !state.mapReady) return;
     try {
@@ -2718,9 +3289,16 @@
   function setHighlight(feature) {
     if (feature) highlightSvgFeature(feature);
     if (!state.map || !state.mapReady || !feature) return;
+    var p = feature.properties || {};
+    var sig = String(p.unit_id || p.iso3 || '') + '|' + String(p.geometry_quality || '');
+    // 同一几何+同一要素重复调用（如语言切换重绘面板）不重复触发适配器投影/拷贝
+    if (feature.geometry && lastHighlightGeom === feature.geometry && lastHighlightSig === sig) return;
+    lastHighlightGeom = feature.geometry || null;
+    lastHighlightSig = sig;
     try {
       var src = state.map.getSource('gta-highlight');
-      if (src) src.setData({ type: 'FeatureCollection', features: [feature] });
+      var copy = displayFeatureCopy(feature);
+      if (src && copy) src.setData({ type: 'FeatureCollection', features: [copy] });
     } catch (e) { /* ignore */ }
   }
 
@@ -2744,6 +3322,23 @@
       });
     }
     return parentNames;
+  }
+
+  /** 从当前面板提取完整渲染元数据；语言/国家名重绘必须原样回传，
+   *  否则 scope/explicitOriginal/globalFile 丢失会把 country_native 原件错标为 CN_standard。 */
+  function panelMetaFrom(panel) {
+    return {
+      quality: panel.quality,
+      source: panel.source,
+      sourceYear: panel.sourceYear,
+      token: panel.token,
+      hydrating: panel.hydrating,
+      policySensitive: panel.policySensitive,
+      explicitOriginal: panel.explicitOriginal,
+      locateAfterResolve: panel.locateAfterResolve,
+      scope: panel.scope,
+      globalFile: panel.globalFile
+    };
   }
 
   function showFeaturePanel(props, level, year, feature, meta) {
@@ -2980,7 +3575,8 @@
       explicit_original: !!currentPanel.explicitOriginal,
       degraded: !!state.degraded,
       map_ready: !!state.mapReady,
-      view_mode: state.degraded ? 'svg' : (state.mapReady ? 'maplibre' : 'initializing'),
+      view_mode: state.degraded ? 'svg' : (state.mapReady ? (state.ee ? 'equal-earth' : 'initializing') : 'initializing'),
+      projection: state.projection || null,
       feature: f,
       props: p
     };
@@ -3382,20 +3978,55 @@
     });
   }
 
+  // OL padding 顺序为上、右、下、左；根据面板与地图的实际交叠留出可见区域。
+  function selectionFitPadding() {
+    var padding = [42, 42, 42, 42];
+    if (!el.map || !el.panel || el.panel.hidden || !el.map.getBoundingClientRect || !el.panel.getBoundingClientRect) return padding;
+    var map = el.map.getBoundingClientRect();
+    var panel = el.panel.getBoundingClientRect();
+    var width = map.right - map.left, height = map.bottom - map.top;
+    if (!(width > 0 && height > 0)) return padding;
+    var overlapWidth = Math.max(0, Math.min(map.right, panel.right) - Math.max(map.left, panel.left));
+    var overlapHeight = Math.max(0, Math.min(map.bottom, panel.bottom) - Math.max(map.top, panel.top));
+    if (overlapWidth > 0 && overlapHeight > 0) {
+      if (overlapWidth >= width * 0.6 && panel.bottom >= map.bottom - 32) {
+        padding[2] = Math.max(42, map.bottom - Math.max(map.top, panel.top) + 42);
+      } else if (panel.left >= map.left + width / 2) {
+        padding[1] = Math.max(42, map.right - Math.max(map.left, panel.left) + 42);
+      }
+    }
+    // 极窄视口保留至少 24px 的可用宽高，避免 OL fit 得到非正尺寸。
+    padding[3] = Math.min(padding[3], Math.max(0, (width - 24) / 2));
+    padding[0] = Math.min(padding[0], Math.max(0, (height - 24) / 2));
+    padding[1] = Math.min(padding[1], Math.max(0, width - padding[3] - 24));
+    padding[2] = Math.min(padding[2], Math.max(0, height - padding[0] - 24));
+    return padding;
+  }
+
   function fitMapBounds(b, level) {
     if (!b || !state.map || !state.mapReady) return;
+    var arr = lngLatBoundsToArray(b);
+    if (!arr) return;
     var lv = normalizeRawLevel(level);
     var maxZoom = lv === 'adm0' ? 9 : lv === 'adm1' ? 12 : 13;
     try {
-      state.map.fitBounds(
-        new maplibregl.LngLatBounds([b[0], b[1]], [b[2], b[3]]),
-        { padding: 42, duration: 1200, maxZoom: maxZoom }
-      );
+      // 适配器 fitBounds 接收经纬 bounds 并保守投影到 EPSG:8857
+      state.map.fitBounds(arr, { padding: selectionFitPadding(), duration: 1200, maxZoom: maxZoom });
     } catch (e) { /* ignore */ }
   }
 
   function fitSelectionBounds(feature, level, token) {
     if (token !== state.selectionSeq || !currentPanel || currentPanel.token !== token) return;
+    var lv = normalizeRawLevel(level);
+    var maxZoom = lv === 'adm0' ? 9 : lv === 'adm1' ? 12 : 13;
+    // 优先真实 projected geom extent：小几何投影包络；大几何（ATA 原件）保守 projectBounds
+    try {
+      var ext = projectedFeatureExtent(feature);
+      if (ext && isFinite(ext[0]) && state.map && typeof state.map.fitExtent === 'function') {
+        state.map.fitExtent(ext, { padding: selectionFitPadding(), duration: 1200, maxZoom: maxZoom });
+        return;
+      }
+    } catch (e) { /* fall through */ }
     fitMapBounds(bboxOfFeature(feature), level);
   }
 
@@ -3419,10 +4050,6 @@
     if (!it) return;
     if (el.searchResults) el.searchResults.hidden = true;
 
-    var b = it.bbox || bboxOfFeature(it.feature);
-    // 保留现有 bbox 的即时定位；无 bbox 时不原地放大，待已有/同请求几何取得 bbox 后 fitBounds
-    if (b) fitMapBounds(b, it.level);
-
     // 严格身份选中：补齐 unit_id / iso3 / name / snapshot_year 后再查询原件
     var selProps = Object.assign({}, (it && it.props) || {}, {
       unit_id: (it && it.props && it.props.unit_id) || (it && it.unit_id) || null,
@@ -3431,12 +4058,24 @@
     });
     if (selProps.snapshot_year === undefined || selProps.snapshot_year === null || selProps.snapshot_year === '') selProps.snapshot_year = it.year;
     var full = featureForSelection(it.level, selProps, it.feature, it.year);
-    var immediateBbox = b;
-    if (!immediateBbox && isVerifiedImmediateCachedGeometry(full, it.level, it.year, selProps)) {
-      immediateBbox = bboxOfFeature(full);
-      if (immediateBbox) fitMapBounds(immediateBbox, it.level);
+    var immediateFeature = (full && full.geometry) ? full : it.feature;
+    var lv = normalizeRawLevel(it.level);
+    var maxZoom = lv === 'adm0' ? 9 : lv === 'adm1' ? 12 : 13;
+    var ext = state.ee && immediateFeature && immediateFeature.geometry && state.map &&
+      typeof state.map.fitExtent === 'function' ? projectedFeatureExtent(immediateFeature) : null;
+    var b = it.bbox || (!ext && bboxOfFeature(immediateFeature || it.feature));
+    // 先打开面板再测量，以实际面板尺寸确定 padding；无 bounds 时保持延迟定位。
+    // 搜索定位后由原件/基线补全在同 token 下允许一次必要 refit（preview 范围可能小于完整几何，
+    // 如 ATA 799 点 vs 1M 点原件）；普通地图点击不传 true，不主动改变视野。
+    openSelection(selProps, it.level, it.year, full || it.feature, 'preview', false, true);
+    if (ext && isFinite(ext[0])) {
+      try {
+        state.map.fitExtent(ext, { padding: selectionFitPadding(), duration: 1200, maxZoom: maxZoom });
+        return;
+      } catch (e) { /* fall through */ }
     }
-    openSelection(selProps, it.level, it.year, full || it.feature, 'preview', false, !immediateBbox);
+    if (!b) b = bboxOfFeature(immediateFeature || it.feature);
+    if (b) fitMapBounds(b, it.level);
   }
 
   function bindSearch() {
@@ -3590,7 +4229,12 @@
       if (el.legend) el.legend.hidden = true;
     });
     if (el.retry) el.retry.addEventListener('click', function () {
-      if (state.mode === 'pmtiles') { forceReloadVector(); return; } // 强制重新拉取矢量瓦片
+      if (state.ee) {
+        if (state.mode === 'pmtiles' && !state.eeBounded) { forceReloadVector(); return; }
+        // 有界回退/启动失败：重新 configure/bootstrap native（seq 防重入并取消旧回调）
+        bootEqualEarthNative(true);
+        return;
+      }
       delete cache[cacheKey(state.level, state.year)];              // GeoJSON：强制重新拉取
       loadData();
     });
@@ -3609,13 +4253,11 @@
       getMapSelection: function () { return selectionPayload(); },
       resolveFeature: function (ctx) {
         ctx = ctx || {};
-        return resolveRawFeature(ctx.level || state.level, ctx.year || state.year, ctx, { countryPackage: ctx.countryPackage === true });
+        var opts = { countryPackage: ctx.countryPackage === true };
+        if (ctx.signal) opts.signal = ctx.signal;
+        return resolveRawFeature(ctx.level || state.level, ctx.year || state.year, ctx, opts);
       },
-      resolveSelectedFeature: function (ctx) {
-        if (ctx && ctx.unit_id) return resolveRawFeature(ctx.level || state.level, ctx.year || state.year, ctx, {});
-        if (!currentPanel) return Promise.resolve(null);
-        return resolveRawFeature(currentPanel.level, currentPanel.year, currentPanel.props || {}, {});
-      }
+      resolveSelectedFeature: function (ctx) { return resolveSelectedFeatureApi(ctx); }
     };
     window.getMapSelection = window.GTAMAP_MAP_SELECTION.getSelection;
     window.resolveMapSelectionFeature = window.GTAMAP_MAP_SELECTION.resolveSelectedFeature;
@@ -3635,15 +4277,10 @@
     bindSvgInteractions();
     syncButtons();
     if (el.shell) el.shell.setAttribute('data-map-state', 'initializing');
-    // 本地 ADM0 搜索底册与九语国家名独立于 WebGL/MapLibre/外部瓦片先启动
+    // 本地 ADM0 搜索底册与九语国家名独立于地图/外部瓦片先启动
     ensureGazetteer(state.year);
     loadCountryNames();
 
-    // PMTiles 协议必须在创建地图/添加 source 之前注册
-    pmtilesLibOk = pmtilesSupported() && registerPmtilesProtocol();
-    if (!pmtilesLibOk) {
-      console.warn('[GTAmap map] pmtiles 不可用，使用 GeoJSON 数据源 / using GeoJSON source');
-    }
     initMap();
   }
 
@@ -3665,10 +4302,7 @@
       else if (state.degraded) updateDegradedStatus();
       else if (fatalKey) showFatal(fatalKey);
       if (selectedPanel) {
-        showFeaturePanel(selectedPanel.props, selectedPanel.level, selectedPanel.year, selectedPanel.feature, {
-          quality: selectedPanel.quality, source: selectedPanel.source,
-          sourceYear: selectedPanel.sourceYear, token: selectedPanel.token
-        });
+        showFeaturePanel(selectedPanel.props, selectedPanel.level, selectedPanel.year, selectedPanel.feature, panelMetaFrom(selectedPanel));
         if (selectedPanel.feature) setHighlight(selectedPanel.feature);
       }
     });

@@ -269,7 +269,7 @@ def _wait_for_memory(required_gb):
         time.sleep(10)
 
 
-def write_pmtiles(gdf, out_path: str, layer: str, maxzoom: int) -> dict:
+def write_pmtiles(gdf, out_path: str, layer: str, maxzoom: int, mvt_extent=None) -> dict:
     """GeoDataFrame -> MBTiles (GDAL MVT) -> PMTiles v3 via temp_dir."""
     if TEMP_DIR is None:
         raise ValueError("configure()/TEMP_DIR is required")
@@ -289,6 +289,10 @@ def write_pmtiles(gdf, out_path: str, layer: str, maxzoom: int) -> dict:
             "MINZOOM": 0,
             "SIMPLIFICATION": SIMPLE[layer]["gdal_simplification"],
         }
+        if mvt_extent is not None:
+            if not isinstance(mvt_extent, int) or mvt_extent <= 0:
+                raise ValueError("mvt_extent must be a positive integer")
+            opts["EXTENT"] = mvt_extent
         last_err = None
         retry_sleep = float(os.environ.get("GTAMAP_PMTILES_RETRY_SLEEP", "60"))
         for attempt in range(3):

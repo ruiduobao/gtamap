@@ -1,0 +1,776 @@
+{
+  "schema": 1,
+  "tile_format": "MVT",
+  "data_version": "v1.1",
+  "projection": "EPSG:8857",
+  "tile_grid": {
+    "extent": [
+      -20037508.342789244,
+      -20037508.342789244,
+      20037508.342789244,
+      20037508.342789244
+    ],
+    "tile_size": 256,
+    "minzoom": 0,
+    "maxzoom": 8
+  },
+  "files": [
+    {
+      "key": "adm0_2000",
+      "level": "adm0",
+      "year": 2000,
+      "unit_count": 243,
+      "bbox": [
+        -180.0,
+        -90.0,
+        180.0,
+        83.537
+      ],
+      "empty_placeholder": false,
+      "source_sha256": "2a36fecba77aa70ca2d2321c2fc26c3abacf1d26222e2510aea328a4392d4752",
+      "file_size": 3014607,
+      "sha256": "0a7511c14b6c67ce07e1869c6ff62d14adc3133660968e6eb3e8b9a09362cb2d",
+      "chunk_size": 1048576,
+      "chunks": [
+        {
+          "path": "chunks/adm0_2000/0000.bin",
+          "size": 1048576,
+          "sha256": "3e61da8aac4fbfffcf9cbaefbe15ce76c45883319277bc75a3db9e7c7b5026d3"
+        },
+        {
+          "path": "chunks/adm0_2000/0001.bin",
+          "size": 1048576,
+          "sha256": "f8f0d7a42f85a86504728762c3c7317f5f61d945fd3e59e99017b0ad635e32c5"
+        },
+        {
+          "path": "chunks/adm0_2000/0002.bin",
+          "size": 917455,
+          "sha256": "a832af2a0608292dc6bf553d3642653f2dc9926ac3e4a2020917088fcfa6ed99"
+        }
+      ],
+      "source_file": "global_adm0_2000.geojson",
+      "release_input_sha256": "2a36fecba77aa70ca2d2321c2fc26c3abacf1d26222e2510aea328a4392d4752",
+      "source_relation": "legacy_and_release_inputs_byte_identical"
+    },
+    {
+      "key": "adm0_2010",
+      "level": "adm0",
+      "year": 2010,
+      "unit_count": 243,
+      "bbox": [
+        -180.0,
+        -90.0,
+        180.0,
+        83.537
+      ],
+      "empty_placeholder": false,
+      "source_sha256": "073c3172d3da32e4fd83f9b6c567fb8b9a7cd85c97d74448f62c4799fa5d052f",
+      "file_size": 3013538,
+      "sha256": "5395d04166b30dd60f8afb7a9d15f657013a53ccfa909c1264895ab05eaa2710",
+      "chunk_size": 1048576,
+      "chunks": [
+        {
+          "path": "chunks/adm0_2010/0000.bin",
+          "size": 1048576,
+          "sha256": "e4a26faf3663cc21172d837ae581ee42a19dd0ada3647e2e96aa9047695dda83"
+        },
+        {
+          "path": "chunks/adm0_2010/0001.bin",
+          "size": 1048576,
+          "sha256": "a27b8a1392c51b0433124ba6147de3968de5d1c062303bf8b16a217d331ceeb8"
+        },
+        {
+          "path": "chunks/adm0_2010/0002.bin",
+          "size": 916386,
+          "sha256": "faae8a8ea100a681420433f1905b32d385a9e816e71a099359ec205e6bf3f723"
+        }
+      ],
+      "source_file": "global_adm0_2010.geojson",
+      "release_input_sha256": "073c3172d3da32e4fd83f9b6c567fb8b9a7cd85c97d74448f62c4799fa5d052f",
+      "source_relation": "legacy_and_release_inputs_byte_identical"
+    },
+    {
+      "key": "adm0_2020",
+      "level": "adm0",
+      "year": 2020,
+      "unit_count": 243,
+      "bbox": [
+        -180.0,
+        -90.0,
+        180.0,
+        83.537
+      ],
+      "empty_placeholder": false,
+      "source_sha256": "8bbcef217902fbf7c6a3a066c4f70841bc07d41fe5d2de410371a0124e5cbb65",
+      "file_size": 3032180,
+      "sha256": "b931de8488a66f1a0f990241456983c6f59be4b79fc4bdeed2fd5ca99f09c97e",
+      "chunk_size": 1048576,
+      "chunks": [
+        {
+          "path": "chunks/adm0_2020/0000.bin",
+          "size": 1048576,
+          "sha256": "78ee2d6da1324a4dea9da74e4881f764273b59445f77dab3ffbdeba3e89cea3a"
+        },
+        {
+          "path": "chunks/adm0_2020/0001.bin",
+          "size": 1048576,
+          "sha256": "f5a8fd416c5e7639a3725929f77ff646b488c62d1985374766507671858f683d"
+        },
+        {
+          "path": "chunks/adm0_2020/0002.bin",
+          "size": 935028,
+          "sha256": "aafcbbef43da85a461807a09ac7ab740bc5c3d6371d223cc4e88a3860e73a23e"
+        }
+      ],
+      "source_file": "global_adm0_2020.geojson",
+      "release_input_sha256": "8bbcef217902fbf7c6a3a066c4f70841bc07d41fe5d2de410371a0124e5cbb65",
+      "source_relation": "legacy_and_release_inputs_byte_identical"
+    },
+    {
+      "key": "adm0_2025",
+      "level": "adm0",
+      "year": 2025,
+      "unit_count": 243,
+      "bbox": [
+        -180.0,
+        -90.0,
+        180.0,
+        83.537
+      ],
+      "empty_placeholder": false,
+      "source_sha256": "010d02dd44d241173b24837b0b85b53a5bf860e6b475072d169899aea6300c89",
+      "file_size": 2977306,
+      "sha256": "1c143c38c2359172801fba6c5aee97b34bc25c77a284230068356b0a135cbe00",
+      "chunk_size": 1048576,
+      "chunks": [
+        {
+          "path": "chunks/adm0_2025/0000.bin",
+          "size": 1048576,
+          "sha256": "fdfa8f566795a76d4fb3cdba615339478d5b8caa4ae75866cf1a588a4d92ab05"
+        },
+        {
+          "path": "chunks/adm0_2025/0001.bin",
+          "size": 1048576,
+          "sha256": "df19208297fc1dc2bcd889f0d167a5bdefb6a9c4c6d839771a80ef3d67a62df0"
+        },
+        {
+          "path": "chunks/adm0_2025/0002.bin",
+          "size": 880154,
+          "sha256": "f19bf6f4071b07307fb5d7402bd985a823e4ff0ab248af0bb9e7c4ac979f384d"
+        }
+      ],
+      "source_file": "global_adm0_2025.geojson",
+      "release_input_sha256": "010d02dd44d241173b24837b0b85b53a5bf860e6b475072d169899aea6300c89",
+      "source_relation": "legacy_and_release_inputs_byte_identical"
+    },
+    {
+      "key": "adm1_2000",
+      "level": "adm1",
+      "year": 2000,
+      "unit_count": 3471,
+      "bbox": [
+        -180.0,
+        -55.9797,
+        180.0,
+        83.6562
+      ],
+      "empty_placeholder": false,
+      "source_sha256": "59a0f1a6105360697f9f2b80983e027b7b6fe5e208d9b7a27084ba1e62dec021",
+      "file_size": 8143308,
+      "sha256": "0fbba6ee9c44a5a899d0009a91392753c6daae29c7aaf2d70d28997830a3910b",
+      "chunk_size": 1048576,
+      "chunks": [
+        {
+          "path": "chunks/adm1_2000/0000.bin",
+          "size": 1048576,
+          "sha256": "ab02e5abef072f82213c0bc17d3215ab34f3b4821379b115ea422be7f5c9d589"
+        },
+        {
+          "path": "chunks/adm1_2000/0001.bin",
+          "size": 1048576,
+          "sha256": "3ff82dad2a786c4bcd1e85464fe8f38625a6dfece881ff2f01912977a02e6bcf"
+        },
+        {
+          "path": "chunks/adm1_2000/0002.bin",
+          "size": 1048576,
+          "sha256": "714729776ebcd174cc4411c85e8ed56a95cb77c812b5556bb2521fde7a24bd83"
+        },
+        {
+          "path": "chunks/adm1_2000/0003.bin",
+          "size": 1048576,
+          "sha256": "99a97b821648fd60811c633749aa677dbdfa7eed0fcb385142f8dc6336716da0"
+        },
+        {
+          "path": "chunks/adm1_2000/0004.bin",
+          "size": 1048576,
+          "sha256": "6b5b6413f4742be565296960543f17bd1358752092bab0429a46e186ca176a0d"
+        },
+        {
+          "path": "chunks/adm1_2000/0005.bin",
+          "size": 1048576,
+          "sha256": "bc2ca3ba6a47357925ded047b04346ba1dadc1649e8744c0f6cefb679ced10e4"
+        },
+        {
+          "path": "chunks/adm1_2000/0006.bin",
+          "size": 1048576,
+          "sha256": "2d8ab5037e621ad9bb2d9ca9f373114bd21447b2651486b5cb3de41d5015be62"
+        },
+        {
+          "path": "chunks/adm1_2000/0007.bin",
+          "size": 803276,
+          "sha256": "37fa318b38575173f4d4ef329fc7d1f3265d0a90161185516080fe8e53a11fc8"
+        }
+      ],
+      "source_file": "global_adm1_2000.geojson",
+      "release_input_sha256": "df428fc9088973981f7d911dc7000b22f0918a854cdd02e03de2c9bf4b23bc9c",
+      "source_relation": "legacy_source_sha256_preserved; release_input_sha256_recorded_separately",
+      "pri_dedup_note": "Builder filters synthetic PRI rows (unit_id u_90e016649460) before tiling; source_sha256 is the raw legacy input SHA actually used, while release_input_sha256 is recorded separately for the canonical release input."
+    },
+    {
+      "key": "adm1_2010",
+      "level": "adm1",
+      "year": 2010,
+      "unit_count": 3471,
+      "bbox": [
+        -180.0,
+        -55.9797,
+        180.0,
+        83.6562
+      ],
+      "empty_placeholder": false,
+      "source_sha256": "924919f3dd9371d44926526923fbd1a5d2b68f6b77f2a0429fa8e37b1a36e9b6",
+      "file_size": 8522294,
+      "sha256": "e30783baec6abdd003242384ee6e4d252b10a10c11b36f4e846e8614a5c32b84",
+      "chunk_size": 1048576,
+      "chunks": [
+        {
+          "path": "chunks/adm1_2010/0000.bin",
+          "size": 1048576,
+          "sha256": "1a1626ea5a14c3434f75b7ab4ad91de541502210484c6ab50ff88020f422a878"
+        },
+        {
+          "path": "chunks/adm1_2010/0001.bin",
+          "size": 1048576,
+          "sha256": "5b099a2532b30ddce0ae9d7dd803b2d2a5b1585560cc6ab7eb5358c8eac4e3fd"
+        },
+        {
+          "path": "chunks/adm1_2010/0002.bin",
+          "size": 1048576,
+          "sha256": "2afdf21ab5b714388bc35d77920b8eeadb358994d8c1a12e6394807a99a43f9e"
+        },
+        {
+          "path": "chunks/adm1_2010/0003.bin",
+          "size": 1048576,
+          "sha256": "1de64799cf1951cb8933a75ad0f0b8ee3a692ee54392343a18c2a959bcaba066"
+        },
+        {
+          "path": "chunks/adm1_2010/0004.bin",
+          "size": 1048576,
+          "sha256": "cf8b9d0f2e5697b5d1c4ec40579ae5d10af21f3e376dbab7ad4f2698cef7cb6c"
+        },
+        {
+          "path": "chunks/adm1_2010/0005.bin",
+          "size": 1048576,
+          "sha256": "ad6e355931e057d6f0c39c7fac5ed23dcf15839d4e685b6e22b6b2ffcd27de64"
+        },
+        {
+          "path": "chunks/adm1_2010/0006.bin",
+          "size": 1048576,
+          "sha256": "038f97a97de7c53c3fb1186b75f043c6ec6b16932f45244ef61a184c41309ece"
+        },
+        {
+          "path": "chunks/adm1_2010/0007.bin",
+          "size": 1048576,
+          "sha256": "71ccd54349c5e6bc6bec1061d88b7cf394c84dd1972976743cde28f1746f6963"
+        },
+        {
+          "path": "chunks/adm1_2010/0008.bin",
+          "size": 133686,
+          "sha256": "3f90a383bd48bda795e6ad18f890800fd3a093306ec5b6efa9a674dd9948f729"
+        }
+      ],
+      "source_file": "global_adm1_2010.geojson",
+      "release_input_sha256": "d1cd3343201bf36d07467bd649aedd805b331165688f8eafba1735288c129739",
+      "source_relation": "legacy_source_sha256_preserved; release_input_sha256_recorded_separately",
+      "pri_dedup_note": "Builder filters synthetic PRI rows (unit_id u_90e016649460) before tiling; source_sha256 is the raw legacy input SHA actually used, while release_input_sha256 is recorded separately for the canonical release input."
+    },
+    {
+      "key": "adm1_2020",
+      "level": "adm1",
+      "year": 2020,
+      "unit_count": 3461,
+      "bbox": [
+        -180.0,
+        -55.9797,
+        180.0,
+        83.6562
+      ],
+      "empty_placeholder": false,
+      "source_sha256": "a3b774656bdfa7465af2fabca238190b05ef3c1f58ff32dede092c8bb212a963",
+      "file_size": 7613867,
+      "sha256": "446d1fef3b894d270352c5bb87ce2239cdc140293b6e3ed5bb8cf208e8aed730",
+      "chunk_size": 1048576,
+      "chunks": [
+        {
+          "path": "chunks/adm1_2020/0000.bin",
+          "size": 1048576,
+          "sha256": "36a59b2679cb6b2b8cca1a0361f708f3587bd13e917bedb78a93e6a4c5d9cdec"
+        },
+        {
+          "path": "chunks/adm1_2020/0001.bin",
+          "size": 1048576,
+          "sha256": "5c131ebd1aaea83586aadb2e704a1347961e29126c2751e4bfeaf57d1b9bb7f5"
+        },
+        {
+          "path": "chunks/adm1_2020/0002.bin",
+          "size": 1048576,
+          "sha256": "03458a186a1db6674916d29fe5e70315fb6a49ea5180b9c6d0ab79e5151641b4"
+        },
+        {
+          "path": "chunks/adm1_2020/0003.bin",
+          "size": 1048576,
+          "sha256": "74243e8a6b2b0b2247e5b4141f9c1c7d8751e0e9365a88fad160af80ad499421"
+        },
+        {
+          "path": "chunks/adm1_2020/0004.bin",
+          "size": 1048576,
+          "sha256": "bdbc73095e9eb7a1a0bf04485ed0ec490d6438c3ae449e2ed3e56a864fa5a20c"
+        },
+        {
+          "path": "chunks/adm1_2020/0005.bin",
+          "size": 1048576,
+          "sha256": "db57b62d8c40b0f2d808cb0685f52214851f29cb4c92fc76b682b4ac30003b80"
+        },
+        {
+          "path": "chunks/adm1_2020/0006.bin",
+          "size": 1048576,
+          "sha256": "fed4074c2a265fdea1d6dbb5abc875e651bfe59fa40decd1ea0ec0167ffa2dd9"
+        },
+        {
+          "path": "chunks/adm1_2020/0007.bin",
+          "size": 273835,
+          "sha256": "c952b0fc03bb54b919cf869afda3652aca7bde03364c80c999eb2520fb939d4c"
+        }
+      ],
+      "source_file": "global_adm1_2020.geojson",
+      "release_input_sha256": "3cc862942291cf0a5883e385c605a4ccf5aa6ef00d52dfdba113a20fb1e44d80",
+      "source_relation": "legacy_source_sha256_preserved; release_input_sha256_recorded_separately",
+      "pri_dedup_note": "Builder filters synthetic PRI rows (unit_id u_90e016649460) before tiling; source_sha256 is the raw legacy input SHA actually used, while release_input_sha256 is recorded separately for the canonical release input."
+    },
+    {
+      "key": "adm1_2025",
+      "level": "adm1",
+      "year": 2025,
+      "unit_count": 3477,
+      "bbox": [
+        -180.0,
+        -59.4591,
+        180.0,
+        83.6562
+      ],
+      "empty_placeholder": false,
+      "source_sha256": "a9c5cb87ff8b7a59d522a1f56c23c80175817550235bed8d6ecb73b7b2829b8d",
+      "file_size": 14124393,
+      "sha256": "91781739fa95282e6cadd4ddf09dc7fc28dbd8c61ba3d171fc4876f1be306aeb",
+      "chunk_size": 1048576,
+      "chunks": [
+        {
+          "path": "chunks/adm1_2025/0000.bin",
+          "size": 1048576,
+          "sha256": "ffde71d8c5ba55f5c6a8fe82f5c7db2118e71637f937d00ae54f128d01c91458"
+        },
+        {
+          "path": "chunks/adm1_2025/0001.bin",
+          "size": 1048576,
+          "sha256": "092d7a42f3b99f831b66d79e263ebfa36496cc0222d87d03c9304928a164b187"
+        },
+        {
+          "path": "chunks/adm1_2025/0002.bin",
+          "size": 1048576,
+          "sha256": "c399e9c6af2992347cd06e652c97f57d3c710cbcac76737dbf5022e3d5172c79"
+        },
+        {
+          "path": "chunks/adm1_2025/0003.bin",
+          "size": 1048576,
+          "sha256": "49a6f270bbe9422e03551db920dcafaf5ff0b6e5c297285d261765cfda543d46"
+        },
+        {
+          "path": "chunks/adm1_2025/0004.bin",
+          "size": 1048576,
+          "sha256": "c97828c77a60c02c878d27306f7902df35719f652303ca65dee14be7ddcfcde0"
+        },
+        {
+          "path": "chunks/adm1_2025/0005.bin",
+          "size": 1048576,
+          "sha256": "3d00be5440bc5945afde043497e069089ca970ed119d2f178747ce3fc17a8fb1"
+        },
+        {
+          "path": "chunks/adm1_2025/0006.bin",
+          "size": 1048576,
+          "sha256": "274b104f2f6c57fa2039773ad155c0b57ad4f4cf38ebaaffff1dfe48af620b47"
+        },
+        {
+          "path": "chunks/adm1_2025/0007.bin",
+          "size": 1048576,
+          "sha256": "5196b82c9e1b1dbd2a6f7629658414d834eebab75372cfcb06862f8e8015d20e"
+        },
+        {
+          "path": "chunks/adm1_2025/0008.bin",
+          "size": 1048576,
+          "sha256": "2477f88a26535923e22c931ab90e73ca802781ae585a74064e0214c2ea86708f"
+        },
+        {
+          "path": "chunks/adm1_2025/0009.bin",
+          "size": 1048576,
+          "sha256": "440c8c350f849277c8fad41ac9e4ae6dcb976f63224df63e9c31e4ba234e99ad"
+        },
+        {
+          "path": "chunks/adm1_2025/0010.bin",
+          "size": 1048576,
+          "sha256": "0bbee4ab0ab0a2ae45363cdf07f3718f8fceae837d2df5326d8cb8e83165eab8"
+        },
+        {
+          "path": "chunks/adm1_2025/0011.bin",
+          "size": 1048576,
+          "sha256": "77634072674b9bb0d62d8332a4e8bcd778368ef9b6fe11db29c783d8e12b4b2b"
+        },
+        {
+          "path": "chunks/adm1_2025/0012.bin",
+          "size": 1048576,
+          "sha256": "c54503c4751f7008fd10490f9d35fad449df8279ed69601dd91f810e9a16e80d"
+        },
+        {
+          "path": "chunks/adm1_2025/0013.bin",
+          "size": 492905,
+          "sha256": "a29fbe2e9a31e11d4e2aa90cfe6ad3798b544af2a22543e55fda691670fce541"
+        }
+      ],
+      "mvt_extent": 4096,
+      "presimplify_m": 19.11,
+      "presimplify_min_coords": 20000,
+      "source_file": "global_adm1_2025.geojson",
+      "segment_deg": 0.25,
+      "geometry_repair": "parts",
+      "release_input_sha256": "ebfd13ddcd93d8101336c4b062fc41fb36d221614cbac7c41e07bda325beb1b3",
+      "source_relation": "legacy_source_sha256_preserved; release_input_sha256_recorded_separately",
+      "pri_dedup_note": "Builder filters synthetic PRI rows (unit_id u_90e016649460) before tiling; source_sha256 is the raw legacy input SHA actually used, while release_input_sha256 is recorded separately for the canonical release input."
+    },
+    {
+      "key": "adm2_2025_africa",
+      "level": "adm2",
+      "year": 2025,
+      "continent": "africa",
+      "unit_count": 7281,
+      "bbox": [
+        -25.3607,
+        -40.3711,
+        56.2888,
+        37.531
+      ],
+      "empty_placeholder": false,
+      "source_sha256": "99d24bd635421b203bdc94ec75d09b4da4d99d7a6bfc5fb187eaee73e4257d99",
+      "source_file": "global_adm2_2025_africa.geojson",
+      "release_input_sha256": "99d24bd635421b203bdc94ec75d09b4da4d99d7a6bfc5fb187eaee73e4257d99",
+      "source_relation": "legacy_and_release_inputs_byte_identical",
+      "chunks": [
+        {
+          "path": "chunks/adm2_2025_africa/0000.bin",
+          "size": 1048576,
+          "sha256": "a4ef2ed9ecde06ecc84814d91c5b19ab3b7fa73d7c10565b7dcb24e7a5781bcd"
+        },
+        {
+          "path": "chunks/adm2_2025_africa/0001.bin",
+          "size": 1048576,
+          "sha256": "c94d9ab59c1a5a94c42d784430c86f2e029bc5a12350b5762e18874928d5c0c7"
+        },
+        {
+          "path": "chunks/adm2_2025_africa/0002.bin",
+          "size": 1048576,
+          "sha256": "371062d7842a4bc4df009aacbec7257c2d8b5c7a073d34e82b8c538de310e1c4"
+        },
+        {
+          "path": "chunks/adm2_2025_africa/0003.bin",
+          "size": 1048576,
+          "sha256": "3f8f009a9d48730eb6ffe3ab6b6084fd7b9de3cdd95d51d1c36e2267d0c7f34f"
+        },
+        {
+          "path": "chunks/adm2_2025_africa/0004.bin",
+          "size": 114985,
+          "sha256": "412560424b7be6adf95145eaa9fe1b02a28dbca18c186cc2c2825ce66b556c1f"
+        }
+      ],
+      "file_size": 4309289,
+      "sha256": "46ab344f49e9dda02cc9617fd2f83cbc532485ae4a12c5f74f14cac946d044a1",
+      "chunk_size": 1048576
+    },
+    {
+      "key": "adm2_2025_asia",
+      "level": "adm2",
+      "year": 2025,
+      "continent": "asia",
+      "unit_count": 10906,
+      "bbox": [
+        25.6654,
+        -11.0076,
+        148.8922,
+        55.442
+      ],
+      "empty_placeholder": false,
+      "source_sha256": "43a56a9887c9bc9f8545abdf1e2b02ab73eb0a1c480d5cc6b8a4591f65dceec5",
+      "source_file": "global_adm2_2025_asia.geojson",
+      "release_input_sha256": "43a56a9887c9bc9f8545abdf1e2b02ab73eb0a1c480d5cc6b8a4591f65dceec5",
+      "source_relation": "legacy_and_release_inputs_byte_identical",
+      "chunks": [
+        {
+          "path": "chunks/adm2_2025_asia/0000.bin",
+          "size": 1048576,
+          "sha256": "7697bd4969d2f5c9f10dd80de370da3613a6306817ac30776a286901f069dd16"
+        },
+        {
+          "path": "chunks/adm2_2025_asia/0001.bin",
+          "size": 1048576,
+          "sha256": "c7a9c25c64f1d27edc0d02f12af5d488e786ae5f6abc16eff1d12fc0371ba391"
+        },
+        {
+          "path": "chunks/adm2_2025_asia/0002.bin",
+          "size": 1048576,
+          "sha256": "23b34aaa75991f6fa7263ef9cbbf0657ef0e12312979fd10c51191cab04d0c8e"
+        },
+        {
+          "path": "chunks/adm2_2025_asia/0003.bin",
+          "size": 1048576,
+          "sha256": "c32209cc44c1a4418ddd7258568e388e0ffa2c9a2606428c7f149b6659c9e985"
+        },
+        {
+          "path": "chunks/adm2_2025_asia/0004.bin",
+          "size": 1048576,
+          "sha256": "876e494f25c2a2ef7916f2027c0059447b7e58cd2207be1611925ed7cb0db44a"
+        },
+        {
+          "path": "chunks/adm2_2025_asia/0005.bin",
+          "size": 897007,
+          "sha256": "2d3a3787e9e46f71bf89afafa85a2be43ddcb7daa45bc56264a492bfbe049afc"
+        }
+      ],
+      "file_size": 6139887,
+      "sha256": "ded27b61929e9efce0cd1c904d6f1fc9daad16fb70504c6fa3e580314414efca",
+      "chunk_size": 1048576
+    },
+    {
+      "key": "adm2_2025_europe",
+      "level": "adm2",
+      "year": 2025,
+      "unit_count": 18138,
+      "bbox": [
+        -179.9984,
+        -21.3617,
+        180.0,
+        81.8214
+      ],
+      "empty_placeholder": false,
+      "source_sha256": "1a249b817437b973f8c8bccc1e7b0524ad85ce66d4eb2a729d7f933ee4795b76",
+      "file_size": 7838341,
+      "sha256": "2e9e19e42a8ec33025ef8851ea43aed60e10dc6f50aee650f0685661073d65b9",
+      "chunk_size": 1048576,
+      "chunks": [
+        {
+          "path": "chunks/adm2_2025_europe/0000.bin",
+          "size": 1048576,
+          "sha256": "da8f50298f8854655663de39640ced1a100e606adbc469a5e6824100b08bf35c"
+        },
+        {
+          "path": "chunks/adm2_2025_europe/0001.bin",
+          "size": 1048576,
+          "sha256": "205ba684c4169dbda4980e3ee2ffd7cbcc96a182df76a41c80dd899898b0d233"
+        },
+        {
+          "path": "chunks/adm2_2025_europe/0002.bin",
+          "size": 1048576,
+          "sha256": "50f6651cc9162610bee70e8cffd30f8135298ba6b65f7bbbdce4b23cbe7253de"
+        },
+        {
+          "path": "chunks/adm2_2025_europe/0003.bin",
+          "size": 1048576,
+          "sha256": "4b86397328aae956e154c833cfa77229214d7c63552547e3f0d24217c342df05"
+        },
+        {
+          "path": "chunks/adm2_2025_europe/0004.bin",
+          "size": 1048576,
+          "sha256": "db53fc70d6fd9db8445a47c985278f0197bae3daf64c36013f93818cf77d06b8"
+        },
+        {
+          "path": "chunks/adm2_2025_europe/0005.bin",
+          "size": 1048576,
+          "sha256": "5538f4c20e5983cd3915c03d0c423464598c78a32b70d4934b47bd4c7b1dc9c4"
+        },
+        {
+          "path": "chunks/adm2_2025_europe/0006.bin",
+          "size": 1048576,
+          "sha256": "c0c73479ca821ccdc4782460d440ce60d9770c5d65b5194d32eeb526de889bf8"
+        },
+        {
+          "path": "chunks/adm2_2025_europe/0007.bin",
+          "size": 498309,
+          "sha256": "2fbd3cf54b80a3a147e1ff856b7bde89a12c6c42384787054b41e776151da993"
+        }
+      ],
+      "continent": "europe",
+      "mvt_extent": 16384,
+      "source_file": "global_adm2_2025_europe.geojson",
+      "release_input_sha256": "1a249b817437b973f8c8bccc1e7b0524ad85ce66d4eb2a729d7f933ee4795b76",
+      "source_relation": "legacy_and_release_inputs_byte_identical"
+    },
+    {
+      "key": "adm2_2025_north_america",
+      "level": "adm2",
+      "year": 2025,
+      "continent": "north_america",
+      "unit_count": 8415,
+      "bbox": [
+        -179.2302,
+        -14.6013,
+        179.8597,
+        83.1176
+      ],
+      "empty_placeholder": false,
+      "source_sha256": "896caafdd1db4850c7a8ebcd78d49804d7cfcde141c6bcc5092d83a343f49825",
+      "source_file": "global_adm2_2025_north_america.geojson",
+      "release_input_sha256": "896caafdd1db4850c7a8ebcd78d49804d7cfcde141c6bcc5092d83a343f49825",
+      "source_relation": "legacy_and_release_inputs_byte_identical",
+      "chunks": [
+        {
+          "path": "chunks/adm2_2025_north_america/0000.bin",
+          "size": 1048576,
+          "sha256": "267c820e275570f53b4f4fbcd14758b91b03d7443628806bfb613a9fa3a99a75"
+        },
+        {
+          "path": "chunks/adm2_2025_north_america/0001.bin",
+          "size": 1048576,
+          "sha256": "36578243a10c1dd0a3b64df90f40c45b2187fcb6386e12c5e590835a9747477f"
+        },
+        {
+          "path": "chunks/adm2_2025_north_america/0002.bin",
+          "size": 1048576,
+          "sha256": "4a8079f1b6d87ac96c72d8632ddc48203bdc94aa33d126dfb189b93634f519a1"
+        },
+        {
+          "path": "chunks/adm2_2025_north_america/0003.bin",
+          "size": 1048576,
+          "sha256": "817ca52932dd952a712cbf1df6413fbe395a7e7d77063c43cb83951e80cac4c5"
+        },
+        {
+          "path": "chunks/adm2_2025_north_america/0004.bin",
+          "size": 486098,
+          "sha256": "5f424876411807749a16992498044f241137ccc5660e120ed8abffe2c85189e0"
+        }
+      ],
+      "file_size": 4680402,
+      "sha256": "5a02c60c997c3ab9ed9a861fb465e3cdf7e4b808f0e9d1d2cc0c189c144dd29f",
+      "chunk_size": 1048576
+    },
+    {
+      "key": "adm2_2025_south_america",
+      "level": "adm2",
+      "year": 2025,
+      "continent": "south_america",
+      "unit_count": 8932,
+      "bbox": [
+        -109.4436,
+        -90.0,
+        -25.0,
+        13.3589
+      ],
+      "empty_placeholder": false,
+      "source_sha256": "786398e065f2182c524944167f73d3b1445e8cffae0ca554e975271c79b276e9",
+      "source_file": "global_adm2_2025_south_america.geojson",
+      "release_input_sha256": "786398e065f2182c524944167f73d3b1445e8cffae0ca554e975271c79b276e9",
+      "source_relation": "legacy_and_release_inputs_byte_identical",
+      "chunks": [
+        {
+          "path": "chunks/adm2_2025_south_america/0000.bin",
+          "size": 1048576,
+          "sha256": "bc639e2ec9aa8e3e357873185eb28c2c60c8cd20f7300808c190385dd8fd54f0"
+        },
+        {
+          "path": "chunks/adm2_2025_south_america/0001.bin",
+          "size": 1048576,
+          "sha256": "3a42dbcfd955fc12d44c3d3b60330bb2090609c94575dd8d25fc811fc7367d1d"
+        },
+        {
+          "path": "chunks/adm2_2025_south_america/0002.bin",
+          "size": 1048576,
+          "sha256": "bc8d46b764e972cbee8fb4f8d3c35326c102cb53443fe363f42c3589b37c92f0"
+        },
+        {
+          "path": "chunks/adm2_2025_south_america/0003.bin",
+          "size": 1048576,
+          "sha256": "7ff0b7dd82f6dc49177a55c150fd7c28c3992c08b86b0b70fcf0c6e6594818a1"
+        },
+        {
+          "path": "chunks/adm2_2025_south_america/0004.bin",
+          "size": 240817,
+          "sha256": "6bbbea2a548c18265e562a86e4d5efdfde327cdd4f425aa9e629432f7f420f88"
+        }
+      ],
+      "file_size": 4435121,
+      "sha256": "a17abf5cc1d57916c0e9b528a203fc2a6bbce268b141b0f278a77d544756abe0",
+      "chunk_size": 1048576
+    },
+    {
+      "key": "adm2_2025_oceania",
+      "level": "adm2",
+      "year": 2025,
+      "continent": "oceania",
+      "unit_count": 1396,
+      "bbox": [
+        -180.0,
+        -47.7007,
+        180.0,
+        19.7072
+      ],
+      "empty_placeholder": false,
+      "source_sha256": "ea6801b1ba4a50f0df129d7283182a020715e88a09da4c6793c59f25fea1142a",
+      "source_file": "global_adm2_2025_oceania.geojson",
+      "release_input_sha256": "ea6801b1ba4a50f0df129d7283182a020715e88a09da4c6793c59f25fea1142a",
+      "source_relation": "legacy_and_release_inputs_byte_identical",
+      "chunks": [
+        {
+          "path": "chunks/adm2_2025_oceania/0000.bin",
+          "size": 1004098,
+          "sha256": "2e2e26cd89785a3488412ca1b05339fe9a485d6cdf8087ce10f6dfff5d0c4204"
+        }
+      ],
+      "file_size": 1004098,
+      "sha256": "2e2e26cd89785a3488412ca1b05339fe9a485d6cdf8087ce10f6dfff5d0c4204",
+      "chunk_size": 1048576
+    },
+    {
+      "key": "adm2_2025_other",
+      "level": "adm2",
+      "year": 2025,
+      "continent": "other",
+      "unit_count": 7,
+      "bbox": [
+        -17.0501,
+        20.7698,
+        -8.67,
+        27.6831
+      ],
+      "empty_placeholder": false,
+      "source_sha256": "68ea344d375c768c2f196f1e4acc6faf7a1e231cd26d79970a6b1c2a62c8a023",
+      "source_file": "global_adm2_2025_other.geojson",
+      "release_input_sha256": "68ea344d375c768c2f196f1e4acc6faf7a1e231cd26d79970a6b1c2a62c8a023",
+      "source_relation": "legacy_and_release_inputs_byte_identical",
+      "chunks": [
+        {
+          "path": "chunks/adm2_2025_other/0000.bin",
+          "size": 18435,
+          "sha256": "894b7e205511543633a89d1e8b13fced57f36cf99ca040e65d563dc802f90639"
+        }
+      ],
+      "file_size": 18435,
+      "sha256": "894b7e205511543633a89d1e8b13fced57f36cf99ca040e65d563dc802f90639",
+      "chunk_size": 1048576
+    }
+  ]
+}

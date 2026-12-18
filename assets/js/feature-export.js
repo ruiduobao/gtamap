@@ -3,9 +3,13 @@
    clipping, densification or coordinate rounding. SHP stores Float64 shape points and
    a UTF-8 DBF plus attributes.json (full, untruncated property values and field map).
    GPKG uses sql.js and OGC GeoPackageBinary / WKB encoding with srs_id 4326.
-   SVG is a screen-space illustration only: coordinates are fitted into a 1200x900
-   viewBox, rounded to 4 screen decimals, and metadata says so explicitly (original
-   feature geometry is still embedded in SVG metadata for traceability). */
+   SVG is a screen-space illustration only: the supplied WGS 84 geometry is projected
+   with the shared Equal Earth (EPSG:8857) helper GTAMAP_EQUAL_EARTH_GEOMETRY.projectGeometry,
+   then uniformly (equal-scale) fitted into a 1200x900 viewBox and rounded to 4 screen
+   decimals. Metadata states the visual path explicitly and embeds the complete original
+   feature (Float64 coordinates) for traceability. When the shared helper is unavailable
+   or declines a geometry, the legacy equirectangular fit is kept and labelled as fallback;
+   unsupported geometry types are still rejected exactly as before. */
 (function (root) {
   'use strict';
   var WKT = 'GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563]],PRIMEM["Greenwich",0],UNIT["degree",0.0174532925199433],AUTHORITY["EPSG","4326"]]';
@@ -49,6 +53,9 @@
     return {
       geometry_quality: pick('geometry_quality'),
       geometry_source: pick('geometry_source'),
+      geometry_scope: pick('geometry_scope'),
+      boundary_view: pick('boundary_view'),
+      explicit_original: pick('explicit_original'),
       snapshot_year: pick('snapshot_year'),
       requested_year: pickFirst(feature, ['requested_year', 'requestedYear']),
       source_year: pick('source_year'),
@@ -90,6 +97,9 @@
       requested_year: prov.requested_year,
       geometry_quality: prov.geometry_quality,
       geometry_source: prov.geometry_source,
+      geometry_scope: prov.geometry_scope,
+      boundary_view: prov.boundary_view,
+      explicit_original: prov.explicit_original,
       source_license: sourceLicenseOf(feature),
       provenance: prov
     };
@@ -124,6 +134,9 @@
       requested_year: meta.requested_year,
       geometry_quality: meta.geometry_quality,
       geometry_source: meta.geometry_source,
+      geometry_scope: meta.geometry_scope,
+      boundary_view: meta.boundary_view,
+      explicit_original: meta.explicit_original,
       source_license: meta.source_license,
       provenance: meta.provenance,
       metadata: meta,
@@ -131,16 +144,116 @@
     };
   }
   function xml(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]; }); }
+  function projectedPoint(v) {
+    return Array.isArray(v) && v.length >= 2 && typeof v[0] === 'number' && typeof v[1] === 'number' && Number.isFinite(v[0]) && Number.isFinite(v[1]);
+  }
+  function projectedRing(v) {
+    return Array.isArray(v) && v.length >= 3 && v.every(projectedPoint);
+  }
+  function projectedPolygon(v) {
+    return Array.isArray(v) && v.length >= 1 && v.every(projectedRing);
+  }
+  /* Shared helper contract: GTAMAP_EQUAL_EARTH_GEOMETRY.projectGeometry(geometry)
+     returns an EPSG:8857 metre GeoJSON Polygon or MultiPolygon (holes, multiparts,
+     ring order preserved). No speculative {projected}/{polygons}/bare-array unwrapping:
+     a helper revision or malformed output is surfaced as a labelled fallback instead
+     of silently guessing. */
+  function equalEarthPolygons(geometry) {
+    var mod = root.GTAMAP_EQUAL_EARTH_GEOMETRY;
+    if (!mod || typeof mod.projectGeometry !== 'function') return { polygons: null, reason: 'shared Equal Earth geometry helper unavailable' };
+    var out;
+    try {
+      out = mod.projectGeometry(geometry);
+    } catch (err) {
+      return { polygons: null, reason: 'shared Equal Earth geometry helper error: ' + String(err && err.message || err) };
+    }
+    if (!out || (out.type !== 'Polygon' && out.type !== 'MultiPolygon') || !Array.isArray(out.coordinates) || !out.coordinates.length) {
+      return { polygons: null, reason: 'shared Equal Earth geometry helper did not return a GeoJSON Polygon/MultiPolygon' };
+    }
+    var polygons = out.type === 'Polygon' ? [out.coordinates] : out.coordinates;
+    if (!polygons.every(projectedPolygon)) {
+      return { polygons: null, reason: 'shared Equal Earth geometry helper returned invalid projected polygon coordinates' };
+    }
+    return { polygons: polygons, reason: null };
+  }
+  function boundsOfPolygons(polygons) {
+    var box = [Infinity, Infinity, -Infinity, -Infinity];
+    polygons.forEach(function (poly) {
+      poly.forEach(function (ring) {
+        ring.forEach(function (p) {
+          if (!projectedPoint(p)) throw new Error('Invalid projected coordinates');
+          box[0] = Math.min(box[0], p[0]); box[1] = Math.min(box[1], p[1]);
+          box[2] = Math.max(box[2], p[0]); box[3] = Math.max(box[3], p[1]);
+        });
+      });
+    });
+    if (!box.every(Number.isFinite)) throw new Error('Empty projected geometry');
+    return box;
+  }
   function svg(feature) {
     var geometry = feature.geometry, properties = propertiesOf(feature);
     if (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon') throw new Error('SVG supports only Polygon and MultiPolygon geometry; ' + geometry.type + ' is not supported and no parts were dropped silently');
-    var b = bounds(geometry), w = 1200, h = 900, pad = 24;
+    var w = 1200, h = 900, pad = 24;
+    var projection = equalEarthPolygons(geometry);
+    var projected = projection.polygons;
+    var equalEarth = !!projected;
+    var fallbackReason = equalEarth ? null : projection.reason;
+    var polygons, b;
+    if (equalEarth) {
+      polygons = projected;
+      b = boundsOfPolygons(polygons);
+    } else {
+      polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+      b = bounds(geometry);
+    }
     var scale = Math.min((w - 2 * pad) / Math.max(b[2] - b[0], 1e-9), (h - 2 * pad) / Math.max(b[3] - b[1], 1e-9));
-    function point(p) { return [(w / 2 + (p[0] - (b[0] + b[2]) / 2) * scale).toFixed(4), (h / 2 - (p[1] - (b[1] + b[3]) / 2) * scale).toFixed(4)].join(','); }
+    var centerX = (b[0] + b[2]) / 2, centerY = (b[1] + b[3]) / 2;
+    function point(p) { return [(w / 2 + (p[0] - centerX) * scale).toFixed(4), (h / 2 - (p[1] - centerY) * scale).toFixed(4)].join(','); }
     function ring(r) { return r.map(function (p, i) { return (i ? 'L' : 'M') + point(p); }).join('') + 'Z'; }
-    var polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
     var path = polygons.map(function (p) { return p.map(ring).join(''); }).join('');
-    var note = 'Rendering only. Path coordinates are SVG screen units fitted to a 1200x900 viewBox and rounded to 4 decimal places; they are not WGS 84 longitude/latitude and must not be used for measurement, area calculation or GIS analysis. Use the GeoJSON, GPKG or SHP export for data.';
+    var ringCount = 0, pointCount = 0;
+    polygons.forEach(function (p) { ringCount += p.length; p.forEach(function (r) { pointCount += r.length; }); });
+    var helper = root.GTAMAP_EQUAL_EARTH_GEOMETRY;
+    var helperVersion = (helper && helper.version) || null;
+    var projectionText = equalEarth
+      ? 'Equal Earth (WGS 84 / Equal Earth Greenwich, EPSG:8857; method EPSG:1078) projected by GTAMAP_EQUAL_EARTH_GEOMETRY.projectGeometry, then uniformly fitted to feature extent, y axis inverted, 1200x900 viewBox with 24px padding'
+      : 'Equirectangular fitted to feature extent, y axis inverted, 1200x900 viewBox with 24px padding (legacy fallback: ' + (fallbackReason || 'shared Equal Earth helper unavailable') + ')';
+    var visualProjection = equalEarth ? {
+      crs: 'EPSG:8857',
+      name: 'Equal Earth',
+      method: 'EPSG:1078 Equal Earth',
+      units: 'metre',
+      helper: 'GTAMAP_EQUAL_EARTH_GEOMETRY.projectGeometry',
+      helper_version: helperVersion,
+      fit: 'uniform (equal-scale) fit',
+      scale_px_per_metre: scale,
+      center_metres: [centerX, centerY],
+      projected_bounds_metres: b,
+      dateline_policy: 'delegated to the shared Equal Earth geometry helper; SVG adds no extra unwrapping'
+    } : {
+      crs: 'none (legacy equirectangular longitude/latitude fit)',
+      name: 'Equirectangular (legacy fallback)',
+      units: 'degree',
+      fallback: true,
+      fallback_reason: fallbackReason,
+      fit: 'uniform (equal-scale) fit',
+      scale_px_per_degree: scale,
+      center_degrees: [centerX, centerY],
+      bounds_degrees: b,
+      dateline_policy: 'raw longitude/latitude, no dateline unwrapping (legacy behaviour)'
+    };
+    var visualPath = {
+      coordinate_space: 'SVG user units (pixels), viewBox 0 0 1200 900',
+      source_crs: 'EPSG:4326',
+      source_geometry: 'complete original feature geometry embedded in metadata.feature with unmodified Float64 coordinates',
+      projection: visualProjection,
+      fit: { view_box: [0, 0, w, h], padding_px: pad, uniform_scale: true, y_axis: 'inverted for SVG' },
+      coordinate_rounding: 'path coordinates rounded to 4 decimal places in SVG user units',
+      part_count: polygons.length,
+      ring_count: ringCount,
+      point_count: pointCount
+    };
+    var note = 'Rendering only. Path coordinates are SVG screen units produced from the original EPSG:4326 geometry via ' + (equalEarth ? 'Equal Earth (EPSG:8857)' : 'a legacy equirectangular fallback') + ', uniformly fitted into a 1200x900 viewBox and rounded to 4 decimal places; they are not WGS 84 longitude/latitude and must not be used for measurement, area calculation or GIS analysis. The complete original feature geometry (EPSG:4326, Float64 coordinates) is embedded in metadata.feature. Use the GeoJSON, GPKG or SHP export for data.';
     var meta = exportMetadata(feature);
     var metadata = {
       source: meta.project_url,
@@ -148,7 +261,9 @@
       kind: 'screen-rendering',
       crs: 'none (SVG screen coordinates, not geographic)',
       source_crs: 'EPSG:4326',
-      projection: 'Equirectangular fitted to feature extent, y axis inverted, 1200x900 viewBox with 24px padding',
+      projection: projectionText,
+      projection_crs: equalEarth ? 'EPSG:8857' : null,
+      visual_path: visualPath,
       coordinate_space: 'SVG user units (pixels), viewBox 0 0 1200 900',
       coordinate_rounding: 'path coordinates rounded to 4 decimal places in SVG user units',
       note: note,
@@ -162,6 +277,9 @@
       requested_year: meta.requested_year,
       geometry_quality: meta.geometry_quality,
       geometry_source: meta.geometry_source,
+      geometry_scope: meta.geometry_scope,
+      boundary_view: meta.boundary_view,
+      explicit_original: meta.explicit_original,
       source_license: meta.source_license,
       provenance: meta.provenance,
       metadata: meta,
@@ -278,6 +396,9 @@
       requested_year: meta.requested_year,
       geometry_quality: meta.geometry_quality,
       geometry_source: meta.geometry_source,
+      geometry_scope: meta.geometry_scope,
+      boundary_view: meta.boundary_view,
+      explicit_original: meta.explicit_original,
       source_license: meta.source_license,
       provenance: meta.provenance,
       metadata: meta,
@@ -326,6 +447,9 @@
         '; source_license=' + metadataValueText(meta.source_license) +
         '; geometry_quality=' + (prov.geometry_quality === null ? 'unspecified' : String(prov.geometry_quality)) +
         (prov.geometry_source === null ? '' : '; geometry_source=' + String(prov.geometry_source)) +
+        '; geometry_scope=' + (prov.geometry_scope === null ? 'unspecified' : String(prov.geometry_scope)) +
+        '; boundary_view=' + (prov.boundary_view === null ? 'unspecified' : String(prov.boundary_view)) +
+        '; explicit_original=' + (prov.explicit_original === null ? 'unspecified' : String(prov.explicit_original)) +
         '; geometry stored verbatim as supplied by the caller; exporter adds no simplification, clipping or coordinate rounding.';
       meta.provenance = prov;
       db.run('INSERT INTO gpkg_contents (table_name,data_type,identifier,description,last_change,min_x,min_y,max_x,max_y,srs_id) VALUES (?,?,?,?,?,?,?,?,?,?)', ['features','features',name || 'gtamap_feature',description,new Date().toISOString(),b[0],b[1],b[2],b[3],4326]);
@@ -341,6 +465,9 @@
         ['requested_year', metadataValueText(meta.requested_year)],
         ['geometry_quality', metadataValueText(meta.geometry_quality)],
         ['geometry_source', metadataValueText(meta.geometry_source)],
+        ['geometry_scope', metadataValueText(meta.geometry_scope)],
+        ['boundary_view', metadataValueText(meta.boundary_view)],
+        ['explicit_original', metadataValueText(meta.explicit_original)],
         ['source_license', metadataValueText(meta.source_license)],
         ['provenance', JSON.stringify(meta.provenance)],
         ['metadata', JSON.stringify(meta)]

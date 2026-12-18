@@ -50,7 +50,7 @@
 |---|---|---|
 | GeoParquet | GeoParquet | 列式地理数据格式，GTAmap 的主要分发格式；读单国包通常数秒 |
 | GPKG | GeoPackage | OGC 单文件地理数据库格式；地图中可将当前选中要素直接导出为 GPKG |
-| WGS84 / EPSG:4326 | WGS 84 | 经纬度坐标系，全部矢量数据的坐标系 |
+| WGS84 / EPSG:4326 | WGS 84 | 经纬度坐标系；研究发布包与 GIS 矢量原件（含 GeoJSON/GPKG/SHP 导出）使用，在线 Equal Earth 展示瓦片为 EPSG:8857，冻结离线 PMTiles 为 EPSG:3857 |
 | EPSG:6933 | EPSG:6933 | 等积投影，`area_km2` 的计算基准 |
 | `manifest.csv` | manifest | v1.1 发布清单，记录文件的 SHA-256 校验值 |
 | SHA-256 | SHA-256 | 文件哈希，用于验证下载完整性 |

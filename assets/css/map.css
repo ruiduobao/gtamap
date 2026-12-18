@@ -133,7 +133,11 @@
    -------------------------------------------------------------------------- */
 .map-shell {
   position: relative;
-  height: clamp(460px, calc(100vh - 330px), 780px);
+  width: 100%;
+  /* EPSG:8857 世界矩形宽高比 ≈ 2.0546:1；高度再受视口约束，世界始终等比例 */
+  aspect-ratio: 2.0546 / 1;
+  min-height: 420px;
+  max-height: clamp(460px, calc(100vh - 330px), 780px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
@@ -143,7 +147,7 @@
   isolation: isolate;
 }
 .map-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.map-canvas .maplibregl-canvas { outline: none; }
+.map-canvas .ol-viewport, .map-canvas canvas { outline: none; }
 
 /* 底图加载失败时的占位底色 */
 .map-shell:not(.has-map) {
@@ -151,7 +155,7 @@
     linear-gradient(var(--bg-alt), var(--bg-alt)) padding-box;
 }
 
-/* MapLibre/WebGL 不可用时的同源 ADM0 SVG 回退边界（可点选） */
+/* OpenLayers 不可用或降级时的同源 ADM0 SVG 回退边界（等面积投影，可点选） */
 .map-svg-fallback {
   position: absolute;
   inset: 0;
@@ -167,14 +171,6 @@
   position: relative;
   z-index: 1;
   overflow: hidden;
-}
-.map-svg-fallback > svg:not(.map-svg) {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
 }
 .map-svg-bg { fill: #dfe6ec; }
 .map-svg-country {
@@ -203,17 +199,35 @@
 .map-toast[hidden], .map-search-results[hidden] { display: none; }
 
 /* --------------------------------------------------------------------------
-   4. 状态条 / Status chip
+   3.5 左上流式容器 / Top-left overlay flow container
+   状态与六底图按列流排布：底图位置由状态实际高度决定，不用固定 rem 去“猜”
+   状态文字行数，因此状态换行也不会盖住底图。右下缩放/复位保持原坐标不动。
    -------------------------------------------------------------------------- */
-.map-status {
+.map-overlay-top {
   position: absolute;
   top: 0.75rem;
   left: 0.75rem;
-  z-index: 10;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  /* 面板在右上占 330px：留白避免状态/底图与详情面板相叠 */
+  max-width: min(480px, calc(100% - 366px));
+  pointer-events: none;
+}
+.map-overlay-top > .map-status,
+.map-overlay-top > .map-basemap-ui { pointer-events: auto; }
+
+/* --------------------------------------------------------------------------
+   4. 状态条 / Status chip
+   -------------------------------------------------------------------------- */
+.map-status {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  max-width: min(92%, 520px);
+  max-width: 100%;
+  min-width: 0;
   padding: 0.38rem 0.8rem;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -259,6 +273,10 @@
   z-index: 10;
   min-width: 210px;
   max-width: min(86%, 280px);
+  max-height: 40%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
   padding: 0.6rem 0.8rem 0.7rem;
   background: color-mix(in srgb, var(--surface) 94%, transparent);
   border: 1px solid var(--border);
@@ -392,20 +410,95 @@
 .map-data-note { margin-top: 0.7rem; }
 
 /* --------------------------------------------------------------------------
-   9. MapLibre 控件微调 / MapLibre control tweaks
+   9. 投影说明 + OpenLayers 控件 / Projection note & OpenLayers controls
    -------------------------------------------------------------------------- */
-.map-shell .maplibregl-ctrl-group {
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-sm);
-}
-.map-shell .maplibregl-ctrl-attrib {
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
+.map-projection-note {
+  z-index: 11;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.16rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  color: var(--text-faint);
   font-size: 0.7rem;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
 }
 @supports not (background: color-mix(in srgb, red 50%, blue)) {
-  .map-shell .maplibregl-ctrl-attrib { background: var(--surface); }
+  .map-projection-note { background: var(--surface); }
 }
-.map-shell .maplibregl-ctrl-attrib a { color: var(--text-muted); }
+
+.map-shell .ol-control {
+  position: absolute;
+  padding: 0;
+  background: transparent;
+  border-radius: var(--radius-sm);
+}
+.map-shell .ol-control button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.map-shell .ol-control button:hover { color: var(--brand); border-color: var(--brand); }
+.map-shell .ol-control button:focus-visible,
+.map-shell .ol-attribution button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.map-shell .ol-zoom {
+  top: auto;
+  left: auto;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+/* 重置视图（ZoomToExtent）放在缩放左侧，保持单手可达 */
+.map-shell .ol-zoom-extent {
+  top: auto;
+  left: auto;
+  right: 3.25rem;
+  bottom: 0.75rem;
+}
+.map-shell .ol-rotate {
+  top: auto;
+  left: auto;
+  right: 0.75rem;
+  bottom: 3.6rem;
+}
+.map-shell .ol-attribution {
+  top: auto;
+  left: 0.75rem;
+  right: auto;
+  bottom: 0.5rem;
+  max-width: min(58%, 340px);
+  padding: 0.14rem 0.4rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  font-size: 0.66rem;
+  line-height: 1.35;
+}
+.map-shell .ol-attribution ul { margin: 0; padding: 0; list-style: none; }
+.map-shell .ol-attribution a { color: var(--text-muted); }
+@supports not (background: color-mix(in srgb, red 50%, blue)) {
+  .map-shell .ol-attribution { background: var(--surface); }
+}
 
 /* --------------------------------------------------------------------------
    10. 响应式 / Responsive
@@ -425,7 +518,36 @@
   .seg { width: 100%; }
   .seg-btn { flex: 1 1 0; justify-content: center; }
 
-  .map-shell { height: clamp(380px, 62vh, 560px); }
+  /* 窄屏：状态+六底图进入正常流，排在 #map 真实画布上方，不覆盖南极 */
+  .map-shell {
+    aspect-ratio: auto;
+    min-height: 0;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .map-overlay-top {
+    position: static;
+    order: -1;
+    flex: none;
+    align-self: stretch;
+    margin: 0.5rem 0.5rem 0.4rem;
+    gap: 0.4rem;
+    max-width: none;
+  }
+  /* #map 仍是真实 380px 画布，供 minZoom/fitWorld/面板避让取 rect */
+  .map-canvas {
+    position: relative;
+    inset: auto;
+    flex: none;
+    width: 100%;
+    height: 380px;
+  }
+  /* 移动端底图署名已由 .map-basemap-attribution 提供，隐藏 OL 自带署名避免重复 */
+  .map-shell .ol-attribution { display: none; }
+  .map-shell .ol-zoom { right: 0.5rem; bottom: 0.5rem; }
+  .map-shell .ol-zoom-extent { right: 3rem; bottom: 0.5rem; }
+  .map-shell .ol-rotate { right: 0.5rem; bottom: 3.4rem; }
 
   /* 面板改为底部抽屉 / panel becomes a bottom sheet */
   .map-panel {
@@ -434,14 +556,17 @@
     right: 0.5rem;
     bottom: 0.5rem;
     width: auto;
-    max-height: 58%;
+    max-height: 220px;
   }
 
   .map-status {
-    max-width: calc(100% - 1.5rem);
+    max-width: 100%;
     font-size: 0.76rem;
   }
-  .map-legend { bottom: 2.2rem; max-width: 62%; }
+  .map-legend { bottom: 0.5rem; max-width: 62%; max-height: 36%; }
+  .map-meta { gap: 0.25rem 0.65rem; margin-top: 0.35rem; }
+  .map-basemap-attribution { max-width: 100%; font-size: 0.64rem; }
+  .map-projection-note { max-width: 100%; font-size: 0.64rem; }
   .map-toast { bottom: 3rem; font-size: 0.8rem; }
 }
 
@@ -455,32 +580,30 @@
    -------------------------------------------------------------------------- */
 .map-basemap-ui[hidden], .map-basemap-attribution[hidden] { display: none !important; }
 .map-basemap-ui {
-  position: absolute;
-  top: 3.15rem;
-  left: 0.75rem;
-  z-index: 12;
-  max-width: calc(100% - 1.5rem);
+  min-width: 0;
+  max-width: 100%;
 }
+/* 地图下边框外的元数据行：长署名可换行，不再覆盖地图内容 */
+.map-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem 0.9rem;
+  min-width: 0;
+  margin-top: 0.45rem;
+}
+.map-meta > * { min-width: 0; }
 .map-basemap-attribution {
-  position: absolute;
-  right: 0.5rem;
-  bottom: 2.15rem;
-  z-index: 11;
-  max-width: min(74%, 460px);
-  padding: 0.16rem 0.4rem;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  width: fit-content;
+  max-width: 100%;
   color: var(--text-muted);
   font-size: 0.68rem;
-  line-height: 1.4;
+  line-height: 1.45;
   overflow-wrap: anywhere;
-  backdrop-filter: blur(4px);
 }
 .map-basemap-attribution:empty { display: none; }
 .map-basemap-attribution a { color: var(--text-muted); }
-@supports not (background: color-mix(in srgb, red 50%, blue)) {
-  .map-basemap-attribution { background: var(--surface); }
-}
 .map-quality-badge {
   display: inline-flex;
   align-items: center;
@@ -517,6 +640,5 @@
 }
 .map-quality-badge[data-source-year] { white-space: normal; line-height: 1.35; }
 @media (max-width: 760px) {
-  .map-basemap-ui { top: 3rem; left: 0.5rem; max-width: calc(100% - 1rem); }
-  .map-basemap-attribution { bottom: 2rem; max-width: 66%; font-size: 0.64rem; }
+  .map-basemap-ui { max-width: 100%; }
 }

@@ -67,6 +67,15 @@ python -I -B scripts/build_community_baseline.py `
 
 生成完成后，将 `<新的基线目录>` 直接传给发布命令的 `-BaselineRoot`（该目录应包含 `availability.json`、`manifest.json`、`SHA256SUMS` 等）；不要复用既有目录或把基线输出放进站点仓库根目录。
 
+### Equal Earth 投影制件（`-EqualEarthRoot`）
+
+地图使用 WGS 84 / Equal Earth Greenwich（`EPSG:8857`）原生分块瓦片。投影清单为 Git 跟踪的 `assets/data/equal-earth/v1/index.json`（按静态资产白名单发布到 `/assets/data/equal-earth/v1/index.json`）；固定大小分块是显式新制件，必须通过 `-EqualEarthRoot <新的制件根>` 传入，不得放进站点仓库。
+
+- 特性门控：`map.html` 引用 `assets/js/equal-earth*.js`（或该运行时已被 Git 跟踪）即视为启用 Equal Earth；此时必须同时跟踪上述清单，否则 staging 直接失败，防止漏提交 manifest 却发布只能回退的空地图。当源码树跟踪了清单时，必须提供 `-EqualEarthRoot`，否则 staging 失败；未跟踪清单且无 Equal Earth 运行时的旧回滚构建保持兼容。
+- 准入（`verify_release.py`，staging 复制前先调用 `--equal-earth-root/--equal-earth-manifest`，复制后再全量校验）：清单顶层 `schema` 为整数 `1`、`tile_format` 为 `MVT`、`projection` 为 `EPSG:8857`、`data_version` 为 `v1.1`、`tile_grid` 为 ±20037508.342789244 方形、`tile_size=256`、`minzoom=0`、`maxzoom=8`；`files[]` 必须是完整四期 ADM0/ADM1（2000/2010/2020/2025）与 2025 七洲 ADM2（`africa asia europe north_america south_america oceania other`）的唯一身份集合，`key` 唯一。
+- 分块：`chunks/<key>/<seq>.bin`，`seq` 为数组下标（允许前导零），必须为安全整数；`chunk_size=1048576`。校验每个分块大小与 SHA-256、按数组顺序拼接后的 archive SHA-256、缺失/多余/重复分块与尺寸篡改；显式根内只允许 `index.json` 与 `chunks/`，拒绝符号链接/联接点逃逸；仅复制清单引用的分块。非空 archive 必须 ≥127 字节且具备真实 PMTiles v3 头与 `PMTiles` magic（`tile_type=1` MVT）；`empty_placeholder=true` 的条目须为零字节、空 `chunks` 且 `bbox=null`；非空条目的 `bbox` 必须是真实 EPSG:4326 度（`[-180,180,-90,90]`，仅容忍 `1e-6` 浮点微差），拒绝米制与逆序。运行时与许可证：`assets/js/equal-earth.js`、`equal-earth-geometry.js`、`equal-earth-tiles.js`、`equal-earth-raster.js`、`equal-earth-map.js`、`assets/vendor/openlayers/{ol.js,ol.css,LICENSE,THIRD_PARTY_LICENSES.txt}`、`assets/vendor/polygon-clipping/{polygon-clipping.umd.min.js,LICENSE,THIRD_PARTY_LICENSES.txt}`、`assets/css/map.css` 必须存在（由既有静态资产白名单发布，不放宽白名单）。
+- 发布路径：分块按 `data_version` 版本化到 `dist/data/equal-earth/v1.1/chunks/<key>/<seq>.bin`，避免未来同名分块命中旧浏览器缓存；`_headers` 为 `/data/equal-earth/*` 设置 `Content-Type: application/octet-stream`、匿名 CORS 与 `Cache-Control`，并为 `/assets/data/equal-earth/v1/index.json` 设置 JSON 头。客户端 URL 为 `/data/equal-earth/<data_version>/<chunk.path>`。
+
 ## 常用命令（PowerShell）
 
 在站点仓库根目录执行；`-OutputRoot` 必须是新的目录（脚本拒绝覆盖已有目录，也不提供递归删除能力）：

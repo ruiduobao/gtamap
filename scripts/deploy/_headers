@@ -46,6 +46,16 @@
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
 
+/assets/data/equal-earth/v1/index.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/data/equal-earth/*
+  Content-Type: application/octet-stream
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400
+
 /assets/js/global-adm0-geometry.js
   Content-Type: text/javascript; charset=utf-8
   Access-Control-Allow-Origin: *

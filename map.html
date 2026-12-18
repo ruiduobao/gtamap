@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="assets/css/style.css?release=20261217-real1">
 <link rel="stylesheet" href="assets/css/basemaps.css?release=20261217-real1">
 <link rel="stylesheet" href="assets/css/map.css?release=20261217-real1">
-<link rel="stylesheet" href="assets/vendor/maplibre-gl/maplibre-gl.css?release=20261217-real1">
+<link rel="stylesheet" href="assets/vendor/openlayers/ol.css?release=20261217-real1">
 <link rel="stylesheet" href="assets/css/polish.css?release=20261217-real1">
 <link rel="alternate" type="application/ld+json" href="dataset.json" data-discovery-meta=""><link rel="service-desc" type="application/json" href="openapi.json" data-discovery-meta=""><link rel="service-doc" type="text/markdown" href="api.md" data-discovery-meta=""><script type="application/ld+json" data-discovery-meta="">{"@context":"https://schema.org","@type":"WebPage","url":"https://gtamapdata.org/map","name":"Map explorer · GTAmap Global Administrative Divisions Dataset","isPartOf":{"@type":"WebSite","name":"GTAmap","url":"https://gtamapdata.org/"},"about":{"@id":"https://gtamapdata.org/#dataset"}}</script></head>
 <body>
@@ -126,21 +126,19 @@
       <!-- 地图主体 -->
       <div class="map-shell" id="map-shell">
         <div class="map-canvas" id="map" role="application" data-i18n-attr="aria-label:map.canvas.aria" aria-label="GTAmap global administrative divisions map"></div>
-        <div class="map-basemap-ui" id="map-basemap-ui" role="group" data-i18n-attr="aria-label:map.basemap.aria" aria-label="Basemap"></div>
-        <div class="map-basemap-attribution" id="map-basemap-attribution"></div>
 
-        <noscript>
-          <div class="map-toast is-static" data-i18n="map.noscript">This page needs JavaScript to load the map and data.</div>
-        </noscript>
-
-        <!-- 状态条 -->
-        <div class="map-status" id="map-status" data-state="loading" role="status" aria-live="polite">
-          <span class="map-status-dot" aria-hidden="true"></span>
-          <span class="map-status-text" id="map-status-text" data-i18n="map.status.init">Initializing map…</span>
-          <button class="btn btn-sm" type="button" id="map-retry" data-i18n="map.retry" hidden="">Retry</button>
+        <!-- 左上叠加：状态 + 六底图（按流排布，不依赖状态文字行数） -->
+        <div class="map-overlay-top">
+          <!-- 状态条 -->
+          <div class="map-status" id="map-status" data-state="loading" role="status" aria-live="polite">
+            <span class="map-status-dot" aria-hidden="true"></span>
+            <span class="map-status-text" id="map-status-text" data-i18n="map.status.init">Initializing map…</span>
+            <button class="btn btn-sm" type="button" id="map-retry" data-i18n="map.retry" hidden="">Retry</button>
+          </div>
+          <div class="map-basemap-ui" id="map-basemap-ui" role="group" data-i18n-attr="aria-label:map.basemap.aria" aria-label="Basemap"></div>
         </div>
 
-        <!-- 图例（按置信度着色时显示） -->
+        <!-- 左下仅保留图例；长署名移出地图，避免窄屏压住南极西侧 -->
         <div class="map-legend" id="map-legend" hidden="">
           <div class="map-legend-head">
             <span data-i18n="map.legend.title">Confidence</span>
@@ -148,6 +146,10 @@
           </div>
           <ul class="map-legend-list" id="map-legend-list"></ul>
         </div>
+
+        <noscript>
+          <div class="map-toast is-static" data-i18n="map.noscript">This page needs JavaScript to load the map and data.</div>
+        </noscript>
 
         <!-- 单元属性面板 -->
         <aside class="map-panel" id="map-panel" hidden="" data-i18n-attr="aria-label:map.panel.aria" aria-label="Unit properties">
@@ -160,6 +162,14 @@
 
         <!-- 轻提示 -->
         <div class="map-toast" id="map-toast" hidden="" role="alert"></div>
+      </div>
+
+      <!-- 紧邻地图下边框的元数据行：底图署名 + EPSG 标识 -->
+      <div class="map-meta">
+        <div class="map-basemap-attribution" id="map-basemap-attribution"></div>
+        <div class="map-projection-note" id="map-projection-note">
+          <span data-i18n="map.projection.note" data-i18n-en="Equal Earth · EPSG:8857">Equal Earth · EPSG:8857</span>
+        </div>
       </div>
 
     </div>
@@ -207,7 +217,7 @@
     </div>
     </details>
     <div class="footer-bottom">
-      <span>© <span data-year="">2026</span> GTAmap Project · <span data-i18n="footer.bottom.license.map">Project content &amp; code <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · third-party data and geometry retain their source terms (GADM non-commercial; OSM ODbL)</span></span>
+      <span>© <span data-year="">2026</span> GTAmap Project · <span data-i18n-html="footer.bottom.license.map">Project content &amp; code <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · third-party data and geometry retain their source terms (GADM non-commercial; OSM ODbL)</span></span>
       <span data-i18n="footer.bottom.credits.map">Basemap © Esri · HERE · Garmin · © OpenStreetMap contributors · and the GIS user community · Credits: national statistical and mapping agencies, UN OCHA and GADM</span>
     </div>
   </div>
@@ -217,10 +227,17 @@
 <script src="assets/js/i18n-extra.js?release=20261217-real1"></script>
 <script src="assets/js/community-i18n.js?release=20261217-real1"></script>
 <script src="assets/js/main.js?release=20261217-real1"></script>
-<script src="assets/vendor/maplibre-gl/maplibre-gl.js?release=20261217-real1" onerror="window.__MAPLIBRE_LOAD_FAILED__=true"></script>
-<!-- PMTiles v3.2.0（锁定 3.x：v4 API 有变）；加载失败不影响页面，map.js 会自动回退 GeoJSON 数据源 -->
+<!-- OpenLayers 10.6.1 与 polygon-clipping（同源 vendored）；共享投影/几何/瓦片/栅格/地图适配须先于 feature-export.js 与 map.js -->
+<script src="assets/vendor/openlayers/ol.js?release=20261217-real1"></script>
+<script src="assets/vendor/polygon-clipping/polygon-clipping.umd.min.js?release=20261217-real1"></script>
+<!-- PMTiles v3.2.0（锁定 3.x：v4 API 有变）；加载失败不影响页面，map.js 会自动回退有界 ADM0 数据源 -->
 <script src="assets/vendor/pmtiles/pmtiles.js?release=20261217-real1" onerror="window.__PMTILES_LOAD_FAILED__=true"></script>
 <script>window.__PMTILES_LOAD_FAILED__ = window.__PMTILES_LOAD_FAILED__ || (typeof window.pmtiles === 'undefined');</script>
+<script src="assets/js/equal-earth.js?release=20261217-real1"></script>
+<script src="assets/js/equal-earth-geometry.js?release=20261217-real1"></script>
+<script src="assets/js/equal-earth-tiles.js?release=20261217-real1"></script>
+<script src="assets/js/equal-earth-raster.js?release=20261217-real1"></script>
+<script src="assets/js/equal-earth-map.js?release=20261217-real1"></script>
 <script defer src="assets/js/source-terms-i18n.js?release=20261217-real1"></script>
 <script defer src="assets/js/source-name-en.js?release=20261217-real1"></script>
 <script defer src="assets/js/feature-export.js?release=20261217-real1"></script>
@@ -228,8 +245,7 @@
 <script defer src="assets/js/raw-geometry.js?release=20261217-real1" onerror="window.__GTAMAP_RAW_GEOMETRY_FAILED__=true"></script>
 <script defer src="assets/js/global-adm0-geometry.js?release=20261217-real1" onerror="window.__GTAMAP_GLOBAL_ADM0_FAILED__=true"></script>
 <script defer src="assets/js/basemaps.js?release=20261217-real1" onerror="window.__GTAMAP_BASEMAPS_FAILED__=true"></script>
-<script defer src="assets/js/svg-basemap.js?release=20261217-real1" onerror="window.__GTAMAP_SVG_BASEMAP_FAILED__=true"></script>
-<script defer src="assets/js/map.js?release=20261218-map1"></script>
+<script defer src="assets/js/map.js?release=20261217-real1"></script>
 <script defer src="assets/js/raw-svg-detail.js?release=20261217-real1" onerror="window.__GTAMAP_RAW_SVG_DETAIL_FAILED__=true"></script>
 <!-- The optional claim-line overlay is intentionally not loaded on the public global map. -->
 

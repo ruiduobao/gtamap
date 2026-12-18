@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Release contract checks: Pages config compatibility and OpenAPI license."""
+"""Release contract checks: Pages config, OpenAPI license and Equal Earth admission."""
 from __future__ import annotations
 
+import contextlib
+import hashlib
+import io
 import json
+import os
+import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -15,6 +21,36 @@ SITE = HERE.parent.parent
 PROD = "11111111-1111-4111-8111-111111111111"
 PREV = "22222222-2222-4222-8222-222222222222"
 CC_URL = "https://creativecommons.org/licenses/by/4.0/"
+
+EE_H = 20037508.342789244
+EE_CHUNK_SIZE = 1048576
+EE_EMPTY_SHA = hashlib.sha256(b"").hexdigest()
+EE_ANCHOR_YEARS = (2000, 2010, 2020, 2025)
+EE_CONTINENTS = (
+    "africa",
+    "asia",
+    "europe",
+    "north_america",
+    "south_america",
+    "oceania",
+    "other",
+)
+
+_VERIFY_MODULE = None
+
+
+def _verify_module():
+    global _VERIFY_MODULE
+    if _VERIFY_MODULE is None:
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "verify_release_under_test", HERE / "verify_release.py"
+        )
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _VERIFY_MODULE = mod
+    return _VERIFY_MODULE
 
 
 def existing_config(placement_root, placement_preview):
@@ -98,6 +134,688 @@ class OpenApiLicenseTests(unittest.TestCase):
         self.assertEqual(lic.get("url"), CC_URL)
         self.assertTrue(doc.get("paths"))
         self.assertTrue(doc.get("components"))
+
+
+# ---------------------------------------------------------------------------
+# Equal Earth projection manifest / chunk admission fixtures (small, synthetic)
+# ---------------------------------------------------------------------------
+
+
+def _pmtiles_v3_header(**overrides) -> bytes:
+    fields = {
+        "magic": b"PMTiles",
+        "version": 3,
+        "root_off": 127,
+        "root_len": 1,
+        "meta_off": 128,
+        "meta_len": 0,
+        "leaf_off": 128,
+        "leaf_len": 0,
+        "data_off": 128,
+        "data_len": 1,
+        "addressed": 1,
+        "entries": 1,
+        "contents": 1,
+        "clustered": 1,
+        "internal_comp": 1,
+        "tile_comp": 1,
+        "tile_type": 1,
+        "min_zoom": 0,
+        "max_zoom": 0,
+        "min_lon": 0,
+        "min_lat": 0,
+        "max_lon": 0,
+        "max_lat": 0,
+        "center_zoom": 0,
+        "center_lon": 0,
+        "center_lat": 0,
+    }
+    fields.update(overrides)
+    head = bytearray(127)
+    head[0:7] = fields["magic"][:7].ljust(7, b"\0")
+    head[7] = fields["version"]
+    struct.pack_into(
+        "<8Q",
+        head,
+        8,
+        fields["root_off"],
+        fields["root_len"],
+        fields["meta_off"],
+        fields["meta_len"],
+        fields["leaf_off"],
+        fields["leaf_len"],
+        fields["data_off"],
+        fields["data_len"],
+    )
+    struct.pack_into("<3Q", head, 72, fields["addressed"], fields["entries"], fields["contents"])
+    head[96] = fields["clustered"]
+    head[97] = fields["internal_comp"]
+    head[98] = fields["tile_comp"]
+    head[99] = fields["tile_type"]
+    head[100] = fields["min_zoom"]
+    head[101] = fields["max_zoom"]
+    struct.pack_into(
+        "<4i", head, 102, fields["min_lon"], fields["min_lat"], fields["max_lon"], fields["max_lat"]
+    )
+    head[118] = fields["center_zoom"]
+    struct.pack_into("<2i", head, 119, fields["center_lon"], fields["center_lat"])
+    return bytes(head)
+
+
+def _pmtiles_payload(pad_to: int = 0, extra: bytes = b"", header_overrides=None) -> bytes:
+    header = _pmtiles_v3_header(**(header_overrides or {}))
+    payload = header + b"R" + b"D"
+    if pad_to and len(payload) < pad_to:
+        payload += b"\0" * (pad_to - len(payload))
+    return payload + extra
+
+
+def _ee_manifest(files, **overrides):
+    doc = {
+        "schema": 1,
+        "tile_format": "MVT",
+        "projection": "EPSG:8857",
+        "data_version": "v1.1",
+        "tile_grid": {
+            "extent": [-EE_H, -EE_H, EE_H, EE_H],
+            "tile_size": 256,
+            "minzoom": 0,
+            "maxzoom": 8,
+        },
+        "files": files,
+    }
+    doc.update(overrides)
+    return doc
+
+
+def _ee_file_entry(
+    root: Path,
+    key: str,
+    level: str,
+    year: int,
+    payloads,
+    *,
+    seq_width: int = 0,
+    continent=None,
+    unit_count: int = 1,
+    **overrides,
+):
+    chunks = []
+    concat = b""
+    for index, payload in enumerate(payloads):
+        seq = str(index).zfill(seq_width) if seq_width else str(index)
+        rel = f"chunks/{key}/{seq}.bin"
+        path = root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(payload)
+        chunks.append(
+            {
+                "path": rel,
+                "size": len(payload),
+                "sha256": hashlib.sha256(payload).hexdigest(),
+            }
+        )
+        concat += payload
+    entry = {
+        "key": key,
+        "level": level,
+        "year": year,
+        "unit_count": unit_count,
+        "bbox": [-140.0, -70.0, -50.0, 20.0],
+        "empty_placeholder": False,
+        "source_sha256": hashlib.sha256(key.encode("utf-8")).hexdigest(),
+        "file_size": len(concat),
+        "sha256": hashlib.sha256(concat).hexdigest(),
+        "chunk_size": EE_CHUNK_SIZE,
+        "chunks": chunks,
+    }
+    if continent is not None:
+        entry["continent"] = continent
+    entry.update(overrides)
+    return entry
+
+
+def _complete_entries(root: Path, *, empty_continent=None, seq_width=0, payload_factory=None):
+    payload_factory = payload_factory or (lambda key, level, year, continent: [_pmtiles_payload()])
+    files = []
+    for year in EE_ANCHOR_YEARS:
+        for level in ("adm0", "adm1"):
+            key = f"{level}_{year}"
+            files.append(
+                _ee_file_entry(
+                    root,
+                    key,
+                    level,
+                    year,
+                    payload_factory(key, level, year, None),
+                    seq_width=seq_width,
+                )
+            )
+    for continent in EE_CONTINENTS:
+        key = f"adm2_2025_{continent}"
+        if continent == empty_continent:
+            entry = _ee_file_entry(root, key, "adm2", 2025, [], continent=continent)
+            entry["empty_placeholder"] = True
+            entry["bbox"] = None
+            files.append(entry)
+        else:
+            files.append(
+                _ee_file_entry(
+                    root,
+                    key,
+                    "adm2",
+                    2025,
+                    payload_factory(key, "adm2", 2025, continent),
+                    continent=continent,
+                    seq_width=seq_width,
+                )
+            )
+    return files
+
+
+def _run_ee(root: Path, manifest_path: Path) -> tuple[int, str]:
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            "-B",
+            str(HERE / "verify_release.py"),
+            "--equal-earth-root",
+            str(root),
+            "--equal-earth-manifest",
+            str(manifest_path),
+        ],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=180,
+    )
+    return proc.returncode, (proc.stdout or "") + (proc.stderr or "")
+
+
+class EqualEarthRootTests(unittest.TestCase):
+    def _fixture(self, td, **complete_kwargs):
+        root = Path(td) / "ee-root"
+        root.mkdir()
+        files = _complete_entries(root, **complete_kwargs)
+        manifest_path = Path(td) / "index.json"
+        self._rewrite(manifest_path, _ee_manifest(files))
+        return root, manifest_path, files
+
+    def _rewrite(self, manifest_path: Path, manifest: dict) -> None:
+        manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+    def _expect_fail(self, root: Path, manifest_path: Path, needle: str) -> str:
+        rc, log = _run_ee(root, manifest_path)
+        self.assertNotEqual(rc, 0, log)
+        self.assertIn(needle, log)
+        return log
+
+    def test_valid_complete_root_passes(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, _ = self._fixture(td)
+            rc, log = _run_ee(root, mp)
+            self.assertEqual(rc, 0, log)
+            self.assertIn("EQUAL EARTH ROOT VERIFY PASS", log)
+            self.assertIn("files=15", log)
+
+    def test_zero_padded_seq_and_multi_chunk_concat(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "ee-root"
+            root.mkdir()
+            big = _pmtiles_payload(pad_to=EE_CHUNK_SIZE, extra=b"tail")
+
+            def factory(key, level, year, continent):
+                if key == "adm0_2000":
+                    return [big[:EE_CHUNK_SIZE], big[EE_CHUNK_SIZE:]]
+                return [_pmtiles_payload()]
+
+            files = _complete_entries(root, seq_width=3, payload_factory=factory)
+            mp = Path(td) / "index.json"
+            self._rewrite(mp, _ee_manifest(files))
+            rc, log = _run_ee(root, mp)
+            self.assertEqual(rc, 0, log)
+
+    def test_empty_placeholder_passes(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, _ = self._fixture(td, empty_continent="other")
+            rc, log = _run_ee(root, mp)
+            self.assertEqual(rc, 0, log)
+
+    def test_empty_entry_requires_null_bbox(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, files = self._fixture(td, empty_continent="other")
+            for entry in files:
+                if entry["empty_placeholder"]:
+                    entry["bbox"] = [-1000.0, -1000.0, 1000.0, 1000.0]
+            self._rewrite(mp, _ee_manifest(files))
+            self._expect_fail(root, mp, "empty_placeholder bbox must be null")
+
+    def test_meter_bbox_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, files = self._fixture(td)
+            files[0]["bbox"] = [-20037508.342789244, -20037508.342789244, 20037508.342789244, 20037508.342789244]
+            self._rewrite(mp, _ee_manifest(files))
+            self._expect_fail(root, mp, "bbox must be EPSG:4326 degrees")
+
+    def test_reversed_bbox_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, files = self._fixture(td)
+            files[0]["bbox"] = [10.0, -20.0, -10.0, 40.0]
+            self._rewrite(mp, _ee_manifest(files))
+            self._expect_fail(root, mp, "bbox is reversed")
+
+    def test_out_of_range_bbox_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, files = self._fixture(td)
+            files[0]["bbox"] = [-181.0, -70.0, -50.0, 20.0]
+            self._rewrite(mp, _ee_manifest(files))
+            self._expect_fail(root, mp, "bbox must be EPSG:4326 degrees")
+
+    def test_bbox_float_tolerance_allowed(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, files = self._fixture(td)
+            files[0]["bbox"] = [
+                -180.0 - 5e-7,
+                -90.0 - 5e-7,
+                180.0 + 5e-7,
+                90.0 + 5e-7,
+            ]
+            self._rewrite(mp, _ee_manifest(files))
+            rc, log = _run_ee(root, mp)
+            self.assertEqual(rc, 0, log)
+
+    def test_missing_required_identity_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, files = self._fixture(td)
+            files = [f for f in files if f["key"] != "adm2_2025_other"]
+            self._rewrite(mp, _ee_manifest(files))
+            self._expect_fail(root, mp, "not the complete full equal-earth manifest")
+
+    def test_unexpected_identity_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, files = self._fixture(td)
+            files.append(_ee_file_entry(root, "adm0_2011", "adm0", 2011, [_pmtiles_payload()]))
+            self._rewrite(mp, _ee_manifest(files))
+            self._expect_fail(root, mp, "not the complete full equal-earth manifest")
+
+    def test_missing_chunk_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, _ = self._fixture(td)
+            (root / "chunks" / "adm0_2000" / "0.bin").unlink()
+            self._expect_fail(root, mp, "missing chunk")
+
+    def test_extra_chunk_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, _ = self._fixture(td)
+            (root / "chunks" / "adm0_2000" / "1.bin").write_bytes(b"extra")
+            self._expect_fail(root, mp, "unexpected extra chunk")
+
+    def test_root_extra_entry_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, _ = self._fixture(td)
+            (root / "notes.txt").write_text("not allowed", encoding="utf-8")
+            self._expect_fail(root, mp, "unexpected entry")
+
+    def test_root_manifest_mismatch_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, _ = self._fixture(td)
+            (root / "index.json").write_text("{}\n", encoding="utf-8")
+            self._expect_fail(root, mp, "does not match the tracked manifest")
+
+    def test_duplicate_key_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, files = self._fixture(td)
+            files.append(_ee_file_entry(root, "adm0_2000", "adm0", 2000, [_pmtiles_payload()]))
+            self._rewrite(mp, _ee_manifest(files))
+            self._expect_fail(root, mp, "duplicates key")
+
+    def test_chunk_seq_must_equal_index(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, files = self._fixture(td)
+            files[0]["chunks"][0]["path"] = "chunks/adm0_2000/5.bin"
+            self._rewrite(mp, _ee_manifest(files))
+            self._expect_fail(root, mp, "must equal its array index")
+
+    def test_size_tamper_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, _ = self._fixture(td)
+            (root / "chunks" / "adm0_2000" / "0.bin").write_bytes(b"short")
+            self._expect_fail(root, mp, "chunk size mismatch")
+
+    def test_chunk_sha_tamper_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, files = self._fixture(td)
+            files[0]["chunks"][0]["sha256"] = "0" * 64
+            self._rewrite(mp, _ee_manifest(files))
+            self._expect_fail(root, mp, "chunk SHA256 mismatch")
+
+    def test_archive_concat_sha_tamper_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, files = self._fixture(td)
+            files[0]["sha256"] = "0" * 64
+            self._rewrite(mp, _ee_manifest(files))
+            self._expect_fail(root, mp, "archive concatenation SHA256 mismatch")
+
+    def test_path_escape_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, files = self._fixture(td)
+            files[0]["chunks"][0]["path"] = "chunks/../escape.bin"
+            self._rewrite(mp, _ee_manifest(files))
+            self._expect_fail(root, mp, "path must be chunks/<key>/<idx>.bin")
+
+    def test_symlink_escape_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, _ = self._fixture(td)
+            outside = Path(td) / "outside.bin"
+            chunk = root / "chunks" / "adm0_2000" / "0.bin"
+            outside.write_bytes(chunk.read_bytes())
+            chunk.unlink()
+            try:
+                os.symlink(outside, chunk)
+            except (OSError, NotImplementedError) as exc:
+                self.skipTest(f"symlink creation not permitted: {exc}")
+            self._expect_fail(root, mp, "symlink")
+
+    def test_schema_bool_and_fraction_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, files = self._fixture(td)
+            for bad_schema in (True, 1.0, "1", "MVT", 2):
+                self._rewrite(mp, _ee_manifest(files, schema=bad_schema))
+                self._expect_fail(root, mp, "schema must be the integer number 1")
+
+    def test_tile_format_projection_version_and_grid(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, files = self._fixture(td)
+            self._rewrite(mp, _ee_manifest(files, tile_format="GeoJSON"))
+            self._expect_fail(root, mp, "tile_format must be MVT")
+            self._rewrite(mp, _ee_manifest(files, projection="EPSG:4326"))
+            self._expect_fail(root, mp, "projection must be EPSG:8857")
+            self._rewrite(mp, _ee_manifest(files, data_version="v1.0"))
+            self._expect_fail(root, mp, "data_version must be v1.1")
+            bad_grid = dict(_ee_manifest(files)["tile_grid"])
+            bad_grid["extent"] = [-1.0, -1.0, 1.0, 1.0]
+            self._rewrite(mp, _ee_manifest(files, tile_grid=bad_grid))
+            self._expect_fail(root, mp, "tile_grid.extent")
+
+    def test_unsafe_integer_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, mp, files = self._fixture(td)
+            files[0]["file_size"] = 9007199254740992
+            self._rewrite(mp, _ee_manifest(files))
+            self._expect_fail(root, mp, "safe integer")
+
+    def test_non_empty_archive_requires_pmtiles_v3_header(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "ee-root"
+            root.mkdir()
+            bad_payloads = {
+                "short": [b"short"],
+                "magic": [_pmtiles_payload(header_overrides={"magic": b"NotPMT"})],
+                "version": [_pmtiles_payload(header_overrides={"version": 2})],
+                "bounds": [_pmtiles_payload(header_overrides={"root_off": 10_000})],
+                "tile_type": [_pmtiles_payload(header_overrides={"tile_type": 2})],
+            }
+            needles = {
+                "short": "smaller than the 127-byte v3 header",
+                "magic": "PMTiles magic is missing",
+                "version": "spec version must be 3",
+                "bounds": "outside the archive",
+                "tile_type": "tile type must be 1 (MVT)",
+            }
+            for name, payload in bad_payloads.items():
+                files = _complete_entries(
+                    root,
+                    payload_factory=lambda key, level, year, continent, p=payload: (
+                        p if key == "adm0_2000" else [_pmtiles_payload()]
+                    ),
+                )
+                mp = Path(td) / f"index-{name}.json"
+                self._rewrite(mp, _ee_manifest(files))
+                self._expect_fail(root, mp, needles[name])
+
+    def test_headers_lock_equal_earth_routes(self):
+        root_text = (SITE / "_headers").read_text(encoding="utf-8")
+        template_text = (HERE / "_headers").read_text(encoding="utf-8")
+        self.assertEqual(root_text, template_text)
+        self.assertIn("/assets/data/equal-earth/v1/index.json", root_text)
+        self.assertIn("/data/equal-earth/*", root_text)
+        self.assertIn("Content-Type: application/octet-stream", root_text)
+
+
+class EqualEarthPublishedReferenceTests(unittest.TestCase):
+    """Exercise validate_equal_earth_dist / headers on a staged dist tree."""
+
+    def _dist_fixture(self, td):
+        base = Path(td) / "src-root"
+        base.mkdir()
+        files = _complete_entries(base)
+        manifest = _ee_manifest(files)
+        dist = Path(td) / "dist"
+        manifest_target = dist / "assets" / "data" / "equal-earth" / "v1" / "index.json"
+        manifest_target.parent.mkdir(parents=True, exist_ok=True)
+        manifest_target.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        chunk_target = dist / "data" / "equal-earth" / "v1.1"
+        chunk_target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(base / "chunks", chunk_target / "chunks")
+        for rel in _verify_module().EQUAL_EARTH_REQUIRED_FILES:
+            required = dist / rel
+            required.parent.mkdir(parents=True, exist_ok=True)
+            if not required.exists():
+                required.write_bytes(b"runtime")
+        info = {
+            "equal_earth_included": True,
+            "equal_earth_manifest": "assets/data/equal-earth/v1/index.json",
+            "equal_earth_projection": "EPSG:8857",
+            "equal_earth_file_count": len(files),
+            "equal_earth_chunk_count": sum(len(f["chunks"]) for f in files),
+            "equal_earth_bytes": sum(f["file_size"] for f in files),
+        }
+        return dist, info, files
+
+    def _files_map(self, dist: Path) -> dict:
+        return {
+            p.relative_to(dist).as_posix(): p
+            for p in dist.rglob("*")
+            if p.is_file()
+        }
+
+    def _assert_exit(self, func, *args, needle=None):
+        err = io.StringIO()
+        with self.assertRaises(SystemExit) as ctx:
+            with contextlib.redirect_stderr(err):
+                func(*args)
+        self.assertNotEqual(ctx.exception.code, 0)
+        if needle is not None:
+            self.assertIn(needle, err.getvalue())
+
+    def test_published_manifest_references_chunks(self):
+        mod = _verify_module()
+        with tempfile.TemporaryDirectory() as td:
+            dist, info, files = self._dist_fixture(td)
+            summary = mod.validate_equal_earth_dist(dist, self._files_map(dist), info)
+            self.assertEqual(summary["files"], 15)
+            self.assertEqual(summary["chunks"], sum(len(f["chunks"]) for f in files))
+
+    def test_published_missing_chunk_fails(self):
+        mod = _verify_module()
+        with tempfile.TemporaryDirectory() as td:
+            dist, info, _ = self._dist_fixture(td)
+            (dist / "data" / "equal-earth" / "v1.1" / "chunks" / "adm0_2000" / "0.bin").unlink()
+            self._assert_exit(
+                mod.validate_equal_earth_dist,
+                dist,
+                self._files_map(dist),
+                info,
+                needle="missing chunk",
+            )
+
+    def test_published_extra_chunk_fails(self):
+        mod = _verify_module()
+        with tempfile.TemporaryDirectory() as td:
+            dist, info, _ = self._dist_fixture(td)
+            extra = dist / "data" / "equal-earth" / "v1.1" / "chunks" / "adm0_2000" / "1.bin"
+            extra.write_bytes(b"extra")
+            self._assert_exit(
+                mod.validate_equal_earth_dist,
+                dist,
+                self._files_map(dist),
+                info,
+                needle="unexpected extra chunk",
+            )
+
+    def test_published_chunk_tamper_fails(self):
+        mod = _verify_module()
+        with tempfile.TemporaryDirectory() as td:
+            dist, info, _ = self._dist_fixture(td)
+            chunk = dist / "data" / "equal-earth" / "v1.1" / "chunks" / "adm0_2000" / "0.bin"
+            data = bytearray(chunk.read_bytes())
+            data[-1] ^= 0xFF
+            chunk.write_bytes(bytes(data))
+            self._assert_exit(
+                mod.validate_equal_earth_dist,
+                dist,
+                self._files_map(dist),
+                info,
+                needle="chunk SHA256 mismatch",
+            )
+
+    def test_published_unversioned_path_fails(self):
+        mod = _verify_module()
+        with tempfile.TemporaryDirectory() as td:
+            dist, info, _ = self._dist_fixture(td)
+            stray = dist / "data" / "equal-earth" / "v1" / "chunks" / "x" / "0.bin"
+            stray.parent.mkdir(parents=True, exist_ok=True)
+            stray.write_bytes(b"x")
+            self._assert_exit(
+                mod.validate_equal_earth_dist,
+                dist,
+                self._files_map(dist),
+                info,
+                needle="outside the versioned chunk path",
+            )
+
+    def test_missing_required_runtime_vendor_license_fails(self):
+        mod = _verify_module()
+        for rel in (
+            "assets/vendor/openlayers/LICENSE",
+            "assets/vendor/openlayers/THIRD_PARTY_LICENSES.txt",
+            "assets/vendor/polygon-clipping/LICENSE",
+            "assets/vendor/polygon-clipping/THIRD_PARTY_LICENSES.txt",
+        ):
+            with tempfile.TemporaryDirectory() as td:
+                dist, info, _ = self._dist_fixture(td)
+                (dist / rel).unlink()
+                self._assert_exit(
+                    mod.validate_equal_earth_dist,
+                    dist,
+                    self._files_map(dist),
+                    info,
+                    needle="required runtime/vendor/license files missing",
+                )
+
+    def test_runtime_without_manifest_fails(self):
+        mod = _verify_module()
+        with tempfile.TemporaryDirectory() as td:
+            dist = Path(td) / "dist"
+            runtime = dist / "assets" / "js" / "equal-earth.js"
+            runtime.parent.mkdir(parents=True, exist_ok=True)
+            runtime.write_text("runtime", encoding="utf-8")
+            self._assert_exit(
+                mod.validate_equal_earth_dist,
+                dist,
+                self._files_map(dist),
+                {},
+                needle="runtime present but the projection manifest is missing",
+            )
+
+    def test_manifest_missing_but_included_fails(self):
+        mod = _verify_module()
+        with tempfile.TemporaryDirectory() as td:
+            dist, info, _ = self._dist_fixture(td)
+            (dist / "assets" / "data" / "equal-earth" / "v1" / "index.json").unlink()
+            self._assert_exit(
+                mod.validate_equal_earth_dist,
+                dist,
+                self._files_map(dist),
+                info,
+                needle="disagrees with dist equal-earth manifest",
+            )
+
+    def test_legacy_release_without_equal_earth_passes(self):
+        mod = _verify_module()
+        with tempfile.TemporaryDirectory() as td:
+            dist = Path(td) / "dist"
+            dist.mkdir()
+            (dist / "index.html").write_text("ok", encoding="utf-8")
+            self.assertIsNone(
+                mod.validate_equal_earth_dist(dist, self._files_map(dist), {})
+            )
+
+    def test_equal_earth_headers_validator(self):
+        mod = _verify_module()
+        mod.validate_equal_earth_headers({"_headers": HERE / "_headers"}, True)
+        stripped = Path(tempfile.mkdtemp()) / "_headers"
+        stripped.write_text("/*\n  X-Content-Type-Options: nosniff\n", encoding="utf-8")
+        self._assert_exit(
+            mod.validate_equal_earth_headers,
+            {"_headers": stripped},
+            True,
+            needle="exactly one rule block",
+        )
+
+
+class InventoryProbeTests(unittest.TestCase):
+    """Regression for inventory() forbidden-directory pruning probes."""
+
+    def _assert_exit(self, func, *args, needle=None):
+        err = io.StringIO()
+        with self.assertRaises(SystemExit) as ctx:
+            with contextlib.redirect_stderr(err):
+                func(*args)
+        self.assertNotEqual(ctx.exception.code, 0)
+        if needle is not None:
+            self.assertIn(needle, err.getvalue())
+
+    def test_normal_dist_inventory_includes_all_files(self):
+        mod = _verify_module()
+        with tempfile.TemporaryDirectory() as td:
+            dist = Path(td) / "dist"
+            (dist / "assets" / "js").mkdir(parents=True)
+            (dist / "index.html").write_text("ok", encoding="utf-8")
+            (dist / "assets" / "js" / "app.js").write_text("ok", encoding="utf-8")
+            files = mod.inventory(dist)
+            self.assertEqual(set(files), {"index.html", "assets/js/app.js"})
+
+    def test_forbidden_dirs_not_pruned(self):
+        mod = _verify_module()
+        for probe in (".git/config", ".wrangler/state/v3/d1.sqlite"):
+            with tempfile.TemporaryDirectory() as td:
+                dist = Path(td) / "dist"
+                dist.mkdir()
+                target = dist / probe
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text("real", encoding="utf-8")
+                self._assert_exit(
+                    mod.inventory,
+                    dist,
+                    needle="forbidden path component in dist",
+                )
+
+    def test_symlink_directory_rejected(self):
+        mod = _verify_module()
+        with tempfile.TemporaryDirectory() as td:
+            outside = Path(td) / "outside"
+            outside.mkdir()
+            (outside / "secret.txt").write_text("x", encoding="utf-8")
+            dist = Path(td) / "dist"
+            dist.mkdir()
+            try:
+                os.symlink(outside, dist / "linked")
+            except (OSError, NotImplementedError) as exc:
+                self.skipTest(f"symlink creation not permitted: {exc}")
+            self._assert_exit(mod.inventory, dist, needle="symlink in release dist")
 
 
 if __name__ == "__main__":

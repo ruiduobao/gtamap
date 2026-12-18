@@ -3,6 +3,7 @@ param(
     [string]$OutputRoot = '',
     [string]$DataSourceRoot = '',
     [string]$BaselineRoot = '',
+    [string]$EqualEarthRoot = '',
     [string[]]$ExtraPmtiles = @(),
     [string]$ReleaseIncludeManifest = '__default__',
     [string]$HeadersPath = ''
@@ -22,6 +23,9 @@ $limit = 25 * 1024 * 1024
 # The only reviewed runtime .mjs that may ever enter dist. It is admitted only
 # through release_include.txt; verify_release.py enforces the same exact set.
 $reviewedAssetMjs = @('assets/vendor/geo-parquet/fzstd-0.1.1/esm/index.mjs')
+# Equal Earth projection manifest (single source of truth for derived chunks).
+# It must be Git-tracked; the static asset whitelist publishes it.
+$equalEarthManifestRel = 'assets/data/equal-earth/v1/index.json'
 
 function Get-FullPath([string]$value) {
     if ([string]::IsNullOrWhiteSpace($value)) { return '' }
@@ -270,6 +274,43 @@ if ($hasRawVectorFeature) {
         'open-data/v1.1-country-year-provenance.csv'
     )
 }
+
+# Equal Earth feature gate: map.html loads the new Equal Earth runtime modules
+# (assets/js/equal-earth*.js). If that runtime is present the reviewed manifest
+# must be Git-tracked, otherwise staging would publish a map that can only fall
+# back to an empty Equal Earth layer. The runtime also pulls in the vendored
+# OpenLayers / polygon-clipping engine and their licenses, which must be present.
+$mapHtmlEqualEarth = $false
+if ($trackedSet.ContainsKey('map.html')) {
+    $mapHtmlPath = Join-Path $SourceRoot 'map.html'
+    if (Test-Path -LiteralPath $mapHtmlPath -PathType Leaf) {
+        $mapHtmlText = Get-Content -Raw -LiteralPath $mapHtmlPath -Encoding UTF8
+        $mapHtmlEqualEarth = ($mapHtmlText -match 'assets/js/equal-earth[a-zA-Z0-9._-]*\.js')
+    }
+}
+$trackedEqualEarthRuntime = @($tracked | Where-Object { $_ -match '^assets/js/equal-earth[a-zA-Z0-9_-]*\.js$' })
+$equalEarthRuntimePresent = $mapHtmlEqualEarth -or ($trackedEqualEarthRuntime.Count -gt 0)
+if ($equalEarthRuntimePresent -and -not $trackedSet.ContainsKey($equalEarthManifestRel)) {
+    throw "Equal Earth runtime is referenced (map.html / assets/js/equal-earth*.js) but the reviewed manifest is not Git-tracked ($equalEarthManifestRel); commit the manifest before staging."
+}
+if ($equalEarthRuntimePresent) {
+    $featuresIncluded += 'equal_earth'
+    $requiredFeatureFiles += @(
+        'assets/js/equal-earth.js',
+        'assets/js/equal-earth-geometry.js',
+        'assets/js/equal-earth-tiles.js',
+        'assets/js/equal-earth-raster.js',
+        'assets/js/equal-earth-map.js',
+        'assets/vendor/openlayers/ol.js',
+        'assets/vendor/openlayers/ol.css',
+        'assets/vendor/openlayers/LICENSE',
+        'assets/vendor/openlayers/THIRD_PARTY_LICENSES.txt',
+        'assets/vendor/polygon-clipping/polygon-clipping.umd.min.js',
+        'assets/vendor/polygon-clipping/LICENSE',
+        'assets/vendor/polygon-clipping/THIRD_PARTY_LICENSES.txt',
+        'assets/css/map.css'
+    )
+}
 if ($rawGeometryRequired) {
     $trackedFeatureProvenance = @($tracked | Where-Object { $_ -match '^assets/data/feature-provenance/v1/[A-Z]{3}\.json$' })
     if ($trackedFeatureProvenance.Count -ne 244) {
@@ -505,6 +546,66 @@ if (-not (Get-Command $pythonCmd -ErrorAction SilentlyContinue)) {
     throw 'Python executable not found in PATH (needed for static baseline/config checks).'
 }
 
+# Equal Earth projection map (EPSG:8857) derived chunk staging.
+# Feature detection uses the Git-tracked projection manifest at
+# assets/data/equal-earth/v1/index.json (published through the static asset
+# whitelist). When present, -EqualEarthRoot is mandatory: the explicit root is
+# validated against the tracked manifest (all chunk + archive concat SHA,
+# missing/extra/duplicate/size tamper, symlink escapes) before any chunk is
+# copied to dist/data/equal-earth/<data_version>/ (versioned cache path).
+# Only referenced chunks are staged.
+$equalEarthIncluded = $equalEarthRuntimePresent -or $trackedSet.ContainsKey($equalEarthManifestRel)
+$equalEarthRootResolved = ''
+$equalEarthProjection = ''
+$equalEarthDataVersion = ''
+$equalEarthFileCount = 0
+$equalEarthChunkCount = 0
+$equalEarthBytes = 0
+if ($equalEarthIncluded) {
+    if ([string]::IsNullOrWhiteSpace($EqualEarthRoot)) {
+        throw "Reviewed equal-earth manifest is Git-tracked ($equalEarthManifestRel); pass -EqualEarthRoot <explicit new artifact root>."
+    }
+    $equalEarthInputPath = Get-FullPath $EqualEarthRoot
+    if (-not (Test-Path -LiteralPath $equalEarthInputPath -PathType Container)) {
+        throw "Equal-earth root not found: $equalEarthInputPath"
+    }
+    $equalEarthRootResolved = (Resolve-Path -LiteralPath $equalEarthInputPath).Path
+    $equalEarthManifestSource = Join-Path $SourceRoot $equalEarthManifestRel
+    if (-not (Test-Path -LiteralPath $equalEarthManifestSource -PathType Leaf)) {
+        throw "Equal-earth manifest missing from source tree: $equalEarthManifestSource"
+    }
+    # Validate the explicit root against the tracked manifest before staging.
+    & $pythonCmd -I -B (Join-Path $scriptDir 'verify_release.py') --equal-earth-root $equalEarthRootResolved --equal-earth-manifest $equalEarthManifestSource
+    if ($LASTEXITCODE -ne 0) { throw "Equal-earth root validation failed: $equalEarthRootResolved" }
+    $equalEarthManifest = Get-Content -Raw -LiteralPath $equalEarthManifestSource -Encoding UTF8 | ConvertFrom-Json
+    $equalEarthProjection = [string]$equalEarthManifest.projection
+    $equalEarthDataVersion = [string]$equalEarthManifest.data_version
+    if ([string]::IsNullOrWhiteSpace($equalEarthDataVersion)) { throw 'Equal-earth manifest data_version is empty.' }
+    # Versioned cache path: chunks live under data/equal-earth/<data_version>/.
+    $equalEarthDistBase = Join-Path $distRoot ('data/equal-earth/' + $equalEarthDataVersion)
+    foreach ($fileEntry in @($equalEarthManifest.files)) {
+        $equalEarthFileCount++
+        $equalEarthBytes += [int64]$fileEntry.file_size
+        foreach ($chunkEntry in @($fileEntry.chunks)) {
+            $chunkRel = Normalize-Rel ([string]$chunkEntry.path)
+            Assert-SafeRel $chunkRel
+            if (-not $chunkRel.StartsWith('chunks/')) {
+                throw "Equal-earth chunk path must start with chunks/: $chunkRel"
+            }
+            $chunkSource = Join-Path $equalEarthRootResolved $chunkRel
+            if (-not (Test-Path -LiteralPath $chunkSource -PathType Leaf)) {
+                throw "Equal-earth chunk missing from explicit root: $chunkRel"
+            }
+            $chunkTarget = Join-Path $equalEarthDistBase $chunkRel
+            Ensure-ParentDir $chunkTarget
+            Copy-Item -LiteralPath $chunkSource -Destination $chunkTarget -Force
+            $equalEarthChunkCount++
+        }
+    }
+} elseif (-not [string]::IsNullOrWhiteSpace($EqualEarthRoot)) {
+    throw "-EqualEarthRoot requires the reviewed Git-tracked manifest $equalEarthManifestRel."
+}
+
 $baselineIncluded = $false
 $baselineSummary = $null
 $baselineResolved = ''
@@ -514,7 +615,7 @@ if (-not [string]::IsNullOrWhiteSpace($BaselineRoot)) {
         throw "Baseline root not found: $baselineResolved"
     }
     $tmpSummary = Join-Path $OutputRoot 'baseline-summary.tmp.json'
-    & $pythonCmd -I (Join-Path $scriptDir 'check_baseline.py') --root $baselineResolved --summary-json $tmpSummary
+    & $pythonCmd -I -B (Join-Path $scriptDir 'check_baseline.py') --root $baselineResolved --summary-json $tmpSummary
     if ($LASTEXITCODE -ne 0) { throw "Baseline admission check failed: $baselineResolved" }
     $baselineSummary = Get-Content -Raw -LiteralPath $tmpSummary -Encoding UTF8 | ConvertFrom-Json
     Remove-Item -LiteralPath $tmpSummary -Force
@@ -685,6 +786,14 @@ $info = [ordered]@{
     required_feature_files = @($requiredFeatureFiles)
     raw_geometry_required = $rawGeometryRequired
     raw_geometry_index = $(if ($rawGeometryRequired) { 'assets/data/raw-geometry/v1/index.json' } else { '' })
+    equal_earth_included = $equalEarthIncluded
+    equal_earth_manifest = $(if ($equalEarthIncluded) { $equalEarthManifestRel } else { '' })
+    equal_earth_root = $equalEarthRootResolved
+    equal_earth_projection = $equalEarthProjection
+    equal_earth_data_version = $equalEarthDataVersion
+    equal_earth_file_count = $equalEarthFileCount
+    equal_earth_chunk_count = $equalEarthChunkCount
+    equal_earth_bytes = $equalEarthBytes
     headers_source = $headersSource
     headers_sha256 = $headersSha
     routes_source = $routesSource
@@ -701,7 +810,7 @@ $info = [ordered]@{
 $infoPath = Join-Path $OutputRoot 'release-info.json'
 [System.IO.File]::WriteAllText($infoPath, (($info | ConvertTo-Json -Depth 20) + "`n"), $utf8NoBom)
 
-& $pythonCmd -I (Join-Path $scriptDir 'verify_release.py') --release-root $OutputRoot --write-sha256 (Join-Path $OutputRoot 'dist-sha256.txt')
+& $pythonCmd -I -B (Join-Path $scriptDir 'verify_release.py') --release-root $OutputRoot --write-sha256 (Join-Path $OutputRoot 'dist-sha256.txt')
 if ($LASTEXITCODE -ne 0) { throw 'Release verification failed after assembly.' }
 
 Write-Output "Pages stage ready: $OutputRoot"
@@ -710,5 +819,6 @@ Write-Output "Files: $($distFiles.Count) ($distBytes bytes); docs HTML=$docsHtml
 Write-Output ("Baseline: " + $(if ($baselineIncluded) { "included layers=$($baselineSummary.layer_count) files=$($baselineSummary.files)" } else { 'not included' }))
 Write-Output ("Functions: " + $(if ($hasFunctions) { "included app_files=$($appFiles.Count)" } else { 'not included (explicit manifest required)' }))
 Write-Output ("Reviewed features: " + $(if ($featuresIncluded.Count -gt 0) { ($featuresIncluded -join ',') } else { 'none (legacy rollback build)' }))
+Write-Output ("Equal Earth: " + $(if ($equalEarthIncluded) { "included files=$equalEarthFileCount chunks=$equalEarthChunkCount bytes=$equalEarthBytes" } else { 'not included' }))
 if ($skippedOversizedWeb.Count -gt 0) { Write-Output ("Skipped >25MiB web: " + ($skippedOversizedWeb -join ', ')) }
 Write-Output "Release info: $infoPath"
